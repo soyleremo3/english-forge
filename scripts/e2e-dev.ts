@@ -1,13 +1,16 @@
 /**
  * Geliştirici araçlarını gerektiren uçtan uca testleri çalıştırır: seviye tespiti, cümleler, kelime bankası,
- * veri indirme; sonra günlük test + "Tarihi ileri al" ile ertesi günün tekrarı.
+ * veri indirme; günlük test + "Tarihi ileri al" ile ertesi günün tekrarı; seri, dondurma ve haftalık rapor.
  * YALNIZCA otomasyon hesabını (ALLOWED_EMAILS içindeki "+e2e" adresi) kullanır.
  *
  *   1) Bir pencerede: npm run dev   (ya da npm run dev:lan)
  *   2) Başka pencerede: npm run test:e2e:dev
  *
  * - Hesaba her çalıştırmada rastgele bir şifre verilir; şifre yalnızca bellekte durur, yazdırılmaz.
- * - Hesabın verisi sıfırlanır, bugünün ilk grubu sunucu tarafında (2 yanlışla) bitirilir, sonra test koşar.
+ * - Testler aşamalarla koşar; her aşamadan önce hesabın verisi sıfırlanıp o aşamanın başlangıç durumu hazırlanır.
+ *   "login": giriş testleri (doğru şifreyle giriş dahil).
+ *   "study": bugünün ilk grubu sunucu tarafında (2 yanlışla) bitirilir.
+ *   "gamification": kart yok, zorunlu görev yalnızca Tekrar → açılan her gün kendiliğinden tamamlanır.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
  */
 import { spawnSync } from "node:child_process";
@@ -43,27 +46,41 @@ async function main() {
   const userId = user.id;
 
   const wipe = async () => {
-    for (const t of ["review_logs", "quiz_attempts", "sentences", "ai_usage", "user_words", "study_days"] as const) {
+    for (const t of [
+      "review_logs",
+      "quiz_attempts",
+      "sentences",
+      "ai_usage",
+      "user_words",
+      "study_days",
+      "badges",
+    ] as const) {
       await admin.from(t).delete().eq("user_id", userId);
     }
     // Otomasyon hesabının elle eklediği kelimeler (paylaşılan katalogda durur).
     await admin.from("words").delete().eq("source", "manual").eq("created_by", userId);
   };
 
-  try {
-    await wipe();
-    // placement_done_at boş: Bugün ekranında seviye tespiti daveti görünür.
-    await admin
-      .from("profiles")
-      .upsert(
-        { user_id: userId, settings: { ...DEFAULT_SETTINGS, daily_new: 8 }, placement_done_at: null },
-        { onConflict: "user_id" },
-      );
+  const db = createClient<Database>(url, anon, { auth: { persistSession: false } });
+  const signIn = async () => {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  };
 
+  const prepareStudy = async () => {
+    // placement_done_at boş: Bugün ekranında seviye tespiti daveti görünür.
+    await admin.from("profiles").upsert(
+      {
+        user_id: userId,
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8 },
+        placement_done_at: null,
+        freezes_available: 0,
+        weekly_decision_week: null,
+      },
+      { onConflict: "user_id" },
+    );
     // Bugünün grubunu bitir (2 yanlış) — test günlük testten başlar.
-    const db = createClient<Database>(url, anon, { auth: { persistSession: false } });
-    const { error: signInError } = await db.auth.signInWithPassword({ email, password });
-    if (signInError) throw signInError;
+    await signIn();
     const now = new Date();
     const ctx = await ensureNewWordsPlan(db, userId, now);
     const ids = ctx.plan.groups[0] ?? [];
@@ -84,19 +101,54 @@ async function main() {
         };
       }),
     );
-    console.log(`Hazır: ${email} — bugünün grubu bitti, test ${baseUrl} üzerinde başlıyor.`);
+  };
 
-    // Sıra önemli (dosya adına göre alfabetik): önce bugünün ekranları (seviye tespiti, cümleler,
-    // kelime bankası), sonra tarihi ileri alan günlük test + tekrar testi.
-    const specs = process.env.E2E_SPECS?.split(",") ?? ["e2e/phase1-pages.dev.spec.ts", "e2e/review-daily.dev.spec.ts"];
-    // E2E_PROJECT=iphone-safari ile telefon (WebKit) görünümünde koşar.
-    const project = process.env.E2E_PROJECT ?? "masaüstü-chromium";
-    const run = spawnSync("npx", ["playwright", "test", ...specs, `--project=${project}`], {
-      stdio: "inherit",
-      shell: true,
-      env: { ...process.env, E2E_BASE_URL: baseUrl, E2E_DEV: "1", E2E_EMAIL: email, E2E_PASSWORD: password },
-    });
-    process.exitCode = run.status ?? 1;
+  const prepareGamification = async () => {
+    // Kart yok ve zorunlu görev yalnızca Tekrar: açılan her gün kendiliğinden tamamlanır.
+    await admin.from("profiles").upsert(
+      {
+        user_id: userId,
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8, required_tasks: ["review"] },
+        placement_done_at: new Date().toISOString(),
+        freezes_available: 0,
+        weekly_decision_week: null,
+      },
+      { onConflict: "user_id" },
+    );
+  };
+
+  // Sıra önemli: önce bugünün ekranları (seviye tespiti, cümleler, kelime bankası), sonra tarihi ileri alan testler.
+  const phases = [
+    // Giriş testleri otomasyon hesabının (rastgele) şifresiyle: "doğru şifreyle girer" de koşar.
+    { name: "login", specs: ["e2e/login.spec.ts"], prepare: prepareGamification },
+    {
+      name: "study",
+      specs: ["e2e/phase1-pages.dev.spec.ts", "e2e/review-daily.dev.spec.ts"],
+      prepare: prepareStudy,
+    },
+    { name: "gamification", specs: ["e2e/gamification.dev.spec.ts"], prepare: prepareGamification },
+  ];
+  // E2E_SPECS=e2e/x.dev.spec.ts ile yalnızca seçilen dosyalar (kendi aşamalarının hazırlığıyla) koşar.
+  const only = process.env.E2E_SPECS?.split(",").map((x) => x.trim());
+  // E2E_PROJECT=iphone-safari ile telefon (WebKit) görünümünde koşar.
+  const project = process.env.E2E_PROJECT ?? "masaüstü-chromium";
+
+  try {
+    let failed = false;
+    for (const phase of phases) {
+      const specs = only ? phase.specs.filter((x) => only.includes(x)) : phase.specs;
+      if (specs.length === 0) continue;
+      await wipe();
+      await phase.prepare();
+      console.log(`Hazır (${phase.name}): ${email} — test ${baseUrl} üzerinde başlıyor.`);
+      const run = spawnSync("npx", ["playwright", "test", ...specs, `--project=${project}`], {
+        stdio: "inherit",
+        shell: true,
+        env: { ...process.env, E2E_BASE_URL: baseUrl, E2E_DEV: "1", E2E_EMAIL: email, E2E_PASSWORD: password },
+      });
+      if (run.status !== 0) failed = true;
+    }
+    process.exitCode = failed ? 1 : 0;
   } finally {
     await wipe();
     await admin.auth.admin.updateUserById(userId, { password: randomBytes(24).toString("base64url") });

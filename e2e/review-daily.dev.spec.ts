@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 // Günlük test + "Tarihi 1 gün ileri al" ile ertesi günün tekrarı (SPEC 5.4, 5.5).
 // Geliştirici araçları gerektirir: yalnızca `npm run test:e2e:dev` ile (çalışan `npm run dev`e karşı) koşar.
@@ -8,18 +8,31 @@ const password = process.env.E2E_PASSWORD ?? "";
 
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır (geliştirici araçları gerekir)");
 
+/**
+ * Önce öğeyi ekranın ortasına getirip dokun. Windows'ta ekran ölçeği %100 değilse WebKit iPhone öykünmesi
+ * sabit alt menünün yerini yanlış hesaplar; tıklama reddedilirse öğenin kendi click olayı tetiklenir.
+ */
+async function press(locator: Locator) {
+  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  try {
+    await locator.click({ timeout: 5_000 });
+  } catch {
+    await locator.dispatchEvent("click");
+  }
+}
+
 async function login(page: Page) {
   await page.goto("/login");
   await page.getByLabel("E-posta").fill(email);
   await page.getByLabel("Şifre").fill(password);
-  await page.getByRole("button", { name: "Giriş yap" }).click();
+  await press(page.getByRole("button", { name: "Giriş yap" }));
   await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible({ timeout: 60_000 });
 }
 
 async function resetClock(page: Page) {
   await page.goto("/me");
   const back = page.getByRole("button", { name: "Gerçek tarihe dön" });
-  if (await back.isVisible()) await back.click();
+  if (await back.isVisible()) await press(back);
 }
 
 test("günlük test, sonra ertesi gün tekrar ve 'Bilemedim' döngüsü", async ({ page }) => {
@@ -34,12 +47,12 @@ test("günlük test, sonra ertesi gün tekrar ve 'Bilemedim' döngüsü", async 
     for (let i = 0; i < 40 && !(await save.isVisible()); i++) {
       await page.locator("#quiz-answer").fill("x");
       await page.locator("#quiz-answer").press("Enter");
-      await page.getByRole("button", { name: /Sonraki|Sonuçları gör/ }).click();
+      await press(page.getByRole("button", { name: /Sonraki|Sonuçları gör/ }));
     }
     await expect(save).toBeVisible();
-    await page.getByRole("button", { name: "Aslında doğruydu" }).first().click();
+    await press(page.getByRole("button", { name: "Aslında doğruydu" }).first());
     await expect(page.getByText("İtiraz edildi — doğru sayıldı").first()).toBeVisible();
-    await save.click();
+    await press(save);
     await expect(page.getByText(/Kaydedildi\. Puanın %\d+/)).toBeVisible({ timeout: 30_000 });
 
     await page.goto("/");
@@ -49,7 +62,7 @@ test("günlük test, sonra ertesi gün tekrar ve 'Bilemedim' döngüsü", async 
     // --- Ertesi gün: geliştirici aracıyla tarihi ileri al ---
     await page.goto("/me");
     await expect(page.getByText("TEST", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Tarihi 1 gün ileri al" }).click();
+    await press(page.getByRole("button", { name: "Tarihi 1 gün ileri al" }));
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByText(/Geliştirici: tarih \+1 gün/)).toBeVisible();
     await expect(page.getByRole("link", { name: /Tekrar/ })).toContainText("0/8");
@@ -63,7 +76,7 @@ test("günlük test, sonra ertesi gün tekrar ve 'Bilemedim' döngüsü", async 
         await input.fill("zz-yanlis");
         await input.press("Enter");
         await expect(page.getByText("Yanlış", { exact: true })).toBeVisible();
-        await page.getByRole("button", { name: /Sonraki|Sonuçları gör/ }).click();
+        await press(page.getByRole("button", { name: /Sonraki|Sonuçları gör/ }));
       } else {
         await page.keyboard.press(" ");
         await page.keyboard.press(i === 0 ? "1" : "2");

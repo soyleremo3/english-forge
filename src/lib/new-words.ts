@@ -26,7 +26,7 @@ import { ensureStudyDay, loadSettings, loadToday } from "@/lib/study-days";
 import type { Database, Json } from "@/lib/supabase/database.types";
 import { getStudyDate, type IsoDate } from "@/lib/time";
 import { parseTasks, type StoredTasks } from "@/lib/today/tasks";
-import { XP } from "@/lib/xp";
+import { groupQuizXp } from "@/lib/gamification";
 
 // Yeni kelimeler: günün planı, grup kelimeleri, "Bunu zaten biliyorum" ve grup sınavı kaydı (SPEC 5.2, 5.3).
 
@@ -323,7 +323,7 @@ export async function submitGroupQuiz(
   });
   if (quizError) fail("Sınav kaydedilemedi", quizError.message);
 
-  const xpGained = group.length * XP.newWord + score.correct * XP.correctAnswer;
+  const xpGained = groupQuizXp(group.length, score.correct);
   const plan = markGroupCompleted(ctx.plan, groupIndex);
   // XP'yi güncel gün kaydı üzerine ekle (bu sırada başka bir güncelleme olmuş olabilir).
   const day = await ensureStudyDay(supabase, userId, ctx.date);

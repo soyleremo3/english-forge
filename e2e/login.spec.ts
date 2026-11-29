@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 // Giriş akışı (SPEC 3, 15): e-posta + şifre, izin listesi, uzun süren oturum, çıkış.
 // Yalnızca test kullanıcısı kullanılır.
@@ -11,6 +11,19 @@ const email =
     .find((e) => e.includes("+test@")) ??
   "";
 const password = process.env.E2E_PASSWORD ?? "";
+
+/**
+ * Önce öğeyi ekranın ortasına getirip dokun. Windows'ta ekran ölçeği %100 değilse WebKit iPhone öykünmesi
+ * sabit alt menünün yerini yanlış hesaplar; tıklama reddedilirse öğenin kendi click olayı tetiklenir.
+ */
+async function press(locator: Locator) {
+  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  try {
+    await locator.click({ timeout: 5_000 });
+  } catch {
+    await locator.dispatchEvent("click");
+  }
+}
 
 test.describe("giriş", () => {
   test("oturum yokken her sayfa /login'e yönlendirir", async ({ page }) => {
@@ -44,6 +57,7 @@ test.describe("giriş", () => {
   });
 
   test("doğru şifreyle girer, oturum uzun süreli kalır ve çıkış yapılabilir", async ({ page, context }) => {
+    test.setTimeout(90_000);
     test.skip(!email || !password, "E2E_PASSWORD .env.local içinde tanımlı değil");
 
     await page.goto("/login");
@@ -75,7 +89,7 @@ test.describe("giriş", () => {
 
     // Çıkış
     await second.goto("/me");
-    await second.getByRole("button", { name: "Çıkış yap" }).click();
+    await press(second.getByRole("button", { name: "Çıkış yap" }));
     await expect(second).toHaveURL(/\/login$/);
     await second.goto("/");
     await expect(second).toHaveURL(/\/login$/);

@@ -1,5 +1,3 @@
-import { XP } from "@/lib/xp";
-
 // Günlük test (SPEC 5.4). Saf fonksiyonlar.
 
 /** Son 7 günde hata yapılan kelimelerden en fazla kaç tanesi teste eklenir. */
@@ -26,10 +24,4 @@ export function selectDailyTestWords(
     extra.push(m.wordId);
   }
   return [...todayWordIds, ...extra];
-}
-
-/** Günlük test XP'si: doğru cevap başına 3, tam puana +50 (SPEC 6). */
-export function dailyTestXp(correct: number, total: number): number {
-  const perfect = total > 0 && correct === total ? XP.perfectDailyTest : 0;
-  return correct * XP.correctAnswer + perfect;
 }

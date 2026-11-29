@@ -69,6 +69,7 @@ export type Database = {
           placement_done_at: string | null
           settings: Json
           user_id: string
+          weekly_decision_week: string | null
         }
         Insert: {
           created_at?: string
@@ -76,6 +77,7 @@ export type Database = {
           placement_done_at?: string | null
           settings?: Json
           user_id: string
+          weekly_decision_week?: string | null
         }
         Update: {
           created_at?: string
@@ -83,6 +85,7 @@ export type Database = {
           placement_done_at?: string | null
           settings?: Json
           user_id?: string
+          weekly_decision_week?: string | null
         }
         Relationships: []
       }

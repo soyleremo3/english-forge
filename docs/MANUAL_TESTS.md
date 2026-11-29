@@ -148,3 +148,35 @@ Her satır: **ne denenecek** → **ne görülmeli**.
 | 11.1 | Günlük yeni kelimeyi 12 yap, ertesi gün | 8 + 4'lük iki grup |
 | 11.2 | Geçersiz değer (ör. grup boyu 20) | Alan kırmızı, kaydedilmez |
 | 11.3 | Zorunlu görevlerden Cümleler'i çıkar | Gün, cümle kurmadan tamamlanır |
+
+## 12. Kutlama ve rozet bildirimi (İstem 7)
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 12.1 | Günün son zorunlu görevini bitir, Bugün'e dön | Konfeti, "Gün tamamlandı!", günün özeti (yeni kelime, doğruluk, süre, XP) ve o gün kazanılan rozetler |
+| 12.2 | "Kapat"a bas, sayfayı yenile | Kutlama aynı gün yeniden çıkmaz; "✓ Gün tamamlandı" şeridi kalır |
+| 12.3 | Telefonda / bilgisayarda "Hareketi azalt" (reduced motion) açıkken 12.1 | Konfeti yok, kutlama kartı var |
+| 12.4 | İlk günü tamamla (ya da 50. cümleyi kur) | Sağ altta (telefonda alt menünün üstünde) "Yeni rozet: …" bildirimi; birkaç saniyede kendiliğinden kapanır, × ile de kapanır |
+
+## 13. Ben sayfası (İstem 7)
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 13.1 | Ben'i aç | Seri, en uzun seri, dondurma hakkı (x/2), toplam XP ve seviye, öğrenilen kelime, NGSL % (çalışılan + seviye tespitinde bilinen), tahmini NGSL bitişi, IELTS'e kalan gün |
+| 13.2 | Ayarlar'da IELTS hedef tarihini değiştir | Geri sayım ve hedef tarih güncellenir |
+| 13.3 | Aktivite takvimi (telefonda yatay kaydır) | Son 12 ay; en yeni hafta sağda; çalışılan günler XP'ye göre koyulaşır; donmuş gün mavi; hücreye uzun basınca / üstüne gelince tarih ve XP |
+| 13.4 | Rozet vitrini | 15 rozet: kazanılanlar renkli ve tarihli, kazanılmayanlar soluk ve koşuluyla |
+
+## 14. Seri, dondurma ve haftalık rapor (İstem 7)
+
+Geliştirici araçlarıyla (Ben → Geliştirici araçları, yalnızca `npm run dev`, test kullanıcısıyla). "Gün sayısı" alanıyla N gün ileri alınca aradaki günler açılmadan atlanır (kaçırılmış gün). Otomatik testte (`e2e/gamification.dev.spec.ts`) aynısı yapılıyor; burada gözle bakmak için.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 14.1 | Ayarlar → Zorunlu görevler: yalnızca Tekrar (kart yokken açılan her gün kendiliğinden tamamlanır). 7 gün boyunca "Tarihi 1 gün ileri al" | Seri 7, "Dondurma hakkı: 1/2", "7 günlük seri" rozeti |
+| 14.2 | "Gün sayısı" 2 → "İleri al" (1 gün kaçır) | Seri bozulmaz (bugünle +1), hak 0/2; Ben → takvimde kaçırılan gün mavi |
+| 14.3 | Hak yokken bir gün daha kaçır | Bugün'de "Yeniden başlamak en önemli adım" kartı; suçlayıcı değil, cesaretlendirici metin. Ertesi gün kaybolur |
+| 14.4 | Pazar gününe gel | "Haftalık rapor": öğrenilen kelime, hatırlama oranı, süre, tamamlanan gün, test ortalaması, en zor 5 kelime, yarınki öneri, veri yedeği hatırlatması. × ile kapanır |
+| 14.5 | Haftada 3+ gün kaçırıp Pazartesi'ye gel | "Günlük kelime sayısı önerisi" (ör. 8 → 4) ve gerekçeler. "Uygula" → Ayarlar'da günlük yeni kelime 4; "Şimdilik kalsın" → değişmez. İkisinde de kart o hafta bir daha çıkmaz |
+| 14.6 | Pazartesi'yi atlayıp Salı açılırsa | Öneri kartı Salı çıkar (karar verilene kadar hafta içinde) |
+| 14.7 | Bitince "Gerçek tarihe dön" ve Ayarlar'ı eski hâline getir | — |

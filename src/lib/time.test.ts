@@ -3,6 +3,7 @@ import {
   addDays,
   diffDays,
   endOfStudyDay,
+  formatIsoDate,
   getStudyDate,
   startOfStudyDay,
   getTimeConfig,
@@ -117,5 +118,12 @@ describe("gün yardımcıları", () => {
     expect(weekStart("2026-11-23")).toBe("2026-11-23");
     expect(weekStart("2026-11-29")).toBe("2026-11-23");
     expect(weekStart("2027-01-01")).toBe("2026-12-28");
+  });
+});
+
+describe("formatIsoDate", () => {
+  it("takvim gününü saat diliminden bağımsız Türkçe yazar", () => {
+    expect(formatIsoDate("2026-11-29")).toBe("29 Kasım 2026");
+    expect(formatIsoDate("2027-01-01", "short")).toBe("1 Oca");
   });
 });

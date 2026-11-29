@@ -1,18 +1,33 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { BadgeCheck } from "@/components/badges/badge-check";
 import { DevToolsPanel } from "@/components/dev/dev-tools-panel";
+import { ActivityCalendar } from "@/components/me/activity-calendar";
+import { BadgeShowcase } from "@/components/me/badge-showcase";
 import { tr } from "@/i18n/tr";
+import { requireUser } from "@/lib/auth/current-user";
+import { buildActivityCalendar, CALENDAR_WEEKS, daysUntil, estimateFinishDate } from "@/lib/gamification";
+import { loadActivityDays, loadBadges, loadWordStats } from "@/lib/gamification-server";
+import { loadToday } from "@/lib/study-days";
+import { addDays, formatIsoDate, weekStart } from "@/lib/time";
 
+const T = tr.me;
+
+// Ben (SPEC 6, 12): seri, kelime ve NGSL ilerlemesi, IELTS geri sayımı, aktivite takvimi, rozetler.
 export default function MePage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{tr.me.title}</h1>
+      <h1 className="text-2xl font-semibold">{T.title}</h1>
+      <Suspense fallback={<p className="text-muted">{T.loading}</p>}>
+        <MeContent />
+      </Suspense>
       <Link
         href="/me/settings"
         className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover"
       >
         <span>
-          <span className="block font-medium">{tr.me.settings}</span>
-          <span className="block text-sm text-muted">{tr.me.settingsHint}</span>
+          <span className="block font-medium">{T.settings}</span>
+          <span className="block text-sm text-muted">{T.settingsHint}</span>
         </span>
         <span aria-hidden="true">→</span>
       </Link>
@@ -25,6 +40,65 @@ export default function MePage() {
           {tr.auth.signOut}
         </button>
       </form>
+    </div>
+  );
+}
+
+async function MeContent() {
+  const { supabase, userId, now } = await requireUser();
+  const today = await loadToday(supabase, userId, now);
+  const { date, streak, settings } = today;
+  const calendarStart = addDays(weekStart(date), -7 * (CALENDAR_WEEKS - 1));
+  const [stats, badges, activity] = await Promise.all([
+    loadWordStats(supabase, userId, date),
+    loadBadges(supabase, userId),
+    loadActivityDays(supabase, userId, calendarStart),
+  ]);
+  const finish = estimateFinishDate(
+    stats.ngslTotal - stats.ngslDone,
+    stats.introducedRecently,
+    settings.daily_new,
+    date,
+  );
+
+  return (
+    <>
+      <BadgeCheck token={`${date}:${today.newBadges.join(",")}`} />
+      <section aria-labelledby="stats-title" className="rounded-2xl border border-border bg-surface p-5">
+        <h2 id="stats-title" className="sr-only">
+          {T.statsTitle}
+        </h2>
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <Stat label={T.streak} value={T.days(streak.current)} testId="stat-streak" />
+          <Stat label={T.longest} value={T.days(streak.longest)} testId="stat-longest" />
+          <Stat label={T.freezes} value={tr.streakCard.freezesValue(streak.freezesAvailable)} testId="stat-freezes" />
+          <Stat label={T.totalXp} value={String(today.totalXp)} hint={T.level(today.level.level)} />
+          <Stat label={T.totalWords} value={String(stats.learnedWords)} testId="stat-words" />
+          <Stat
+            label={T.ngsl}
+            value={`%${stats.ngslPercent}`}
+            hint={T.ngslValue(stats.ngslPercent, stats.ngslDone, stats.ngslTotal)}
+          />
+          <Stat label={T.finish} value={finish ? formatIsoDate(finish) : T.finishDone} />
+          <Stat
+            label={T.ielts}
+            value={T.ieltsValue(daysUntil(date, settings.ielts_target_date))}
+            hint={T.ieltsDate(formatIsoDate(settings.ielts_target_date))}
+          />
+        </dl>
+      </section>
+      <ActivityCalendar weeks={buildActivityCalendar(activity, date)} />
+      <BadgeShowcase earned={badges} />
+    </>
+  );
+}
+
+function Stat({ label, value, hint, testId }: { label: string; value: string; hint?: string; testId?: string }) {
+  return (
+    <div data-testid={testId}>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="text-xl font-semibold tabular-nums">{value}</dd>
+      {hint && <dd className="text-xs text-muted">{hint}</dd>}
     </div>
   );
 }

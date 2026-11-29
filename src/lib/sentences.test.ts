@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderSentenceWords, sentenceInputSchema, sentenceTaskProgress, sentenceXp } from "./sentences";
+import { orderSentenceWords, sentenceInputSchema, sentenceTaskProgress } from "./sentences";
 
 describe("orderSentenceWords", () => {
   const words = [{ wordId: 1 }, { wordId: 2 }, { wordId: 3 }, { wordId: 4 }];
@@ -23,11 +23,6 @@ describe("sentenceTaskProgress", () => {
   });
 });
 
-describe("sentenceXp", () => {
-  it("cümle başına 15 XP (fazlası da)", () => {
-    expect(sentenceXp()).toBe(15);
-  });
-});
 
 describe("sentenceInputSchema", () => {
   it("boş ve çok uzun cümleyi reddeder, boşlukları kırpar", () => {

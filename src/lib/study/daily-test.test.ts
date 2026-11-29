@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dailyTestXp, selectDailyTestWords } from "./daily-test";
+import { selectDailyTestWords } from "./daily-test";
 
 describe("selectDailyTestWords", () => {
   it("bugünün bütün kelimeleri + son hatalardan en fazla 8 tanesi", () => {
@@ -28,10 +28,3 @@ describe("selectDailyTestWords", () => {
   });
 });
 
-describe("dailyTestXp", () => {
-  it("doğru başına 3, tam puana +50", () => {
-    expect(dailyTestXp(8, 8)).toBe(8 * 3 + 50);
-    expect(dailyTestXp(7, 8)).toBe(21);
-    expect(dailyTestXp(0, 0)).toBe(0);
-  });
-});

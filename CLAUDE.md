@@ -19,7 +19,7 @@ npm run typecheck  # tsc --noEmit
 npm test           # vitest run (birim testleri)
 npm run test:e2e   # Playwright (uçtan uca; masaüstü Chromium + iPhone Safari/WebKit; E2E_PASSWORD gerekir)
 npm run users      # hesap oluştur / şifre belirle (şifre terminalde gizli girilir)
-npm run test:e2e:dev   # geliştirici araçlı e2e (seviye tespiti, cümleler, kelime bankası, günlük test, ertesi gün tekrar); çalışan `npm run dev` gerekir. Telefon: E2E_PROJECT=iphone-safari, tek dosya: E2E_SPECS=e2e/x.dev.spec.ts
+npm run test:e2e:dev   # geliştirici araçlı e2e, aşamalı (giriş, seviye tespiti, cümleler, kelime bankası, günlük test, ertesi gün tekrar, seri/dondurma/haftalık rapor); çalışan `npm run dev` gerekir. Telefon: E2E_PROJECT=iphone-safari, tek dosya: E2E_SPECS=e2e/x.dev.spec.ts
 npm run db:types   # Supabase tiplerini yeniden üret (supabase login gerekir)
 npm run db:push    # migration'ları uzak veritabanına uygula (supabase link gerekir)
 npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words.ngsl.json (kaldığı yerden devam eder)
@@ -54,7 +54,8 @@ src/i18n/tr.ts            BÜTÜN arayüz metinleri
 src/lib/                  iş mantığı (time.ts, ai.ts, fsrs, cevap kontrolü ...)
 src/lib/study-days.ts     study_days okuma/yazma, Bugün durumu, görev güncelleme (server-only)
 src/lib/today/tasks.ts    görev durumları, kilit, günün tamamlanma kuralı (saf, testli)
-src/lib/streak.ts, xp.ts  seri ve XP/seviye hesapları (saf, testli)
+src/lib/gamification.ts   XP tablosu, seviye, seri + dondurma, takvim, rozetler, haftalık karar (saf, testli; XP hesabı yalnızca burada)
+src/lib/gamification-server.ts  istatistikler, rozet senkronu, gün özeti, haftalık rapor/öneri (server-only)
 src/lib/answer-check.ts   cevap kontrolü (SPEC 5.6, saf, testli)
 src/lib/fsrs.ts           ts-fsrs sarmalayıcısı; ilk tekrar her zaman ertesi gün (testli)
 src/lib/study/            grup çalışması durum makinesi, günün planı, sınav mantığı (saf, testli)
@@ -70,6 +71,7 @@ src/lib/ai-budget.ts      yapay zekâ günlük bütçesi (ai_usage, AI_DAILY_LIM
 src/lib/data-export.ts    "Verilerimi indir" JSON'u
 src/stores/               Zustand + persist (localStorage) çalışma oturumları
 src/components/study, quiz  kart, grup çalışması, sınav ekranları
+src/components/today, me, badges  kutlama + haftalık kartlar, takvim + rozet vitrini, rozet bildirimi
 src/lib/prompts/          yapay zekâ sistem talimatları (Aşama 2)
 src/test/                 test kurulumu
 supabase/migrations/      SQL migration'lar
@@ -99,7 +101,7 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 
 - Otomatik testler ve Claude'un denemeleri **otomasyon hesabıyla** (`ALLOWED_EMAILS` içindeki `+e2e` adresi) yapılır: her çalıştırmada rastgele şifre alır, şifre yazdırılmaz, bitince veri temizlenir. Kullanıcının `+test` hesabının şifresine dokunulmaz.
 - Elle denemeler ve ekran görüntülü kontroller **yalnızca test kullanıcısıyla** yapılır: `ALLOWED_EMAILS` içindeki `+test` adresi (`npm run users` ile şifresi belirlenir). Gerçek kullanıcının verisine dokunulmaz; gerçek veri silinecekse önce kullanıcıya liste gösterilip onay alınır.
-- Ben → "Geliştirici araçları" (yalnızca `next dev`): Bugünü sıfırla, Tarihi 1 gün ileri al, Gerçek tarihe dön. Tarih kaydırma `ef-dev-day-offset` çerezinde; uygulamanın "şimdi"si `requireUser().now` / `getNow()` (`src/lib/dev/clock.ts`) üzerinden alınır. Production'da panel çizilmez, action'lar 404 döner, çerez yok sayılır.
+- Ben → "Geliştirici araçları" (yalnızca `next dev`): Bugünü sıfırla, Tarihi 1 gün ileri al, N gün ileri al (aradaki günler açılmaz = kaçırılmış gün), Gerçek tarihe dön. Tarih kaydırma `ef-dev-day-offset` çerezinde; uygulamanın "şimdi"si `requireUser().now` / `getNow()` (`src/lib/dev/clock.ts`) üzerinden alınır. Production'da panel çizilmez, action'lar 404 döner, çerez yok sayılır.
 
 ## Çalışma kuralları
 

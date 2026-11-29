@@ -1,7 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadStudyWords } from "@/lib/new-words";
-import { orderSentenceWords, type SentenceInput, sentenceTaskProgress, sentenceXp } from "@/lib/sentences";
+import { sentenceXp } from "@/lib/gamification";
+import { orderSentenceWords, type SentenceInput, sentenceTaskProgress } from "@/lib/sentences";
 import { planWordIds } from "@/lib/study/new-words-plan";
 import { ensureStudyDay, loadSettings, loadToday, updateDayTasks } from "@/lib/study-days";
 import type { Database } from "@/lib/supabase/database.types";

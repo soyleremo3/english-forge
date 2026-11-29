@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { XP } from "@/lib/xp";
 
 // Cümle kurma (SPEC 5.7). Saf fonksiyonlar; veritabanına dokunmaz.
 
@@ -28,9 +27,4 @@ export function orderSentenceWords<T extends { wordId: number }>(
 export function sentenceTaskProgress(countToday: number, minSentences: number): { count: number; done: boolean } {
   const count = Math.max(0, Math.floor(countToday));
   return { count, done: count >= minSentences };
-}
-
-/** Her kaydedilen cümle XP verir; zorunlu sayıdan fazlası da (ek XP). Aşama 2'de yapay zekâ doğru bulursa +5. */
-export function sentenceXp(): number {
-  return XP.sentence;
 }

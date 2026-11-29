@@ -9,7 +9,7 @@ import { ensureStudyDay, loadSettings, loadToday, updateDayTasks } from "@/lib/s
 import type { Database } from "@/lib/supabase/database.types";
 import { endOfStudyDay, getStudyDate, type IsoDate, startOfStudyDay } from "@/lib/time";
 import { parseTasks, updateTaskProgress } from "@/lib/today/tasks";
-import { XP } from "@/lib/xp";
+import { reviewXp } from "@/lib/gamification";
 
 // Tekrar (SPEC 5.5): vadesi gelen kartlar, review_cap sınırı, FSRS'e yalnızca kartın o günkü ilk cevabı.
 
@@ -187,7 +187,7 @@ export async function submitReviewAnswer(
   });
   if (logError) fail("Tekrar kaydı yazılamadı", logError.message);
 
-  const xpGained = XP.reviewCard + (result && isPassing(result) ? XP.correctAnswer : 0);
+  const xpGained = reviewXp(result !== undefined && isPassing(result));
   await updateDayTasks(
     supabase,
     userId,

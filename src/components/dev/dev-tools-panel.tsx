@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { devAdvanceDay, devResetClock, devResetToday } from "@/app/(app)/me/dev-actions";
+import { devAdvanceDay, devAdvanceDays, devResetClock, devResetToday } from "@/app/(app)/me/dev-actions";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
 import { getDayOffset } from "@/lib/dev/clock";
@@ -67,6 +67,23 @@ async function DevToolsBody() {
             {T.advanceDay}
           </button>
         </form>
+        <form action={devAdvanceDays} className="flex items-center gap-2">
+          <label htmlFor="dev-advance-days" className="text-sm text-muted">
+            {T.advanceDaysLabel}
+          </label>
+          <input
+            id="dev-advance-days"
+            name="days"
+            type="number"
+            min={1}
+            max={60}
+            defaultValue={2}
+            className="w-16 rounded-lg border border-border bg-surface px-2 py-2 text-sm tabular-nums"
+          />
+          <button type="submit" className={button}>
+            {T.advanceDaysSubmit}
+          </button>
+        </form>
         {offset > 0 && (
           <form action={devResetClock}>
             <button type="submit" className={button}>
@@ -76,6 +93,7 @@ async function DevToolsBody() {
         )}
       </div>
       <p className="text-xs text-muted">{T.resetTodayHint}</p>
+      <p className="text-xs text-muted">{T.advanceDaysHint}</p>
     </>
   );
 }

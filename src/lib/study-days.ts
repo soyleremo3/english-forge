@@ -1,7 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { resolveSettings, type Settings, type TaskKey } from "@/lib/settings";
-import { computeStreak, type StreakInfo } from "@/lib/streak";
+import { type LevelInfo, levelFromXp, replayStreak, type StreakState, XP } from "@/lib/gamification";
+import { estimateDayMinutes, syncBadges } from "@/lib/gamification-server";
 import type { Database, Json } from "@/lib/supabase/database.types";
 import { endOfStudyDay, getStudyDate, type IsoDate } from "@/lib/time";
 import {
@@ -14,7 +15,6 @@ import {
   type TaskView,
   updateTaskProgress,
 } from "@/lib/today/tasks";
-import { type LevelInfo, levelFromXp, XP } from "@/lib/xp";
 
 // study_days kaydını oluşturan, okuyan ve güncelleyen sunucu fonksiyonları (SPEC 4, 6, 11).
 
@@ -29,13 +29,28 @@ function fail(what: string, message: string): never {
 }
 
 export async function loadSettings(supabase: Db, userId: string): Promise<Settings> {
+  return (await loadProfile(supabase, userId)).settings;
+}
+
+export type Profile = {
+  settings: Settings;
+  freezesAvailable: number;
+  /** Uyarlamalı öneriye karar verilen son haftanın Pazartesi'si (SPEC 5.9) */
+  weeklyDecisionWeek: IsoDate | null;
+};
+
+export async function loadProfile(supabase: Db, userId: string): Promise<Profile> {
   const { data, error } = await supabase
     .from("profiles")
-    .select("settings")
+    .select("settings, freezes_available, weekly_decision_week")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) fail("Ayarlar okunamadı", error.message);
-  return resolveSettings(data?.settings);
+  return {
+    settings: resolveSettings(data?.settings),
+    freezesAvailable: data?.freezes_available ?? 0,
+    weeklyDecisionWeek: data?.weekly_decision_week ?? null,
+  };
 }
 
 export async function saveSettings(supabase: Db, userId: string, settings: Settings): Promise<void> {
@@ -88,20 +103,28 @@ export type TodayState = {
   tasks: StoredTasks;
   views: TaskView[];
   progress: DayProgress;
-  streak: StreakInfo;
+  streak: StreakState;
   totalXp: number;
   level: LevelInfo;
+  /** Uyarlamalı öneriye karar verilen son hafta */
+  weeklyDecisionWeek: IsoDate | null;
+  /** İlk çalışma günü (kayıt yoksa bugün) */
+  firstStudyDate: IsoDate;
+  /** Bu yüklemede kazanılan rozetler */
+  newBadges: string[];
 };
 
 /** Bugün ekranının ihtiyaç duyduğu her şey. Gün kaydı yoksa oluşturur. */
 export async function loadToday(supabase: Db, userId: string, now: Date = new Date()): Promise<TodayState> {
   const date = getStudyDate(now);
-  const [settings, initialDay, dueCount, history] = await Promise.all([
-    loadSettings(supabase, userId),
+  const [profile, initialDay, dueCount, history, minutes] = await Promise.all([
+    loadProfile(supabase, userId),
     ensureStudyDay(supabase, userId, date),
     countDueReviews(supabase, userId, now),
     loadHistory(supabase, userId),
+    estimateDayMinutes(supabase, userId, date),
   ]);
+  const { settings } = profile;
 
   const tasks = parseTasks(initialDay.tasks);
   const views = buildTaskViews(tasks, { dueCount, settings });
@@ -109,19 +132,31 @@ export async function loadToday(supabase: Db, userId: string, now: Date = new Da
 
   // Zorunlu görevler bir görev güncellemesi olmadan da tamamlanmış olabilir
   // (ör. ayarlardan zorunlu görev çıkarıldı ya da vadesi gelen kart kalmadı). Günü kapat.
-  const day =
+  let day =
     progress.complete && initialDay.completed_at === null
       ? await markDayComplete(supabase, userId, initialDay, now)
       : initialDay;
 
-  // Geçmiş, bugünkü kaydın en güncel hâliyle birleştirilir.
-  const marks = history
-    .filter((h) => h.study_date !== date)
-    .map((h) => ({ date: h.study_date, completed: h.completed_at !== null, frozen: h.frozen }));
-  marks.push({ date, completed: day.completed_at !== null, frozen: day.frozen });
+  // Tahmini süre (SPEC 6): cevap zamanlarından; değiştiyse yazılır.
+  if (day.minutes !== minutes) {
+    const { error } = await supabase
+      .from("study_days")
+      .update({ minutes })
+      .eq("user_id", userId)
+      .eq("study_date", date);
+    if (error) fail("Süre kaydedilemedi", error.message);
+    day = { ...day, minutes };
+  }
 
-  const totalXp =
-    history.filter((h) => h.study_date !== date).reduce((sum, h) => sum + h.xp, 0) + day.xp;
+  // Geçmiş, bugünkü kaydın en güncel hâliyle birleştirilir.
+  const past = history.filter((h) => h.study_date !== date);
+  const marks = past.map((h) => ({ date: h.study_date, completed: h.completed_at !== null }));
+  marks.push({ date, completed: day.completed_at !== null });
+  const streak = replayStreak(marks, date);
+  await syncFreezes(supabase, userId, past, streak, profile.freezesAvailable);
+
+  const totalXp = past.reduce((sum, h) => sum + h.xp, 0) + day.xp;
+  const newBadges = await syncBadges(supabase, userId, streak.longest, date, now);
 
   return {
     date,
@@ -130,10 +165,55 @@ export async function loadToday(supabase: Db, userId: string, now: Date = new Da
     tasks,
     views,
     progress,
-    streak: computeStreak(marks, date),
+    streak,
     totalXp,
     level: levelFromXp(totalXp),
+    weeklyDecisionWeek: profile.weeklyDecisionWeek,
+    firstStudyDate: past.at(-1)?.study_date ?? date,
+    newBadges,
   };
+}
+
+/**
+ * Seri hesabının türettiği donmuş günleri ve kalan hakkı veritabanına yazar (SPEC 6):
+ * kaçırılan gün için kayıt yoksa frozen=true ile açılır; artık donmuş olmayan günün bayrağı kaldırılır.
+ */
+async function syncFreezes(
+  supabase: Db,
+  userId: string,
+  past: readonly { study_date: string; frozen: boolean }[],
+  streak: StreakState,
+  storedFreezes: number,
+): Promise<void> {
+  const frozen = new Set(streak.frozenDates);
+  const alreadyFrozen = new Set(past.filter((h) => h.frozen).map((h) => h.study_date));
+  const toFreeze = streak.frozenDates.filter((d) => !alreadyFrozen.has(d));
+  const toUnfreeze = [...alreadyFrozen].filter((d) => !frozen.has(d));
+
+  if (toFreeze.length > 0) {
+    const { error } = await supabase
+      .from("study_days")
+      .upsert(
+        toFreeze.map((study_date) => ({ user_id: userId, study_date, frozen: true })),
+        { onConflict: "user_id,study_date" },
+      );
+    if (error) fail("Donmuş gün kaydedilemedi", error.message);
+  }
+  if (toUnfreeze.length > 0) {
+    const { error } = await supabase
+      .from("study_days")
+      .update({ frozen: false })
+      .eq("user_id", userId)
+      .in("study_date", toUnfreeze);
+    if (error) fail("Donmuş gün güncellenemedi", error.message);
+  }
+  if (storedFreezes !== streak.freezesAvailable) {
+    const { error } = await supabase
+      .from("profiles")
+      .update({ freezes_available: streak.freezesAvailable })
+      .eq("user_id", userId);
+    if (error) fail("Dondurma hakkı kaydedilemedi", error.message);
+  }
 }
 
 /**

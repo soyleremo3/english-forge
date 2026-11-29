@@ -229,6 +229,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - **Azalt (−4, en az 4):** Günlük test ortalaması %70'in altındaysa, tekrar doğruluğu %75'in altındaysa, günlük ortalama tekrar 120'nin üstündeyse ya da 3 veya daha fazla gün kaçırılmışsa.
   - Aksi halde sayı değişmez.
 - Karar otomatik uygulanmaz. Pazartesi Bugün ekranında gerekçesiyle birlikte bir öneri kartı çıkar: "Uygula / Şimdilik kalsın". Ayarlardan elle de değiştirilebilir.
+  - Değerlendirilen hafta Pazartesi–Pazar'dır. Pazar günkü rapor o haftanın (o ana kadarki) verisiyle bir önizleme gösterir; Pazartesi kartı biten haftanın kesin kararıdır.
+  - Kart yalnızca sayı değişecekse çıkar. Pazartesi açılmadıysa o haftanın ilk açılışında çıkar ve karar verilene kadar (o hafta içinde) görünür. Verilen karar `profiles.weekly_decision_week` (haftanın Pazartesi'si) ile kaydedilir.
+  - Veri yoksa ilgili koşul tetiklenmez (ör. hiç günlük test yoksa "test ortalaması" koşulu ne artırır ne azaltır). Tekrar doğruluğu: `review`/`typed_review` cevaplarından Good ve üstü oranı. Kaçırılan gün = 7 − tamamlanan gün (donmuş günler de kaçırılmış sayılır).
 - Grup boyu varsayılan 8. Ayarlardan 6–10 arasında değiştirilebilir. 8'e bölünmeyen sayılarda son grup küçük olur, örneğin 12 kelime = 8 + 4.
 
 ---
@@ -239,6 +242,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 
 - **Seri:** Günün tamamlandığı ardışık gün sayısı.
 - **Seri dondurma:** Her 7 günlük seride 1 hak kazanılır, en fazla 2 hak birikir. Bir gün kaçırılırsa hak otomatik kullanılır. O gün "donmuş" görünür, seri bozulmaz ama artmaz.
+  - Seri ve haklar gün geçmişinden (tamamlanan günler) baştan hesaplanır: seri 7'nin katına ulaştığı gün +1 hak. Kaçırılan günde seri 0'dan büyükse ve hak varsa gün donar. Sonuç `study_days.frozen` ve `profiles.freezes_available`'a yazılır. Bugün henüz bitmediyse kaçırılmış sayılmaz.
 - **XP:**
 
   | Eylem | XP |
@@ -253,17 +257,20 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 
 - **Seviye:** XP eşikleri, seviye n için yaklaşık `100 · n^1.5` toplam XP.
 - **Aktivite takvimi:** GitHub tarzı ısı haritası, son 12 ay. Renk koyuluğu o günün XP'sini gösterir. Donmuş günler farklı renkte.
+- **Süre:** Ayrı süre ölçümü yoktur. Günün süresi, o günün cevap kayıtlarının (`review_logs`) zaman damgaları arasındaki boşlukların toplamıyla tahmin edilir; 5 dakikadan uzun aralar sayılmaz (`study_days.minutes`).
 - **Rozetler:**
   - Seri: İlk gün, 7 / 30 / 100 / 365 gün
   - Kelime: 100 / 500 / 1.000 / 2.809 kelime; NGSL'nin %25 / 50 / 75 / 100'ü
   - Diğer: İlk tam puanlı günlük test, 50 cümle
+  - Kelime rozetleri çalışılıp öğrenilen kelimeleri sayar (`learning`/`review`; seviye tespitinde "Biliyorum" denenler sayılmaz). NGSL yüzdesi ise NGSL kelimelerinden (işlev kelimeleri hariç) çalışılanlarla seviye tespitinde bilinenleri birlikte sayar.
+  - Kazanılan rozet küçük bir bildirimle gösterilir.
   - Sonraki aşamalar: İlk kitap, ilk IELTS denemesi
 - **Haftalık rapor (Pazar):**
   - Öğrenilen kelime sayısı, hatırlama oranı, toplam süre, en zor 5 kelime
   - Uyarlamalı kelime sayısı önerisi (5.9)
   - Veri yedeği hatırlatması
   - Yapay zekâ açıksa 3 cümlelik kişisel yorum
-- **Hedef göstergeleri:** Mevcut hızla tahmini NGSL bitiş tarihi. IELTS sınavına kalan gün sayacı (hedef tarih ayarlanabilir, varsayılan 2028-04-15).
+- **Hedef göstergeleri:** Mevcut hızla (son 14 günde tanıtılan kelimelerin günlük ortalaması; veri yoksa günlük yeni kelime ayarı) tahmini NGSL bitiş tarihi. IELTS sınavına kalan gün sayacı (hedef tarih ayarlanabilir, varsayılan 2028-04-15).
 - **Ton:** Suçlayıcı mesaj yok. Seri bozulunca "Yeniden başlamak en önemli adım" gibi bir mesaj gösterilir. Tek kullanıcılı uygulama olduğu için liderlik tablosu yok.
 
 ---
@@ -385,7 +392,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`; `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `created_at` |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`; `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
 | `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual` kelimesini ekleyip düzenleyebilir |
 | `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes` |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |

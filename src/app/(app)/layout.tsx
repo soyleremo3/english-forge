@@ -1,5 +1,6 @@
 import type React from "react";
 import { Suspense } from "react";
+import { BadgeToaster } from "@/components/badges/badge-toaster";
 import { AppNav, AppNavView } from "@/components/nav/app-nav";
 
 // Giriş gerektiren bütün sayfalar bu grupta. Erişim kontrolü src/proxy.ts'de.
@@ -16,6 +17,9 @@ export default function AppLayout({
           {children}
         </main>
       </div>
+      <Suspense fallback={null}>
+        <BadgeToaster />
+      </Suspense>
     </>
   );
 }

@@ -104,3 +104,11 @@ export function isoWeekday(date: IsoDate): number {
 export function weekStart(date: IsoDate): IsoDate {
   return addDays(date, 1 - isoWeekday(date));
 }
+
+const LONG_DATE = new Intl.DateTimeFormat("tr-TR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+const SHORT_DATE = new Intl.DateTimeFormat("tr-TR", { timeZone: "UTC", day: "numeric", month: "short" });
+
+/** Çalışma gününü Türkçe gösterir: "29 Kasım 2026" (short: "29 Kas"). */
+export function formatIsoDate(date: IsoDate, style: "long" | "short" = "long"): string {
+  return (style === "long" ? LONG_DATE : SHORT_DATE).format(new Date(toUtcMs(date)));
+}
