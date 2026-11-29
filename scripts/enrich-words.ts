@@ -29,6 +29,8 @@ const RAW_CSV = path.join(ROOT, "data/raw/ngsl.csv");
 const OUT_JSON = path.join(ROOT, "data/words.ngsl.json");
 const BATCH_SIZE = 25;
 const SCRIPT_TIMEOUT_MS = 45_000;
+/** Kota dışı hatada bir parti en fazla kaç kez denenir. */
+const BATCH_TRIES = 2;
 
 loadLocalEnv(ROOT);
 
@@ -118,6 +120,7 @@ async function main() {
   }
 
   let added = 0;
+  let skipped = 0;
   const totalBatches = Math.ceil(todo.length / BATCH_SIZE);
 
   for (let i = 0; i < todo.length; i += BATCH_SIZE) {
@@ -125,37 +128,47 @@ async function main() {
     const n = i / BATCH_SIZE + 1;
     process.stdout.write(`[${n}/${totalBatches}] ${batch[0].lemma} … ${batch.at(-1)?.lemma} `);
 
-    try {
-      const { data, model } = await generateStructured({
-        schema: aiBatchSchema,
-        system: ENRICH_WORDS_SYSTEM,
-        prompt: enrichWordsPrompt(batch.map((w) => w.lemma)),
-        // Toplu, çevrimdışı iş: 25 kelimelik parti için uygulamadaki 20 sn yerine 45 sn.
-        timeoutMs: SCRIPT_TIMEOUT_MS,
-        onAttempt: (a) => {
-          if (!a.ok) process.stdout.write(`(${a.model}: ${a.reason}) `);
-        },
-      });
-      const { matched, missing } = matchBatch(batch, data.words, altRules);
-      file.words.push(...matched);
-      added += matched.length;
-      save(file);
-      console.log(`✓ ${matched.length} kelime · ${model}`);
-      for (const warning of batchWarnings(matched)) console.log(`  uyarı: ${warning}`);
-      if (missing.length > 0) {
-        console.log(`  eksik kaldı (sonraki çalıştırmada tekrar denenecek): ${missing.join(", ")}`);
+    // Kota dışı hatada (zaman aşımı, 503, geçersiz çıktı) parti atlanmadan önce bir kez daha denenir.
+    for (let tryNo = 1; tryNo <= BATCH_TRIES; tryNo++) {
+      try {
+        const { data, model } = await generateStructured({
+          schema: aiBatchSchema,
+          system: ENRICH_WORDS_SYSTEM,
+          prompt: enrichWordsPrompt(batch.map((w) => w.lemma)),
+          // Toplu, çevrimdışı iş: 25 kelimelik parti için uygulamadaki 20 sn yerine 45 sn.
+          timeoutMs: SCRIPT_TIMEOUT_MS,
+          onAttempt: (a) => {
+            if (!a.ok) process.stdout.write(`(${a.model}: ${a.reason}) `);
+          },
+        });
+        const { matched, missing } = matchBatch(batch, data.words, altRules);
+        file.words.push(...matched);
+        added += matched.length;
+        save(file);
+        console.log(`✓ ${matched.length} kelime · ${model}`);
+        for (const warning of batchWarnings(matched)) console.log(`  uyarı: ${warning}`);
+        if (missing.length > 0) {
+          console.log(`  eksik kaldı (sonraki çalıştırmada tekrar denenecek): ${missing.join(", ")}`);
+        }
+      } catch (error) {
+        if (error instanceof AiQuotaError) {
+          console.log("✗ kota doldu");
+          console.log(
+            `\nGünlük Gemini kotası doldu. ${added} kelime eklendi, kaydedildi. Yarın aynı komutla devam et.`,
+          );
+          process.exitCode = 2;
+          return;
+        }
+        if (tryNo < BATCH_TRIES) {
+          process.stdout.write("✗ başarısız, yeniden deneniyor … ");
+          await sleep(delayMs);
+          continue;
+        }
+        skipped++;
+        console.log("✗ parti başarısız, atlandı (sonraki çalıştırmada tekrar denenecek)");
+        if (error instanceof Error) console.log(`  sebep: ${error.message}`);
       }
-    } catch (error) {
-      if (error instanceof AiQuotaError) {
-        console.log("✗ kota doldu");
-        console.log(
-          `\nGünlük Gemini kotası doldu. ${added} kelime eklendi, kaydedildi. Yarın aynı komutla devam et.`,
-        );
-        process.exitCode = 2;
-        return;
-      }
-      console.log("✗ parti başarısız, atlandı (sonraki çalıştırmada tekrar denenecek)");
-      if (error instanceof Error) console.log(`  sebep: ${error.message}`);
+      break;
     }
 
     if (i + BATCH_SIZE < todo.length) await sleep(delayMs);
@@ -163,7 +176,7 @@ async function main() {
 
   const emptyMeaning = file.words.filter((w) => w.tr_meanings.length === 0).length;
   console.log(
-    `\nBitti. Bu çalıştırmada ${added} kelime eklendi. Toplam: ${file.words.length}/${all.length}. Anlamı boş: ${emptyMeaning}.`,
+    `\nBitti. Bu çalıştırmada ${added} kelime eklendi, ${skipped} parti atlandı. Toplam: ${file.words.length}/${all.length}. Anlamı boş: ${emptyMeaning}.`,
   );
 }
 

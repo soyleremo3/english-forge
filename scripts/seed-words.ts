@@ -4,7 +4,7 @@
  *   npm run seed
  *
  * SUPABASE_SERVICE_ROLE_KEY yalnızca bu betikte kullanılır (yerelde). Anahtar asla yazdırılmaz.
- * Aynı (source, lemma) varsa günceller; tekrar çalıştırmak güvenlidir.
+ * Aynı (source, lemma, created_by=null) varsa günceller; tekrar çalıştırmak güvenlidir.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -48,7 +48,7 @@ async function main() {
   console.log(`${rows.length} kelime yükleniyor…`);
   for (let i = 0; i < rows.length; i += CHUNK) {
     const chunk = rows.slice(i, i + CHUNK);
-    const { error } = await supabase.from("words").upsert(chunk, { onConflict: "source,lemma" });
+    const { error } = await supabase.from("words").upsert(chunk, { onConflict: "source,lemma,created_by" });
     if (error) throw new Error(`Upsert başarısız (${error.code}): ${error.message}`);
     console.log(`  ✓ ${Math.min(i + CHUNK, rows.length)}/${rows.length}`);
   }

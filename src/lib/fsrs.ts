@@ -125,3 +125,13 @@ export function reviewedToday(lastReview: string | null, now: Date, timeConfig: 
   if (!lastReview) return false;
   return getStudyDate(new Date(lastReview), timeConfig) === getStudyDate(now, timeConfig);
 }
+
+/**
+ * Tahmini hatırlama olasılığı (0–1), kelime bankası detayında gösterilir (SPEC 5.8).
+ * Hiç değerlendirilmemiş kartta null.
+ */
+export function recallProbability(fields: CardFields, now: Date, options: FsrsOptions): number | null {
+  if (!fields.last_review || fields.reps === 0 || fields.stability <= 0) return null;
+  const value = scheduler(options).retrievability(fromFields(fields), now);
+  return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : null;
+}

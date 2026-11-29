@@ -19,7 +19,7 @@ npm run typecheck  # tsc --noEmit
 npm test           # vitest run (birim testleri)
 npm run test:e2e   # Playwright (uçtan uca; masaüstü Chromium + iPhone Safari/WebKit; E2E_PASSWORD gerekir)
 npm run users      # hesap oluştur / şifre belirle (şifre terminalde gizli girilir)
-npm run test:e2e:dev   # geliştirici araçlı e2e (günlük test + ertesi gün tekrar); çalışan `npm run dev` gerekir
+npm run test:e2e:dev   # geliştirici araçlı e2e (seviye tespiti, cümleler, kelime bankası, günlük test, ertesi gün tekrar); çalışan `npm run dev` gerekir. Telefon: E2E_PROJECT=iphone-safari, tek dosya: E2E_SPECS=e2e/x.dev.spec.ts
 npm run db:types   # Supabase tiplerini yeniden üret (supabase login gerekir)
 npm run db:push    # migration'ları uzak veritabanına uygula (supabase link gerekir)
 npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words.ngsl.json (kaldığı yerden devam eder)
@@ -45,6 +45,7 @@ Betikler `tsx --conditions=react-server` ile çalışır; böylece `server-only`
 
 ```
 docs/SPEC.md              ürün ve teknik şartname (tek kaynak)
+docs/MANUAL_TESTS.md      kullanıcının elle deneyeceği adımlar (her görevde güncellenir)
 src/app/(app)/            giriş gerektiren rotalar (menülü düzen), SPEC bölüm 12
 src/app/login, auth/      giriş sayfası, callback ve çıkış
 src/proxy.ts              oturum yenileme ve giriş zorunluluğu
@@ -62,6 +63,11 @@ src/lib/reviews.ts        tekrar kuyruğu, ilk cevap kuralı, oturum bitişi (se
 src/lib/daily-test-server.ts  günlük test: sabit soru listesi, kayıt (server-only)
 src/lib/study/review-session.ts  tekrar durum makinesi: ana tur, "Bilemedim" ek turları (saf, testli)
 src/components/quiz/quiz-session.tsx  ORTAK yazılı sınav bileşeni (grup sınavı, mini sınav, günlük test)
+src/lib/placement.ts, placement-server.ts  seviye tespiti (saf + server-only); profiles.placement_done_at
+src/lib/sentences.ts, sentences-server.ts  cümle kurma: kelime sırası, görev, XP
+src/lib/word-bank.ts, word-bank-server.ts  kelime bankası: URL filtreleri, durumlar, CSV/Anki TSV, sıfırlama, elle ekleme (search_words RPC)
+src/lib/ai-budget.ts      yapay zekâ günlük bütçesi (ai_usage, AI_DAILY_LIMIT)
+src/lib/data-export.ts    "Verilerimi indir" JSON'u
 src/stores/               Zustand + persist (localStorage) çalışma oturumları
 src/components/study, quiz  kart, grup çalışması, sınav ekranları
 src/lib/prompts/          yapay zekâ sistem talimatları (Aşama 2)
@@ -100,13 +106,17 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 - İş bitti demeden önce `npm run lint`, `npm run typecheck` ve `npm test` çalıştırılır; hepsi geçmeli.
 - Kayıt zamanları (`review_logs.created_at`, `quiz_attempts.created_at`) uygulamanın saatiyle (`now`) yazılır; böylece geliştirici aracıyla simüle edilen günde de "bugün" ve "son 7 gün" hesapları doğru çalışır.
 - Her görevin sonunda değişiklikler **sormadan commit edilip push edilir** (kullanıcının kalıcı isteği). Öncesinde `git status` ile `.env*` (yalnızca `.env.example` hariç) ve gizli anahtar olmadığı kontrol edilir. Kullanıcının dışarıda tutulmasını istediği dosyalar (ör. enrich çalışırken `data/words.ngsl.json`) eklenmez. Raporda commit hash'i yazılır.
+- Form alanları kontrolsüz (ref/FormData) tutulur: telefonda sayfa tam yüklenmeden yazılan metin hidrasyonda kaybolmasın.
+- Elle eklenen kelime (`source='manual'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle eklenenler devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8).
 - Yönlendirmelerde `request.nextUrl.origin` yerine `requestOrigin()` (`src/lib/request-origin.ts`) kullanılır: `dev:lan` ile `0.0.0.0` üzerinde çalışırken doğru adrese dönülür.
 - SPEC'te olmayan bir karar gerekirse önce kullanıcıya sorulur, tahminle ilerlenmez.
+- **Elle denemeler en sonda, İstem 8 bittikten sonra toplu yapılır.** Her adımda kullanıcıdan deneme beklenmez. Her görev otomatik testlerle (birim testleri, Playwright, `+e2e` otomasyon hesabı) olabildiğince doğrulanır ve sonraki adıma geçmeye hazır bırakılır.
+- Kullanıcının elle denemesi gereken her şey `docs/MANUAL_TESTS.md` dosyasında toplanır: hangi adım, ne denenecek, ne görülmeli. Bu liste her görevde güncellenir.
 
 ## Rapor formatı
 
 Her görevin sonu şu üç başlıkla biter:
 
 1. **Ne yaptım** — kısa.
-2. **Nasıl denersin** — adım adım.
-3. **Senden istediklerim** — kullanıcının elle yapması gerekenler (giriş, onay, anahtar ekleme, deneme, karar). Numaralı, en önemlisi önce. Yoksa: "Şu an senden bir şey gerekmiyor".
+2. **Nasıl denersin** — çalıştırılan otomatik testler ve sonuçları; elle deneme adımları burada değil, `docs/MANUAL_TESTS.md`'de (eklenen bölümler adıyla belirtilir).
+3. **Senden istediklerim** — yalnızca gerçekten kullanıcının yapması gerekenler (şifre, hesap, anahtar, onay, karar, kullanıcının başlatması gereken komut). Deneme adımları buraya yazılmaz. Numaralı, en önemlisi önce. Yoksa: "Şu an senden bir şey gerekmiyor".

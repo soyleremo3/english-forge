@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstReview, nextReview, reviewedToday } from "./fsrs";
+import { firstReview, nextReview, recallProbability, reviewedToday } from "./fsrs";
 import type { TimeConfig } from "./time";
 
 const tc: TimeConfig = { timeZone: "Europe/Istanbul", dayStartHour: 4 };
@@ -70,5 +70,24 @@ describe("nextReview", () => {
     const again = nextReview(first, secondAt, "again", opts);
     expect(new Date(again.due).getTime()).toBeLessThan(new Date(good.due).getTime());
     expect(again.lapses).toBe(1);
+  });
+});
+
+describe("recallProbability", () => {
+  const opts = { retention: 0.9, fuzz: false };
+  it("hiç değerlendirilmemiş kartta null", () => {
+    const card = firstReview(new Date("2026-11-29T10:00:00Z"), "good", opts);
+    expect(recallProbability({ ...card, reps: 0, last_review: null }, new Date(), opts)).toBeNull();
+  });
+  it("zaman geçtikçe azalır, 0–1 arasında", () => {
+    const t0 = new Date("2026-11-29T10:00:00Z");
+    const card = firstReview(t0, "good", opts);
+    const soon = recallProbability(card, new Date("2026-11-30T10:00:00Z"), opts);
+    const later = recallProbability(card, new Date("2027-01-29T10:00:00Z"), opts);
+    expect(soon).not.toBeNull();
+    expect(later).not.toBeNull();
+    expect(soon as number).toBeGreaterThan(later as number);
+    expect(soon as number).toBeLessThanOrEqual(1);
+    expect(later as number).toBeGreaterThan(0);
   });
 });

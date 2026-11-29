@@ -66,18 +66,21 @@ export type Database = {
         Row: {
           created_at: string
           freezes_available: number
+          placement_done_at: string | null
           settings: Json
           user_id: string
         }
         Insert: {
           created_at?: string
           freezes_available?: number
+          placement_done_at?: string | null
           settings?: Json
           user_id: string
         }
         Update: {
           created_at?: string
           freezes_available?: number
+          placement_done_at?: string | null
           settings?: Json
           user_id?: string
         }
@@ -391,6 +394,40 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      search_words: {
+        Args: {
+          p_added_since?: string
+          p_cefr?: string
+          p_limit?: number
+          p_offset?: number
+          p_q?: string
+          p_sort?: string
+          p_source?: string
+          p_status?: string
+        }
+        Returns: {
+          cefr: string
+          custom_tr: string[]
+          difficulty: number
+          due: string
+          example_en: string
+          example_tr: string
+          id: number
+          introduced_on: string
+          last_review: string
+          lemma: string
+          pos: string
+          rank: number
+          reps: number
+          scheduled_days: number
+          source: string
+          stability: number
+          status: string
+          total_count: number
+          tr_meanings: string[]
+          user_word_id: number
+        }[]
       }
     }
     Enums: {

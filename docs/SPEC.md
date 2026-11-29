@@ -98,7 +98,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 ## 5. Kelime çalışması (Aşama 1, çekirdek)
 
 ### 5.1 Kelime kaynağı ve kart içeriği
-- **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik) → kullanıcının eklediği kelimeler (kitaptan ya da elle).
+- **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik). Kullanıcının elle eklediği kelime (kitaptan ya da elle) sıra beklemez: bitirilmemiş kelimeler gibi ertesi günün yeni kelimelerinde ilk sırada gelir ve o günün N kelimesinin içinde sayılır.
 - **Lisans:** NGSL ve NAWL, Creative Commons Attribution-ShareAlike 4.0 lisanslı. "Hakkında" sayfasında atıf yapılır. Repodaki türetilmiş veri dosyası (Türkçe anlamlarla birlikte) `data/` klasöründe aynı CC BY-SA 4.0 lisansıyla yayınlanır (`data/LICENSE`).
 - **Kart alanları:**
   - `lemma`, kelime türü
@@ -124,6 +124,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 ### 5.2 Seviye tespiti (ilk açılış)
 - "Bildiklerini işaretle" ekranı NGSL'nin ilk yaklaşık 1.000 kelimesini 50'li sayfalarda gösterir. Her kelimede "Biliyorum / Bilmiyorum" seçilir.
 - "Biliyorum" denen kelime `known` durumuna geçer ve yeni kelime kuyruğuna girmez. Böylece "the, have" gibi kelimelerle zaman kaybedilmez.
+- Telefonda hızlı kullanım: her satırda büyük iki buton, her sayfada "Hepsini biliyorum / Hepsini bilmiyorum" kısayolları. Varsayılan seçim "Bilmiyorum".
+- Daha önce "Biliyorum" denen kelimede "Bilmiyorum" seçilirse kelime kuyruğa geri döner (sıfırlama, 5.8). Çalışılan kelimeler (bugünün planında, öğreniliyor, tekrarda, askıda) "Çalışılıyor" olarak gösterilir, burada değiştirilemez.
+- İlk girişte Bugün ekranında davet kartı çıkar ("Başla / Şimdilik geç"). Seviye tespiti bitirilince ya da geçilince kart kaybolur (`profiles.placement_done_at`). Ayarlar'dan her zaman yeniden açılabilir.
 - Yeni kelime tanıtılırken her kartta küçük bir "Bunu zaten biliyorum" bağlantısı da olur.
 
 ### 5.3 Grup çalışması (kullanıcının tarif ettiği akış)
@@ -196,7 +199,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - Bugünün kelimelerinden en az 3 tanesiyle cümle kurulur (ayar: 3–8). Kelime seçicide sınavda yanlış yapılan kelimeler önce önerilir.
 - Bütün cümleler kaydedilir. Aşama 1'de yapay zekâ kontrolü yoktur. Kendin kontrol etmen için kelimenin örnek cümlesi yanında gösterilir.
 - Aşama 2'de bütün cümleler tek istekte kontrol edilir (bkz. 7.2).
-- Zorunlu sayıdan fazla kurulan cümle ek XP verir.
+- Zorunlu sayıdan fazla kurulan cümle ek XP verir: her cümle 15 XP (zorunlular ve fazlası).
+- "Bugünün kelimeleri" günün planındaki kelimelerdir ("zaten biliyorum" denenler hariç). O gün plan yoksa son 7 günde tanıtılıp çalışılan kelimeler önerilir.
+- Bugün kurulan cümle sayısı zorunlu sayıya ulaşınca Cümleler görevi tamamlanır.
 
 ### 5.8 Kelime bankası
 - Bütün kelimeler liste ya da kart görünümünde.
@@ -208,8 +213,14 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Senin kurduğun cümleler
   - Geçmiş: her tekrar ve sınav cevabı
   - Sonraki tekrar tarihi ve tahmini hatırlama olasılığı
-- **Eylemler:** Anlamı düzenle, alternatif ekle, askıya al, sıfırla, elle kelime ekle. Yapay zekâ açıksa anlamlar otomatik doldurulur.
-- **Dışa aktarma:** CSV ve Anki uyumlu TSV.
+- **Eylemler:** Anlamı düzenle, alternatif ekle, askıya al, sıfırla, elle kelime ekle. Yapay zekâ açıksa anlamlar otomatik doldurulur (günlük bütçe kontrolüyle, `ai_usage`).
+  - "Oturmuş" = tekrarda ve aralığı en az 21 gün.
+  - Anlam düzenleme liste kelimesinde kullanıcının özel anlamlarına (`user_words.custom_tr`), elle eklenen kelimede kelimenin kendisine yazılır. Alternatif `accepted_answers_en`'e eklenir.
+  - Hiç görülmemiş kelimede düzenleme "dokunulmamış" bir kayıt açar (`status='new'`, `introduced_on` boş); kelime kuyruktaki sırasını korur.
+  - **Sıfırla:** Kelime hiç görülmemiş gibi olur (`status='new'`, `introduced_on` boş, FSRS alanları varsayılan). Özel anlamlar, alternatifler ve geçmiş korunur. NGSL kelimesi kuyruktaki sırasına, elle eklenen kelime ertesi günün başına döner.
+  - **Askıya al:** Kelime ne yeni kelimelerde ne tekrarda görünür. Askıdan çıkınca kartı varsa FSRS durumuna döner.
+- **Dışa aktarma:** CSV ve Anki uyumlu TSV (mevcut filtrelerle).
+- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları ve elle eklediği kelimeler tek JSON dosyası olarak iner.
 
 ### 5.9 Uyarlamalı günlük kelime sayısı
 - Başlangıç: Günde 8 kelime (1 grup).
@@ -370,12 +381,12 @@ Statik bir Markdown sayfası. Kısa, uygulanabilir kurallar:
 
 ## 11. Veri modeli (Supabase / Postgres)
 
-Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca `words` paylaşılan kataloğu kullanıcıya bağlı değildir: Herkes okuyabilir, yalnızca service role yazabilir.
+Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca `words` paylaşılan kataloğu kullanıcıya bağlı değildir: Herkes okuyabilir; liste kelimelerini yalnızca service role yazar, kullanıcı yalnızca kendi elle eklediği (`source='manual'`) kelimeyi ekleyip düzenler.
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`; `freezes_available`, `created_at` |
-| `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual ise kullanıcı); `(source, lemma)` tekil |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`; `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `created_at` |
+| `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual` kelimesini ekleyip düzenleyebilir |
 | `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes` |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
 | `study_days` | `user_id`, `study_date` (PK birlikte), `tasks jsonb` (her görevin durumu ve sayıları), `daily_test_score`, `xp`, `completed_at`, `frozen bool`, `minutes` |

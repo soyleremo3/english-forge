@@ -1,10 +1,13 @@
+import Link from "next/link";
 import { Suspense } from "react";
+import { skipPlacementAction } from "@/app/(app)/placement/actions";
 import { DevClockBanner } from "@/components/dev/dev-tools-panel";
 import { Celebration } from "@/components/today/celebration";
 import { ProgressRing } from "@/components/today/progress-ring";
 import { TaskList } from "@/components/today/task-list";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
+import { isPlacementDone } from "@/lib/placement-server";
 import { loadToday } from "@/lib/study-days";
 
 // Bugün ekranı (SPEC 4): seri, ilerleme halkası, XP, seviye ve dört görev.
@@ -24,7 +27,10 @@ export default function TodayPage({ searchParams }: { searchParams: Promise<{ ce
 
 async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrate?: string }> }) {
   const [{ celebrate }, { supabase, userId, now }] = await Promise.all([searchParams, requireUser()]);
-  const today = await loadToday(supabase, userId, now);
+  const [today, placementDone] = await Promise.all([
+    loadToday(supabase, userId, now),
+    isPlacementDone(supabase, userId),
+  ]);
   const { streak, progress, level, totalXp, day } = today;
   const showCelebration = celebrate === "1" && day.completed_at !== null;
 
@@ -32,6 +38,7 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
     <>
       <DevClockBanner />
       {showCelebration && <Celebration streak={streak.current} xpToday={day.xp} />}
+      {!placementDone && <PlacementInvite />}
 
       <section className="flex items-center gap-5 rounded-2xl border border-border bg-surface p-5">
         <ProgressRing done={progress.done} total={progress.total} />
@@ -89,5 +96,34 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
         <TaskList views={today.views} required={today.settings.required_tasks} />
       </section>
     </>
+  );
+}
+
+/** İlk girişte seviye tespitine davet (SPEC 5.2). Bitirilince ya da "Şimdilik geç" denince kaybolur. */
+function PlacementInvite() {
+  return (
+    <section
+      aria-labelledby="placement-invite-title"
+      className="space-y-3 rounded-2xl border border-accent/30 bg-accent-soft p-5"
+    >
+      <h2 id="placement-invite-title" className="text-lg font-semibold">
+        {tr.placement.inviteTitle}
+      </h2>
+      <p className="text-sm">{tr.placement.inviteBody}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Link href="/placement" className="min-h-11 rounded-xl bg-accent px-5 py-2.5 font-semibold text-white hover:opacity-90">
+          {tr.placement.inviteStart}
+        </Link>
+        <form action={skipPlacementAction}>
+          <button
+            type="submit"
+            className="min-h-11 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium hover:bg-surface-hover"
+          >
+            {tr.placement.inviteSkip}
+          </button>
+        </form>
+      </div>
+      <p className="text-xs text-muted">{tr.placement.inviteSkipHint}</p>
+    </section>
   );
 }

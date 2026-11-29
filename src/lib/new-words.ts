@@ -72,17 +72,22 @@ async function writeNewWordsTask(
   if (error) fail("Kelime planı kaydedilemedi", error.message);
 }
 
-/** Önceki günlerden kalan, bitirilmemiş kelimeler (status='new'), eskiden yeniye ve sıklık sırasıyla. */
+/**
+ * Önceki günlerden kalan, bitirilmemiş kelimeler (status='new'), eskiden yeniye ve sıklık sırasıyla.
+ * Elle eklenen kelimeler (introduced_on boş, source='manual') de burada, ilk sırada gelir (SPEC 5.1).
+ * introduced_on'u boş NGSL kaydı (anlamı düzenlenmiş ya da sıfırlanmış) devretmez; kuyruktaki sırasını korur.
+ */
 async function carryoverWordIds(supabase: Db, userId: string, date: IsoDate, exclude: ReadonlySet<number>) {
   const { data, error } = await supabase
     .from("user_words")
-    .select("word_id, introduced_on, words(rank)")
+    .select("word_id, introduced_on, words(rank, source)")
     .eq("user_id", userId)
     .eq("status", "new")
     .or(`introduced_on.is.null,introduced_on.lt.${date}`);
   if (error) fail("Devreden kelimeler okunamadı", error.message);
   return data
     .filter((r) => !exclude.has(r.word_id))
+    .filter((r) => r.introduced_on !== null || r.words?.source === "manual")
     .sort(
       (a, b) =>
         (a.introduced_on ?? "").localeCompare(b.introduced_on ?? "") ||

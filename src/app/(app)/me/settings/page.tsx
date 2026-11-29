@@ -22,5 +22,35 @@ export default function SettingsPage() {
 async function SettingsLoader() {
   const { supabase, userId } = await requireUser();
   const settings = await loadSettings(supabase, userId);
-  return <SettingsForm initial={settings} />;
+  return (
+    <div className="space-y-6">
+      <SettingsForm initial={settings} />
+      <section aria-labelledby="settings-more" className="space-y-2">
+        <h2 id="settings-more" className="text-lg font-semibold">
+          {tr.settings.more}
+        </h2>
+        <Link
+          href="/placement"
+          className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover"
+        >
+          <span>
+            <span className="block font-medium">{tr.settings.placement}</span>
+            <span className="block text-sm text-muted">{tr.settings.placementHint}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <a
+          href="/me/export"
+          download
+          className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover"
+        >
+          <span>
+            <span className="block font-medium">{tr.settings.exportData}</span>
+            <span className="block text-sm text-muted">{tr.settings.exportDataHint}</span>
+          </span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+    </div>
+  );
 }

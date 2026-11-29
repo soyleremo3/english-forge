@@ -1,6 +1,7 @@
 /**
- * Geliştirici araçlarını gerektiren uçtan uca testi çalıştırır (günlük test + "Tarihi ileri al" ile ertesi
- * günün tekrarı). YALNIZCA otomasyon hesabını (ALLOWED_EMAILS içindeki "+e2e" adresi) kullanır.
+ * Geliştirici araçlarını gerektiren uçtan uca testleri çalıştırır: seviye tespiti, cümleler, kelime bankası,
+ * veri indirme; sonra günlük test + "Tarihi ileri al" ile ertesi günün tekrarı.
+ * YALNIZCA otomasyon hesabını (ALLOWED_EMAILS içindeki "+e2e" adresi) kullanır.
  *
  *   1) Bir pencerede: npm run dev   (ya da npm run dev:lan)
  *   2) Başka pencerede: npm run test:e2e:dev
@@ -42,14 +43,22 @@ async function main() {
   const userId = user.id;
 
   const wipe = async () => {
-    for (const t of ["review_logs", "quiz_attempts", "user_words", "study_days"] as const) {
+    for (const t of ["review_logs", "quiz_attempts", "sentences", "ai_usage", "user_words", "study_days"] as const) {
       await admin.from(t).delete().eq("user_id", userId);
     }
+    // Otomasyon hesabının elle eklediği kelimeler (paylaşılan katalogda durur).
+    await admin.from("words").delete().eq("source", "manual").eq("created_by", userId);
   };
 
   try {
     await wipe();
-    await admin.from("profiles").upsert({ user_id: userId, settings: { ...DEFAULT_SETTINGS, daily_new: 8 } }, { onConflict: "user_id" });
+    // placement_done_at boş: Bugün ekranında seviye tespiti daveti görünür.
+    await admin
+      .from("profiles")
+      .upsert(
+        { user_id: userId, settings: { ...DEFAULT_SETTINGS, daily_new: 8 }, placement_done_at: null },
+        { onConflict: "user_id" },
+      );
 
     // Bugünün grubunu bitir (2 yanlış) — test günlük testten başlar.
     const db = createClient<Database>(url, anon, { auth: { persistSession: false } });
@@ -77,7 +86,12 @@ async function main() {
     );
     console.log(`Hazır: ${email} — bugünün grubu bitti, test ${baseUrl} üzerinde başlıyor.`);
 
-    const run = spawnSync("npx", ["playwright", "test", "e2e/review-daily.dev.spec.ts", "--project=masaüstü-chromium"], {
+    // Sıra önemli (dosya adına göre alfabetik): önce bugünün ekranları (seviye tespiti, cümleler,
+    // kelime bankası), sonra tarihi ileri alan günlük test + tekrar testi.
+    const specs = process.env.E2E_SPECS?.split(",") ?? ["e2e/phase1-pages.dev.spec.ts", "e2e/review-daily.dev.spec.ts"];
+    // E2E_PROJECT=iphone-safari ile telefon (WebKit) görünümünde koşar.
+    const project = process.env.E2E_PROJECT ?? "masaüstü-chromium";
+    const run = spawnSync("npx", ["playwright", "test", ...specs, `--project=${project}`], {
       stdio: "inherit",
       shell: true,
       env: { ...process.env, E2E_BASE_URL: baseUrl, E2E_DEV: "1", E2E_EMAIL: email, E2E_PASSWORD: password },
