@@ -52,3 +52,19 @@ export function resolveAiMockMode(
   const parse = (v: string | undefined): AiMockMode => (v === "ok" || v === "fail" ? v : null);
   return parse(env.AI_MOCK) ?? (isDevToolsEnabled(env) ? parse(cookieValue) : null);
 }
+
+/** Sahte Gutenberg modu çerezi (e2e): "1" = Gutendex/Gutenberg yerine yerel deneme kitabı. */
+export const GUTENBERG_MOCK_COOKIE = "ef-gutenberg-mock";
+
+/**
+ * Sahte Gutenberg modu (testler ağa çıkmasın). Production'da her zaman kapalı.
+ * Önce GUTENBERG_MOCK=1 ortam değişkeni, sonra yalnızca `next dev`'de çerez (e2e).
+ */
+export function resolveGutenbergMock(
+  cookieValue: string | undefined,
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  if (env.NODE_ENV === "production") return false;
+  if (env.GUTENBERG_MOCK === "1") return true;
+  return isDevToolsEnabled(env) && cookieValue === "1";
+}

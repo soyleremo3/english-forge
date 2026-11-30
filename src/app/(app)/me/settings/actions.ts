@@ -2,7 +2,7 @@
 
 import { requireUser } from "@/lib/auth/current-user";
 import { parseSettingsForm, type Settings, type SettingsFieldErrors } from "@/lib/settings";
-import { saveSettings } from "@/lib/study-days";
+import { loadSettings, saveSettings } from "@/lib/study-days";
 
 export type SettingsFormState =
   | { status: "idle" }
@@ -19,9 +19,11 @@ export async function saveSettingsAction(
 
   const { supabase, userId } = await requireUser();
   try {
-    await saveSettings(supabase, userId, parsed.settings);
+    // Formda olmayan ayarlar (okuyucu yazı boyutu ve teması) korunur.
+    const settings: Settings = { ...(await loadSettings(supabase, userId)), ...parsed.settings };
+    await saveSettings(supabase, userId, settings);
+    return { status: "saved", settings };
   } catch {
     return { status: "error" };
   }
-  return { status: "saved", settings: parsed.settings };
 }

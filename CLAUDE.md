@@ -37,12 +37,14 @@ npm run users      # hesap oluştur / şifre belirle (şifre terminalde gizli gi
 npm run test:e2e:dev   # geliştirici araçlı e2e, aşamalı (giriş, seviye tespiti, cümleler, kelime bankası, günlük test, ertesi gün tekrar, seri/dondurma/haftalık rapor); çalışan `npm run dev` gerekir. Telefon: E2E_PROJECT=iphone-safari, tek dosya: E2E_SPECS=e2e/x.dev.spec.ts
 E2E_PROD=1 E2E_BASE_URL=https://<vercel adresi> E2E_SPECS=e2e/login.spec.ts,e2e/production.prod.spec.ts npm run test:e2e:dev   # yayındaki adrese karşı giriş + production kontrolü
 npm run db:types   # Supabase tiplerini yeniden üret (supabase login gerekir)
-npm run db:push    # migration'ları uzak veritabanına uygula (supabase link gerekir)
+npm run db:push    # migration'ları uzak veritabanına uygula (supabase db push --remote; supabase link gerekir)
 npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words.ngsl.json (kaldığı yerden devam eder)
 npm run seed       # data/words.ngsl.json → words tablosu (service role, yalnızca yerel)
 npm run words:report   # kalite özeti: işlev kelimeleri, alternatifler, kural uyarıları, --only komutu
 npm run models     # Gemini model listesi
-npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma görevleri: npm run ai:smoke -- writing
+npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading
+npx tsx scripts/verify-book-suggestions.ts   # kitap önerilerini Gutenberg RDF'lerinden doğrula (ağa çıkar; yalnızca liste değişince)
+python scripts/make-test-books.py            # e2e deneme kitaplarını (e2e/fixtures/test-book.epub, .pdf) yeniden üret
 ```
 
 Kelime içerik kuralları SPEC 5.1'de. Alternatif yazım kuralının istisnaları `data/alternative-exceptions.json` dosyasında (`kind: "exclude" | "allow"`); koda gömülmez.
@@ -54,6 +56,7 @@ Betikler `tsx --conditions=react-server` ile çalışır; böylece `server-only`
 - Proje: `english-forge`, ref `nqjbtiuygrxyvlmfrklt`, bölge eu-central-1.
 - Şema yalnızca `supabase/migrations/` içindeki SQL dosyalarıyla değişir. Yeni migration dosya adı uzak veritabanındaki sürümle aynı olmalı (`supabase_migrations.schema_migrations`).
 - Migration'lar `npm run db:push` ile uygulanır (önce `supabase link` gerekir), tipler `npm run db:types` ile üretilir (`supabase login` gerekir). Supabase MCP gerekmez; her şey Supabase CLI ile yapılabilir. MCP varsa yalnızca okuma/inceleme için kullanılabilir, şema değişikliği yine migration dosyası + `db:push` ile yapılır. CLI giriş/bağlantı yoksa kullanıcıdan `supabase login` / `supabase link` istenir.
+- Supabase CLI 3.x: hedef varsayılan olarak yerel veritabanıdır; uzak için `--remote` gerekir (`db:push` betiği bunu içerir). CLI `SUPABASE_DB_PASSWORD`'ü ortamdan ve `.env*` dosyalarından okur; şifre reddedilirse (`28P01`) değişken boş verilerek (`SUPABASE_DB_PASSWORD= npx supabase db push --remote --yes`) `supabase login` hesabının geçici giriş rolüyle bağlanılır. Şifre ekrana yazdırılmaz.
 - Tipler: `src/lib/supabase/database.types.ts` (üretilmiş, elle düzenlenmez).
 - Client'lar: `src/lib/supabase/client.ts` (tarayıcı), `server.ts` (sunucu), `proxy.ts` (oturum yenileme + giriş zorunluluğu, `src/proxy.ts` çağırır). Next.js 16'da middleware'in adı `proxy`.
 - Giriş: e-posta + şifre (`src/app/login/actions.ts`). Kayıt yok, Supabase'de kayıt kapalı; hesaplar `npm run users` ile oluşturulur. Yedek: 6 haneli e-posta kodu (`EMAIL_CODE_LOGIN=true` + SMTP gerekir). `ALLOWED_EMAILS` kontrolü sunucuda: giriş action'ları ve proxy. Tek açık sayfa `/login`.
@@ -99,7 +102,12 @@ src/lib/error-log.ts, error-log-server.ts  hata defteri (SPEC 7.4); yazma yalnı
 src/lib/error-practice.ts, error-practice-server.ts  "Hatalarımdan çalış": soru üretimi, cevap kontrolü, kayıt (quiz_attempts error_review)
 src/components/quiz/answer-parts.tsx  ORTAK cevap formu + sonuç paneli (kelime sınavı ve hata alıştırması)
 src/hooks/use-hydrated.ts  onSubmit'li formların gönder düğmesi hidrasyona kadar kapalı (erken gönderim sayfayı yeniler)
-e2e/support/            e2e ortak yardımcıları (helpers.ts) ve kota ön kontrolü (preflight.ts, global-setup.ts)
+e2e/support/            e2e ortak yardımcıları (helpers.ts) ve kota ön kontrolü (preflight.ts, global-setup.ts; sahte yapay zekâ + sahte Gutenberg)
+e2e/fixtures/           deneme kitapları (test-book.epub/.pdf; scripts/make-test-books.py)
+src/app/(app)/library, read/[id]  kitaplık ve okuyucu (SPEC 8.1); okuyucu (foliate-js, pdfjs-dist) yalnızca /read/[id]'de, next/dynamic ssr:false
+src/lib/books/            kitap kuralları (books.ts), Gutenberg (gutenberg.ts + -server, sahte mod src/lib/dev/gutenberg-mock.ts), öneri listesi, books-server.ts (Storage + kayıt), IndexedDB kopyası (local-books.ts), tarayıcıda dosya/metin (book-file.ts)
+src/lib/reading/          kök bulma (stem), kapsama (coverage), okuma zamanlayıcısı (timer), dokunulan kelime/cümle (text); reading-server.ts (dakika, görev, XP, özet), dictionary-server.ts (sözlük, "Desteme ekle")
+src/components/reader, library  okuyucu (EPUB/PDF görünümü, kelime penceresi, özet) ve kitaplık ekranı
 src/lib/data-export.ts    "Verilerimi indir" JSON'u
 src/stores/               Zustand + persist (localStorage) çalışma oturumları
 src/components/study, quiz  kart, grup çalışması, sınav ekranları
@@ -141,7 +149,8 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 - Kayıt zamanları (`review_logs.created_at`, `quiz_attempts.created_at`) uygulamanın saatiyle (`now`) yazılır; böylece geliştirici aracıyla simüle edilen günde de "bugün" ve "son 7 gün" hesapları doğru çalışır.
 - Her görevin sonunda değişiklikler **sormadan commit edilip push edilir** (kullanıcının 2026-11-25 tarihli kalıcı isteği: "her seferinde uyarmak istemiyorum"; kullanıcıya sorulmaz). Commit lint/typecheck/test geçtikten sonra yapılır. Öncesinde `git status` ile `.env*` (yalnızca `.env.example` hariç) ve gizli anahtar olmadığı kontrol edilir. Kullanıcının dışarıda tutulmasını istediği dosyalar (ör. enrich çalışırken `data/words.ngsl.json`) eklenmez. Raporda commit hash'i yazılır.
 - Form alanları kontrolsüz (ref/FormData) tutulur: telefonda sayfa tam yüklenmeden yazılan metin hidrasyonda kaybolmasın.
-- Elle eklenen kelime (`source='manual'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle eklenenler devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8).
+- Elle/kitaptan eklenen kelime (`source='manual'|'book'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle/kitaptan eklenenler ve okuyucudan öne alınanlar (`user_words.prioritized_at`) devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8; kural `isCarryoverCandidate`).
+- Kitap dosyaları tarayıcıda IndexedDB'de ArrayBuffer olarak saklanır (Safari özel sekmede Blob yazamaz); anahtar kitap id + boyut, dosya değişmedikçe Storage'dan yeniden indirilmez (aylık 5 GB veri çıkışı). Testler gerçek Gutenberg'e çıkmaz (`ef-gutenberg-mock` / `GUTENBERG_MOCK=1`).
 - Yönlendirmelerde `request.nextUrl.origin` yerine `requestOrigin()` (`src/lib/request-origin.ts`) kullanılır: `dev:lan` ile `0.0.0.0` üzerinde çalışırken doğru adrese dönülür.
 - SPEC'te olmayan bir karar gerekirse önce kullanıcıya sorulur, tahminle ilerlenmez.
 - **Kota güvenliği:** e2e sahte yapay zekâ modu doğrulanmadan başlamaz (`/api/dev/preflight`, `e2e/global-setup.ts`, `scripts/e2e-dev.ts`); `+e2e` hesabı sahte mod dışında Gemini'yi hiç çağıramaz (`runAiTask`). Gerçek Gemini yalnızca `npm run ai:smoke` (en fazla 2 istek; `-- writing` yazma görevleri).

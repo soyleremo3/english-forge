@@ -1,15 +1,25 @@
 import { z } from "zod";
 
 // profiles.settings (SPEC bölüm 11). Varsayılanlar SPEC 4, 5 ve 6'dan.
-export const taskKeys = ["review", "new_words", "daily_test", "sentences", "journal", "error_review"] as const;
+export const taskKeys = [
+  "review",
+  "new_words",
+  "daily_test",
+  "sentences",
+  "journal",
+  "error_review",
+  "reading",
+] as const;
 export type TaskKey = (typeof taskKeys)[number];
 
-/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı ve Hata tekrarı varsayılan isteğe bağlı. */
+/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı ve Okuma varsayılan isteğe bağlı. */
 export const DEFAULT_REQUIRED_TASKS: TaskKey[] = ["review", "new_words", "daily_test", "sentences"];
 
 export const QUIZ_DIRECTIONS = ["mixed", "tr_en", "en_tr"] as const;
 export const TTS_ACCENTS = ["en-US", "en-GB"] as const;
 export const CEFR_OPTIONS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+/** Okuyucu teması (SPEC 8.1): bütün kitaplar için ortak. */
+export const READER_THEMES = ["light", "dark"] as const;
 
 export const SETTINGS_LIMITS = {
   daily_new: { min: 4, max: 24 },
@@ -18,6 +28,8 @@ export const SETTINGS_LIMITS = {
   desired_retention: { min: 0.7, max: 0.99 },
   review_cap: { min: 10, max: 1000 },
   typed_review_every: { min: 0, max: 20 },
+  /** Okuyucu yazı boyutu, yüzde (SPEC 8.1) */
+  reader_font_size: { min: 80, max: 200 },
 } as const;
 
 export const REVIEW_BUTTON_MODES = ["two", "four"] as const;
@@ -42,6 +54,9 @@ export const settingsSchema = z.object({
   journal_ai: z.boolean(),
   ielts_target_date: z.iso.date(),
   cefr: z.enum(CEFR_OPTIONS),
+  /** Okuyucu yazı boyutu (%), bütün kitaplar için ortak (SPEC 8.1) */
+  reader_font_size: z.number().int().min(L.reader_font_size.min).max(L.reader_font_size.max),
+  reader_theme: z.enum(READER_THEMES),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -63,6 +78,8 @@ export const DEFAULT_SETTINGS: Settings = {
   journal_ai: true,
   ielts_target_date: "2028-04-15",
   cefr: "A2",
+  reader_font_size: 100,
+  reader_theme: "light",
 };
 
 /**
@@ -78,6 +95,11 @@ export function resolveSettings(raw: unknown): Settings {
   }
   return settingsSchema.parse(result);
 }
+
+/** Okuyucu ayarları Ayarlar formunda değil, okuyucunun kendisinde değişir (SPEC 8.1). */
+export const formSettingsSchema = settingsSchema.omit({ reader_font_size: true, reader_theme: true });
+export type FormSettings = z.infer<typeof formSettingsSchema>;
+export type FormSettingsKey = keyof FormSettings;
 
 /** HTML formundan gelen değerleri (hepsi metin) ayar şemasına uygun tiplere çevirip doğrular. */
 export const settingsFormSchema = z.object({
@@ -96,13 +118,13 @@ export const settingsFormSchema = z.object({
   journal_ai: z.boolean(),
   ielts_target_date: z.string(),
   cefr: z.string(),
-}).pipe(settingsSchema);
+}).pipe(formSettingsSchema);
 
-export type SettingsFieldErrors = Partial<Record<SettingsKey, string[]>>;
+export type SettingsFieldErrors = Partial<Record<FormSettingsKey, string[]>>;
 
 export function parseSettingsForm(
   formData: FormData,
-): { ok: true; settings: Settings } | { ok: false; errors: SettingsFieldErrors } {
+): { ok: true; settings: FormSettings } | { ok: false; errors: SettingsFieldErrors } {
   const text = (name: string) => String(formData.get(name) ?? "").trim();
   const parsed = settingsFormSchema.safeParse({
     daily_new: text("daily_new"),

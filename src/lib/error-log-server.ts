@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { type ErrorEntry, type ErrorLogItem, type ErrorSource, isErrorCategory } from "@/lib/error-log";
+import { ERROR_SOURCES, type ErrorEntry, type ErrorLogItem, type ErrorSource, isErrorCategory } from "@/lib/error-log";
 import type { Database, Json } from "@/lib/supabase/database.types";
 
 // Hata defteri (SPEC 7.4): okuma ve yazma. Yazma log_errors RPC'siyle: aynı hata yeniden gelirse
@@ -44,7 +44,7 @@ type Row = {
 function toEntry(r: Row): ErrorEntry {
   return {
     id: r.id,
-    source: (["sentence", "journal", "ielts_writing", "speaking"].includes(r.source) ? r.source : "sentence") as ErrorSource,
+    source: ((ERROR_SOURCES as readonly string[]).includes(r.source) ? r.source : "sentence") as ErrorSource,
     original: r.original,
     corrected: r.corrected,
     category: isErrorCategory(r.category) ? r.category : "other",

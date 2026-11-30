@@ -8,7 +8,7 @@ import {
   REVIEW_BUTTON_MODES,
   SETTINGS_LIMITS,
   type Settings,
-  type SettingsKey,
+  type FormSettingsKey,
   TTS_ACCENTS,
   taskKeys,
 } from "@/lib/settings";
@@ -26,10 +26,10 @@ export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage:
   const values = state.status === "saved" ? state.settings : initial;
   const errors = state.status === "invalid" ? state.errors : {};
 
-  const errorText = (key: SettingsKey) =>
+  const errorText = (key: FormSettingsKey) =>
     errors[key] ? (key === "required_tasks" ? tr.settings.errors.required_tasks : tr.settings.errors.generic) : null;
 
-  const field = (key: SettingsKey, control: React.ReactNode) => {
+  const field = (key: FormSettingsKey, control: React.ReactNode) => {
     const err = errorText(key);
     const hint = F[key].hint;
     return (
@@ -52,7 +52,7 @@ export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage:
     );
   };
 
-  const describedBy = (key: SettingsKey) =>
+  const describedBy = (key: FormSettingsKey) =>
     [F[key].hint ? `${key}-hint` : null, errors[key] ? `${key}-error` : null].filter(Boolean).join(" ") ||
     undefined;
 

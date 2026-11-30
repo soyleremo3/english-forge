@@ -34,6 +34,22 @@ export async function aiCallsToday(supabase: Db, userId: string, now: Date): Pro
   return count ?? 0;
 }
 
+/** Okuyucu sözlüğünün günlük istek sınırı (SPEC 8.1); genel sınırın (AI_DAILY_LIMIT) içinde sayılır. */
+export const DICTIONARY_DAILY_LIMIT = 40;
+export const DICTIONARY_FEATURE = "dictionary";
+
+/** Bugünkü sözlük isteği (model denemesi) sayısı. */
+export async function dictionaryCallsToday(supabase: Db, userId: string, now: Date): Promise<number> {
+  const { count, error } = await supabase
+    .from("ai_usage")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("day", getStudyDate(now))
+    .eq("feature", DICTIONARY_FEATURE);
+  if (error) throw new Error(`Sözlük kullanımı okunamadı: ${error.message}`);
+  return count ?? 0;
+}
+
 /**
  * Bütçe uygunsa `run`'ı çalıştırır; `run`'a verilen onAttempt her denemeyi ai_usage'a yazar.
  * Bütçe doluysa AiBudgetError fırlatır.

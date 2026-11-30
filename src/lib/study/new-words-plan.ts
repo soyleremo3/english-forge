@@ -26,6 +26,20 @@ export function splitIntoGroups(wordIds: readonly number[], groupSize: number): 
  * 2. kalan yer kuyruktaki sıradaki yeni kelimelerle doldurulur.
  * Toplam her zaman en fazla daily_new'dur: devreden kelimeler günün sayısının içindedir.
  */
+/**
+ * Önceki günlerden devreden ya da öne alınan, henüz bitirilmemiş (status='new') kayıt bugünün kelimelerine
+ * ilk sırada girer mi (SPEC 5.1)? Evet: bir güne bağlanmış (introduced_on dolu), elle ya da kitaptan eklenmiş
+ * ya da okuyucudan öne alınmış (prioritized_at dolu). introduced_on'u boş sıradan NGSL kaydı kuyruktaki
+ * yerini korur.
+ */
+export function isCarryoverCandidate(row: {
+  introduced_on: string | null;
+  prioritized_at: string | null;
+  source: string | null;
+}): boolean {
+  return row.introduced_on !== null || row.prioritized_at !== null || row.source === "manual" || row.source === "book";
+}
+
 export function composeDayWords(
   carryover: readonly number[],
   fresh: readonly number[],

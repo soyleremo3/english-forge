@@ -22,7 +22,19 @@ export const XP = {
   errorReviewCorrect: 3,
   /** Hata tekrarı: alıştırmayı bitirme, günde bir kez (SPEC 7.4) */
   errorReviewFinish: 20,
+  /** Okuma: okunan dakika başına (SPEC 6, 8.1) */
+  readingMinute: 1,
+  /** Okuma XP'sinin günlük üst sınırı (SPEC 6) */
+  readingDailyCap: 60,
 } as const;
+
+/** Bugünün n'inci okuma dakikası XP verir mi: ilk 60 dakika 1'er XP, sonrası 0. */
+export function readingMinuteXp(minutesTodayAfter: number): number {
+  return minutesTodayAfter >= 1 && minutesTodayAfter <= XP.readingDailyCap ? XP.readingMinute : 0;
+}
+
+/** "İlk kitap" rozeti için kitabın bitmiş sayıldığı oran (SPEC 6, 8.1). */
+export const BOOK_FINISHED_FRACTION = 0.98;
 
 /** Günlük yazı XP'si: yalnızca görev bugün ilk kez tamamlandığında. */
 export function journalXp(firstToday: boolean): number {
@@ -276,6 +288,8 @@ export type BadgeStats = {
   ngslPercent: number;
   perfectDailyTest: boolean;
   sentences: number;
+  /** Bir kitabın %98'ine ulaşıldı mı (SPEC 8.1) */
+  finishedBook: boolean;
 };
 
 export type BadgeGroup = "streak" | "words" | "ngsl" | "other";
@@ -323,6 +337,7 @@ export const BADGES: readonly BadgeDef[] = [
   ngslBadge(100),
   { key: "perfect_daily_test", group: "other", target: 1, earned: (s) => s.perfectDailyTest },
   { key: "sentences_50", group: "other", target: 50, earned: (s) => s.sentences >= 50 },
+  { key: "first_book", group: "other", target: 1, earned: (s) => s.finishedBook },
 ];
 
 /** İstatistiklere göre kazanılmış rozet anahtarları (BADGES sırasıyla). */

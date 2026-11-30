@@ -3,21 +3,30 @@
 // Production sunucusunda /api/dev/preflight 404 döner → açık hata.
 
 export const AI_MOCK_COOKIE = "ef-ai-mock";
+export const GUTENBERG_MOCK_COOKIE = "ef-gutenberg-mock";
 
 export async function assertAiMockReady(baseUrl: string): Promise<void> {
   const url = new URL("/api/dev/preflight", baseUrl).toString();
   let res: Response;
   try {
-    res = await fetch(url, { headers: { cookie: `${AI_MOCK_COOKIE}=ok` }, redirect: "manual", cache: "no-store" });
+    res = await fetch(url, {
+      headers: { cookie: `${AI_MOCK_COOKIE}=ok; ${GUTENBERG_MOCK_COOKIE}=1` },
+      redirect: "manual",
+      cache: "no-store",
+    });
   } catch {
     throw new Error(`E2E ön kontrol: ${baseUrl} adresine ulaşılamadı. Önce "npm run dev" çalıştır.`);
   }
   const body: unknown = res.ok ? await res.json().catch(() => null) : null;
   const ok =
-    typeof body === "object" && body !== null && (body as { dev?: unknown }).dev === true && (body as { aiMock?: unknown }).aiMock === "ok";
+    typeof body === "object" &&
+    body !== null &&
+    (body as { dev?: unknown }).dev === true &&
+    (body as { aiMock?: unknown }).aiMock === "ok" &&
+    (body as { gutenbergMock?: unknown }).gutenbergMock === true;
   if (!ok) {
     throw new Error(
-      `E2E ön kontrol BAŞARISIZ (HTTP ${res.status}): ${baseUrl} sahte yapay zekâ modunu desteklemiyor. ` +
+      `E2E ön kontrol BAŞARISIZ (HTTP ${res.status}): ${baseUrl} sahte yapay zekâ / Gutenberg modunu desteklemiyor. ` +
         `Testler gerçek Gemini'yi çağırabilirdi, bu yüzden hiç başlatılmadı. Sunucu "npm run dev" ile açılmalı ` +
         `ve AI_MOCK ortam değişkeni boş ya da "ok" olmalı.`,
     );

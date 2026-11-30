@@ -13,10 +13,12 @@ import {
   type BankQuery,
   type BankStatus,
   bankStatus,
+  isUserWordSource,
   type ExportRow,
   meaningsOf,
   RESET_CARD_FIELDS,
   toSearchPattern,
+  type UserWordSource,
 } from "@/lib/word-bank";
 import { type AiWord, isFunctionWord } from "@/lib/words/enriched-word";
 
@@ -166,7 +168,7 @@ async function loadWord(supabase: Db, userId: string, wordId: number): Promise<W
   const { data, error } = await supabase.from("words").select("*").eq("id", wordId).maybeSingle();
   if (error) fail("Kelime okunamadı", error.message);
   if (!data) return null;
-  if (data.source === "manual" && data.created_by !== userId) return null;
+  if (isUserWordSource(data.source) && data.created_by !== userId) return null;
   return data;
 }
 
@@ -220,7 +222,7 @@ export async function loadWordDetail(
     userWord,
     status: bankStatus(userWord),
     meanings: meaningsOf({ tr_meanings: word.tr_meanings, custom_tr: userWord?.custom_tr }),
-    isOwnManual: word.source === "manual" && word.created_by === userId,
+    isOwnManual: isUserWordSource(word.source) && word.created_by === userId,
     sentences: sentencesRes.data.map((s) => ({ id: s.id, text: s.text, createdAt: s.created_at })),
     history: (historyRes.data ?? []).map((h) => ({
       id: h.id,
@@ -261,7 +263,7 @@ async function requireWord(supabase: Db, userId: string, wordId: number): Promis
 /** Anlamları düzenler: elle eklenen kelimede katalog kaydı, liste kelimesinde kullanıcının özel anlamları. */
 export async function updateMeanings(supabase: Db, userId: string, wordId: number, meanings: string[]): Promise<void> {
   const word = await requireWord(supabase, userId, wordId);
-  if (word.source === "manual") {
+  if (isUserWordSource(word.source)) {
     const { error } = await supabase.from("words").update({ tr_meanings: meanings }).eq("id", wordId).eq("created_by", userId);
     if (error) fail("Anlamlar kaydedilemedi", error.message);
     return;
@@ -345,26 +347,41 @@ export type ManualWordInput = {
 
 export type AddManualResult = { status: "created"; id: number } | { status: "exists"; id: number };
 
-/**
- * Elle kelime ekler. Aynı kelime listede (NGSL/NAWL) ya da kullanıcının eklediklerinde varsa onu döner.
- * Yeni kelime ertesi günün yeni kelimelerinde ilk sırada gelir (SPEC 5.1).
- */
-export async function addManualWord(supabase: Db, userId: string, input: ManualWordInput): Promise<AddManualResult> {
-  const lemma = input.lemma.trim().toLowerCase();
-  const { data: existing, error: existingError } = await supabase
+/** Liste kelimeleri (NGSL/NAWL) ve kullanıcının kendi eklediği kelimeler içinde bu lemma'lardan biri. */
+export async function findVisibleWords(
+  supabase: Db,
+  userId: string,
+  lemmas: readonly string[],
+): Promise<{ id: number; lemma: string; source: string; tr_meanings: string[]; pos: string | null; en_definition: string | null }[]> {
+  if (lemmas.length === 0) return [];
+  const { data, error } = await supabase
     .from("words")
-    .select("id, source, created_by")
-    .eq("lemma", lemma)
-    .or(`source.neq.manual,created_by.eq.${userId}`)
-    .order("rank", { ascending: true, nullsFirst: false })
-    .limit(1);
-  if (existingError) fail("Kelime kontrol edilemedi", existingError.message);
+    .select("id, lemma, source, tr_meanings, pos, en_definition, rank")
+    .in("lemma", [...lemmas])
+    .or(`source.in.(ngsl,nawl),created_by.eq.${userId}`)
+    .order("rank", { ascending: true, nullsFirst: false });
+  if (error) fail("Kelime kontrol edilemedi", error.message);
+  return data;
+}
+
+/**
+ * Elle (ya da okuyucudan, source='book') kelime ekler. Aynı kelime listede (NGSL/NAWL) ya da kullanıcının
+ * eklediklerinde varsa onu döner. Yeni kelime ertesi günün yeni kelimelerinde ilk sırada gelir (SPEC 5.1).
+ */
+export async function addManualWord(
+  supabase: Db,
+  userId: string,
+  input: ManualWordInput,
+  source: UserWordSource = "manual",
+): Promise<AddManualResult> {
+  const lemma = input.lemma.trim().toLowerCase();
+  const existing = await findVisibleWords(supabase, userId, [lemma]);
   if (existing[0]) return { status: "exists", id: existing[0].id };
 
   const { data, error } = await supabase
     .from("words")
     .insert({
-      source: "manual",
+      source,
       created_by: userId,
       lemma,
       pos: input.pos,

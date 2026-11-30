@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAutomationEmail, isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, shiftDays } from "./dev-tools";
+import { isAutomationEmail, isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, resolveGutenbergMock, shiftDays } from "./dev-tools";
 
 describe("isDevToolsEnabled", () => {
   it("yalnızca development ortamında açık", () => {
@@ -70,5 +70,18 @@ describe("resolveAiMockMode", () => {
     expect(resolveAiMockMode("fail", { NODE_ENV: "development" })).toBe("fail");
     expect(resolveAiMockMode("ok", { NODE_ENV: "test" })).toBeNull();
     expect(resolveAiMockMode("baska", { NODE_ENV: "development" })).toBeNull();
+  });
+});
+
+describe("resolveGutenbergMock", () => {
+  it("production'da her zaman kapalı", () => {
+    expect(resolveGutenbergMock("1", { NODE_ENV: "production", GUTENBERG_MOCK: "1" })).toBe(false);
+  });
+
+  it("ortam değişkeni ya da yalnızca development'ta çerez", () => {
+    expect(resolveGutenbergMock(undefined, { NODE_ENV: "test", GUTENBERG_MOCK: "1" })).toBe(true);
+    expect(resolveGutenbergMock("1", { NODE_ENV: "development" })).toBe(true);
+    expect(resolveGutenbergMock("1", { NODE_ENV: "test" })).toBe(false);
+    expect(resolveGutenbergMock("0", { NODE_ENV: "development" })).toBe(false);
   });
 });

@@ -6,6 +6,7 @@ import type { Settings } from "@/lib/settings";
 import {
   composeDayWords,
   createPlan,
+  isCarryoverCandidate,
   isPlanComplete,
   learnedCount,
   markGroupCompleted,
@@ -74,20 +75,21 @@ async function writeNewWordsTask(
 
 /**
  * Önceki günlerden kalan, bitirilmemiş kelimeler (status='new'), eskiden yeniye ve sıklık sırasıyla.
- * Elle eklenen kelimeler (introduced_on boş, source='manual') de burada, ilk sırada gelir (SPEC 5.1).
+ * Elle ya da kitaptan eklenen kelimeler (introduced_on boş, source='manual'|'book') ve okuyucudan öne alınan
+ * liste kelimeleri (prioritized_at dolu) de burada, ilk sırada gelir (SPEC 5.1).
  * introduced_on'u boş NGSL kaydı (anlamı düzenlenmiş ya da sıfırlanmış) devretmez; kuyruktaki sırasını korur.
  */
 async function carryoverWordIds(supabase: Db, userId: string, date: IsoDate, exclude: ReadonlySet<number>) {
   const { data, error } = await supabase
     .from("user_words")
-    .select("word_id, introduced_on, words(rank, source)")
+    .select("word_id, introduced_on, prioritized_at, words(rank, source)")
     .eq("user_id", userId)
     .eq("status", "new")
     .or(`introduced_on.is.null,introduced_on.lt.${date}`);
   if (error) fail("Devreden kelimeler okunamadı", error.message);
   return data
     .filter((r) => !exclude.has(r.word_id))
-    .filter((r) => r.introduced_on !== null || r.words?.source === "manual")
+    .filter((r) => isCarryoverCandidate({ ...r, source: r.words?.source ?? null }))
     .sort(
       (a, b) =>
         (a.introduced_on ?? "").localeCompare(b.introduced_on ?? "") ||
@@ -117,7 +119,7 @@ async function attachToDay(supabase: Db, userId: string, date: IsoDate, wordIds:
 
   const { error: updateError } = await supabase
     .from("user_words")
-    .update({ introduced_on: date })
+    .update({ introduced_on: date, prioritized_at: null })
     .eq("user_id", userId)
     .eq("status", "new")
     .in("word_id", [...wordIds]);
@@ -127,7 +129,8 @@ async function attachToDay(supabase: Db, userId: string, date: IsoDate, wordIds:
 /** Sıradaki kelimeleri seçer: önce devredenler, sonra kuyruk. Toplam en fazla `limit`. */
 async function pickWords(supabase: Db, userId: string, date: IsoDate, limit: number, exclude: ReadonlySet<number>) {
   const carry = await carryoverWordIds(supabase, userId, date, exclude);
-  const fresh = carry.length >= limit ? [] : await freshWordIds(supabase, limit - carry.length);
+  // Öne alınmış liste kelimesi kuyrukta da çıkabilir; tekrarı ayıklanınca gün eksik kalmasın diye tam sayı istenir.
+  const fresh = carry.length >= limit ? [] : await freshWordIds(supabase, limit);
   return composeDayWords(carry, fresh.filter((id) => !exclude.has(id)), limit);
 }
 

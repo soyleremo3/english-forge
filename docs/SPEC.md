@@ -56,7 +56,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - Kelime verisi birkaç MB tutar, sorun olmaz.
 - **Duraklamayı önleme:** Günlük kullanım zaten yeter. Ek güvence olarak Vercel Cron günde bir kez `/api/cron/keepalive` adresini çağırır. Bu adres `CRON_SECRET` ile korunur ve veritabanına tek bir hafif sorgu yapar.
 - **Yedek:** Ayarlar → "Verilerimi indir" butonu bütün verileri JSON olarak indirir. Haftalık raporda yedek hatırlatması olur.
-- **Kitaplar (Aşama 3):** Kitap başına en fazla 50 MB. Ayarlarda depolama göstergesi olur. Büyük dosyalar için "sadece bu cihazda sakla" (IndexedDB) seçeneği sunulur.
+- **Kitaplar (Aşama 3):** Sunucuya yüklenen kitap en fazla 50 MB. Kitaplıkta depolama göstergesi olur. Büyük dosyalar için "sadece bu cihazda sakla" (IndexedDB) seçeneği sunulur; bu kitaplar en fazla 200 MB. Aylık 5 GB veri çıkışını korumak için indirilen kitap dosyaları tarayıcıda saklanır (8.1).
 
 ### Gemini API ücretsiz katmanı
 - Sınırlar proje başına uygulanır ve AI Studio'da görünür. Günlük istek sayısı gece yarısı Pasifik saatinde sıfırlanır.
@@ -91,8 +91,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
     4. **Cümleler:** En az 3 (ayarlanabilir).
     5. **Günlük yazı** (Aşama 2): O gün en az 50 kelimelik bir yazı kaydedilince tamamlanır.
     6. **Hata tekrarı** (Aşama 2): Haftada 2 kez, Çarşamba ve Cumartesi görünür; hata defteri boşsa görünmez. "Hatalarımdan çalış" alıştırması bitince tamamlanır.
-    7. Sonraki aşamalarda açılanlar: Okuma (15 dk), Dinleme ve video, Konuşma.
-  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı ve Hata tekrarı varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
+    7. **Okuma (15 dk)** (Aşama 3): O gün okuyucuda 15 dakika okununca tamamlanır (8.1).
+    8. Sonraki aşamalarda açılanlar: Dinleme ve video, Konuşma.
+  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı ve Okuma varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
 - **Gün tamamlanınca:** Kutlama ekranı (konfeti, kapatılabilir), "Gün tamamlandı", seri +1, günün özeti (kelime, doğruluk, süre, XP).
 
 ---
@@ -100,7 +101,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 ## 5. Kelime çalışması (Aşama 1, çekirdek)
 
 ### 5.1 Kelime kaynağı ve kart içeriği
-- **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik). Kullanıcının elle eklediği kelime (kitaptan ya da elle) sıra beklemez: bitirilmemiş kelimeler gibi ertesi günün yeni kelimelerinde ilk sırada gelir ve o günün N kelimesinin içinde sayılır.
+- **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik). Kullanıcının elle eklediği kelime (kitaptan ya da elle) sıra beklemez: bitirilmemiş kelimeler gibi ertesi günün yeni kelimelerinde ilk sırada gelir ve o günün N kelimesinin içinde sayılır. Okuyucudan "Desteme ekle" denen ve henüz çalışılmamış (ya da seviye tespitinde "Biliyorum" denmiş) liste kelimesi de öne alınır (`user_words.prioritized_at`) ve aynı şekilde ilk sırada gelir.
 - **Lisans:** NGSL ve NAWL, Creative Commons Attribution-ShareAlike 4.0 lisanslı. "Hakkında" sayfasında atıf yapılır. Repodaki türetilmiş veri dosyası (Türkçe anlamlarla birlikte) `data/` klasöründe aynı CC BY-SA 4.0 lisansıyla yayınlanır (`data/LICENSE`).
 - **Kart alanları:**
   - `lemma`, kelime türü
@@ -227,7 +228,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - **Sıfırla:** Kelime hiç görülmemiş gibi olur (`status='new'`, `introduced_on` boş, FSRS alanları varsayılan). Özel anlamlar, alternatifler ve geçmiş korunur. NGSL kelimesi kuyruktaki sırasına, elle eklenen kelime ertesi günün başına döner.
   - **Askıya al:** Kelime ne yeni kelimelerde ne tekrarda görünür. Askıdan çıkınca kartı varsa FSRS durumuna döner.
 - **Dışa aktarma:** CSV ve Anki uyumlu TSV (mevcut filtrelerle).
-- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları ve elle eklediği kelimeler tek JSON dosyası olarak iner.
+- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları (kitap kayıtları, okuma oturumları ve sözlük önbelleği dahil; kitap dosyaları hariç) ve elle/kitaptan eklediği kelimeler tek JSON dosyası olarak iner.
 
 ### 5.9 Uyarlamalı günlük kelime sayısı
 - Başlangıç: Günde 8 kelime (1 grup).
@@ -262,7 +263,8 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   | Günü tamamlama | +50 |
   | Günlük yazı (≥50 kelime, günde bir kez) | 30 |
   | Hata tekrarı: doğru cevap başına + bitirme (günde bir kez) | 3 + 20 |
-  | Sonraki aşamalar: okumada dakika başı 1, video 20, konuşma 30 | |
+  | Okuma: dakika başına (günde en fazla 60) | 1 |
+  | Sonraki aşamalar: video 20, konuşma 30 | |
 
 - **Seviye:** XP eşikleri, seviye n için yaklaşık `100 · n^1.5` toplam XP.
 - **Aktivite takvimi:** GitHub tarzı ısı haritası, son 12 ay. Renk koyuluğu o günün XP'sini gösterir. Donmuş günler farklı renkte.
@@ -270,10 +272,10 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - **Rozetler:**
   - Seri: İlk gün, 7 / 30 / 100 / 365 gün
   - Kelime: 100 / 500 / 1.000 / 2.809 kelime; NGSL'nin %25 / 50 / 75 / 100'ü
-  - Diğer: İlk tam puanlı günlük test, 50 cümle
+  - Diğer: İlk tam puanlı günlük test, 50 cümle, İlk kitap (bir kitabın %98'ine ulaşmak, A3)
   - Kelime rozetleri çalışılıp öğrenilen kelimeleri sayar (`learning`/`review`; seviye tespitinde "Biliyorum" denenler sayılmaz). NGSL yüzdesi ise NGSL kelimelerinden (işlev kelimeleri hariç) çalışılanlarla seviye tespitinde bilinenleri birlikte sayar.
   - Kazanılan rozet küçük bir bildirimle gösterilir.
-  - Sonraki aşamalar: İlk kitap, ilk IELTS denemesi
+  - Sonraki aşamalar: İlk IELTS denemesi
 - **Haftalık rapor (Pazar):**
   - Öğrenilen kelime sayısı, hatırlama oranı, toplam süre, en zor 5 kelime
   - Uyarlamalı kelime sayısı önerisi (5.9)
@@ -327,7 +329,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 
 ### 7.4 Hata defteri
 - **Rota:** `/errors` (liste), `/errors/practice` (alıştırma).
-- **Kaynaklar:** Cümleler, günlük, IELTS yazma, konuşma.
+- **Kaynaklar:** Cümleler, günlük, okuma özeti, IELTS yazma, konuşma.
 - **Alanlar:** Orijinal, düzeltilmiş, kategori, Türkçe kural, görülme sayısı, örnek cümle (hatanın geçtiği cümle ve düzeltilmişi). Kategoriler: article, tense, preposition, word choice, word order, spelling, agreement, other.
 - **Aynı hata:** Kategori + orijinal + düzeltilmiş (küçük harf, baş/son boşluksuz) aynıysa yeni kayıt açılmaz, görülme sayısı artar ve son görülme güncellenir.
 - **Liste:** Kategori filtresi (sayılarıyla), en sık görülen hatalar üstte.
@@ -340,15 +342,31 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 ## 8. Aşama 3: Okuma ve keşif
 
 ### 8.1 Kitaplık ve okuyucu
+- **Rotalar:** `/library` (kitaplık), `/read/[id]` (okuyucu). Okuyucu kodu (foliate-js, pdfjs-dist) yalnızca `/read/[id]`'de yüklenir.
 - **Kitap ekleme:**
   - (a) Kendi EPUB ya da PDF dosyan. Supabase Storage'a yüklenir, en fazla 50 MB. Telifli içerik yalnızca kişisel kullanım için yüklenir.
-  - (b) Telifsiz kitap: Project Gutenberg ID'siyle içe aktarma. Sunucu kitabı tek seferde indirir. Standard Ebooks dosyaları da yüklenebilir.
-- **Kitap önerileri:** Seviyeye göre telifsiz kısa öyküler ve klasikler. Her kitapta tahmini zorluk gösterilir: Kitabın kelimelerinin yüzde kaçını bildiğin. %95 ve üstü önerilir.
+    - Storage: özel `books` bucket'ı; yol `<user_id>/<book_id>.<epub|pdf>`; her kullanıcı yalnızca kendi klasörüne erişir; yalnızca EPUB/PDF, dosya başına 50 MB. Dosya tarayıcıdan doğrudan Storage'a yüklenir.
+    - Kitaplıkta depolama göstergesi: sunucudaki kitapların toplam boyutu / 1 GB (`books.size_bytes`).
+    - **"Sadece bu cihazda sakla":** Dosya yalnızca tarayıcıda (IndexedDB) durur, sunucuya yüklenmez, en fazla 200 MB; veritabanında yalnızca kayıt (`local_only`, ilerleme, kapsama) tutulur.
+    - Yarım kalan yükleme (kayıt açıldı, dosya yüklenemedi) geri alınır; kalmışsa kitaplık açılışında temizlenir.
+  - (b) Telifsiz kitap: Project Gutenberg ID'siyle içe aktarma. Bilgiler Gutendex API'sinden alınır; Gutendex yanıt vermezse Gutenberg'in kendi RDF kaydından (ayna `gutenberg.pglaf.org`). Yazar ve çevirmenlerin hepsi Türkiye'de de telifsiz olmalı (ölüm yılı bilinmeyen kitap içe aktarılmaz). Sunucu kitabı tek seferde indirir (EPUB, mümkünse resimsiz sürüm; gutenberg.org yanıt vermezse aynadan) ve Storage'a koyar. Standard Ebooks dosyaları da yüklenebilir.
+- **Veri trafiği:** Supabase Free aylık 5 GB veri çıkışı. Storage'dan indirilen dosya tarayıcıda (IndexedDB) saklanır; kitap dosyası değişmedikçe (kitap id + boyut) yeniden indirilmez.
+- **Silme:** Kitap silinince kaydı, okuma oturumları, Storage dosyası ve yerel kopyası silinir.
+- **Kitap önerileri:** Seviyeye göre telifsiz kısa öyküler, masallar ve kısa romanlar; kaynak kodda sabit liste (`src/lib/books/suggestions.ts`), Gutenberg ID'leri Gutenberg RDF kayıtlarından doğrulanmış (`scripts/verify-book-suggestions.ts`). Türkiye'de de telifsiz olsun diye yalnızca 70 yıldan uzun süre önce ölmüş yazarlar (ölüm yılı + 70 < bu yıl). Listede seviye etiketi gösterilir; kapsama içe aktarıldıktan sonra hesaplanır.
+- **Tahmini zorluk (kelime kapsaması):** Kitabın kelimelerinin (token, sıklık ağırlıklı) yüzde kaçını bildiğin: `known + learning + review` kelimelerin (lemma + alternatifler) ve çalışılmayan işlev kelimeleri (the, of, and…; bilinen sayılır). Kelimeler basit kurallarla köke indirilir (running → run, cities → city; birkaç düzensiz biçim). Sayılar ve özel adlar sayılmaz. Hesap tarayıcıda yapılır, `books.coverage`'a kaydedilir. "Tahmini" etiketiyle gösterilir; %95 ve üstü "sana uygun".
 - **Okuyucu:**
-  - Kaldığın yer kaydedilir. Yazı boyutu ayarlanır, koyu tema vardır.
-  - **Kelimeye dokununca** bir pencere açılır: Anlam (önce kendi kelime bankandan, yoksa yapay zekâdan; sonuç önbelleğe alınır), telaffuz ve "Desteme ekle" butonu. Eklenen kelimenin örnek cümlesi kitaptaki cümle olur, kaynağı "kitap" olarak kaydedilir.
-- **Okuma süresi:** Sekme açıkken ve son 60 saniyede etkileşim varken sayılır. "Okuma 15 dk" görevini doldurur.
-- **Bölüm sonu:** İsteğe bağlı "2–3 cümleyle özetle". Yapay zekâ kontrol eder.
+  - Kaldığın yer kaydedilir (`books.progress`). Yazı boyutu ve koyu tema bütün kitaplar için ortaktır (`profiles.settings.reader_font_size`, `reader_theme`).
+  - Telefonda tek elle: ekranın sol/sağ kenarına dokununca önceki/sonraki sayfa, altta büyük düğmeli araç çubuğu; masaüstünde ← / →.
+  - **Kelimeye dokununca** alttan bir pencere açılır:
+    - Anlam önce kendi kelime bankandan (kök ve orijinal biçimle eşleştirilir), yoksa önbellekten (`word_lookups`), o da yoksa yapay zekâdan: kelime + içinde geçtiği cümle tek istekte; bağlamdaki Türkçe anlam, kısa tanım ve cümlenin Türkçesi döner. Sonuç `word_lookups`'a yazılır; aynı kelime (kök) için bir daha istek atılmaz.
+    - Günlük sözlük isteği üst sınırı 40 (`AI_DAILY_LIMIT` içinde sayılır, `ai_usage.feature='dictionary'`). Dolunca "yarın tekrar dene".
+    - Telaffuz butonu.
+    - **"Desteme ekle":** Elle kelime ekleme akışıyla kelime `source='book'` olarak eklenir; örnek cümlesi kitaptaki cümle, Türkçesi yapay zekâ çevirisi (varsa). Ertesi günün yeni kelimelerinde ilk sırada gelir (5.1). Kelime listede (NGSL/NAWL) zaten varsa ve henüz çalışılmadıysa öne alınır (`user_words.prioritized_at`), kitaptaki cümle `user_words.notes`'a yazılır. Seviye tespitinde "Biliyorum" denmiş (`known`) kelime yeni duruma döner ve aynı şekilde öne alınır. Öğrenme/tekrar aşamasındaysa ya da bugünün planındaysa "zaten destende" denir.
+- **Okuma süresi:** Sekme görünürken ve son 60 saniyede etkileşim (dokunma, kaydırma, tuş, sayfa çevirme) varken sayılır. Dakikalar `reading_sessions`'a (gün + kitap başına bir satır) ve `books.minutes_read`'e yazılır.
+  - Bugün ekranında "Okuma (15 dk)" görevi: o gün okunan dakika 15'e ulaşınca tamamlanır. Varsayılan isteğe bağlı; Ayarlar → Zorunlu görevler'den seçilebilir.
+  - XP: okunan dakika başına 1, günde en fazla 60.
+- **Bölüm sonu:** İsteğe bağlı "2–3 cümleyle özetle" (EPUB'da bölüm sonunda kart, araç çubuğunda her zaman "Özetle"). Yapay zekâ kontrol eder (tek istek; bölüm metni en fazla 8.000, özet en fazla 600 karakter): anlamaya uygun mu, Türkçe geri bildirim, düzeltilmiş hal (fark görünümüyle). Özet saklanmaz; bulunan hatalar hata defterine (`error_log`, `source='reading'`) yazılır.
+- **Rozet:** "İlk kitap": bir kitabın %98'ine ilk ulaşınca.
 
 ### 8.2 Video ve konu kütüphanesi
 - **Hazır liste** (`data/videos.json`): BBC Learning English 6 Minute English, TED-Ed, Harvard CS50, 3Blue1Brown, Kurzgesagt gibi kanal ve oynatma listesi bağlantıları. Her biri seviyeyle etiketlenir.
@@ -412,23 +430,24 @@ Statik bir Markdown sayfası. Kısa, uygulanabilir kurallar:
 
 ## 11. Veri modeli (Supabase / Postgres)
 
-Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca `words` paylaşılan kataloğu kullanıcıya bağlı değildir: Herkes okuyabilir; liste kelimelerini yalnızca service role yazar, kullanıcı yalnızca kendi elle eklediği (`source='manual'`) kelimeyi ekleyip düzenler.
+Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca `words` paylaşılan kataloğu kullanıcıya bağlı değildir: Herkes okuyabilir; liste kelimelerini yalnızca service role yazar, kullanıcı yalnızca kendi elle ya da kitaptan eklediği (`source='manual'|'book'`) kelimeyi ekleyip düzenler.
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`; `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
-| `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual` kelimesini ekleyip düzenleyebilir |
-| `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes` |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
+| `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual` ve `book` kelimesini ekleyip düzenleyebilir |
+| `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1) |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
 | `study_days` | `user_id`, `study_date` (PK birlikte), `tasks jsonb` (her görevin durumu ve sayıları), `daily_test_score`, `xp`, `completed_at`, `frozen bool`, `minutes` |
 | `quiz_attempts` | `id`, `user_id`, `kind` (group/daily/error_review), `study_date`, `items jsonb`, `score`, `created_at` |
 | `sentences` | `id`, `user_id`, `word_id`, `text`, `ai_feedback jsonb`, `corrected`, `ok bool`, `created_at` |
 | `badges` | `user_id`, `badge_key`, `earned_at` |
 | `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `created_at` |
-| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
+| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
 | `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb`, `created_at`, `updated_at` |
-| `books` (A3) | `id`, `user_id`, `title`, `author`, `format`, `storage_path`, `local_only bool`, `source`, `progress jsonb`, `minutes_read`, `coverage` |
-| `reading_sessions` (A3) | `id`, `user_id`, `book_id`, `study_date`, `minutes` |
+| `books` (A3) | `id`, `user_id`, `title`, `author`, `format` (epub/pdf), `storage_path` (yerel kitapta boş), `local_only bool`, `source` (upload/gutenberg), `gutenberg_id` (`(user_id, gutenberg_id)` tekil), `size_bytes`, `progress jsonb` (konum, yüzde), `minutes_read`, `coverage` (0–1), `coverage_at`, `finished_at` (%98), `created_at`, `updated_at` |
+| `reading_sessions` (A3) | `id`, `user_id`, `book_id`, `study_date`, `minutes`, `updated_at`; `(user_id, book_id, study_date)` tekil |
+| `word_lookups` (A3) | `user_id`, `lemma` (kök; PK birlikte), `data jsonb` (sözlük cevabı), `created_at` |
 | `videos` (A3) | `id`, `user_id`, `title`, `url`, `level`, `tags`, `watched_at`, `summary` |
 | `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing1/writing2/speaking1/2/3/reading/listening), `prompt`, `response`, `audio_path`, `feedback jsonb`, `band_estimate`, `created_at` |
 
@@ -453,7 +472,8 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/about` Lisans ve atıflar
   - `/journal` Günlük yazı, `/journal/[id]` yazı ve geri bildirimi
   - `/errors` Hata defteri, `/errors/practice` Hatalarımdan çalış
-  - Sonraki aşamalar: `/library`, `/read/[id]`, `/videos`, `/ielts/*`
+  - `/library` Kitaplık, `/read/[id]` Okuyucu
+  - Sonraki aşamalar: `/videos`, `/ielts/*`
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim

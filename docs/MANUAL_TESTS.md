@@ -227,6 +227,38 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Her geri bildirim
 | 16.18 | Ayarlar → Zorunlu görevler | Günlük yazı ve Hata tekrarı seçilebilir; Hata tekrarı seçiliyken Pazartesi günü yine tamamlanabilir |
 | 16.19 | Ben → Verilerimi indir | JSON'da `error_log` ve `journal_entries` var |
 
+## 17. Aşama 3 — Kitaplık ve okuyucu (`+test` hesabı)
+
+Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Sözlükte listede olmayan her kelime ve her özet kontrolü 1 istek harcar (sözlük günde en fazla 40). Kendi EPUB/PDF'in yoksa önce "Önerilen kitaplar"dan birini içe aktar.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 17.1 | Alt menü → Kitaplık | Depolama göstergesi ("Sunucuda x MB / 1.024 MB"), Kitaplarım, Kitap ekle, Gutenberg'den içe aktar, Önerilen kitaplar (seviye etiketi ve tür; kapsama yok) |
+| 17.2 | Önerilen kitaplardan biri → "İçe aktar" (yayındaki adreste dene; bu bilgisayardan gutenberg.org'a erişilemiyor) | "Kitap içe aktarıldı."; kitap listede, birkaç saniye sonra "Tahmini kapsama: %N" (%95+ ise yeşil "sana uygun"); öneride "Kitaplığında" |
+| 17.3 | Aynı kitabı numarasıyla yeniden içe aktar | "Bu kitap zaten kitaplığında." |
+| 17.4 | Gutenberg numarası alanına `abc` yaz | "Geçerli bir kitap numarası yaz." |
+| 17.5 | Kendi EPUB dosyanı yükle | "Kitap eklendi."; başlık/yazar dosyadan; depolama göstergesi arttı |
+| 17.6 | 50 MB'tan büyük dosya (sunucuya) | "Dosya çok büyük…"; "Sadece bu cihazda sakla" işaretliyse yüklenir (200 MB'a kadar) ve göstergeye eklenmez |
+| 17.7 | "Oku" | Kitap kaldığı yerden açılır; telefonda ekranın sol/sağ kenarına dokununca sayfa çevrilir; alttaki ← → düğmeleri; bilgisayarda klavyede ← → |
+| 17.8 | Bir kelimeye dokun (listede olan, ör. "house") | Alttan pencere: "Kelime bankandan", anlamlar, cümle; "Dinle" telaffuz eder |
+| 17.9 | Listede olmayan bir kelimeye dokun | "Yapay zekâdan": bağlamdaki Türkçe anlam önce, kısa İngilizce tanım, cümlenin Türkçesi. Ayarlar'da kullanım +1 |
+| 17.10 | Aynı kelimeye tekrar dokun | "Önbellekten"; kullanım sayacı artmaz |
+| 17.11 | "Desteme ekle" (listede olmayan kelime) | "Destene eklendi…"; Kelimeler → kaynak "Kitap" süzgecinde görünür, örnek cümle kitaptaki cümle; ertesi gün yeni kelimelerin başında |
+| 17.12 | "Desteme ekle" (listede olan, hiç çalışmadığın kelime) | "Öne alındı…"; ertesi gün yeni kelimelerin başında (Ek A ile dene) |
+| 17.13 | "Desteme ekle" (öğrenmekte olduğun kelime) | "Bu kelime zaten destende." |
+| 17.14 | A− / A+ ve ☾/☀ | Yazı boyutu ve tema değişir; başka bir kitabı açınca da aynı (ortak ayar); sayfayı yenileyince korunur |
+| 17.15 | Bir bölümün sonundan sonraki sayfaya geç | "Bölüm bitti. 2–3 cümleyle özetlemek ister misin?" → "Özetle" → özet yaz → "Kontrol et" |
+| 17.16 | Özet geri bildirimi | "Bölümü anlamışsın" ya da eksik uyarısı, Türkçe not, düzeltilmiş hali fark görünümüyle, hatalar; Hata defterinde kaynak "okuma özeti" |
+| 17.17 | 15 dakika oku (sayfayı çevir, dokun) | Üstte "Bugün n/15 dk" her dakika artar; 60 sn hiçbir şeye dokunmazsan ya da sekmeyi değiştirirsen sayaç durur. Bugün'de "Okuma (15 dk)" 15'te "Tamamlandı"; XP dakika başına +1 (günde en fazla 60) |
+| 17.18 | Ayarlar → Zorunlu görevler | "Okuma (15 dk)" seçilebilir; varsayılan isteğe bağlı |
+| 17.19 | Kitabı sona kadar oku (%98) | "Tebrikler, kitabı bitirdin!"; "İlk kitap" rozeti bildirimi; kitaplıkta "Bitti" |
+| 17.20 | Kitabı ikinci kez aç (aynı cihaz) | Hızlı açılır; dosya yeniden indirilmez (tarayıcı geliştirici araçlarında Ağ sekmesinde `storage/v1/object` isteği yok) |
+| 17.21 | Aynı sunucu kitabını başka cihazda aç | Bir kez indirilir; ilerleme (konum) cihazlar arasında ortak |
+| 17.22 | "Sadece bu cihazda" kitabı başka cihazda | Listede "Dosyası başka bir cihazda", "Oku" yok |
+| 17.23 | PDF yükle ve oku | Sayfa sayfa; "Sayfa n/N"; kelimeye dokununca sözlük; koyu temada renkler ters |
+| 17.24 | Sil → "Evet, sil" | Kitap listeden kalkar, depolama göstergesi azalır |
+| 17.25 | Ben → Verilerimi indir | JSON'da `books`, `reading_sessions`, `word_lookups` var (dosyaların kendisi yok) |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

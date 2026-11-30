@@ -1,6 +1,6 @@
 import { type BrowserContext, expect as baseExpect, type Locator, type Page } from "@playwright/test";
 import { addDays } from "../../src/lib/time";
-import { AI_MOCK_COOKIE } from "./preflight";
+import { AI_MOCK_COOKIE, GUTENBERG_MOCK_COOKIE } from "./preflight";
 
 // Geliştirici araçlı e2e testlerinin ortak yardımcıları.
 //
@@ -75,6 +75,16 @@ export async function resetClock(page: Page) {
 /** Sahte yapay zekâ modu çerezi ("ok" = sahte cevap, "fail" = Gemini hatası gibi). */
 export async function aiMock(context: BrowserContext, page: Page, value: "ok" | "fail") {
   await context.addCookies([{ name: AI_MOCK_COOKIE, value, url: new URL(page.url()).origin }]);
+}
+
+/** Sahte Gutenberg modu çerezi: içe aktarma ağa çıkmaz, e2e/fixtures/test-book.epub kullanılır. */
+export async function gutenbergMock(context: BrowserContext, page: Page) {
+  await context.addCookies([{ name: GUTENBERG_MOCK_COOKIE, value: "1", url: new URL(page.url()).origin }]);
+  const res = await page.request.get("/api/dev/preflight");
+  const body: unknown = res.ok() ? await res.json() : null;
+  if (!(typeof body === "object" && body !== null && (body as { gutenbergMock?: unknown }).gutenbergMock === true)) {
+    throw new Error("Sahte Gutenberg modu etkin değil: test gerçek Gutenberg'e bağlanabilirdi, durduruldu.");
+  }
 }
 
 /**

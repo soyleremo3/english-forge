@@ -62,6 +62,66 @@ export type Database = {
         }
         Relationships: []
       }
+      books: {
+        Row: {
+          author: string | null
+          coverage: number | null
+          coverage_at: string | null
+          created_at: string
+          finished_at: string | null
+          format: string
+          gutenberg_id: number | null
+          id: string
+          local_only: boolean
+          minutes_read: number
+          progress: Json
+          size_bytes: number
+          source: string
+          storage_path: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          author?: string | null
+          coverage?: number | null
+          coverage_at?: string | null
+          created_at?: string
+          finished_at?: string | null
+          format: string
+          gutenberg_id?: number | null
+          id?: string
+          local_only?: boolean
+          minutes_read?: number
+          progress?: Json
+          size_bytes?: number
+          source?: string
+          storage_path?: string | null
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          author?: string | null
+          coverage?: number | null
+          coverage_at?: string | null
+          created_at?: string
+          finished_at?: string | null
+          format?: string
+          gutenberg_id?: number | null
+          id?: string
+          local_only?: boolean
+          minutes_read?: number
+          progress?: Json
+          size_bytes?: number
+          source?: string
+          storage_path?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       error_log: {
         Row: {
           category: string
@@ -206,6 +266,41 @@ export type Database = {
         }
         Relationships: []
       }
+      reading_sessions: {
+        Row: {
+          book_id: string
+          id: number
+          minutes: number
+          study_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          book_id: string
+          id?: never
+          minutes?: number
+          study_date: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          book_id?: string
+          id?: never
+          minutes?: number
+          study_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_sessions_book_id_user_id_fkey"
+            columns: ["book_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "books"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
       review_logs: {
         Row: {
           ai_checked: boolean
@@ -342,6 +437,7 @@ export type Database = {
           last_review: string | null
           learning_steps: number
           notes: string | null
+          prioritized_at: string | null
           reps: number
           scheduled_days: number
           stability: number
@@ -364,6 +460,7 @@ export type Database = {
           last_review?: string | null
           learning_steps?: number
           notes?: string | null
+          prioritized_at?: string | null
           reps?: number
           scheduled_days?: number
           stability?: number
@@ -386,6 +483,7 @@ export type Database = {
           last_review?: string | null
           learning_steps?: number
           notes?: string | null
+          prioritized_at?: string | null
           reps?: number
           scheduled_days?: number
           stability?: number
@@ -403,6 +501,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      word_lookups: {
+        Row: {
+          created_at: string
+          data: Json
+          lemma: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data: Json
+          lemma: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          lemma?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       words: {
         Row: {
@@ -460,6 +579,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_reading_minute: {
+        Args: { p_book_id: string; p_date: string; p_now: string }
+        Returns: {
+          added: boolean
+          book_minutes: number
+          minutes_today: number
+        }[]
+      }
       log_errors: {
         Args: { p_items: Json; p_now: string; p_source: string }
         Returns: number

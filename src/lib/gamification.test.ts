@@ -17,12 +17,14 @@ import {
   levelFromXp,
   percentOf,
   previousWeekStart,
+  readingMinuteXp,
   replayStreak,
   reviewXp,
   sentenceAiBonusXp,
   sentenceXp,
   shouldShowSuggestion,
   type WeekStats,
+  XP,
   xpForLevel,
   xpLevel,
 } from "./gamification";
@@ -256,7 +258,7 @@ describe("buildActivityCalendar", () => {
 // --- Rozetler ------------------------------------------------------------------
 
 describe("earnedBadges", () => {
-  const none = { longestStreak: 0, learnedWords: 0, ngslPercent: 0, perfectDailyTest: false, sentences: 0 };
+  const none = { longestStreak: 0, learnedWords: 0, ngslPercent: 0, perfectDailyTest: false, sentences: 0, finishedBook: false };
 
   it("başlangıçta rozet yok", () => {
     expect(earnedBadges(none)).toEqual([]);
@@ -264,8 +266,17 @@ describe("earnedBadges", () => {
 
   it("eşiklerde kazanılır", () => {
     expect(
-      earnedBadges({ longestStreak: 7, learnedWords: 500, ngslPercent: 25, perfectDailyTest: true, sentences: 50 }),
-    ).toEqual(["streak_1", "streak_7", "words_100", "words_500", "ngsl_25", "perfect_daily_test", "sentences_50"]);
+      earnedBadges({ longestStreak: 7, learnedWords: 500, ngslPercent: 25, perfectDailyTest: true, sentences: 50, finishedBook: true }),
+    ).toEqual([
+      "streak_1",
+      "streak_7",
+      "words_100",
+      "words_500",
+      "ngsl_25",
+      "perfect_daily_test",
+      "sentences_50",
+      "first_book",
+    ]);
   });
 
   it("eşiğin bir altında kazanılmaz", () => {
@@ -277,7 +288,22 @@ describe("earnedBadges", () => {
   it("SPEC 6'daki bütün rozetler tanımlı ve anahtarlar tekil", () => {
     const keys = BADGES.map((b) => b.key);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(keys).toHaveLength(15);
+    expect(keys).toHaveLength(16);
+  });
+});
+
+describe("readingMinuteXp (SPEC 6, 8.1)", () => {
+  it("günün ilk 60 dakikası 1'er XP, sonrası 0", () => {
+    expect(readingMinuteXp(1)).toBe(1);
+    expect(readingMinuteXp(60)).toBe(1);
+    expect(readingMinuteXp(61)).toBe(0);
+    expect(readingMinuteXp(0)).toBe(0);
+  });
+
+  it("bir günde en fazla 60 XP", () => {
+    let total = 0;
+    for (let m = 1; m <= 120; m++) total += readingMinuteXp(m);
+    expect(total).toBe(XP.readingDailyCap);
   });
 });
 

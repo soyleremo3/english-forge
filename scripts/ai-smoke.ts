@@ -1,6 +1,7 @@
 // Gerçek Gemini ile tek seferlik, küçük elle doğrulama:
 //   npm run ai:smoke              → Aşama 2a: 3 belirsiz cevaplık toplu cevap kontrolü + 2 cümlelik cümle kontrolü
 //   npm run ai:smoke -- writing   → Aşama 2b: günlük yazı geri bildirimi (150+ kelime, band dahil) + hata alıştırması
+//   npm run ai:smoke -- reading   → Aşama 3: okuyucu sözlüğü (kelime + cümle) + bölüm özeti kontrolü
 // Her modda tam olarak 2 görev çalışır. Model zinciri ilk modelle sınırlanır: en fazla 2 Gemini isteği
 // (yedek modele geçilmez). Kullanıcı verisine dokunmaz, ai_usage'a yazmaz (oturum yok). Anahtar yazdırılmaz.
 
@@ -15,6 +16,8 @@ import {
   sentenceCheckSystem,
 } from "@/lib/prompts/sentence-check";
 import { countWords, wantsBand } from "@/lib/journal";
+import { dictionaryPrompt, dictionarySchema, dictionarySystem } from "@/lib/prompts/dictionary";
+import { readingSummaryPrompt, readingSummarySchema, readingSummarySystem } from "@/lib/prompts/reading-summary";
 import { loadLocalEnv } from "./load-env";
 
 loadLocalEnv();
@@ -36,6 +39,7 @@ async function main() {
   };
 
   if (process.argv.includes("writing")) await writing(onAttempt);
+  else if (process.argv.includes("reading")) await reading(onAttempt);
   else await phase2a(onAttempt);
   console.log(`Toplam Gemini isteği: ${attempts} (sınır ${MAX_REQUESTS})`);
 }
@@ -98,6 +102,32 @@ async function writing(onAttempt: (a: AiAttempt) => void) {
     onAttempt,
   });
   for (const [i, q] of p.data.questions.entries()) console.log(`   ${i + 1}. [${q.kind}/${q.category}] ${q.prompt} → ${q.answer}`);
+}
+
+const CHAPTER = `Mina lived in a small house near the river. Every evening she carried an old lantern to the garden. The lantern was heavy, but its light was warm and kind. One night the river was very loud. Mina walked to the water and saw a tiny boat. She smiled, because the boat was carrying her lost lantern home.`;
+
+async function reading(onAttempt: (a: AiAttempt) => void) {
+  console.log("1) Okuyucu sözlüğü (kelime + cümle, tek istek, CEFR B1)");
+  const d = await generateStructured({
+    schema: dictionarySchema,
+    system: dictionarySystem("B1"),
+    prompt: dictionaryPrompt({ word: "carrying", sentence: "She smiled, because the boat was carrying her lost lantern home." }),
+    onAttempt,
+  });
+  console.log(`  kök: ${d.data.lemma} (${d.data.pos}, ${d.data.cefr}) · anlamlar: ${d.data.meanings_tr.join(", ")}`);
+  console.log(`  tanım: ${d.data.definition_en}`);
+  console.log(`  cümlenin Türkçesi: ${d.data.sentence_tr}`);
+
+  console.log("2) Bölüm özeti kontrolü (tek istek, CEFR B1)");
+  const s = await generateStructured({
+    schema: readingSummarySchema,
+    system: readingSummarySystem("B1"),
+    prompt: readingSummaryPrompt({ chapter: CHAPTER, summary: "Mina have a old lantern. One night she find a boat who bring the lantern back." }),
+    onAttempt,
+  });
+  console.log(`  anladı mı: ${s.data.understood} · ${s.data.comment_tr}`);
+  console.log(`  düzeltilmiş: ${s.data.corrected}`);
+  for (const e of s.data.errors) console.log(`   - [${e.category}] ${e.original} → ${e.corrected} · ${e.rule_tr}`);
 }
 
 main().catch((e: unknown) => {

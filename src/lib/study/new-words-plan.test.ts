@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   composeDayWords,
   createPlan,
+  isCarryoverCandidate,
   isPlanComplete,
   learnedCount,
   markGroupCompleted,
@@ -86,5 +87,20 @@ describe("replaceWordInPlan", () => {
   it("yedek kelime yoksa grup küçülür", () => {
     const next = replaceWordInPlan(createPlan(ids(1, 8), 8), 8, null);
     expect(next.groups[0]).toEqual(ids(1, 7));
+  });
+});
+
+describe("isCarryoverCandidate (SPEC 5.1)", () => {
+  const row = { introduced_on: null, prioritized_at: null, source: "ngsl" };
+
+  it("güne bağlanmamış sıradan NGSL kaydı kuyruktaki yerini korur", () => {
+    expect(isCarryoverCandidate(row)).toBe(false);
+  });
+
+  it("devreden, elle/kitaptan eklenen ve okuyucudan öne alınan kelime ilk sırada gelir", () => {
+    expect(isCarryoverCandidate({ ...row, introduced_on: "2026-11-29" })).toBe(true);
+    expect(isCarryoverCandidate({ ...row, source: "manual" })).toBe(true);
+    expect(isCarryoverCandidate({ ...row, source: "book" })).toBe(true);
+    expect(isCarryoverCandidate({ ...row, prioritized_at: "2026-11-30T10:00:00Z" })).toBe(true);
   });
 });

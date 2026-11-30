@@ -1,9 +1,11 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
+import { USER_WORD_SOURCES } from "@/lib/word-bank";
 
-// "Verilerimi indir": kullanıcıya ait bütün tablolar + elle eklediği kelimeler, tek JSON.
+// "Verilerimi indir": kullanıcıya ait bütün tablolar + elle ya da kitaptan eklediği kelimeler, tek JSON.
 // Paylaşılan katalog (NGSL kelimeleri) dosyaya girmez; user_words.word_id ile bağlanır.
+// Kitap kayıtları, okuma oturumları ve sözlük önbelleği dahil; kitap dosyalarının kendisi dahil değil (SPEC 5.8).
 
 type Db = SupabaseClient<Database>;
 
@@ -18,6 +20,9 @@ export const USER_TABLES = [
   "ai_usage",
   "error_log",
   "journal_entries",
+  "books",
+  "reading_sessions",
+  "word_lookups",
 ] as const;
 
 type UserTable = (typeof USER_TABLES)[number];
@@ -50,7 +55,7 @@ export async function exportUserData(supabase: Db, userId: string, now: Date): P
   const { data: manual, error } = await supabase
     .from("words")
     .select("*")
-    .eq("source", "manual")
+    .in("source", [...USER_WORD_SOURCES])
     .eq("created_by", userId);
   if (error) throw new Error(`Elle eklenen kelimeler okunamadı: ${error.message}`);
   return {

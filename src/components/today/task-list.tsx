@@ -14,6 +14,7 @@ function counterText(view: TaskView): string | null {
   if (view.key === "review" && view.auto) return tr.today.reviewNone;
   if (view.key === "daily_test" && view.status === "locked") return tr.today.dailyTestLockedHint;
   if (view.total === null) return null;
+  if (view.key === "reading") return tr.today.minutesCounter(Math.min(view.count, view.total), view.total);
   return tr.today.counter(Math.min(view.count, view.total), view.total);
 }
 

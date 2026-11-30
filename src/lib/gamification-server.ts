@@ -43,12 +43,14 @@ export type WordStats = {
   ngslPercent: number;
   sentences: number;
   perfectDailyTest: boolean;
+  /** Bir kitabın %98'ine ulaşıldı mı (SPEC 8.1) */
+  finishedBook: boolean;
   /** Son 14 günde tanıtılan kelime sayısı (NGSL bitiş tahmini için) */
   introducedRecently: number;
 };
 
 export async function loadWordStats(supabase: Db, userId: string, today: IsoDate): Promise<WordStats> {
-  const [learned, ngslDone, ngslTotal, sentences, perfect, recent] = await Promise.all([
+  const [learned, ngslDone, ngslTotal, sentences, perfect, recent, finished] = await Promise.all([
     supabase
       .from("user_words")
       .select("id", { count: "exact", head: true })
@@ -79,8 +81,13 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
       .in("status", ["learning", "review"])
       .gt("introduced_on", addDays(today, -NGSL_PACE_WINDOW_DAYS))
       .lte("introduced_on", today),
+    supabase
+      .from("books")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .not("finished_at", "is", null),
   ]);
-  for (const r of [learned, ngslDone, ngslTotal, sentences, perfect, recent]) {
+  for (const r of [learned, ngslDone, ngslTotal, sentences, perfect, recent, finished]) {
     if (r.error) fail("İstatistikler okunamadı", r.error.message);
   }
   const done = ngslDone.count ?? 0;
@@ -93,6 +100,7 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
     sentences: sentences.count ?? 0,
     perfectDailyTest: (perfect.count ?? 0) > 0,
     introducedRecently: recent.count ?? 0,
+    finishedBook: (finished.count ?? 0) > 0,
   };
 }
 
@@ -126,6 +134,7 @@ export async function syncBadges(
     ngslPercent: stats.ngslPercent,
     perfectDailyTest: stats.perfectDailyTest,
     sentences: stats.sentences,
+    finishedBook: stats.finishedBook,
   };
   const have = new Set(existing.map((b) => b.key));
   const fresh = earnedBadges(badgeStats).filter((k) => !have.has(k));

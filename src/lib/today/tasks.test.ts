@@ -4,6 +4,7 @@ import {
   dayProgress,
   ERROR_REVIEW_WEEKDAYS,
   parseTasks,
+  READING_TASK_MINUTES,
   type TaskContext,
   updateTaskProgress,
 } from "./tasks";
@@ -33,6 +34,7 @@ describe("buildTaskViews", () => {
       daily_test: "locked",
       sentences: "pending",
       journal: "pending",
+      reading: "pending",
     });
     expect(views.find((v) => v.key === "review")?.total).toBe(12);
     expect(views.find((v) => v.key === "new_words")?.total).toBe(8);
@@ -128,5 +130,26 @@ describe("hata tekrarı görevi", () => {
 
   it("Çarşamba ve Cumartesi", () => {
     expect(ERROR_REVIEW_WEEKDAYS).toEqual([3, 6]);
+  });
+});
+
+describe("Okuma görevi (SPEC 4, 8.1)", () => {
+  const reading = (tasks: Parameters<typeof buildTaskViews>[0]) =>
+    buildTaskViews(tasks, ctx(0)).find((v) => v.key === "reading");
+
+  it("her gün görünür; sayaç dakika, hedef 15", () => {
+    expect(reading({})).toMatchObject({ status: "pending", count: 0, total: READING_TASK_MINUTES, href: "/library" });
+    expect(reading({ reading: { done: false, count: 7 } })).toMatchObject({ status: "in_progress", count: 7 });
+  });
+
+  it("15 dakikada tamamlanır; sayaç hedefi aşmaz", () => {
+    expect(reading({ reading: { done: false, count: 15 } })?.status).toBe("done");
+    expect(reading({ reading: { done: true, count: 40 } })).toMatchObject({ status: "done", count: 15 });
+  });
+
+  it("varsayılan isteğe bağlı: zorunlu değilse günü engellemez", () => {
+    const views = buildTaskViews({ review: { done: true, count: 0 } }, ctx(0));
+    expect(dayProgress(views, ["review"]).complete).toBe(true);
+    expect(dayProgress(views, ["review", "reading"]).complete).toBe(false);
   });
 });

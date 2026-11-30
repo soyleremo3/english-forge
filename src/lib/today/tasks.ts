@@ -36,6 +36,8 @@ export const storedTasksSchema = z.object({
   journal: taskProgressSchema.optional(),
   /** Hata tekrarı (SPEC 7.4): count = bugün bitirilen alıştırma sayısı */
   error_review: taskProgressSchema.optional(),
+  /** Okuma (SPEC 4, 8.1): count = bugün okunan dakika; done = 15 dakika */
+  reading: taskProgressSchema.optional(),
 });
 
 export type StoredTasks = z.infer<typeof storedTasksSchema>;
@@ -76,6 +78,7 @@ export const TASK_HREFS: Record<TaskKey, string> = {
   sentences: "/sentences",
   journal: "/journal",
   error_review: "/errors/practice",
+  reading: "/library",
 };
 
 /** Hata tekrarı görevinin göründüğü günler (ISO: 3 = Çarşamba, 6 = Cumartesi). SPEC 7.4. */
@@ -83,6 +86,9 @@ export const ERROR_REVIEW_WEEKDAYS: readonly number[] = [3, 6];
 
 /** Günlük yazı görevini tamamlayan en az kelime sayısı (SPEC 4, 7.3). */
 export const JOURNAL_TASK_MIN_WORDS = 50;
+
+/** Okuma görevini tamamlayan dakika (SPEC 4, 8.1). */
+export const READING_TASK_MINUTES = 15;
 
 export type TaskContext = {
   /** Şu an vadesi gelmiş tekrar kartı sayısı */
@@ -106,6 +112,8 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
   const sentences = tasks.sentences ?? { done: false, count: 0 };
   const journal = tasks.journal ?? { done: false, count: 0 };
   const errorReview = tasks.error_review ?? { done: false, count: 0 };
+  const reading = tasks.reading ?? { done: false, count: 0 };
+  const readingDone = reading.done || reading.count >= READING_TASK_MINUTES;
 
   // Tekrar: kart yoksa kendiliğinden tamam. Hedef, kalan kartlar + bugün yapılanlar (üst sınırlı).
   const reviewTotal = Math.min(ctx.dueCount + review.count, ctx.settings.review_cap);
@@ -159,6 +167,14 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
       total: null,
       auto: false,
       href: TASK_HREFS.journal,
+    },
+    {
+      key: "reading",
+      status: statusOf(readingDone, reading.count),
+      count: Math.min(reading.count, READING_TASK_MINUTES),
+      total: READING_TASK_MINUTES,
+      auto: false,
+      href: TASK_HREFS.reading,
     },
   ];
   // Hata tekrarı yalnızca haftanın iki gününde ve hata defteri boş değilse görünür.
