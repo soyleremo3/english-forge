@@ -96,7 +96,7 @@ export type ReviewAnswerInput = {
   /** Kartla tekrarda kullanıcının seçtiği not; yazılı soruda yok sayılır (sunucu cevaptan hesaplar) */
   grade: ReviewGrade;
   /** Yazılı soru (her N. kart): cevap ve itiraz */
-  typed?: { answer: string; appealed: boolean };
+  typed?: { answer: string; appealed: boolean; aiChecked?: boolean };
 };
 
 export type ReviewAnswerResult = {
@@ -184,6 +184,7 @@ export async function submitReviewAnswer(
     direction: "tr_en",
     answer: input.typed ? input.typed.answer.trim().slice(0, 500) : null,
     result: result ?? null,
+    ai_checked: input.typed?.aiChecked === true,
   });
   if (logError) fail("Tekrar kaydı yazılamadı", logError.message);
 

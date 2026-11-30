@@ -7,7 +7,20 @@ import { tr } from "@/i18n/tr";
 import type { StudyWord } from "@/lib/new-words";
 
 // Günlük test (SPEC 5.4): ortak QuizSession, karışık yön, itiraz serbest; puan şartı yok.
-export function DailyTest({ date, words, completed, score }: { date: string; words: StudyWord[]; completed: boolean; score: number | null }) {
+export function DailyTest({
+  date,
+  words,
+  completed,
+  score,
+  aiCheck,
+}: {
+  date: string;
+  words: StudyWord[];
+  completed: boolean;
+  score: number | null;
+  /** Yapay zekâ açık: belirsiz cevaplar test sonunda toplu kontrol edilir */
+  aiCheck: boolean;
+}) {
   const toToday = (
     <Link href="/" className="inline-block rounded-xl bg-accent px-5 py-2.5 font-semibold text-white">
       {tr.dailyTest.toToday}
@@ -19,10 +32,17 @@ export function DailyTest({ date, words, completed, score }: { date: string; wor
       words={words}
       directionSetting="mixed"
       allowAppeal
+      aiCheck={aiCheck}
       completed={completed}
       onSave={async (answers) => {
         const res = await submitDailyTestAction({
-          answers: answers.map((a) => ({ wordId: a.wordId, direction: a.direction, answer: a.answer, appealed: a.appealed })),
+          answers: answers.map((a) => ({
+            wordId: a.wordId,
+            direction: a.direction,
+            answer: a.answer,
+            appealed: a.appealed,
+            aiChecked: a.ai !== undefined,
+          })),
         });
         return res.ok ? res.result : null;
       }}

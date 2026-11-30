@@ -82,7 +82,14 @@ export type GenerateStructuredOptions<S extends z.ZodType> = {
   thinkingLevel?: "minimal" | "low" | "medium" | "high";
   /** Geçici yoğunlukta (503) aynı modeli yeniden denemeden önce beklenecek süreler. */
   retryDelaysMs?: readonly number[];
+  /**
+   * Sahte cevap (testler ve e2e; Gemini kotası harcanmaz). Verilirse ağ çağrısı yapılmaz: dönen değer şemayla
+   * doğrulanır ve tek bir "mock" denemesi olarak onAttempt'e bildirilir. Hata fırlatırsa başarısız deneme sayılır.
+   */
+  mock?: () => unknown;
 };
+
+export const MOCK_MODEL = "mock";
 
 const DEFAULT_RETRY_DELAYS_MS = [2_000, 5_000] as const;
 
@@ -96,6 +103,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function generateStructured<S extends z.ZodType>(
   options: GenerateStructuredOptions<S>,
 ): Promise<{ data: z.infer<S>; model: string }> {
+  if (options.mock) return runMock(options, options.mock);
   const models = options.models ?? getModelChain();
   const timeout = options.timeoutMs ?? AI_TIMEOUT_MS;
   const retryDelays = options.retryDelaysMs ?? DEFAULT_RETRY_DELAYS_MS;
@@ -136,4 +144,19 @@ export async function generateStructured<S extends z.ZodType>(
 
   if (allQuota) throw new AiQuotaError();
   throw new AiUnavailableError("Hiçbir Gemini modeli cevap veremedi.", { cause: lastError });
+}
+
+async function runMock<S extends z.ZodType>(
+  options: GenerateStructuredOptions<S>,
+  mock: () => unknown,
+): Promise<{ data: z.infer<S>; model: string }> {
+  try {
+    const data = options.schema.parse(mock()) as z.infer<S>;
+    await options.onAttempt?.({ model: MOCK_MODEL, ok: true });
+    return { data, model: MOCK_MODEL };
+  } catch (error) {
+    await options.onAttempt?.({ model: MOCK_MODEL, ok: false, reason: error instanceof AiQuotaError ? "quota" : "error" });
+    if (error instanceof AiQuotaError || error instanceof AiUnavailableError) throw error;
+    throw new AiUnavailableError("Sahte yapay zekâ cevabı geçersiz.", { cause: error });
+  }
 }

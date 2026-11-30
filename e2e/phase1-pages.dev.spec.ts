@@ -70,7 +70,8 @@ test("seviye tespiti, cümleler, kelime bankası ve veri indirme", async ({ page
   // --- Cümleler: sınavda yanlış yapılanlar önce, 3 cümle → görev tamam, 4. cümle ek XP ---
   await page.goto("/sentences");
   await expect(page.getByText("Bugün 0/3 cümle")).toBeVisible();
-  await expect(page.getByText(/AI kontrolü yakında/)).toBeVisible();
+  await expect(page.getByText(/Yapay zekâ kapalı. Yanındaki örnek cümleyle/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Cümlelerimi kontrol et/ })).toHaveCount(0);
   await expect(page.getByText("sınavda zorlandın").first()).toBeVisible();
   const boxes = page.locator("form").filter({ has: page.locator("textarea") });
   await expect(boxes).toHaveCount(3);

@@ -26,3 +26,21 @@ export function parseDayOffset(value: string | undefined): number {
 export function shiftDays(now: Date, days: number): Date {
   return new Date(now.getTime() + days * DAY_MS);
 }
+
+/** Yapay zekâ sahte modu çerezi (e2e): "ok" = sahte cevap, "fail" = Gemini hatası gibi davran. */
+export const AI_MOCK_COOKIE = "ef-ai-mock";
+
+export type AiMockMode = "ok" | "fail" | null;
+
+/**
+ * Sahte yapay zekâ modu (Gemini kotası harcanmasın). Production'da her zaman kapalı.
+ * Önce AI_MOCK ortam değişkeni (birim testleri, betikler), sonra yalnızca `next dev`'de çerez (e2e).
+ */
+export function resolveAiMockMode(
+  cookieValue: string | undefined,
+  env: Record<string, string | undefined> = process.env,
+): AiMockMode {
+  if (env.NODE_ENV === "production") return null;
+  const parse = (v: string | undefined): AiMockMode => (v === "ok" || v === "fail" ? v : null);
+  return parse(env.AI_MOCK) ?? (isDevToolsEnabled(env) ? parse(cookieValue) : null);
+}

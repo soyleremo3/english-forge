@@ -223,7 +223,10 @@ export async function markWordKnown(
   return { replacement: replacement ?? null };
 }
 
-export type SubmittedAnswer = Pick<QuizAnswer, "wordId" | "direction" | "answer" | "appealed">;
+export type SubmittedAnswer = Pick<QuizAnswer, "wordId" | "direction" | "answer" | "appealed"> & {
+  /** Belirsiz cevap sınav sonunda yapay zekâyla kontrol edildi (review_logs.ai_checked) */
+  aiChecked?: boolean;
+};
 
 export type GroupQuizResult = {
   alreadySaved: boolean;
@@ -265,7 +268,7 @@ export async function submitGroupQuiz(
   }
 
   const words = new Map((await loadStudyWords(supabase, userId, group)).map((w) => [w.wordId, w]));
-  const answers: QuizAnswer[] = submitted.map((a) => {
+  const answers: (QuizAnswer & { aiChecked?: boolean })[] = submitted.map((a) => {
     const word = words.get(a.wordId);
     if (!word) fail("Kelime bulunamadı", String(a.wordId));
     const result = gradeAnswer(word, a.direction, a.answer);
@@ -301,6 +304,7 @@ export async function submitGroupQuiz(
       direction: a.direction,
       answer: a.answer,
       result: finalResult(a),
+      ai_checked: a.aiChecked === true,
     });
     if (logError) fail("Tekrar kaydı yazılamadı", logError.message);
   }

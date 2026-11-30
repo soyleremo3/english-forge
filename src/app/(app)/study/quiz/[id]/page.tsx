@@ -41,6 +41,7 @@ async function QuizLoader({ params }: { params: Promise<{ id: string }> }) {
         groupIndex={groupIndex}
         words={words}
         directionSetting={settings.quiz_direction}
+        aiCheck={settings.ai_enabled}
         shuffle={settings.shuffle_rounds}
         accent={settings.tts_accent}
         nextHref="/study/new"

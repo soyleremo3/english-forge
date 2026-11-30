@@ -1,9 +1,11 @@
 "use server";
 
 import { z } from "zod";
+import { type AnswerCheckResult, answerCheckInputSchema, checkUnsureAnswers } from "@/lib/answer-check-server";
 import { requireUser } from "@/lib/auth/current-user";
 import { type DailyTestResult, submitDailyTest } from "@/lib/daily-test-server";
 import { finishReviewSession, type ReviewAnswerResult, submitReviewAnswer } from "@/lib/reviews";
+import { loadSettings } from "@/lib/study-days";
 import {
   type GroupQuizResult,
   markWordKnown,
@@ -34,6 +36,7 @@ const submitSchema = z.object({
         direction: z.enum(["tr_en", "en_tr"]),
         answer: z.string().max(500),
         appealed: z.boolean(),
+        aiChecked: z.boolean().optional(),
       }),
     )
     .min(1)
@@ -45,7 +48,7 @@ const gradeSchema = z.enum(["again", "hard", "good", "easy"]);
 const reviewAnswerSchema = z.object({
   wordId: z.number().int().positive(),
   grade: gradeSchema,
-  typed: z.object({ answer: z.string().max(500), appealed: z.boolean() }).optional(),
+  typed: z.object({ answer: z.string().max(500), appealed: z.boolean(), aiChecked: z.boolean().optional() }).optional(),
 });
 
 export type ReviewAnswerActionResult = { ok: true; result: ReviewAnswerResult } | { ok: false };
@@ -83,6 +86,7 @@ function submitSchemaAnswers() {
         direction: z.enum(["tr_en", "en_tr"]),
         answer: z.string().max(500),
         appealed: z.boolean(),
+        aiChecked: z.boolean().optional(),
       }),
     )
     .min(1)
@@ -116,5 +120,21 @@ export async function submitGroupQuizAction(input: SubmitQuizInput): Promise<Sub
     return { ok: true, result };
   } catch {
     return { ok: false };
+  }
+}
+
+/**
+ * Sınav sonu toplu kontrol (SPEC 5.6 madde 4): bütün belirsiz cevaplar TEK yapay zekâ isteğinde.
+ * Oturum, girdi sınırı, ai_enabled, günlük bütçe ve ai_usage kaydı burada/alt katmanda kontrol edilir.
+ */
+export async function checkAnswersAction(items: unknown): Promise<AnswerCheckResult | { ok: false; reason: "invalid" }> {
+  const parsed = answerCheckInputSchema.safeParse(items);
+  if (!parsed.success) return { ok: false, reason: "invalid" };
+  const { supabase, userId, now } = await requireUser();
+  try {
+    const settings = await loadSettings(supabase, userId);
+    return await checkUnsureAnswers(supabase, userId, now, settings.ai_enabled, parsed.data);
+  } catch {
+    return { ok: false, reason: "unavailable" };
   }
 }

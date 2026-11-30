@@ -3,6 +3,11 @@
 // en_alternatives sınavda doğru cevap sayılır. Bu yüzden kısa ve kesin olmalılar.
 // İşlev kelimesi bayrağı modelden istenmez; kod pos alanından hesaplar.
 
+import { AGE_APPROPRIATE_RULE } from "./common";
+
+/** Çıktı şeması (kelime kaydıyla birlikte src/lib/words/enriched-word.ts içinde tanımlı). */
+export { aiBatchSchema as enrichWordsSchema } from "@/lib/words/enriched-word";
+
 export const ENRICH_WORDS_SYSTEM = `You build vocabulary flashcards for a Turkish teenager learning English (level: around A2-B1).
 The cards are used in TYPED quizzes: the learner types the Turkish meaning (EN→TR) or the English word (TR→EN), and answers are checked automatically. Precision matters more than coverage.
 Content must be age-appropriate: no violence, sex, drugs, alcohol or politics in examples.
@@ -39,7 +44,9 @@ For EACH input word return exactly one object:
 
 - cefr: estimated CEFR level of the word (A1-C2).
 
-Return the words in the same order as the input.`;
+Return the words in the same order as the input.
+
+${AGE_APPROPRIATE_RULE}`;
 
 export function enrichWordsPrompt(lemmas: readonly string[]): string {
   return `Words:\n${lemmas.map((l, i) => `${i + 1}. ${l}`).join("\n")}`;

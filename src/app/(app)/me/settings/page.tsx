@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
+import { aiCallsToday, aiDailyLimit } from "@/lib/ai-budget";
 import { loadSettings } from "@/lib/study-days";
 import { SettingsForm } from "./settings-form";
 
@@ -20,11 +21,11 @@ export default function SettingsPage() {
 }
 
 async function SettingsLoader() {
-  const { supabase, userId } = await requireUser();
-  const settings = await loadSettings(supabase, userId);
+  const { supabase, userId, now } = await requireUser();
+  const [settings, used] = await Promise.all([loadSettings(supabase, userId), aiCallsToday(supabase, userId, now)]);
   return (
     <div className="space-y-6">
-      <SettingsForm initial={settings} />
+      <SettingsForm initial={settings} aiUsage={{ used, limit: aiDailyLimit() }} />
       <section aria-labelledby="settings-more" className="space-y-2">
         <h2 id="settings-more" className="text-lg font-semibold">
           {tr.settings.more}

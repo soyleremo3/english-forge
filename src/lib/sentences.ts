@@ -28,3 +28,6 @@ export function sentenceTaskProgress(countToday: number, minSentences: number): 
   const count = Math.max(0, Math.floor(countToday));
   return { count, done: count >= minSentences };
 }
+
+/** Tek istekte kontrol edilen en fazla cümle (SPEC 13: girdi sınırı). Fazlası sonraki kontrolde. */
+export const SENTENCE_CHECK_BATCH = 20;

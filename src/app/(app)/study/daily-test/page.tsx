@@ -39,7 +39,10 @@ async function DailyTestLoader() {
   return (
     <>
       <p className="text-muted">{tr.dailyTest.intro(state.todayCount, state.words.length - state.todayCount)}</p>
-      <DailyTest key={state.date} date={state.date} words={state.words} completed={state.status === "done"} score={state.score} />
+      <DailyTest key={state.date} date={state.date} words={state.words} completed={state.status === "done"}
+        score={state.score}
+        aiCheck={state.settings.ai_enabled}
+      />
     </>
   );
 }

@@ -16,6 +16,7 @@
     "enrich": "tsx --conditions=react-server scripts/enrich-words.ts",
     "seed": "tsx --conditions=react-server scripts/seed-words.ts",
     "models": "tsx scripts/list-models.ts",
+    "ai:smoke": "tsx --conditions=react-server scripts/ai-smoke.ts",
     "words:report": "tsx scripts/report-words.ts",
     "dev:lan": "next dev -H 0.0.0.0",
     "users": "tsx scripts/create-users.ts",

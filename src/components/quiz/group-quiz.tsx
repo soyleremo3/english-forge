@@ -15,6 +15,8 @@ type Props = {
   groupIndex: number;
   words: StudyWord[];
   directionSetting: QuizDirectionSetting;
+  /** Yapay zekâ açık: belirsiz cevaplar sınav sonunda toplu kontrol edilir */
+  aiCheck: boolean;
   shuffle: boolean;
   accent: string;
   /** Kayıttan sonra "Sonraki gruba geç" bağlantısı */
@@ -27,7 +29,7 @@ type Props = {
 
 // Grup sınavı (SPEC 5.3): ortak QuizSession + isteğe bağlı "Yanlışları tekrar çalış"
 // (kısa kart turu ve kaydedilmeyen mini sınav).
-export function GroupQuiz({ quizKey, groupIndex, words, directionSetting, shuffle, accent, nextHref, completed, allGroupsDone }: Props) {
+export function GroupQuiz({ quizKey, groupIndex, words, directionSetting, aiCheck, shuffle, accent, nextHref, completed, allGroupsDone }: Props) {
   const [retry, setRetry] = useState<null | { phase: "study" | "quiz"; wrongIds: number[]; round: number }>(null);
   const byId = useMemo(() => new Map(words.map((w) => [w.wordId, w])), [words]);
 
@@ -72,11 +74,18 @@ export function GroupQuiz({ quizKey, groupIndex, words, directionSetting, shuffl
       words={words}
       directionSetting={directionSetting}
       allowAppeal
+      aiCheck={aiCheck}
       completed={completed}
       onSave={async (answers) => {
         const res = await submitGroupQuizAction({
           groupIndex,
-          answers: answers.map((a) => ({ wordId: a.wordId, direction: a.direction, answer: a.answer, appealed: a.appealed })),
+          answers: answers.map((a) => ({
+            wordId: a.wordId,
+            direction: a.direction,
+            answer: a.answer,
+            appealed: a.appealed,
+            aiChecked: a.ai !== undefined,
+          })),
         });
         return res.ok ? res.result : null;
       }}

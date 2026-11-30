@@ -22,16 +22,22 @@ export type QuizWord = {
 
 export type QuizItem = { wordId: number; direction: QuizDirection };
 
-/** Kesin sonuç (Aşama 1'de "belirsiz" yok: eşleşmeyen cevap yanlıştır). */
+/** Kesin sonuç: "belirsiz" ya yapay zekâ kontrolüyle ya da (kontrol olmazsa) yanlış olarak kesinleşir. */
 export type QuizResult = Exclude<AnswerResult, "unsure">;
+
+/** Yapay zekânın belirsiz cevap hakkındaki kararı (SPEC 5.6 madde 4). */
+export type AiVerdict = { wordId: number; direction: QuizDirection; accepted: boolean; note: string };
 
 export type QuizAnswer = {
   wordId: number;
   direction: QuizDirection;
   answer: string;
-  result: QuizResult;
+  /** "unsure": kural eşleşmedi, yapay zekâ açık; sınav sonunda toplu kontrol edilir */
+  result: AnswerResult;
   /** "Aslında doğruydu" itirazı yapıldı mı */
   appealed: boolean;
+  /** Yapay zekâ kontrol ettiyse kararı ve kısa Türkçe notu */
+  ai?: { accepted: boolean; note: string };
 };
 
 /**
@@ -66,17 +72,52 @@ export function expectedAnswer(word: QuizWord, direction: QuizDirection): string
   return direction === "tr_en" ? word.lemma : word.tr_meanings.join(", ");
 }
 
-/** Cevabı değerlendirir. Aşama 1: yapay zekâ yok, eşleşmeyen cevap yanlış (itiraz edilebilir). */
-export function gradeAnswer(word: QuizWord, direction: QuizDirection, answer: string): QuizResult {
-  const { result } = checkAnswer(answer, acceptedAnswers(word, direction), answerLang(direction), {
-    aiEnabled: false,
-  });
-  return result === "unsure" ? "wrong" : result;
+/**
+ * Cevabı değerlendirir. Yapay zekâ kapalıyken eşleşmeyen cevap yanlıştır (itiraz edilebilir);
+ * açıkken "belirsiz" olur ve sınav sonunda toplu kontrol edilir. Sunucu kayıtta her zaman kapalı modla
+ * yeniden puanlar: yapay zekânın kabul ettiği cevap o anda kabul listesine eklendiği için "doğru" çıkar.
+ */
+export function gradeAnswer(word: QuizWord, direction: QuizDirection, answer: string): QuizResult;
+export function gradeAnswer(
+  word: QuizWord,
+  direction: QuizDirection,
+  answer: string,
+  options: { aiEnabled: boolean },
+): AnswerResult;
+export function gradeAnswer(
+  word: QuizWord,
+  direction: QuizDirection,
+  answer: string,
+  options: { aiEnabled: boolean } = { aiEnabled: false },
+): AnswerResult {
+  return checkAnswer(answer, acceptedAnswers(word, direction), answerLang(direction), options).result;
 }
 
-/** İtiraz edilen yanlış cevap doğru sayılır. */
+/** İtiraz edilen yanlış/belirsiz cevap doğru sayılır; kontrol edilmemiş belirsiz cevap yanlış sayılır. */
 export function finalResult(answer: Pick<QuizAnswer, "result" | "appealed">): QuizResult {
-  return answer.result === "wrong" && answer.appealed ? "correct" : answer.result;
+  if (answer.result === "wrong" || answer.result === "unsure") return answer.appealed ? "correct" : "wrong";
+  return answer.result;
+}
+
+/** Yapay zekâya sorulacak cevaplar: belirsiz ve itiraz edilmemiş. */
+export function unsureAnswers<A extends Pick<QuizAnswer, "result" | "appealed">>(answers: readonly A[]): A[] {
+  return answers.filter((a) => a.result === "unsure" && !a.appealed);
+}
+
+/**
+ * Toplu kontrol sonucunu uygular: kabul edilen → doğru, reddedilen → yanlış (itiraz edilebilir).
+ * `verdicts` null ise (bütçe doldu, Gemini hatası) belirsizlerin hepsi yanlış olur; itiraz yine açıktır.
+ */
+export function applyAiVerdicts<A extends Pick<QuizAnswer, "wordId" | "direction" | "result" | "appealed" | "ai">>(
+  answers: readonly A[],
+  verdicts: readonly AiVerdict[] | null,
+): A[] {
+  return answers.map((a) => {
+    if (a.result !== "unsure") return a;
+    const v = verdicts?.find((x) => x.wordId === a.wordId && x.direction === a.direction);
+    if (!v) return { ...a, result: "wrong" };
+    return { ...a, result: v.accepted ? "correct" : "wrong", ai: { accepted: v.accepted, note: v.note } };
+  });
 }
 
 export function isAnswerPassing(answer: Pick<QuizAnswer, "result" | "appealed">): boolean {
@@ -84,7 +125,7 @@ export function isAnswerPassing(answer: Pick<QuizAnswer, "result" | "appealed">)
 }
 
 /** İtiraz edilen cevabı yalnızca o yönün kabul listesine ekler. */
-export function withAppeal(word: QuizWord, direction: QuizDirection, answer: string): QuizWord {
+export function withAppeal<W extends QuizWord>(word: W, direction: QuizDirection, answer: string): W {
   const value = answer.trim();
   if (!value) return word;
   if (direction === "tr_en") {

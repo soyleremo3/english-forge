@@ -193,12 +193,17 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 4. **Belirsiz:** Eşleşme yoksa ve yapay zekâ açıksa, sınav sonunda bütün belirsiz cevaplar **tek istekle** sorulur: "Bu cevap bu kelimenin geçerli bir anlamı mı?" Cevap doğru/yanlış ve kısa bir açıklamadır. Yapay zekânın kabul ettiği cevap o kelimenin kabul listesine eklenir, bir daha sorulmaz.
 5. **Yapay zekâ kapalıyken:** Eşleşmeyen cevap yanlış sayılır. Ama "Aslında doğruydu" itiraz butonu olur. İtiraz edilen cevap kabul listesine eklenir ve sonuç düzeltilir.
 6. **Kabul listeleri yöne göre ayrıdır:** TR→EN sorusunda itirazla kabul edilen İngilizce cevap `accepted_answers_en`'e, EN→TR sorusunda kabul edilen Türkçe cevap `accepted_answers_tr`'ye eklenir. Bir yönde kabul edilen cevap diğer yönde doğru sayılmaz.
-7. Aşama 1'de yapay zekâ bağlı olmadığı için "belirsiz" sonuç yanlış sayılır ve itiraz edilebilir.
+7. Aşama 1'de yapay zekâ bağlı olmadığı için "belirsiz" sonuç yanlış sayılır ve itiraz edilebilir. **Aşama 2'de bağlandı** (7.2):
+   - Yapay zekâ açıkken eşleşmeyen cevabın anında geri bildirimi "Emin değilim — sınav sonunda yapay zekâ kontrol edecek" olur; itiraz butonu yine vardır.
+   - Toplu kontrol grup sınavında ve günlük testte son sorudan sonra, tekrarda ana tur bitince (ek turlardan önce) yapılır. Kontrol bitmeden "Kaydet" çıkmaz; FSRS'e not kontrolden sonra yazılır.
+   - Kabul edilen cevap kontrol anında sunucuda o yönün kabul listesine yazılır; sınav kaydı sunucuda yeniden puanlandığında "doğru" çıkar. `review_logs.ai_checked` işaretlenir.
+   - Bütçe dolarsa ya da Gemini hata verirse "yarın tekrar dene" gösterilir, belirsiz cevaplar yanlış sayılır ve itiraz edilebilir.
+   - Mini sınav (kaydedilmez) yapay zekâya gitmez.
 
 ### 5.7 Cümle kurma
 - Bugünün kelimelerinden en az 3 tanesiyle cümle kurulur (ayar: 3–8). Kelime seçicide sınavda yanlış yapılan kelimeler önce önerilir.
 - Bütün cümleler kaydedilir. Aşama 1'de yapay zekâ kontrolü yoktur. Kendin kontrol etmen için kelimenin örnek cümlesi yanında gösterilir.
-- Aşama 2'de bütün cümleler tek istekte kontrol edilir (bkz. 7.2).
+- Aşama 2'de bütün cümleler tek istekte kontrol edilir (bkz. 7.2): "Cümlelerimi kontrol et (N)" butonu günün kontrol edilmemiş cümlelerini (istekte en fazla 20) gönderir. Kontrol edilen cümle tekrar gönderilmez.
 - Zorunlu sayıdan fazla kurulan cümle ek XP verir: her cümle 15 XP (zorunlular ve fazlası).
 - "Bugünün kelimeleri" günün planındaki kelimelerdir ("zaten biliyorum" denenler hariç). O gün plan yoksa son 7 günde tanıtılıp çalışılan kelimeler önerilir.
 - Bugün kurulan cümle sayısı zorunlu sayıya ulaşınca Cümleler görevi tamamlanır.
@@ -250,7 +255,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   | Yeni kelime öğrenme (grup sınavı sonunda) | 10 |
   | Tekrar kartı | 2 |
   | Sınavda doğru cevap | 3 |
-  | Cümle (Aşama 2'de yapay zekâ doğru bulursa +5) | 15 |
+  | Cümle (yapay zekâ doğru bulursa +5, Aşama 2) | 15 (+5) |
   | Günlük testten tam puan | +50 |
   | Günü tamamlama | +50 |
   | Sonraki aşamalar: Günlük yazı 30, okumada dakika başı 1, video 20, konuşma 30 | |
@@ -293,7 +298,13 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Cümle doğal mı?
   - Düzeltilmiş hali ve kısa Türkçe açıklama
   - 1–5 arası puan
-  - Bulunan hatalar hata defterine yazılır.
+  - Arayüzde düzeltilmiş hal kelime düzeyinde fark görünümüyle (silinen kırmızı üstü çizili, eklenen yeşil) gösterilir.
+  - "Doğru" = kelime doğru kullanılmış ve dilbilgisi hatası yok. Doğru bulunan her cümle +5 XP (bir kez).
+  - Yaşa uygun olmayan cümle düzeltilmez; kibar bir notla başka cümle istenir.
+  - Bulunan hatalar hata defterine yazılır. Hata defteri (7.4) gelene kadar hatalar `sentences.ai_feedback` içinde saklanır (kategori, orijinal, düzeltilmiş, Türkçe kural).
+- **Ortak kurallar:** Bütün yapay zekâ çağrıları tek giriş noktasından geçer (`src/lib/ai-task.ts`): ayar (`ai_enabled`) → günlük bütçe + `ai_usage` → model zinciri. Kullanıcı metni istemde sınırlanmış veri bloğunda durur, talimat sayılmaz. Girdi sınırları: toplu kontrolde en fazla 60 cevap, cevap başına 100 karakter; cümle kontrolünde istekte en fazla 20 cümle.
+- **Ayarlar:** "Yapay zekâ özellikleri açık" anahtarı ve bugünkü kullanım sayacı ("X / AI_DAILY_LIMIT istek").
+- **Testler:** Birim ve e2e testleri Gemini'yi çağırmaz. `AI_MOCK=ok|fail` (birim/betik) ya da yalnızca `next dev`'de `ef-ai-mock` çerezi (e2e) deterministik sahte cevap verir; production'da ikisi de yok sayılır.
 
 ### 7.3 Günlük ve serbest yazı
 - **Editör:** Tarih, başlık, metin ve kelime sayacı. "Konu öner" butonu yapay zekâdan ya da 100 konuluk hazır listeden konu getirir.
@@ -475,6 +486,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `GOOGLE_GENERATIVE_AI_API_KEY` | yerel + Vercel | Gemini anahtarı, yalnızca sunucuda kullanılır |
 | `GEMINI_MODELS` | yerel + Vercel | Virgülle ayrılmış model sırası. Önce Flash-Lite |
 | `AI_DAILY_LIMIT` | yerel + Vercel | Varsayılan 150 |
+| `AI_MOCK` | yalnızca yerel/test, isteğe bağlı | `ok` ya da `fail`: Gemini yerine sahte cevap (testler kota harcamasın). Production'da yok sayılır. Boş bırakılır |
 | `ALLOWED_EMAILS` | yerel + Vercel | Giriş yapabilecek e-postalar |
 | `EMAIL_CODE_LOGIN` | yerel + Vercel | `true` ise 6 haneli e-posta koduyla giriş açılır (SMTP ve `{{ .Token }}` şablonu gerekir). Varsayılan kapalı |
 | `E2E_EMAIL`, `E2E_PASSWORD` | yalnızca yerel, isteğe bağlı | Playwright testleri için test kullanıcısı. `E2E_PASSWORD` boşsa giriş gerektiren testler atlanır |

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { finishReviewAction, reviewAnswerAction } from "@/app/(app)/study/actions";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { Flashcard } from "@/components/study/flashcard";
+import { type CheckedTyped, ReviewCheck } from "@/components/study/review-check";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useSpeech } from "@/hooks/use-speech";
 import { tr } from "@/i18n/tr";
@@ -17,6 +18,7 @@ import {
   currentCard,
   isReviewSessionValid,
   isTypedCard,
+  pendingOf,
   type ReviewPayload,
   type ReviewSessionState,
   reviewReducer,
@@ -34,6 +36,8 @@ type Props = {
   relearnIds: number[];
   buttons: "two" | "four";
   typedEvery: number;
+  /** Yapay zekâ açık: belirsiz yazılı cevaplar ana tur sonunda toplu kontrol edilir */
+  aiEnabled: boolean;
   accent: string;
   overflow: number;
   cap: number;
@@ -55,7 +59,19 @@ export function ReviewSession(props: Props) {
   return <ReviewSessionInner {...props} />;
 }
 
-function ReviewSessionInner({ date, cards, todayCards, relearnIds, buttons, typedEvery, accent, overflow, cap, reviewedToday }: Props) {
+function ReviewSessionInner({
+  date,
+  cards,
+  todayCards,
+  relearnIds,
+  buttons,
+  typedEvery,
+  aiEnabled,
+  accent,
+  overflow,
+  cap,
+  reviewedToday,
+}: Props) {
   const key = `${date}:review`;
   const byId = useMemo(() => new Map([...todayCards, ...cards].map((w) => [w.wordId, w])), [cards, todayCards]);
   const remaining = useMemo(() => cards.map((c) => c.wordId), [cards]);
@@ -114,6 +130,22 @@ function ReviewSessionInner({ date, cards, todayCards, relearnIds, buttons, type
     }
   };
 
+  /** Belirsiz yazılı cevap: FSRS'e gönderilmez, ana tur sonundaki toplu kontrolü bekler. */
+  const defer = (text: string) => {
+    if (id === null) return;
+    setReview(key, reviewReducer(session, { type: "answer", grade: "again", defer: { answer: text } }));
+    setTypedAnswer(undefined);
+  };
+
+  /** Toplu kontrol bitti: kesin notlar oturuma işlenir ve giden kutusuyla FSRS'e gönderilir. */
+  const resolve = (results: CheckedTyped[]) => {
+    setReview(key, reviewReducer(session, { type: "resolve", grades: Object.fromEntries(results.map((r) => [r.wordId, r.grade])) }));
+    for (const r of results) {
+      addToOutbox(key, { wordId: r.wordId, grade: r.grade, typed: { answer: r.answer, appealed: r.appealed, aiChecked: r.aiChecked } });
+    }
+    flush();
+  };
+
   // Oturum bitince ve bütün cevaplar kaydedilince görevi bir kez tamamla.
   const finished = useRef(false);
   useEffect(() => {
@@ -135,6 +167,15 @@ function ReviewSessionInner({ date, cards, todayCards, relearnIds, buttons, type
     ],
     session.phase !== "done" && !typed && word !== null,
   );
+
+  if (session.phase === "checking") {
+    return (
+      <section className="space-y-4">
+        <ReviewCheck pending={pendingOf(session)} words={byId} onDone={resolve} />
+        <SyncStatus waiting={outbox.length} failed={lastAttemptFailed} pending={pending} onRetry={flush} />
+      </section>
+    );
+  }
 
   if (session.phase === "done" || !word) {
     const total = reviewedToday + Object.keys(session.firstGrades).length;
@@ -182,12 +223,23 @@ function ReviewSessionInner({ date, cards, todayCards, relearnIds, buttons, type
           hideCounter
           answer={typedAnswer}
           allowAppeal
+          unsureText={tr.ai.unsureReview}
           onSubmit={(text) =>
-            setTypedAnswer({ wordId: word.wordId, direction: "tr_en", answer: text, result: gradeAnswer(word, "tr_en", text), appealed: false })
+            setTypedAnswer({
+              wordId: word.wordId,
+              direction: "tr_en",
+              answer: text,
+              result: gradeAnswer(word, "tr_en", text, { aiEnabled }),
+              appealed: false,
+            })
           }
           onAppeal={() => setTypedAnswer((a) => (a ? { ...a, appealed: true } : a))}
           onNext={() => {
             if (!typedAnswer) return;
+            if (typedAnswer.result === "unsure" && !typedAnswer.appealed && shouldSubmit(session)) {
+              defer(typedAnswer.answer);
+              return;
+            }
             const grade: ReviewGrade = isPassing(finalResult(typedAnswer)) ? "good" : "again";
             answer(grade, { answer: typedAnswer.answer, appealed: typedAnswer.appealed });
           }}

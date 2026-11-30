@@ -1,9 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { generateStructured } from "@/lib/ai";
-import { withAiBudget } from "@/lib/ai-budget";
+import { type AiFailReason, runAiTask } from "@/lib/ai-task";
 import { type CardFields, recallProbability } from "@/lib/fsrs";
-import { ENRICH_WORDS_SYSTEM, enrichWordsPrompt } from "@/lib/prompts/enrich-words";
+import { ENRICH_WORDS_SYSTEM, enrichWordsPrompt, enrichWordsSchema } from "@/lib/prompts/enrich-words";
 import type { Settings } from "@/lib/settings";
 import type { Database } from "@/lib/supabase/database.types";
 import { getStudyDate } from "@/lib/time";
@@ -19,7 +18,7 @@ import {
   RESET_CARD_FIELDS,
   toSearchPattern,
 } from "@/lib/word-bank";
-import { type AiWord, aiBatchSchema, isFunctionWord } from "@/lib/words/enriched-word";
+import { type AiWord, isFunctionWord } from "@/lib/words/enriched-word";
 
 // Kelime bankası (SPEC 5.8): arama, detay, düzenleme, askıya alma, sıfırlama, elle ekleme, dışa aktarma.
 
@@ -390,23 +389,43 @@ export async function addManualWord(supabase: Db, userId: string, input: ManualW
 
 /**
  * Yapay zekâ ile kart alanlarını doldurur (SPEC 5.8): Türkçe anlamlar, alternatifler, tanım, örnek, CEFR.
- * Günlük bütçe (AI_DAILY_LIMIT) kontrol edilir; her deneme ai_usage'a yazılır.
+ * Ayar, günlük bütçe (AI_DAILY_LIMIT) ve ai_usage kaydı runAiTask'te.
  */
 export async function suggestWordFields(
   supabase: Db,
   userId: string,
   now: Date,
+  aiEnabled: boolean,
   lemma: string,
-): Promise<(AiWord & { is_function_word: boolean }) | null> {
-  const { data } = await withAiBudget(supabase, userId, now, "word_enrich", (onAttempt) =>
-    generateStructured({
-      schema: aiBatchSchema,
-      system: ENRICH_WORDS_SYSTEM,
-      prompt: enrichWordsPrompt([lemma]),
-      onAttempt,
+): Promise<
+  { ok: true; word: (AiWord & { is_function_word: boolean }) | null } | { ok: false; reason: AiFailReason }
+> {
+  const res = await runAiTask({
+    supabase,
+    userId,
+    now,
+    aiEnabled,
+    feature: "word_enrich",
+    schema: enrichWordsSchema,
+    system: ENRICH_WORDS_SYSTEM,
+    prompt: enrichWordsPrompt([lemma]),
+    mock: () => ({
+      words: [
+        {
+          lemma,
+          pos: "noun" as const,
+          tr_meanings: ["sahte anlam"],
+          en_alternatives: [],
+          en_definition: "a test definition",
+          example_en: `This is a ${lemma}.`,
+          example_tr: "Bu bir deneme.",
+          cefr: "B1" as const,
+        },
+      ],
     }),
-  );
-  const word = data.words.find((w) => w.lemma.toLowerCase() === lemma.toLowerCase()) ?? data.words[0];
-  if (!word) return null;
-  return { ...word, is_function_word: isFunctionWord(word.lemma, word.pos) };
+  });
+  if (!res.ok) return res;
+  const word = res.data.words.find((w) => w.lemma.toLowerCase() === lemma.toLowerCase()) ?? res.data.words[0];
+  if (!word) return { ok: true, word: null };
+  return { ok: true, word: { ...word, is_function_word: isFunctionWord(word.lemma, word.pos) } };
 }

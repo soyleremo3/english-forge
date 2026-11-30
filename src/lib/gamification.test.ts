@@ -17,6 +17,7 @@ import {
   previousWeekStart,
   replayStreak,
   reviewXp,
+  sentenceAiBonusXp,
   sentenceXp,
   shouldShowSuggestion,
   type WeekStats,
@@ -45,6 +46,8 @@ describe("XP tablosu", () => {
   });
   it("cümle 15", () => {
     expect(sentenceXp()).toBe(15);
+    expect(sentenceAiBonusXp(0)).toBe(0);
+    expect(sentenceAiBonusXp(3)).toBe(15);
   });
   it("günlük test: doğru başına 3, tam puana +50", () => {
     expect(dailyTestXp(7, 8)).toBe(21);

@@ -27,6 +27,7 @@ npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words
 npm run seed       # data/words.ngsl.json → words tablosu (service role, yalnızca yerel)
 npm run words:report   # kalite özeti: işlev kelimeleri, alternatifler, kural uyarıları, --only komutu
 npm run models     # Gemini model listesi
+npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (2 istek harcar; yalnızca gerektiğinde)
 ```
 
 Kelime içerik kuralları SPEC 5.1'de. Alternatif yazım kuralının istisnaları `data/alternative-exceptions.json` dosyasında (`kind: "exclude" | "allow"`); koda gömülmez.
@@ -73,11 +74,15 @@ src/lib/placement.ts, placement-server.ts  seviye tespiti (saf + server-only); p
 src/lib/sentences.ts, sentences-server.ts  cümle kurma: kelime sırası, görev, XP
 src/lib/word-bank.ts, word-bank-server.ts  kelime bankası: URL filtreleri, durumlar, CSV/Anki TSV, sıfırlama, elle ekleme (search_words RPC)
 src/lib/ai-budget.ts      yapay zekâ günlük bütçesi (ai_usage, AI_DAILY_LIMIT)
+src/lib/ai-task.ts        BÜTÜN yapay zekâ çağrılarının giriş noktası: ai_enabled → bütçe + ai_usage → generateStructured; hata atmaz, sebep döner
+src/lib/dev/ai-mock.ts    sahte mod (AI_MOCK env / dev'de ef-ai-mock çerezi); testler Gemini kotası harcamaz
+src/lib/answer-check-server.ts  sınav sonu toplu cevap kontrolü (tek istek, kabul listesine yazar)
+src/lib/text/word-diff.ts kelime düzeyinde fark (cümle düzeltmesi)
 src/lib/data-export.ts    "Verilerimi indir" JSON'u
 src/stores/               Zustand + persist (localStorage) çalışma oturumları
 src/components/study, quiz  kart, grup çalışması, sınav ekranları
 src/components/today, me, badges  kutlama + haftalık kartlar, takvim + rozet vitrini, rozet bildirimi
-src/lib/prompts/          yapay zekâ sistem talimatları (Aşama 2)
+src/lib/prompts/          yapay zekâ sistem talimatı + zod şeması + sahte cevap (görev başına bir dosya; ortak kurallar common.ts)
 src/test/                 test kurulumu
 supabase/migrations/      SQL migration'lar
 scripts/                  tek seferlik betikler (seed, enrich-words)

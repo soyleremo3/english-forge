@@ -2,8 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { AiQuotaError } from "@/lib/ai";
-import { AiBudgetError } from "@/lib/ai-budget";
 import { requireUser } from "@/lib/auth/current-user";
 import { loadSettings } from "@/lib/study-days";
 import { parseAlternative, parseMeaningsInput } from "@/lib/word-bank";
@@ -150,9 +148,10 @@ export async function suggestWordAction(lemma: string): Promise<SuggestResult> {
   if (!parsedLemma.success) return { ok: false, error: "invalid" };
   const { supabase, userId, now } = await requireUser();
   const settings = await loadSettings(supabase, userId);
-  if (!settings.ai_enabled) return { ok: false, error: "disabled" };
   try {
-    const w = await suggestWordFields(supabase, userId, now, parsedLemma.data);
+    const res = await suggestWordFields(supabase, userId, now, settings.ai_enabled, parsedLemma.data);
+    if (!res.ok) return { ok: false, error: res.reason === "unavailable" ? "failed" : res.reason };
+    const w = res.word;
     if (!w) return { ok: false, error: "failed" };
     return {
       ok: true,
@@ -166,9 +165,7 @@ export async function suggestWordAction(lemma: string): Promise<SuggestResult> {
         cefr: w.cefr,
       },
     };
-  } catch (error) {
-    if (error instanceof AiBudgetError) return { ok: false, error: "budget" };
-    if (error instanceof AiQuotaError) return { ok: false, error: "quota" };
+  } catch {
     return { ok: false, error: "failed" };
   }
 }

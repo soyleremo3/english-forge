@@ -146,3 +146,49 @@ describe("generateStructured", () => {
     spy.mockRestore();
   });
 });
+
+describe("generateStructured: sahte mod (testler Gemini kotası harcamaz)", () => {
+  beforeEach(() => {
+    generateText.mockReset();
+  });
+
+  it("mock verilince ağ çağrısı yapmaz, şemayla doğrular ve tek 'mock' denemesi bildirir", async () => {
+    const attempts: unknown[] = [];
+    const res = await generateStructured({
+      schema,
+      system: "s",
+      prompt: "p",
+      models: ["lite"],
+      mock: () => ({ word: "ok" }),
+      onAttempt: (a) => {
+        attempts.push(a);
+      },
+    });
+    expect(res).toEqual({ data: { word: "ok" }, model: "mock" });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(attempts).toEqual([{ model: "mock", ok: true }]);
+  });
+
+  it("geçersiz sahte cevap ya da hata: başarısız deneme + AiUnavailableError", async () => {
+    const attempts: unknown[] = [];
+    await expect(
+      generateStructured({ schema, system: "s", prompt: "p", mock: () => ({ nope: 1 }), onAttempt: (a) => void attempts.push(a) }),
+    ).rejects.toBeInstanceOf(AiUnavailableError);
+    await expect(
+      generateStructured({
+        schema,
+        system: "s",
+        prompt: "p",
+        mock: () => {
+          throw new AiQuotaError();
+        },
+        onAttempt: (a) => void attempts.push(a),
+      }),
+    ).rejects.toBeInstanceOf(AiQuotaError);
+    expect(attempts).toEqual([
+      { model: "mock", ok: false, reason: "error" },
+      { model: "mock", ok: false, reason: "quota" },
+    ]);
+    expect(generateText).not.toHaveBeenCalled();
+  });
+});

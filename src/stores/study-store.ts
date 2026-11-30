@@ -10,7 +10,8 @@ import type { ReviewPayload, ReviewSessionState } from "@/lib/study/review-sessi
 // Çalışma oturumları localStorage'da tutulur (SPEC 5.3): sayfa yenilense ya da telefon kapansa
 // kaldığın yerden devam edersin. Anahtarlar tarih + grup içerir; eski günlerin kayıtları budanır.
 
-export type QuizPhase = "question" | "feedback" | "result" | "saved";
+/** "checking": belirsiz cevaplar yapay zekâyla kontrol ediliyor; bitmeden "Kaydet" yok (FSRS'e not yazılmaz). */
+export type QuizPhase = "question" | "feedback" | "checking" | "result" | "saved";
 
 /** Kayıttan sonra gösterilen özet. */
 export type QuizSavedSummary = {
@@ -29,6 +30,8 @@ export type QuizProgress = {
   answers: QuizAnswer[];
   phase: QuizPhase;
   saved?: QuizSavedSummary;
+  /** Toplu kontrol yapılamadı (bütçe, Gemini hatası): "yarın tekrar dene" */
+  aiError?: "budget" | "unavailable";
 };
 
 type StudyStore = {

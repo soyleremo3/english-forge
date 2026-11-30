@@ -16,6 +16,8 @@ type Props = {
   allowAppeal: boolean;
   /** "Soru 1/1" sayacını gizle (tekrardaki tek yazılı soru) */
   hideCounter?: boolean;
+  /** Belirsiz cevap metni (tekrarda farklı) */
+  unsureText?: string;
   onSubmit: (text: string) => void;
   onAppeal: () => void;
   onNext: () => void;
@@ -25,10 +27,11 @@ const RESULT_STYLE = {
   correct: "border-success/50 bg-success/10",
   almost: "border-warning/50 bg-warning/10",
   wrong: "border-danger/50 bg-danger/10",
+  unsure: "border-accent/50 bg-accent-soft",
 } as const;
 
 // Tek soru: yazılı cevap → anında geri bildirim (doğru / neredeyse / yanlış, yanlışsa doğrusu) → Enter ile sonraki.
-export function QuizRunner({ items, words, index, answer, allowAppeal, hideCounter, onSubmit, onAppeal, onNext }: Props) {
+export function QuizRunner({ items, words, index, answer, allowAppeal, hideCounter, unsureText, onSubmit, onAppeal, onNext }: Props) {
   const item = items[index];
   const word = item ? words.get(item.wordId) : undefined;
   const [text, setText] = useState("");
@@ -88,7 +91,15 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
       ) : (
         <div className={`space-y-3 rounded-2xl border p-4 ${RESULT_STYLE[shown ?? "wrong"]}`} role="status" aria-live="polite">
           <p className="text-lg font-semibold">
-            {answer.appealed ? tr.quiz.appealed : shown === "correct" ? tr.quiz.correct : shown === "almost" ? tr.quiz.almost : tr.quiz.wrong}
+            {answer.appealed
+              ? tr.quiz.appealed
+              : shown === "correct"
+                ? tr.quiz.correct
+                : shown === "almost"
+                  ? tr.quiz.almost
+                  : shown === "unsure"
+                    ? (unsureText ?? tr.ai.unsure)
+                    : tr.quiz.wrong}
           </p>
           {shown !== "correct" || answer.appealed ? (
             <>
@@ -105,7 +116,7 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
             >
               {index + 1 < items.length ? tr.quiz.next : tr.quiz.seeResults} <span className="opacity-70">(Enter)</span>
             </button>
-            {allowAppeal && answer.result === "wrong" && !answer.appealed && (
+            {allowAppeal && (answer.result === "wrong" || answer.result === "unsure") && !answer.appealed && (
               <button
                 type="button"
                 onClick={onAppeal}

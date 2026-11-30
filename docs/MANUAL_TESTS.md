@@ -10,7 +10,8 @@ Aşama 1 bitti; bu liste **telefonda, yayındaki adreste, tek oturumda** baştan
 2. Bölüm 1: **Gerçek hesabınla** ilk gün. Uygulamayı gerçekten kullanmaya başlarsın; aynı zamanda ana akışın denemesi olur.
 3. Bölüm 2–13: Ben → Çıkış yap, **`+test` hesabıyla** gir. Yanlış cevap, itiraz, sıfırlama, ayar değiştirme gibi denemeler burada yapılır; gerçek veri bozulmaz.
 4. Bölüm 14: Ertesi gün, gerçek hesapla (tekrar kartları ve seri).
-5. Ek A: Tarih kaydırma gerektirenler bilgisayarda (`npm run dev`, yalnızca `+test`).
+5. Bölüm 15: Aşama 2 — yapay zekâ (`+test` hesabıyla; günlük yapay zekâ hakkından ~5 istek harcar).
+6. Ek A: Tarih kaydırma gerektirenler bilgisayarda (`npm run dev`, yalnızca `+test`).
 
 Her satır: **ne denenecek** → **ne görülmeli**.
 
@@ -105,7 +106,7 @@ Ben → Çıkış yap; `+test` e-postasıyla devam et.
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 7.1 | Cümleler | Sınavda yanlış yaptıkların başta, "sınavda zorlandın" etiketiyle; "AI kontrolü yakında" notu |
+| 7.1 | Cümleler | Sınavda yanlış yaptıkların başta, "sınavda zorlandın" etiketiyle; yapay zekâ kapalıyken "Yapay zekâ kapalı… örnek cümleyle kendin karşılaştır" notu |
 | 7.2 | Cümle yaz | Klavye kutuyu ve Kaydet'i örtmüyor |
 | 7.3 | Kaydet ×3 | Sayaç 3/3, "Görev tamamlandı" |
 | 7.4 | 4. cümle | Sayaç 4/3, yine +XP |
@@ -177,6 +178,28 @@ Ben → Çıkış yap; `+test` e-postasıyla devam et.
 | 14.5 | Bir gün hiç açma, ertesi gün aç | Seri bozulmaz (dondurma hakkı varsa), takvimde kaçırılan gün mavi |
 
 ---
+
+## 15. Aşama 2 — Yapay zekâ (`+test` hesabı)
+
+Gerçek Gemini kullanılır: her kontrol 1 istek (model yedeğe geçerse 2). Ayarlardaki sayaçtan izle.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 15.1 | Ben → Ayarlar → Yapay zekâ bölümü | "Yapay zekâ özellikleri açık" anahtarı; altında "Bugünkü yapay zekâ kullanımı: X / 150 istek" |
+| 15.2 | Anahtarı aç, Kaydet | Kaydedildi |
+| 15.3 | Grup sınavında bir soruya listede olmayan ama doğru bir eşanlam yaz (ör. "happy" → "sevinçli") | Anında "Emin değilim — sınav sonunda yapay zekâ kontrol edecek" (mavi kutu), doğru cevap ve "Aslında doğruydu" |
+| 15.4 | Bir soruya da açıkça yanlış bir kelime yaz, sınavı bitir | Kısa süre "Yapay zekâ N cevabı kontrol ediyor…", sonra sonuç: eşanlam "Yapay zekânın kabul ettikleri" listesinde Türkçe notla; yanlış cevap "Yanlışlar"da "Yapay zekâ kabul etmedi: …" notuyla, itiraz butonu duruyor |
+| 15.5 | Kaydet | Puan kabul edilen cevabı doğru sayar |
+| 15.6 | Ertesi gün (ya da Ek A ile) aynı kelimede aynı eşanlamı yaz | Doğrudan "Doğru!" (kabul listesine eklendi, yapay zekâya yeniden sorulmaz) |
+| 15.7 | Günlük testte belirsiz cevaplar | Grup sınavıyla aynı akış |
+| 15.8 | Tekrarda yazılı soruya belirsiz cevap | "…tekrar turu bitince yapay zekâ kontrol edecek"; ana tur bitince "Yazılı soruların kontrolü" listesi, "Devam" → reddedilenler "Bilemediklerin" turuna girer |
+| 15.9 | Cümleler: 2 cümle yaz (biri doğru, biri hatalı: "She go to school every days") | "Cümlelerimi kontrol et (2)" düğmesi |
+| 15.10 | Düğmeye bas | Tek seferde ikisi kontrol edilir: puan (1–5), "Kelime doğru kullanılmış / Dilbilgisi / Doğal" rozetleri, düzeltilmiş hal fark görünümüyle (silinen kırmızı üstü çizili, eklenen yeşil), Türkçe açıklama, hatalar; doğru cümleye "+5 XP"; düğme kaybolur |
+| 15.11 | Sayfayı yenile | Geri bildirim duruyor; yeni cümle yazınca düğme "(1)" ile geri gelir |
+| 15.12 | Uygunsuz içerikli bir cümle dene | Düzeltilmez; kibar "Bu cümle uygun değil" notu, XP yok |
+| 15.13 | Ayarlar | Kullanım sayacı arttı |
+| 15.14 | Yapay zekâyı kapat, sınavda yanlış cevap yaz | Eski davranış: "Yanlış" + "Aslında doğruydu"; kontrol ekranı yok; Cümlelerde düğme yok |
+| 15.15 | (Bilgisayarda, `npm run dev`, `+test`) Tarayıcı geliştirici araçlarında `ef-ai-mock=fail` çerezi ekle, yapay zekâ açıkken sınavı bitir | "Yapay zekâ şu an kontrol edemedi, yarın tekrar dene…"; belirsizler yanlış, itiraz çalışıyor, Kaydet çalışıyor. Sonra çerezi sil |
 
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 

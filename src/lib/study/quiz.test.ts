@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   acceptedAnswers,
+  applyAiVerdicts,
   buildQuizItems,
   expectedAnswer,
   finalResult,
@@ -8,6 +9,7 @@ import {
   type QuizAnswer,
   type QuizWord,
   scoreQuiz,
+  unsureAnswers,
   withAppeal,
 } from "./quiz";
 
@@ -126,5 +128,56 @@ describe("scoreQuiz", () => {
 
   it("boş sınavda yüzde 0", () => {
     expect(scoreQuiz([]).percent).toBe(0);
+  });
+});
+
+describe("yapay zekâ ile belirsiz cevaplar (SPEC 5.6 madde 4)", () => {
+  it("yapay zekâ açıkken eşleşmeyen cevap belirsiz, kapalıyken yanlış", () => {
+    expect(gradeAnswer(word(), "en_tr", "yürümek", { aiEnabled: true })).toBe("unsure");
+    expect(gradeAnswer(word(), "en_tr", "yürümek", { aiEnabled: false })).toBe("wrong");
+    expect(gradeAnswer(word(), "en_tr", "yürümek")).toBe("wrong");
+    expect(gradeAnswer(word(), "en_tr", "gitmek", { aiEnabled: true })).toBe("correct");
+  });
+
+  it("kontrol edilmemiş belirsiz cevap yanlış sayılır; itiraz edilirse doğru", () => {
+    expect(finalResult({ result: "unsure", appealed: false })).toBe("wrong");
+    expect(finalResult({ result: "unsure", appealed: true })).toBe("correct");
+  });
+
+  const a = (wordId: number, result: QuizAnswer["result"], appealed = false): QuizAnswer => ({
+    wordId,
+    direction: "en_tr",
+    answer: "x",
+    result,
+    appealed,
+  });
+
+  it("yalnızca itiraz edilmemiş belirsiz cevaplar yapay zekâya gider", () => {
+    const answers = [a(1, "unsure"), a(2, "unsure", true), a(3, "wrong"), a(4, "correct")];
+    expect(unsureAnswers(answers).map((x) => x.wordId)).toEqual([1]);
+  });
+
+  it("kararları uygular: kabul → doğru, ret → yanlış (notuyla)", () => {
+    const answers = [a(1, "unsure"), a(2, "unsure"), a(3, "correct")];
+    const out = applyAiVerdicts(answers, [
+      { wordId: 1, direction: "en_tr", accepted: true, note: "Evet" },
+      { wordId: 2, direction: "en_tr", accepted: false, note: "Hayır" },
+    ]);
+    expect(out.map((x) => x.result)).toEqual(["correct", "wrong", "correct"]);
+    expect(out[0]?.ai).toEqual({ accepted: true, note: "Evet" });
+    expect(out[1]?.ai).toEqual({ accepted: false, note: "Hayır" });
+    expect(scoreQuiz(out).correct).toBe(2);
+  });
+
+  it("kontrol yapılamazsa (null) belirsizlerin hepsi yanlış, itiraz yine mümkün", () => {
+    const out = applyAiVerdicts([a(1, "unsure"), a(2, "almost")], null);
+    expect(out.map((x) => x.result)).toEqual(["wrong", "almost"]);
+    expect(out[0]?.ai).toBeUndefined();
+    expect(finalResult({ ...out[0]!, appealed: true })).toBe("correct");
+  });
+
+  it("yön farklıysa karar uygulanmaz (kabul listeleri yöne göre ayrı)", () => {
+    const out = applyAiVerdicts([a(1, "unsure")], [{ wordId: 1, direction: "tr_en", accepted: true, note: "" }]);
+    expect(out[0]?.result).toBe("wrong");
   });
 });

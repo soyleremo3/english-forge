@@ -12,6 +12,8 @@ export const XP = {
   reviewCard: 2,
   correctAnswer: 3,
   sentence: 15,
+  /** Yapay zekâ cümleyi doğru bulursa (SPEC 6, 7.2) */
+  sentenceAiBonus: 5,
   perfectDailyTest: 50,
   dayComplete: 50,
 } as const;
@@ -26,9 +28,14 @@ export function reviewXp(typedCorrect: boolean): number {
   return XP.reviewCard + (typedCorrect ? XP.correctAnswer : 0);
 }
 
-/** Her kaydedilen cümle XP verir; zorunlu sayıdan fazlası da (ek XP). Aşama 2'de yapay zekâ doğru bulursa +5. */
+/** Her kaydedilen cümle XP verir; zorunlu sayıdan fazlası da (ek XP). */
 export function sentenceXp(): number {
   return XP.sentence;
+}
+
+/** Yapay zekânın doğru bulduğu her cümle için +5 (Aşama 2). */
+export function sentenceAiBonusXp(okCount: number): number {
+  return Math.max(0, Math.floor(okCount)) * XP.sentenceAiBonus;
 }
 
 /** Günlük test: doğru cevap başına 3, tam puana +50. */

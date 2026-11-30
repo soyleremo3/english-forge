@@ -5,6 +5,7 @@ import {
   currentCard,
   isReviewSessionValid,
   isTypedCard,
+  pendingOf,
   type ReviewSessionState,
   reviewReducer,
   shouldSubmit,
@@ -118,5 +119,58 @@ describe("yazılı sorular", () => {
     expect(isTypedCard(s, 0)).toBe(false);
     const relearn = run(createReviewSession([1]), "again");
     expect(isTypedCard(relearn, 1)).toBe(false);
+  });
+});
+
+describe("belirsiz yazılı cevaplar: ana tur sonunda toplu kontrol", () => {
+  const defer = (s: ReviewSessionState, text: string) =>
+    reviewReducer(s, { type: "answer", grade: "again", defer: { answer: text } });
+
+  it("ertelenen kart FSRS'e gitmez; ana tur bitince kontrol fazı açılır", () => {
+    let s = createReviewSession([1, 2, 3]);
+    s = answer(s, "good");
+    s = defer(s, "walk");
+    expect(s.firstGrades).toEqual({ 1: "good" });
+    expect(pendingOf(s)).toEqual([{ wordId: 2, answer: "walk" }]);
+    expect(s.relearn).toEqual([]);
+    s = answer(s, "again");
+    expect(s.phase).toBe("checking");
+    expect(currentCard(s)).toBeNull();
+    expect(shouldSubmit(s)).toBe(false);
+  });
+
+  it("resolve: kabul → Good, ret → Again ve ek tura girer", () => {
+    let s = createReviewSession([1, 2]);
+    s = defer(s, "a");
+    s = defer(s, "b");
+    expect(s.phase).toBe("checking");
+    s = reviewReducer(s, { type: "resolve", grades: { 1: "good", 2: "again" } });
+    expect(s.firstGrades).toEqual({ 1: "good", 2: "again" });
+    expect(s.relearn).toEqual([2]);
+    expect(pendingOf(s)).toEqual([]);
+    expect(s.phase).toBe("relearn");
+  });
+
+  it("hepsi kabul edilirse oturum biter; mevcut ek tur korunur", () => {
+    let s = createReviewSession([1, 2]);
+    s = answer(s, "again");
+    s = defer(s, "x");
+    s = reviewReducer(s, { type: "resolve", grades: { 2: "good" } });
+    expect(s.relearn).toEqual([1]);
+    expect(s.phase).toBe("relearn");
+
+    let t = createReviewSession([5]);
+    t = defer(t, "x");
+    t = reviewReducer(t, { type: "resolve", grades: { 5: "good" } });
+    expect(t.phase).toBe("done");
+  });
+
+  it("kontrol fazı dışında resolve hiçbir şey yapmaz; pending alanı olmayan eski kayıt geçerli", () => {
+    const s = createReviewSession([1]);
+    expect(reviewReducer(s, { type: "resolve", grades: { 1: "good" } })).toBe(s);
+    const { pending: _p, ...legacy } = s;
+    void _p;
+    expect(isReviewSessionValid(legacy, [1], new Set([1]))).toBe(true);
+    expect(pendingOf(legacy)).toEqual([]);
   });
 });

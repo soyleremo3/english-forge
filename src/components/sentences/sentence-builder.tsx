@@ -2,18 +2,36 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
-import { saveSentenceAction } from "@/app/(app)/sentences/actions";
+import { checkSentencesAction, saveSentenceAction } from "@/app/(app)/sentences/actions";
+import { SentenceFeedback } from "@/components/sentences/sentence-feedback";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { tr } from "@/i18n/tr";
 import { SENTENCE_MAX_LENGTH } from "@/lib/sentences";
 import type { SavedSentence, SentencesState, SentenceWord } from "@/lib/sentences-server";
 
-export function SentenceBuilder({ min, count: initialCount, words, sentences: initial, fromRecent }: SentencesState) {
+export function SentenceBuilder({ aiEnabled, min, count: initialCount, words, sentences: initial, fromRecent }: SentencesState) {
   const [selected, setSelected] = useState<number[]>(() => words.slice(0, min).map((w) => w.wordId));
   const [sentences, setSentences] = useState<SavedSentence[]>(initial);
   const [count, setCount] = useState(initialCount);
   const [lastXp, setLastXp] = useState<number | null>(null);
+  const [checking, startChecking] = useTransition();
+  const [checkMessage, setCheckMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const done = count >= min;
+  const unchecked = sentences.filter((s) => s.feedback === null).length;
+
+  /** Günün kontrol edilmemiş cümleleri TEK istekte yapay zekâya (SPEC 5.7, 7.2). */
+  const check = () => {
+    setCheckMessage(null);
+    startChecking(async () => {
+      const res = await checkSentencesAction().catch(() => ({ ok: false, reason: "unavailable" }) as const);
+      if (!res.ok) {
+        setCheckMessage({ ok: false, text: res.reason === "budget" ? tr.ai.budgetFull : tr.ai.tryTomorrowShort });
+        return;
+      }
+      setSentences(res.sentences);
+      setCheckMessage({ ok: true, text: res.xpGained > 0 ? tr.sentences.checkedXp(res.xpGained) : tr.sentences.checkedNoXp });
+    });
+  };
 
   if (words.length === 0) {
     return <p className="rounded-xl bg-surface-hover p-4">{tr.sentences.noWords}</p>;
@@ -44,7 +62,7 @@ export function SentenceBuilder({ min, count: initialCount, words, sentences: in
         )}
       </div>
       {done && <p className="text-sm text-muted">{tr.sentences.extraXp}</p>}
-      <p className="rounded-xl bg-accent-soft px-4 py-3 text-sm">{tr.sentences.aiSoon}</p>
+      <p className="rounded-xl bg-accent-soft px-4 py-3 text-sm">{aiEnabled ? tr.sentences.aiHint : tr.sentences.aiOff}</p>
 
       <section aria-labelledby="sentence-words-title" className="space-y-2">
         <h2 id="sentence-words-title" className="font-semibold">
@@ -96,9 +114,25 @@ export function SentenceBuilder({ min, count: initialCount, words, sentences: in
                   </span>
                 )}
                 <span lang="en">{s.text}</span>
+                {s.feedback && <SentenceFeedback text={s.text} feedback={s.feedback} />}
               </li>
             ))}
           </ol>
+          {aiEnabled && unchecked > 0 && (
+            <button
+              type="button"
+              onClick={check}
+              disabled={checking}
+              className="min-h-11 w-full rounded-xl bg-accent px-5 font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            >
+              {checking ? tr.sentences.checking : tr.sentences.check(unchecked)}
+            </button>
+          )}
+          {checkMessage && (
+            <p role={checkMessage.ok ? "status" : "alert"} className={`text-sm ${checkMessage.ok ? "text-success" : "text-warning"}`}>
+              {checkMessage.text}
+            </p>
+          )}
         </section>
       )}
     </div>

@@ -119,6 +119,20 @@ async function main() {
     );
   };
 
+  const prepareAi = async () => {
+    // Yapay zekâ açık (sahte modda, Gemini çağrılmaz), her tekrar kartı yazılı; grup sınavı UI'dan yapılır.
+    await admin.from("profiles").upsert(
+      {
+        user_id: userId,
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8, ai_enabled: true, typed_review_every: 1 },
+        placement_done_at: new Date().toISOString(),
+        freezes_available: 0,
+        weekly_decision_week: null,
+      },
+      { onConflict: "user_id" },
+    );
+  };
+
   // Sıra önemli: önce bugünün ekranları (seviye tespiti, cümleler, kelime bankası), sonra tarihi ileri alan testler.
   const phases = [
     // Giriş testleri otomasyon hesabının (rastgele) şifresiyle: "doğru şifreyle girer" de koşar.
@@ -129,6 +143,8 @@ async function main() {
       prepare: prepareStudy,
     },
     { name: "gamification", specs: ["e2e/gamification.dev.spec.ts"], prepare: prepareGamification },
+    // Yapay zekâ (Aşama 2): sahte mod çerezi; Gemini kotası harcanmaz.
+    { name: "ai", specs: ["e2e/ai.dev.spec.ts"], prepare: prepareAi },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.

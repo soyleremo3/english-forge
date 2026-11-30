@@ -1,10 +1,12 @@
 "use client";
 
-import { type ReactNode, useMemo, useState, useTransition } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { checkAnswersAction } from "@/app/(app)/study/actions";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { tr } from "@/i18n/tr";
 import type { StudyWord } from "@/lib/new-words";
 import {
+  applyAiVerdicts,
   buildQuizItems,
   expectedAnswer,
   gradeAnswer,
@@ -13,6 +15,7 @@ import {
   type QuizItem,
   type QuizScore,
   scoreQuiz,
+  unsureAnswers,
 } from "@/lib/study/quiz";
 import { type QuizProgress, type QuizSavedSummary, useStudyStore, useStudyStoreHydrated } from "@/stores/study-store";
 
@@ -27,6 +30,11 @@ export type QuizSessionProps = {
   /** Soru sırası/yönü; verilmezse kelimelerden karışık üretilir */
   directionSetting: QuizDirectionSetting;
   allowAppeal: boolean;
+  /**
+   * Yapay zekâ açık: eşleşmeyen cevap "belirsiz" olur ve sınav sonunda hepsi TEK istekte kontrol edilir
+   * (SPEC 5.6 madde 4). Kontrol bitmeden "Kaydet" çıkmaz. Yalnızca kaydedilen sınavlarda (onSave) geçerli.
+   */
+  aiCheck?: boolean;
   /** Sınav sunucuda zaten kaydedilmiş (başka cihaz / temizlenmiş tarayıcı) */
   completed?: boolean;
   /** Kaydetme; verilmezse sonuç kaydedilmez (mini sınav) */
@@ -50,8 +58,14 @@ function isProgressValid(p: QuizProgress | undefined, wordIds: readonly number[]
   return ids.length === expected.length && ids.every((id, i) => id === expected[i]);
 }
 
-function answerFor(item: QuizItem, word: StudyWord, text: string): QuizAnswer {
-  return { wordId: item.wordId, direction: item.direction, answer: text, result: gradeAnswer(word, item.direction, text), appealed: false };
+function answerFor(item: QuizItem, word: StudyWord, text: string, aiEnabled: boolean): QuizAnswer {
+  return {
+    wordId: item.wordId,
+    direction: item.direction,
+    answer: text,
+    result: gradeAnswer(word, item.direction, text, { aiEnabled }),
+    appealed: false,
+  };
 }
 
 function QuizSessionInner({
@@ -59,6 +73,7 @@ function QuizSessionInner({
   words,
   directionSetting,
   allowAppeal,
+  aiCheck: aiCheckProp = false,
   completed = false,
   onSave,
   renderDone,
@@ -78,7 +93,32 @@ function QuizSessionInner({
   const progress = isProgressValid(stored, wordIds) ? stored : initial;
   const update = (next: QuizProgress) => setQuiz(storageKey, next);
 
+  const aiCheck = aiCheckProp && onSave !== undefined;
   const [saving, startSaving] = useTransition();
+
+  // Toplu kontrol: "checking" fazında bir kez çalışır (sayfa yenilenirse yeniden tetiklenir).
+  const checkStarted = useRef(false);
+  useEffect(() => {
+    if (progress.phase !== "checking" || checkStarted.current) return;
+    checkStarted.current = true;
+    const pending = unsureAnswers(progress.answers);
+    void (async () => {
+      const res =
+        pending.length === 0
+          ? ({ ok: true, verdicts: [] } as const)
+          : await checkAnswersAction(
+              pending.map((a) => ({ wordId: a.wordId, direction: a.direction, answer: a.answer.trim().slice(0, 100) })),
+            ).catch(() => ({ ok: false, reason: "unavailable" }) as const);
+      const latest = useStudyStore.getState().quizzes[storageKey] ?? progress;
+      setQuiz(storageKey, {
+        ...latest,
+        answers: applyAiVerdicts(latest.answers, res.ok ? res.verdicts : null),
+        phase: "result",
+        aiError: res.ok ? undefined : res.reason === "budget" ? "budget" : "unavailable",
+      });
+      checkStarted.current = false;
+    })();
+  }, [progress, setQuiz, storageKey]);
   const [saveError, setSaveError] = useState(false);
   const score = scoreQuiz(progress.answers);
 
@@ -96,7 +136,7 @@ function QuizSessionInner({
         onSubmit={(text) => {
           const word = item && byId.get(item.wordId);
           if (!item || !word) return;
-          update({ ...progress, answers: [...progress.answers, answerFor(item, word, text)], phase: "feedback" });
+          update({ ...progress, answers: [...progress.answers, answerFor(item, word, text, aiCheck)], phase: "feedback" });
         }}
         onAppeal={() =>
           update({ ...progress, answers: progress.answers.map((a, i) => (i === progress.index ? { ...a, appealed: true } : a)) })
@@ -105,10 +145,21 @@ function QuizSessionInner({
           update(
             progress.index + 1 < progress.items.length
               ? { ...progress, index: progress.index + 1, phase: "question" }
-              : { ...progress, phase: onSave ? "result" : "saved" },
+              : {
+                  ...progress,
+                  phase: !onSave ? "saved" : aiCheck && unsureAnswers(progress.answers).length > 0 ? "checking" : "result",
+                },
           )
         }
       />
+    );
+  }
+
+  if (progress.phase === "checking") {
+    return (
+      <p role="status" aria-live="polite" className="rounded-2xl border border-border bg-surface p-6 text-center text-muted">
+        {tr.ai.checking(unsureAnswers(progress.answers).length)}
+      </p>
     );
   }
 
@@ -125,7 +176,8 @@ function QuizSessionInner({
     });
   };
 
-  const wrongAnswers = progress.answers.filter((a) => a.result === "wrong");
+  const wrongAnswers = progress.answers.filter((a) => a.result === "wrong" || a.result === "unsure");
+  const aiAccepted = progress.answers.filter((a) => a.ai?.accepted);
   const canAppeal = progress.phase === "result" && allowAppeal;
 
   return (
@@ -135,6 +187,34 @@ function QuizSessionInner({
         <p className="mt-2 text-3xl font-semibold tabular-nums">{score.percent}%</p>
         <p className="mt-1 text-muted tabular-nums">{tr.quiz.score(score.correct, score.total, score.percent)}</p>
       </div>
+
+      {progress.aiError && (
+        <p role="alert" className="rounded-xl border border-warning/50 bg-warning/10 p-3 text-sm">
+          {progress.aiError === "budget" ? `${tr.ai.budgetFull} ` : ""}
+          {tr.ai.tryTomorrow}
+        </p>
+      )}
+
+      {aiAccepted.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="font-semibold">{tr.ai.acceptedList}</h3>
+          <ul className="space-y-2">
+            {aiAccepted.map((a) => {
+              const w = byId.get(a.wordId);
+              if (!w) return null;
+              return (
+                <li key={a.wordId} className="rounded-xl border border-success/50 bg-success/10 p-3">
+                  <span className="block font-medium">{a.direction === "tr_en" ? w.tr_meanings[0] : w.lemma}</span>
+                  <span className="block text-sm">
+                    {tr.quiz.yourAnswer(a.answer)} · <span className="text-success">✓ {tr.ai.accepted}</span>
+                  </span>
+                  {a.ai?.note && <span className="mt-1 block text-sm text-muted">{a.ai.note}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       <div className="space-y-2">
         <h3 className="font-semibold">{tr.quiz.wrongList}</h3>
@@ -152,6 +232,12 @@ function QuizSessionInner({
                     <span className="block text-sm text-muted">
                       {tr.quiz.yourAnswer(a.answer)} · {tr.quiz.correctAnswer(expectedAnswer(w, a.direction))}
                     </span>
+                    {a.ai && !a.ai.accepted && (
+                      <span className="mt-1 block text-sm text-muted">
+                        {tr.ai.rejected}
+                        {a.ai.note ? `: ${a.ai.note}` : ""}
+                      </span>
+                    )}
                   </span>
                   {a.appealed ? (
                     <span className="text-sm text-success">{tr.quiz.appealed}</span>

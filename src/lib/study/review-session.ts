@@ -6,8 +6,13 @@ import type { ReviewGrade } from "@/lib/fsrs";
 // - "Bilemedim" (Again) denen kartlar ana turdan sonra bir kez daha gösterilir ve "Bildim" denene kadar
 //   döngüde kalır (relearn). Bu ek turlar FSRS'i ETKİLEMEZ: firstGrades değişmez.
 // - Ana turda her N. kart yazılı sorulur (typed_review_every; 0 = hiç). Ek turlar hep karttır.
+// - Yapay zekâ açıkken eşleşmeyen yazılı cevap "belirsiz"dir: FSRS'e hemen gönderilmez (pending).
+//   Ana tur bitince hepsi TEK istekte kontrol edilir ("checking"), sonra notları kesinleşir (resolve).
 
-export type ReviewPhase = "main" | "relearn" | "done";
+export type ReviewPhase = "main" | "checking" | "relearn" | "done";
+
+/** Yapay zekâ kontrolünü bekleyen yazılı cevap. */
+export type PendingTyped = { wordId: number; answer: string };
 
 export type ReviewSessionState = {
   /** Ana turun kartları (words.id), vade sırasıyla */
@@ -21,18 +26,23 @@ export type ReviewSessionState = {
   firstGrades: Record<number, ReviewGrade>;
   /** "Bildim" denene kadar dönen kartlar (ön sıradaki gösterilir) */
   relearn: number[];
+  /** Yapay zekâ kontrolünü bekleyen belirsiz yazılı cevaplar (eski kayıtlarda yok) */
+  pending?: PendingTyped[];
 };
 
 /** Sunucuya gönderilecek ilk cevap (giden kutusunda bekler, kaydedilince silinir). */
 export type ReviewPayload = {
   wordId: number;
   grade: ReviewGrade;
-  typed?: { answer: string; appealed: boolean };
+  typed?: { answer: string; appealed: boolean; aiChecked?: boolean };
 };
 
 export type ReviewAction =
   | { type: "flip" }
-  | { type: "answer"; grade: ReviewGrade };
+  /** `defer`: belirsiz yazılı cevap; not yapay zekâ kontrolünden sonra verilir */
+  | { type: "answer"; grade: ReviewGrade; defer?: { answer: string } }
+  /** Toplu kontrol bitti: bekleyen kartların kesin notları */
+  | { type: "resolve"; grades: Record<number, ReviewGrade> };
 
 /**
  * Yeni oturum. `relearn`: bugün zaten "Bilemedim" denmiş ama henüz "Bildim" denmemiş kartlar
@@ -47,6 +57,7 @@ export function createReviewSession(queue: readonly number[], relearn: readonly 
     phase: queue.length > 0 ? "main" : pending.length > 0 ? "relearn" : "done",
     firstGrades: {},
     relearn: [...pending],
+    pending: [],
   };
 }
 
@@ -64,18 +75,43 @@ export function isTypedCard(state: ReviewSessionState, typedEvery: number): bool
 /** "Bilemedim" sayılan cevap: yalnızca Again. Hard/Good/Easy kartı bilinmiş sayar. */
 const isLapse = (grade: ReviewGrade) => grade === "again";
 
+export function pendingOf(state: ReviewSessionState): PendingTyped[] {
+  return state.pending ?? [];
+}
+
 export function reviewReducer(state: ReviewSessionState, action: ReviewAction): ReviewSessionState {
+  if (action.type === "resolve") {
+    if (state.phase !== "checking") return state;
+    let firstGrades = state.firstGrades;
+    let relearn = state.relearn;
+    for (const p of pendingOf(state)) {
+      const grade = action.grades[p.wordId] ?? "again";
+      if (!(p.wordId in firstGrades)) firstGrades = { ...firstGrades, [p.wordId]: grade };
+      if (isLapse(grade) && !relearn.includes(p.wordId)) relearn = [...relearn, p.wordId];
+    }
+    return { ...state, firstGrades, relearn, pending: [], flipped: false, phase: relearn.length > 0 ? "relearn" : "done" };
+  }
+
   const id = currentCard(state);
   if (id === null) return state;
 
   if (action.type === "flip") return { ...state, flipped: !state.flipped };
 
   if (state.phase === "main") {
-    const firstGrades = id in state.firstGrades ? state.firstGrades : { ...state.firstGrades, [id]: action.grade };
-    const relearn = isLapse(action.grade) && !state.relearn.includes(id) ? [...state.relearn, id] : state.relearn;
+    const pending = pendingOf(state);
+    const deferred = action.defer !== undefined && !(id in state.firstGrades);
+    const nextPending = deferred ? [...pending.filter((p) => p.wordId !== id), { wordId: id, answer: action.defer?.answer ?? "" }] : pending;
+    const firstGrades =
+      deferred || id in state.firstGrades ? state.firstGrades : { ...state.firstGrades, [id]: action.grade };
+    const relearn =
+      !deferred && isLapse(action.grade) && !state.relearn.includes(id) ? [...state.relearn, id] : state.relearn;
     const pos = state.pos + 1;
-    if (pos < state.queue.length) return { ...state, firstGrades, relearn, pos, flipped: false };
-    return { ...state, firstGrades, relearn, pos, flipped: false, phase: relearn.length > 0 ? "relearn" : "done" };
+    const next = { ...state, firstGrades, relearn, pending: nextPending, pos, flipped: false };
+    if (pos < state.queue.length) return next;
+    return {
+      ...next,
+      phase: nextPending.length > 0 ? "checking" : relearn.length > 0 ? "relearn" : "done",
+    };
   }
 
   // Ek tur: FSRS'e dokunmaz. Bildim → döngüden çıkar; Bilemedim → sona gider, tekrar gelir.
@@ -102,6 +138,7 @@ export function isReviewSessionValid(
   return (
     remaining.every((id) => state.queue.includes(id)) &&
     state.queue.every((id) => known.has(id)) &&
-    state.relearn.every((id) => known.has(id))
+    state.relearn.every((id) => known.has(id)) &&
+    pendingOf(state).every((p) => known.has(p.wordId))
   );
 }

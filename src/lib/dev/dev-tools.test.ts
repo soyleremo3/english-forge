@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDevToolsEnabled, isTestEmail, parseDayOffset, shiftDays } from "./dev-tools";
+import { isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, shiftDays } from "./dev-tools";
 
 describe("isDevToolsEnabled", () => {
   it("yalnızca development ortamında açık", () => {
@@ -46,5 +46,19 @@ describe("parseDayOffset", () => {
 describe("shiftDays", () => {
   it("anı gün sayısı kadar ileri alır", () => {
     expect(shiftDays(new Date("2026-11-25T10:00:00Z"), 2).toISOString()).toBe("2026-11-27T10:00:00.000Z");
+  });
+});
+
+describe("resolveAiMockMode", () => {
+  it("production'da her zaman kapalı", () => {
+    expect(resolveAiMockMode("ok", { NODE_ENV: "production", AI_MOCK: "ok" })).toBeNull();
+  });
+
+  it("önce ortam değişkeni, sonra yalnızca development'ta çerez", () => {
+    expect(resolveAiMockMode(undefined, { NODE_ENV: "test", AI_MOCK: "ok" })).toBe("ok");
+    expect(resolveAiMockMode("fail", { NODE_ENV: "development", AI_MOCK: "ok" })).toBe("ok");
+    expect(resolveAiMockMode("fail", { NODE_ENV: "development" })).toBe("fail");
+    expect(resolveAiMockMode("ok", { NODE_ENV: "test" })).toBeNull();
+    expect(resolveAiMockMode("baska", { NODE_ENV: "development" })).toBeNull();
   });
 });

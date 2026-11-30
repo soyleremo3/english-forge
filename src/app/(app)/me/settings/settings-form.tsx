@@ -18,7 +18,7 @@ const F = tr.settings.fields;
 const inputClass =
   "w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-base aria-[invalid=true]:border-danger";
 
-export function SettingsForm({ initial }: { initial: Settings }) {
+export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage: { used: number; limit: number } }) {
   const [state, formAction, pending] = useActionState<SettingsFormState, FormData>(
     saveSettingsAction,
     { status: "idle" },
@@ -235,7 +235,17 @@ export function SettingsForm({ initial }: { initial: Settings }) {
         </div>,
       )}
 
-      {section(tr.settings.sections.ai, <>{checkbox("ai_enabled")}{checkbox("journal_ai")}</>)}
+      {section(
+        tr.settings.sections.ai,
+        <>
+          {checkbox("ai_enabled")}
+          {checkbox("journal_ai")}
+          <div className="rounded-xl bg-surface-hover p-3 text-sm" data-testid="ai-usage">
+            <p className="font-medium tabular-nums">{tr.ai.usage(aiUsage.used, aiUsage.limit)}</p>
+            <p className="mt-1 text-muted">{tr.ai.usageHint}</p>
+          </div>
+        </>,
+      )}
 
       <div className="sticky bottom-20 flex items-center gap-3 rounded-2xl bg-background/90 py-2 backdrop-blur md:bottom-4">
         <button

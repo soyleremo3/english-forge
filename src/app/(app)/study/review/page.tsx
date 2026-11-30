@@ -32,6 +32,7 @@ async function ReviewLoader() {
       relearnIds={q.relearnIds}
       buttons={q.settings.review_buttons}
       typedEvery={q.settings.typed_review_every}
+      aiEnabled={q.settings.ai_enabled}
       accent={q.settings.tts_accent}
       overflow={q.overflow}
       cap={q.settings.review_cap}

@@ -120,7 +120,7 @@ export async function submitDailyTest(
   }
 
   const words = new Map(state.words.map((w) => [w.wordId, w]));
-  const answers: QuizAnswer[] = submitted.map((a) => {
+  const answers: (QuizAnswer & { aiChecked?: boolean })[] = submitted.map((a) => {
     const word = words.get(a.wordId);
     if (!word) fail("Kelime bulunamadı", String(a.wordId));
     const result = gradeAnswer(word, a.direction, a.answer);
@@ -178,6 +178,7 @@ export async function submitDailyTest(
       direction: a.direction,
       answer: a.answer,
       result: finalResult(a),
+      ai_checked: a.aiChecked === true,
     });
     if (logError) fail("Test kaydı yazılamadı", logError.message);
   }

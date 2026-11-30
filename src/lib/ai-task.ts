@@ -1,0 +1,63 @@
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { z } from "zod";
+import { AiQuotaError, AiUnavailableError, generateStructured } from "@/lib/ai";
+import { AiBudgetError, withAiBudget } from "@/lib/ai-budget";
+import { getAiMockMode } from "@/lib/dev/ai-mock";
+import type { AiMockMode } from "@/lib/dev/dev-tools";
+import type { Database } from "@/lib/supabase/database.types";
+
+// Bütün yapay zekâ özelliklerinin tek giriş noktası (SPEC 3, 7.1, 13):
+// ayar (ai_enabled) → günlük bütçe + ai_usage kaydı (withAiBudget) → model zinciri (generateStructured).
+// Hata fırlatmaz: sonuç ok:false + sebep döner; arayüz "yarın tekrar dene" gösterir, çekirdek akış sürer.
+// Testlerde ve e2e'de sahte mod (AI_MOCK / ef-ai-mock) Gemini'yi hiç çağırmaz.
+
+type Db = SupabaseClient<Database>;
+
+export type AiFailReason = "disabled" | "budget" | "quota" | "unavailable";
+
+export type AiTaskResult<T> = { ok: true; data: T; model: string } | { ok: false; reason: AiFailReason };
+
+export type AiTaskOptions<S extends z.ZodType> = {
+  supabase: Db;
+  userId: string;
+  now: Date;
+  /** Kullanıcının "Yapay zekâ açık" ayarı */
+  aiEnabled: boolean;
+  /** ai_usage.feature */
+  feature: string;
+  schema: S;
+  system: string;
+  prompt: string;
+  /** Sahte modda kullanılacak deterministik cevap */
+  mock: () => z.infer<S>;
+  /** Test için: sahte modu elle ver (verilmezse ortam/çerezden okunur). */
+  mockMode?: AiMockMode;
+};
+
+export async function runAiTask<S extends z.ZodType>(options: AiTaskOptions<S>): Promise<AiTaskResult<z.infer<S>>> {
+  if (!options.aiEnabled) return { ok: false, reason: "disabled" };
+  const mode = options.mockMode !== undefined ? options.mockMode : await getAiMockMode();
+  const mock =
+    mode === "ok"
+      ? options.mock
+      : mode === "fail"
+        ? () => {
+            throw new AiUnavailableError("Sahte mod: yapay zekâ hatası.");
+          }
+        : undefined;
+  try {
+    const { data, model } = await withAiBudget(options.supabase, options.userId, options.now, options.feature, (onAttempt) =>
+      generateStructured({ schema: options.schema, system: options.system, prompt: options.prompt, onAttempt, mock }),
+    );
+    return { ok: true, data, model };
+  } catch (error) {
+    return { ok: false, reason: failReason(error) };
+  }
+}
+
+export function failReason(error: unknown): Exclude<AiFailReason, "disabled"> {
+  if (error instanceof AiBudgetError) return "budget";
+  if (error instanceof AiQuotaError) return "quota";
+  return "unavailable";
+}
