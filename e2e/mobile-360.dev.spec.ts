@@ -80,9 +80,17 @@ test("bütün ekranlar 360 px genişlikte taşmadan çizilir", async ({ page, br
 
   // Kelime detayı: bankadaki ilk kelime.
   await page.goto("/words");
-  const links = await page.locator('main a[href^="/words/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
-  const href = links.find((h) => /^\/words\/\d+$/.test(h));
-  expect(href).toBeTruthy();
+  // Liste akışla (Suspense) gelir: ilk kelime bağlantısı görünene kadar bekle.
+  let href: string | undefined;
+  await expect
+    .poll(async () => {
+      const links = await page
+        .locator('main a[href^="/words/"]')
+        .evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+      href = links.find((h) => /^\/words\/\d+$/.test(h));
+      return href;
+    })
+    .toBeTruthy();
   await page.goto(href!);
   await expect(page.locator("main h1").first()).toBeVisible();
   await expectNoHorizontalOverflow(page, "word-detail", info.project.name);
@@ -113,7 +121,11 @@ test("klavye açıkken sınav sorusu ve cevap kutusu görünür kalır", async (
   // Cümleler: yazı alanı ve Kaydet düğmesi görünür kalır.
   await page.goto("/sentences");
   const area = page.locator("textarea").first();
-  await area.focus();
+  // Kullanıcı gibi: kutuyu görüp dokun (sayfa akışı tamamlanmadan programla odaklamak kutuyu ekran dışında bırakabiliyor).
+  await page.waitForLoadState("networkidle");
+  await area.scrollIntoViewIfNeeded();
+  await area.click();
+  await expect(area).toBeFocused();
   await expect(area).toBeInViewport();
   await page.screenshot({ path: `test-results/mobile-360/${info.project.name}-keyboard-sentences.png` });
 });

@@ -1,182 +1,203 @@
 # Elle denemeler
 
-Bu listeyi İstem 8 bittikten sonra toplu olarak dene. Her görevde güncellenir. Otomatik testlerin (birim testleri, Playwright, `+e2e` otomasyon hesabı) zaten doğruladıkları da burada; elle denemenin amacı **gerçek telefonda** görünüm, his ve akışın doğru olduğunu görmek.
+Aşama 1 bitti; bu liste **telefonda, yayındaki adreste, tek oturumda** baştan sona izlenecek sırada. Otomatik testlerin (birim testleri, Playwright, `+e2e` otomasyon hesabı) doğruladıkları da burada; elle denemenin amacı **gerçek telefonda** görünüm, his ve akışın doğru olduğunu görmek.
 
-**Hazırlık**
+**Adres:** https://english-forge-two.vercel.app
 
-- Denemeleri **yalnızca test kullanıcısıyla** yap (`ALLOWED_EMAILS` içindeki `+test` adresi; şifresini `npm run users` ile belirle). Gerçek hesabına dokunma.
-- Bilgisayarda: `npm run dev`. Telefonda: aynı ağdayken `npm run dev:lan`, telefondan `http://<bilgisayar IP>:3000`.
-- Tarih gerektiren adımlar için: Ben → Geliştirici araçları → "Tarihi 1 gün ileri al" / "Gerçek tarihe dön" / "Bugünü sıfırla".
+**Sıra**
+
+1. Bölüm 0: Ana ekrana ekle (bir kez).
+2. Bölüm 1: **Gerçek hesabınla** ilk gün. Uygulamayı gerçekten kullanmaya başlarsın; aynı zamanda ana akışın denemesi olur.
+3. Bölüm 2–13: Ben → Çıkış yap, **`+test` hesabıyla** gir. Yanlış cevap, itiraz, sıfırlama, ayar değiştirme gibi denemeler burada yapılır; gerçek veri bozulmaz.
+4. Bölüm 14: Ertesi gün, gerçek hesapla (tekrar kartları ve seri).
+5. Ek A: Tarih kaydırma gerektirenler bilgisayarda (`npm run dev`, yalnızca `+test`).
 
 Her satır: **ne denenecek** → **ne görülmeli**.
 
 ---
 
-## 1. Giriş
+## 0. Ana ekrana ekle (iPhone)
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 1.1 | `/login`'de `+test` e-postası ve şifreyle gir | Bugün ekranı açılır |
-| 1.2 | `ALLOWED_EMAILS` dışında bir e-postayla dene | "Bu uygulama özel…" mesajı, giriş yok |
-| 1.3 | Yanlış şifre | "E-posta ya da şifre hatalı." |
-| 1.4 | Ben → Çıkış yap, sonra `/` adresine git | `/login`'e yönlenir |
+| 0.1 | iPhone'da **Safari** ile adresi aç | Giriş sayfası |
+| 0.2 | Alttaki **Paylaş** (kare + yukarı ok) → aşağı kaydır → **Ana Ekrana Ekle** | Ad "EnglishForge", indigo zeminli beyaz "E" + sarı kıvılcım ikonu → **Ekle** |
+| 0.3 | Ana ekrandaki ikona dokun | Safari adres çubuğu ve alt araç çubuğu **olmadan** tam ekran açılır |
+| 0.4 | Üstteki durum çubuğu (saat, pil) | Okunuyor; sayfa içeriği saatin altına girmiyor |
+| 0.5 | Alttaki menü | Bugün · Çalış · Kelimeler · Kitaplık · Ben; menü ekranın alt çizgisinin (ana ekran çubuğu) üstünde, dokunması rahat |
+| 0.6 | Telefonu koyu moda al | Uygulama koyu renge geçer, yazılar okunur |
+| 0.7 | Uygulamayı kapat (yukarı kaydır), tekrar aç | Giriş gerekmez, oturum duruyor (girişten sonra) |
+| 0.8 | Android varsa: Chrome → ⋮ → Ana ekrana ekle | Aynı ikonla tam ekran açılır |
 
-## 2. Bugün ekranı
+## 1. Gerçek hesapla ilk gün
 
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 2.1 | Bugün ekranını aç (telefon ve bilgisayar) | Seri, ilerleme halkası, XP, seviye ve 4 görev (Tekrar, Yeni kelimeler, Günlük test, Cümleler) |
-| 2.2 | Yeni kelimeler bitmeden Günlük test satırına bak | "Kilitli", "Yeni kelimeler bitince açılır" |
-| 2.3 | Vadesi gelen kart yokken Tekrar satırı | "Bugün kart yok", Tamamlandı |
-| 2.4 | Bütün zorunlu görevleri bitir | Kutlama (konfeti, kapatılabilir), "Gün tamamlandı", seri +1 |
-| 2.5 | Telefonda alt menü | Bugün · Çalış · Kelimeler · Kitaplık · Ben; sayfa sonundaki butonlar menünün altında kalmıyor |
-
-## 3. Grup çalışması (Yeni kelimeler)
+Kendi e-postanla gir (şifreyi daha önce `npm run users` ile belirlemiş olmalısın). Bu bölümde yalnızca doğal kullan; hata denemesi yapma.
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 3.1 | Bugün → Yeni kelimeler | "Grup 1/N", kartın ön yüzünde Türkçe anlam ve kelime türü |
-| 3.2 | Karta dokun (telefon) / Space (bilgisayar) | Kart döner: İngilizce kelime, telaffuz butonu, örnek cümle; akıcı animasyon |
-| 3.3 | Telaffuz butonu ya da P | Kelime seslendirilir (ayardaki aksanla) |
-| 3.4 | Arka yüzde "Bildim" (2) | Kelime aktif listeden çıkar, sonraki turda gelmez; "Aktif x/8" azalır |
-| 3.5 | Arka yüzde "Bilemedim" (1) | Kelime listede kalır, sonraki turda yine gelir |
-| 3.6 | ← / → okları | Önceki / sonraki karta gidilir, döngü sonsuz |
-| 3.7 | Yeni turda kartların sırası | Karışık (Ayarlar → "Her turda sırayı karıştır" kapalıysa aynı sıra) |
-| 3.8 | Bütün kelimelere "Bildim" de | "Bu grubu bir daha çalışmak ister misin?" sorusu |
-| 3.9 | "Evet, bir tur daha" | 8 kelimenin hepsi yeniden aktif, Tur 2 başlar |
-| 3.10 | "Hayır, sınava geç" | Grup sınavı açılır |
-| 3.11 | Bir kartta "Bunu zaten biliyorum" | Kelime gruptan çıkar, yerine kuyruktaki sıradaki kelime gelir |
-| 3.12 | Çalışmanın ortasında sayfayı yenile / telefonu kilitle-aç | Kaldığın kart ve turdan devam |
+| 1.1 | Ana ekran ikonundan aç, e-posta + şifreyle gir | Bugün ekranı; telefonda klavye açıkken e-posta/şifre kutusu görünür |
+| 1.2 | Üstteki "Önce bildiğin kelimeleri işaretle" → Başla | Seviye tespiti, "Sayfa 1/N", 50 kelime, her satırda Biliyorum / Bilmiyorum |
+| 1.3 | Bildiklerini işaretle, birkaç sayfa ilerle, "Kaydet ve şimdilik bitir" | Bugün'e döner, davet kartı yok |
+| 1.4 | Bugün ekranı | Seri "Bugün başla", ilerleme halkası 0/x, 4 görev: Tekrar (bugün kart yok → tamam), Yeni kelimeler, Günlük test (kilitli), Cümleler |
+| 1.5 | Yeni kelimeler → ilk grup | İşaretlediğin "biliyorum" kelimeleri gelmiyor; kart dokununca dönüyor |
+| 1.6 | Grubu bitir → sınav | Klavye açılınca soru ve cevap kutusu görünür; alt menü klavye açıkken gizli |
+| 1.7 | Bütün grupları bitir → Günlük test | Açılır; bitince puan kaydedilir |
+| 1.8 | Cümleler → 3 cümle | Klavye cümle kutusunu ve Kaydet düğmesini örtmüyor; 3. cümlede görev tamam |
+| 1.9 | Son görev bitince | Kutlama: konfeti, "Gün tamamlandı!", günün özeti; seri 1; "İlk gün" rozeti bildirimi |
+| 1.10 | Ben | Seri 1, takvimde bugün renkli, rozet vitrininde ilk rozet |
 
-## 4. Grup sınavı
+## 2. Giriş (`+test` hesabı)
 
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 4.1 | Sınavdaki sorulara bak | Karışık yön: yarısı "İngilizcesini yaz", yarısı "Türkçesini yaz"; kart çevirme yok |
-| 4.2 | Doğru cevap yaz, Enter | Yeşil "Doğru!"; Enter ile sonraki soru |
-| 4.3 | 5+ harfli kelimede tek harf hatası (ör. "becuase") | Sarı "Neredeyse — yazımına dikkat", doğru sayılır |
-| 4.4 | Yanlış cevap | Kırmızı "Yanlış", "Doğrusu: …" |
-| 4.5 | Türkçe karakterli cevap (İ/ı, büyük harf) | Doğru kontrol edilir (ör. "IŞIK" = "ışık") |
-| 4.6 | Sonuç ekranında bir yanlışa "Aslında doğruydu" | "İtiraz edildi — doğru sayıldı", puan düzelir |
-| 4.7 | "Kaydet" | "Kaydedildi. +XP"; sonraki grup açılır |
-| 4.8 | "Yanlışları tekrar çalış" | Yalnızca yanlış kelimelerle kısa kart turu ve mini sınav; sonuç kaydedilmez |
-| 4.9 | Bütün gruplar bitince Bugün ekranı | Yeni kelimeler Tamamlandı, Günlük test açık |
-
-## 5. Günlük test
+Ben → Çıkış yap; `+test` e-postasıyla devam et.
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 5.1 | Gruplar bitince Günlük test | Bugünün kelimeleri (+ son 7 günün hatalarından en fazla 8), yazılı, karışık yön |
-| 5.2 | Sayfayı yenile | Aynı soru listesi |
-| 5.3 | Bitir, bir yanlışa itiraz et, kaydet | "Kaydedildi. Puanın %x, +XP"; tam puanda "+50 XP bonus" |
-| 5.4 | Bugün ekranı | Günlük test Tamamlandı |
+| 2.1 | `ALLOWED_EMAILS` dışında bir e-postayla dene | "Bu uygulama özel…" mesajı, giriş yok |
+| 2.2 | `+test` e-postası, yanlış şifre | "E-posta ya da şifre hatalı.", e-posta kutuda kalır |
+| 2.3 | Doğru şifre | Bugün ekranı |
 
-## 6. Tekrar (ertesi gün)
-
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 6.1 | Grup sınavından sonra Ben → "Tarihi 1 gün ileri al" | Bugün'de Tekrar "0/8" gibi sayaç (dünün kelimeleri) |
-| 6.2 | Tekrar'ı aç | Kart Türkçe yüzle başlar; çevirince İngilizcesi; Bilemedim / Bildim |
-| 6.3 | Her 5. kart | Yazılı soru (TR→EN); doğru/neredeyse = Bildim, yanlış = Bilemedim, itiraz edilebilir |
-| 6.4 | Bir karta "Bilemedim" | Ana turdan sonra "Bilemediklerin — x kart kaldı" ek turunda tekrar gelir, "Bildim" diyene kadar döner |
-| 6.5 | Tur bitince | "Tekrar bitti!", Bugün'de Tekrar Tamamlandı |
-| 6.6 | Ayarlar → Tekrar butonları "Dörtlü" | Again / Hard / Good / Easy, kısayollar 1–4 |
-| 6.7 | Oturum ortasında yenile | Kaldığın yerden devam |
-| 6.8 | Bitince "Gerçek tarihe dön" | Banner kaybolur |
-
-## 7. Seviye tespiti (İstem 6)
+## 3. Bugün ekranı
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 7.1 | Seviye tespiti yapılmamış hesapla Bugün ekranı | Üstte "Önce bildiğin kelimeleri işaretle" davet kartı (Başla / Şimdilik geç) |
-| 7.2 | Başla | "Sayfa 1/N", 50 kelime; her satırda büyük "Biliyorum" (yeşil) / "Bilmiyorum" butonları; varsayılan Bilmiyorum |
-| 7.3 | Telefonda birkaç satıra hızlıca dokun | Butonlar parmakla rahat basılıyor, yanlış satıra basılmıyor; "Bu sayfada x biliyorum" sayacı değişiyor |
-| 7.4 | "Hepsini biliyorum" / "Hepsini bilmiyorum" | Sayfadaki bütün (kilitsiz) kelimeler değişir |
-| 7.5 | Bugünün kelimeleri | "Çalışılıyor" etiketiyle, değiştirilemez |
-| 7.6 | Telefonda sayfayı aşağı kaydır | Kaydet butonları alt menünün hemen üstünde sabit duruyor |
-| 7.7 | "Kaydet ve sonraki sayfa", sonra "Önceki sayfa" | Önceki sayfadaki seçimler korunmuş |
-| 7.8 | "Kaydet ve şimdilik bitir" | Bugün ekranına döner, davet kartı yok |
-| 7.9 | Ayarlar → "Seviye tespitini aç" | Seviye tespiti yeniden açılır |
-| 7.10 | Ertesi gün (tarih ileri) yeni kelimeler | "Biliyorum" dediğin kelimeler gelmiyor |
-| 7.11 | Bir "biliyorum"u "Bilmiyorum" yapıp kaydet | Kelime yeni kelime kuyruğuna geri döner |
+| 3.1 | Bugün ekranını aç | Seri, ilerleme halkası, XP, seviye ve 4 görev |
+| 3.2 | Yeni kelimeler bitmeden Günlük test satırı | "Kilitli", "Yeni kelimeler bitince açılır" |
+| 3.3 | Sayfanın en altına kaydır | Son görev satırı alt menünün altında kalmıyor |
 
-## 8. Cümleler (İstem 6)
+## 4. Grup çalışması
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 8.1 | Grup sınavında bazı yanlışlarla bitir, Cümleler'i aç | Bugünün kelimeleri; sınavda yanlış yaptıkların başta, "sınavda zorlandın" etiketiyle |
-| 8.2 | "AI kontrolü yakında" notu | Görünür |
-| 8.3 | Bir kelime seç | Cümle kutusu ve yanında kelimenin örnek cümlesi (EN + TR) |
-| 8.4 | Telefonda cümle yaz, Kaydet | Klavye kutuyu örtmüyor; sayaç "Bugün 1/3 cümle", "+15 XP"; cümle alttaki listede |
-| 8.5 | 3. cümle | "Görev tamamlandı"; Bugün'de Cümleler Tamamlandı (geçici "tamamlandı" butonu yok) |
-| 8.6 | 4. cümle | Sayaç 4/3, yine +15 XP |
-| 8.7 | Bugün yeni kelime yokken (plansız gün) Cümleler | Son 7 günün kelimeleri önerilir |
-| 8.8 | Diğer zorunlu görevler bitmişken son cümle | Kutlama ekranı |
+| 4.1 | Bugün → Yeni kelimeler | "Grup 1/N", ön yüzde Türkçe anlam ve kelime türü |
+| 4.2 | Karta dokun | Akıcı dönme; İngilizce kelime, telaffuz, örnek cümle |
+| 4.3 | Telaffuz butonu | Kelime seslendirilir (sessiz mod kapalıyken) |
+| 4.4 | "Bildim" | Kelime sonraki turda gelmez; "Aktif x/8" azalır |
+| 4.5 | "Bilemedim" | Kelime sonraki turda yine gelir |
+| 4.6 | Hepsine "Bildim" | "Bu grubu bir daha çalışmak ister misin?" |
+| 4.7 | "Evet, bir tur daha" | 8 kelime yeniden aktif, Tur 2 |
+| 4.8 | Tekrar hepsine Bildim → "Hayır, sınava geç" | Grup sınavı |
+| 4.9 | Bir kartta "Bunu zaten biliyorum" | Kelime çıkar, yerine sıradaki gelir |
+| 4.10 | Çalışma ortasında uygulamayı kapat, aç | Kaldığın kart ve turdan devam |
 
-## 9. Kelime bankası (İstem 6)
-
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 9.1 | Kelimeler sekmesi | Liste, toplam kelime sayısı, sayfalama (50'li) |
-| 9.2 | İngilizce ara (ör. "run"), Türkçe ara (ör. "koşmak", "IŞIK") | İlgili kelimeler; Türkçe büyük harfle de bulunur |
-| 9.3 | Durum filtresi: Yeni / Öğreniliyor / Tekrarda / Oturmuş / Zaten biliyordum / Askıda | Doğru kelimeler |
-| 9.4 | Kaynak, CEFR, Eklenme (7/30 gün) filtreleri | Doğru kelimeler |
-| 9.5 | Sıralama: Alfabetik, Tarih, Zorluk | Sıra değişir |
-| 9.6 | Görünüm: Kart | Kart ızgarası (telefonda tek sütun) |
-| 9.7 | Bir kelimeyi aç | Anlamlar, örnek, kurduğun cümleler, geçmiş (her tekrar/sınav cevabı), sonraki tekrar tarihi, hatırlama olasılığı (%); |
-| 9.8 | Anlamları değiştir, kaydet; sonra o kelime sınavda gelince | Yeni anlam gösterilir ve doğru sayılır |
-| 9.9 | Alternatif ekle (ör. "colour"), × ile sil | Liste güncellenir; TR→EN sorusunda alternatif doğru sayılır |
-| 9.10 | Askıya al / Askıdan çıkar | Askıdaki kelime tekrarda ve yeni kelimelerde gelmez |
-| 9.11 | Sıfırla → "Evet, sıfırla" | Kelime "Yeni" olur, geçmiş korunur |
-| 9.12 | "+ Kelime ekle": kelime ve Türkçe anlam yaz, ekle | Kelimenin sayfası açılır; ertesi gün yeni kelimelerde ilk sırada gelir |
-| 9.13 | Aynı kelimeyi tekrar ekle / listede olan bir kelimeyi ekle | "Bu kelime zaten bankada." ve "Kelimeyi aç" bağlantısı |
-| 9.14 | Ayarlar'da yapay zekâyı aç, "Yapay zekâyla doldur" | Anlam, tür, örnek, CEFR dolar (Gemini anahtarı gerekir). Kapalıyken buton yok, açıklama var |
-| 9.15 | "CSV indir" | Excel'de Türkçe karakterler doğru açılır |
-| 9.16 | "Anki TSV indir", Anki → Dosya → İçe aktar | Ön yüz İngilizce, arka yüz Türkçe, etiketler; ayar sormadan sütunlar doğru eşleşir |
-
-## 10. Verilerimi indir (İstem 6)
+## 5. Grup sınavı
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 10.1 | Ayarlar → "Verilerimi indir" (telefon ve bilgisayar) | `englishforge-YYYY-MM-DD.json` iner |
-| 10.2 | Dosyayı aç | `tables` altında profiles, user_words, review_logs, study_days, quiz_attempts, sentences, badges, ai_usage, manual_words |
+| 5.1 | Sorular | Karışık yön: "İngilizcesini yaz" / "Türkçesini yaz" |
+| 5.2 | Cevap kutusuna dokun | Klavye açılır; soru kartı, kutu ve "Kontrol et" görünür; alt menü gizli |
+| 5.3 | Doğru cevap | Yeşil "Doğru!"; "Sonraki" |
+| 5.4 | 5+ harfli kelimede tek harf hatası | Sarı "Neredeyse", doğru sayılır |
+| 5.5 | Yanlış cevap | Kırmızı "Yanlış", "Doğrusu: …" |
+| 5.6 | Türkçe karakter / büyük harf (ör. "IŞIK") | Doğru kontrol edilir |
+| 5.7 | Sonuçta bir yanlışa "Aslında doğruydu" | "İtiraz edildi", puan düzelir |
+| 5.8 | Kaydet | "+XP"; sonraki grup açılır |
+| 5.9 | "Yanlışları tekrar çalış" | Yalnızca yanlışlarla kısa tur + mini sınav |
 
-## 11. Ayarlar
-
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 11.1 | Günlük yeni kelimeyi 12 yap, ertesi gün | 8 + 4'lük iki grup |
-| 11.2 | Geçersiz değer (ör. grup boyu 20) | Alan kırmızı, kaydedilmez |
-| 11.3 | Zorunlu görevlerden Cümleler'i çıkar | Gün, cümle kurmadan tamamlanır |
-
-## 12. Kutlama ve rozet bildirimi (İstem 7)
-
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 12.1 | Günün son zorunlu görevini bitir, Bugün'e dön | Konfeti, "Gün tamamlandı!", günün özeti (yeni kelime, doğruluk, süre, XP) ve o gün kazanılan rozetler |
-| 12.2 | "Kapat"a bas, sayfayı yenile | Kutlama aynı gün yeniden çıkmaz; "✓ Gün tamamlandı" şeridi kalır |
-| 12.3 | Telefonda / bilgisayarda "Hareketi azalt" (reduced motion) açıkken 12.1 | Konfeti yok, kutlama kartı var |
-| 12.4 | İlk günü tamamla (ya da 50. cümleyi kur) | Sağ altta (telefonda alt menünün üstünde) "Yeni rozet: …" bildirimi; birkaç saniyede kendiliğinden kapanır, × ile de kapanır |
-
-## 13. Ben sayfası (İstem 7)
+## 6. Günlük test
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 13.1 | Ben'i aç | Seri, en uzun seri, dondurma hakkı (x/2), toplam XP ve seviye, öğrenilen kelime, NGSL % (çalışılan + seviye tespitinde bilinen), tahmini NGSL bitişi, IELTS'e kalan gün |
-| 13.2 | Ayarlar'da IELTS hedef tarihini değiştir | Geri sayım ve hedef tarih güncellenir |
-| 13.3 | Aktivite takvimi (telefonda yatay kaydır) | Son 12 ay; en yeni hafta sağda; çalışılan günler XP'ye göre koyulaşır; donmuş gün mavi; hücreye uzun basınca / üstüne gelince tarih ve XP |
-| 13.4 | Rozet vitrini | 15 rozet: kazanılanlar renkli ve tarihli, kazanılmayanlar soluk ve koşuluyla |
+| 6.1 | Bütün gruplar bitince Günlük test | Bugünün kelimeleri, yazılı, karışık yön |
+| 6.2 | Ortada uygulamayı kapat-aç | Aynı soru listesi, kaldığın yer |
+| 6.3 | Bitir, kaydet | "Puanın %x, +XP"; Bugün'de Tamamlandı |
 
-## 14. Seri, dondurma ve haftalık rapor (İstem 7)
-
-Geliştirici araçlarıyla (Ben → Geliştirici araçları, yalnızca `npm run dev`, test kullanıcısıyla). "Gün sayısı" alanıyla N gün ileri alınca aradaki günler açılmadan atlanır (kaçırılmış gün). Otomatik testte (`e2e/gamification.dev.spec.ts`) aynısı yapılıyor; burada gözle bakmak için.
+## 7. Cümleler
 
 | # | Ne denenecek | Ne görülmeli |
 |---|---|---|
-| 14.1 | Ayarlar → Zorunlu görevler: yalnızca Tekrar (kart yokken açılan her gün kendiliğinden tamamlanır). 7 gün boyunca "Tarihi 1 gün ileri al" | Seri 7, "Dondurma hakkı: 1/2", "7 günlük seri" rozeti |
-| 14.2 | "Gün sayısı" 2 → "İleri al" (1 gün kaçır) | Seri bozulmaz (bugünle +1), hak 0/2; Ben → takvimde kaçırılan gün mavi |
-| 14.3 | Hak yokken bir gün daha kaçır | Bugün'de "Yeniden başlamak en önemli adım" kartı; suçlayıcı değil, cesaretlendirici metin. Ertesi gün kaybolur |
-| 14.4 | Pazar gününe gel | "Haftalık rapor": öğrenilen kelime, hatırlama oranı, süre, tamamlanan gün, test ortalaması, en zor 5 kelime, yarınki öneri, veri yedeği hatırlatması. × ile kapanır |
-| 14.5 | Haftada 3+ gün kaçırıp Pazartesi'ye gel | "Günlük kelime sayısı önerisi" (ör. 8 → 4) ve gerekçeler. "Uygula" → Ayarlar'da günlük yeni kelime 4; "Şimdilik kalsın" → değişmez. İkisinde de kart o hafta bir daha çıkmaz |
-| 14.6 | Pazartesi'yi atlayıp Salı açılırsa | Öneri kartı Salı çıkar (karar verilene kadar hafta içinde) |
-| 14.7 | Bitince "Gerçek tarihe dön" ve Ayarlar'ı eski hâline getir | — |
+| 7.1 | Cümleler | Sınavda yanlış yaptıkların başta, "sınavda zorlandın" etiketiyle; "AI kontrolü yakında" notu |
+| 7.2 | Cümle yaz | Klavye kutuyu ve Kaydet'i örtmüyor |
+| 7.3 | Kaydet ×3 | Sayaç 3/3, "Görev tamamlandı" |
+| 7.4 | 4. cümle | Sayaç 4/3, yine +XP |
+
+## 8. Kutlama ve rozet
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 8.1 | Son zorunlu görevi bitir | Konfeti, günün özeti, kazanılan rozetler |
+| 8.2 | "Kapat", uygulamayı yeniden aç | Kutlama yeniden çıkmaz; "✓ Gün tamamlandı" şeridi |
+| 8.3 | iPhone Ayarlar → Erişilebilirlik → Hareket → "Hareketi Azalt" açıkken 8.1 (başka gün) | Konfeti yok, kart var |
+| 8.4 | Rozet bildirimi | Alt menünün üstünde, birkaç saniyede kapanır, × ile de kapanır |
+
+## 9. Kelime bankası
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 9.1 | Kelimeler | Liste, toplam sayı, 50'li sayfalama; yatay kaydırma yok |
+| 9.2 | İngilizce ("run") ve Türkçe ("koşmak", "IŞIK") ara | İlgili kelimeler |
+| 9.3 | Durum, kaynak, CEFR, eklenme filtreleri; sıralama; Kart görünümü | Doğru sonuçlar; kartlar telefonda tek sütun |
+| 9.4 | Bir kelimeyi aç | Anlamlar, örnek, cümlelerin, geçmiş, sonraki tekrar, hatırlama % |
+| 9.5 | Anlamları değiştir, alternatif ekle/sil | Kaydedilir; sınavda yeni anlam doğru sayılır |
+| 9.6 | Askıya al / çıkar; Sıfırla | Askıdaki gelmez; sıfırlanan "Yeni" olur |
+| 9.7 | "+ Kelime ekle" | Kelime sayfası açılır; aynı kelimeyi tekrar eklemek "zaten bankada" der |
+| 9.8 | "CSV indir" / "Anki TSV indir" (telefonda) | Dosya iner (Dosyalar uygulamasında görünür) |
+
+## 10. Ayarlar ve veri
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 10.1 | Ben → Ayarlar | Bütün alanlar 360 px'te taşmadan; kutuya dokununca klavye alanı örtmüyor |
+| 10.2 | Geçersiz değer (grup boyu 20) | Alan kırmızı, kaydedilmez |
+| 10.3 | IELTS hedef tarihini değiştir | Ben'deki geri sayım güncellenir |
+| 10.4 | "Verilerimi indir" | `englishforge-YYYY-MM-DD.json` iner |
+| 10.5 | "Seviye tespitini aç" | Seviye tespiti açılır; bir "biliyorum"u "bilmiyorum" yapınca kelime kuyruğa döner |
+
+## 11. Ben sayfası
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 11.1 | Ben | Seri, en uzun seri, dondurma hakkı, XP/seviye, öğrenilen kelime, NGSL %, tahmini bitiş, IELTS'e kalan gün |
+| 11.2 | Aktivite takvimi | Yatay kaydırılır, en yeni hafta sağda; hücreye uzun basınca tarih ve XP |
+| 11.3 | Rozet vitrini | 15 rozet; kazanılanlar renkli |
+| 11.4 | "Geliştirici araçları" bölümü | **Görünmüyor** (yayında kapalı) |
+
+## 12. Lisans ve atıflar
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 12.1 | Ben → "Lisans ve atıflar" | NGSL / NAWL atfı, CC BY-SA 4.0, kod MIT, Gemini gizlilik notu |
+| 12.2 | Bağlantılara dokun | Yeni sekmede açılır; ana ekran uygulamasına geri dönülebilir |
+
+## 13. Telefona özgü
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 13.1 | Her sekmeyi gez | Hiçbir sayfa yana kaymıyor, yazı taşmıyor |
+| 13.2 | Telefonu yan çevir | İçerik çentik alanına girmiyor |
+| 13.3 | Uzun süre (bir gece) sonra aç | Oturum duruyor, giriş istemiyor |
+
+## 14. Ertesi gün (gerçek hesap)
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 14.1 | Sabah 04:00'ten sonra uygulamayı aç | Yeni gün: görevler sıfırlanmış, seri 1 (bugün tamamlanınca 2) |
+| 14.2 | Tekrar | Dünün kelimeleri; Türkçe yüzle başlar, her 5. kart yazılı soru |
+| 14.3 | "Bilemedim" denen kart | Ana turdan sonra ek turda tekrar gelir |
+| 14.4 | Günü tamamla | Seri 2, takvimde iki gün |
+| 14.5 | Bir gün hiç açma, ertesi gün aç | Seri bozulmaz (dondurma hakkı varsa), takvimde kaçırılan gün mavi |
+
+---
+
+## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
+
+Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| A.1 | Grup sınavından sonra "Tarihi 1 gün ileri al" | Bugün'de Tekrar sayacı (dünün kelimeleri); uyarı şeridi "tarih +1 gün" |
+| A.2 | Tekrar'ı bitir, Ayarlar → Tekrar butonları "Dörtlü" | Again / Hard / Good / Easy, kısayollar 1–4 |
+| A.3 | Zorunlu görev yalnızca Tekrar; 7 kez "1 gün ileri al" | Seri 7, dondurma hakkı 1/2, "7 günlük seri" rozeti |
+| A.4 | "Gün sayısı" 2 → İleri al | Seri bozulmaz, hak 0/2, takvimde mavi gün |
+| A.5 | Hak yokken bir gün daha kaçır | "Yeniden başlamak en önemli adım" kartı |
+| A.6 | Pazar gününe gel | Haftalık rapor kartı (yedek hatırlatması dahil) |
+| A.7 | Haftada 3+ gün kaçırıp Pazartesi | Günlük kelime sayısı önerisi; "Uygula" / "Şimdilik kalsın" |
+| A.8 | Ayarlar → günlük yeni kelime 12, ertesi gün | 8 + 4'lük iki grup |
+| A.9 | Bitince "Gerçek tarihe dön", ayarları eski hâline getir | — |
+
+## Ek B. Bilgisayarda klavye kısayolları
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| B.1 | Kartta Space / 1 / 2 / ← / → / P | Çevir / Bilemedim / Bildim / önceki / sonraki / telaffuz |
+| B.2 | Sınavda Enter | Gönder, sonra sonraki soru |
+| B.3 | Tab ile gezin | Odak her zaman görünür |
