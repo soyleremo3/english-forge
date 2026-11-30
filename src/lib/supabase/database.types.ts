@@ -502,6 +502,87 @@ export type Database = {
           },
         ]
       }
+      video_topics: {
+        Row: {
+          created_at: string
+          origin: string
+          study_date: string
+          topics: Json
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          origin: string
+          study_date: string
+          topics: Json
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          origin?: string
+          study_date?: string
+          topics?: Json
+          user_id?: string
+        }
+        Relationships: []
+      }
+      videos: {
+        Row: {
+          ai_feedback: Json | null
+          catalog_key: string | null
+          created_at: string
+          id: string
+          kind: string
+          level: string | null
+          list_id: string | null
+          source: string
+          summary: string | null
+          tags: string[]
+          title: string
+          updated_at: string
+          url: string
+          user_id: string
+          watched_at: string | null
+          youtube_id: string | null
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          catalog_key?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          level?: string | null
+          list_id?: string | null
+          source: string
+          summary?: string | null
+          tags?: string[]
+          title: string
+          updated_at?: string
+          url: string
+          user_id?: string
+          watched_at?: string | null
+          youtube_id?: string | null
+        }
+        Update: {
+          ai_feedback?: Json | null
+          catalog_key?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          level?: string | null
+          list_id?: string | null
+          source?: string
+          summary?: string | null
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          url?: string
+          user_id?: string
+          watched_at?: string | null
+          youtube_id?: string | null
+        }
+        Relationships: []
+      }
       word_lookups: {
         Row: {
           created_at: string

@@ -365,7 +365,7 @@ export async function findVisibleWords(
 }
 
 /**
- * Elle (ya da okuyucudan, source='book') kelime ekler. Aynı kelime listede (NGSL/NAWL) ya da kullanıcının
+ * Elle (ya da okuyucudan source='book', videodan source='video') kelime ekler. Aynı kelime listede (NGSL/NAWL) ya da kullanıcının
  * eklediklerinde varsa onu döner. Yeni kelime ertesi günün yeni kelimelerinde ilk sırada gelir (SPEC 5.1).
  */
 export async function addManualWord(

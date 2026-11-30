@@ -49,6 +49,7 @@ test("bütün ekranlar 360 px genişlikte taşmadan çizilir", async ({ page, br
     ["settings", "/me/settings"],
     ["about", "/about"],
     ["library", "/library"],
+    ["videos", "/videos"],
   ];
   for (const [name, path] of routes) {
     await page.goto(path);

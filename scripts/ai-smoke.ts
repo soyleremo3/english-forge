@@ -2,6 +2,7 @@
 //   npm run ai:smoke              → Aşama 2a: 3 belirsiz cevaplık toplu cevap kontrolü + 2 cümlelik cümle kontrolü
 //   npm run ai:smoke -- writing   → Aşama 2b: günlük yazı geri bildirimi (150+ kelime, band dahil) + hata alıştırması
 //   npm run ai:smoke -- reading   → Aşama 3: okuyucu sözlüğü (kelime + cümle) + bölüm özeti kontrolü
+//   npm run ai:smoke -- video     → Aşama 3: "Ne öğrendin?" kontrolü + konu önerileri (adres reddi denetlenir)
 // Her modda tam olarak 2 görev çalışır. Model zinciri ilk modelle sınırlanır: en fazla 2 Gemini isteği
 // (yedek modele geçilmez). Kullanıcı verisine dokunmaz, ai_usage'a yazmaz (oturum yok). Anahtar yazdırılmaz.
 
@@ -18,6 +19,9 @@ import {
 import { countWords, wantsBand } from "@/lib/journal";
 import { dictionaryPrompt, dictionarySchema, dictionarySystem } from "@/lib/prompts/dictionary";
 import { readingSummaryPrompt, readingSummarySchema, readingSummarySystem } from "@/lib/prompts/reading-summary";
+import { videoSummaryPrompt, videoSummarySchema, videoSummarySystem } from "@/lib/prompts/video-summary";
+import { videoTopicsPrompt, videoTopicsSchema, videoTopicsSystem } from "@/lib/prompts/video-topics";
+import { acceptTopics, toTopicViews } from "@/lib/videos/topics";
 import { loadLocalEnv } from "./load-env";
 
 loadLocalEnv();
@@ -40,6 +44,7 @@ async function main() {
 
   if (process.argv.includes("writing")) await writing(onAttempt);
   else if (process.argv.includes("reading")) await reading(onAttempt);
+  else if (process.argv.includes("video")) await video(onAttempt);
   else await phase2a(onAttempt);
   console.log(`Toplam Gemini isteği: ${attempts} (sınır ${MAX_REQUESTS})`);
 }
@@ -128,6 +133,48 @@ async function reading(onAttempt: (a: AiAttempt) => void) {
   console.log(`  anladı mı: ${s.data.understood} · ${s.data.comment_tr}`);
   console.log(`  düzeltilmiş: ${s.data.corrected}`);
   for (const e of s.data.errors) console.log(`   - [${e.category}] ${e.original} → ${e.corrected} · ${e.rule_tr}`);
+}
+
+async function video(onAttempt: (a: AiAttempt) => void) {
+  console.log('1) "Ne öğrendin?" kontrolü (tek istek, CEFR B1)');
+  const v = await generateStructured({
+    schema: videoSummarySchema,
+    system: videoSummarySystem("B1"),
+    prompt: videoSummaryPrompt({
+      title: "Why do we have black holes?",
+      text: "I learned that a black hole form when a big star die. Nothing can escape from it, even the light.",
+    }),
+    onAttempt,
+  });
+  console.log(`  yorum: ${v.data.comment_tr}`);
+  console.log(`  düzeltilmiş: ${v.data.corrected}`);
+  for (const e of v.data.errors) console.log(`   - [${e.category}] ${e.original} → ${e.corrected} · ${e.rule_tr}`);
+
+  console.log("2) Konu önerileri (tek istek, CEFR B1)");
+  const t = await generateStructured({
+    schema: videoTopicsSchema,
+    system: videoTopicsSystem("B1"),
+    prompt: videoTopicsPrompt({
+      categories: [
+        { category: "article", seen: 6 },
+        { category: "tense", seen: 4 },
+        { category: "preposition", seen: 2 },
+      ],
+      examples: [
+        { original: "a apple", corrected: "an apple" },
+        { original: "I go yesterday", corrected: "I went yesterday" },
+        { original: "in Monday", corrected: "on Monday" },
+      ],
+      dailyTestAvg: 72,
+      readingMinutes7d: 20,
+      listening7d: 0,
+    }),
+    onAttempt,
+  });
+  const accepted = acceptTopics(t.data);
+  console.log(`  adres denetimi: ${accepted ? "temiz (kabul)" : "ADRES BENZERİ İÇERİK VAR (reddedildi)"}`);
+  for (const topic of toTopicViews(t.data.topics)) console.log(`   - ${topic.title} · "${topic.query}" · ${topic.reason}
+     ${topic.href}`);
 }
 
 main().catch((e: unknown) => {

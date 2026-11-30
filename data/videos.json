@@ -1,0 +1,193 @@
+{
+  "verifiedAt": "2026-12-01",
+  "note": "Yalnızca scripts/verify-videos.ts ile YouTube'dan doğrulanmış kanal ve oynatma listeleri (SPEC 8.2).",
+  "items": [
+    {
+      "key": "bbc-6-minute-english",
+      "type": "playlist",
+      "title": "6 Minute English",
+      "channel": "BBC Learning English",
+      "channelId": "UCHaHD477h-FeBbVh9Sh7syA",
+      "url": "https://www.youtube.com/playlist?list=PLcetZ6gSk96-FECmH9l7Vlx5VDigvgZpt",
+      "list": "PLcetZ6gSk96-FECmH9l7Vlx5VDigvgZpt",
+      "level": "B1",
+      "tags": [
+        "english"
+      ]
+    },
+    {
+      "key": "bbc-learning-english",
+      "type": "channel",
+      "title": "BBC Learning English (son videolar)",
+      "channel": "BBC Learning English",
+      "channelId": "UCHaHD477h-FeBbVh9Sh7syA",
+      "url": "https://www.youtube.com/channel/UCHaHD477h-FeBbVh9Sh7syA",
+      "list": "UUHaHD477h-FeBbVh9Sh7syA",
+      "level": "A2",
+      "tags": [
+        "english"
+      ]
+    },
+    {
+      "key": "ted-ed",
+      "type": "channel",
+      "title": "TED-Ed",
+      "channel": "TED-Ed",
+      "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+      "url": "https://www.youtube.com/channel/UCsooa4yRKGN_zEE8iknghZA",
+      "list": "UUsooa4yRKGN_zEE8iknghZA",
+      "level": "B1",
+      "tags": [
+        "science"
+      ]
+    },
+    {
+      "key": "kurzgesagt",
+      "type": "channel",
+      "title": "Kurzgesagt – In a Nutshell",
+      "channel": "Kurzgesagt – In a Nutshell",
+      "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+      "url": "https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q",
+      "list": "UUsXVk37bltHxD1rDPwtNM8Q",
+      "level": "B2",
+      "tags": [
+        "science"
+      ]
+    },
+    {
+      "key": "cs50",
+      "type": "channel",
+      "title": "Harvard CS50",
+      "channel": "CS50",
+      "channelId": "UCcabW7890RKJzL968QWEykA",
+      "url": "https://www.youtube.com/channel/UCcabW7890RKJzL968QWEykA",
+      "list": "UUcabW7890RKJzL968QWEykA",
+      "level": "B2",
+      "tags": [
+        "cs",
+        "software"
+      ]
+    },
+    {
+      "key": "3b1b-neural-networks",
+      "type": "playlist",
+      "title": "3Blue1Brown: Neural networks",
+      "channel": "3Blue1Brown",
+      "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+      "list": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+      "level": "B2",
+      "tags": [
+        "ai",
+        "math"
+      ]
+    },
+    {
+      "key": "3b1b-linear-algebra",
+      "type": "playlist",
+      "title": "3Blue1Brown: Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+      "list": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+      "level": "B2",
+      "tags": [
+        "math"
+      ]
+    },
+    {
+      "key": "3b1b-calculus",
+      "type": "playlist",
+      "title": "3Blue1Brown: Essence of calculus",
+      "channel": "3Blue1Brown",
+      "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+      "list": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+      "level": "B2",
+      "tags": [
+        "math"
+      ]
+    },
+    {
+      "key": "freecodecamp",
+      "type": "channel",
+      "title": "freeCodeCamp.org",
+      "channel": "freeCodeCamp.org",
+      "channelId": "UC8butISFwT-Wl7EV0hUK0BQ",
+      "url": "https://www.youtube.com/channel/UC8butISFwT-Wl7EV0hUK0BQ",
+      "list": "UU8butISFwT-Wl7EV0hUK0BQ",
+      "level": "B1",
+      "tags": [
+        "software",
+        "cs"
+      ]
+    },
+    {
+      "key": "computerphile",
+      "type": "channel",
+      "title": "Computerphile",
+      "channel": "Computerphile",
+      "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+      "url": "https://www.youtube.com/channel/UC9-y-6csu5WGm29I7JiwpnA",
+      "list": "UU9-y-6csu5WGm29I7JiwpnA",
+      "level": "B2",
+      "tags": [
+        "cs"
+      ]
+    },
+    {
+      "key": "fireship",
+      "type": "channel",
+      "title": "Fireship",
+      "channel": "Fireship",
+      "channelId": "UCsBjURrPoezykLs9EqgamOA",
+      "url": "https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA",
+      "list": "UUsBjURrPoezykLs9EqgamOA",
+      "level": "C1",
+      "tags": [
+        "software"
+      ]
+    },
+    {
+      "key": "two-minute-papers",
+      "type": "channel",
+      "title": "Two Minute Papers",
+      "channel": "Two Minute Papers",
+      "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+      "url": "https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg",
+      "list": "UUbfYPyITQ-7l4upoX8nvctg",
+      "level": "B2",
+      "tags": [
+        "ai"
+      ]
+    },
+    {
+      "key": "karpathy-zero-to-hero",
+      "type": "playlist",
+      "title": "Andrej Karpathy: Neural Networks – Zero to Hero",
+      "channel": "Andrej Karpathy",
+      "channelId": "UCXUPKJO5MZQN11PqgIvyuvQ",
+      "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+      "list": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+      "level": "C1",
+      "tags": [
+        "ai",
+        "software"
+      ]
+    },
+    {
+      "key": "google-for-developers",
+      "type": "channel",
+      "title": "Google for Developers",
+      "channel": "Google for Developers",
+      "channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
+      "url": "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw",
+      "list": "UU_x5XG1OV2P6uZZ5FSM9Ttw",
+      "level": "B2",
+      "tags": [
+        "software",
+        "ai"
+      ]
+    }
+  ]
+}

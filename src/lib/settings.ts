@@ -9,10 +9,11 @@ export const taskKeys = [
   "journal",
   "error_review",
   "reading",
+  "listening",
 ] as const;
 export type TaskKey = (typeof taskKeys)[number];
 
-/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı ve Okuma varsayılan isteğe bağlı. */
+/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı, Okuma ve Dinleme varsayılan isteğe bağlı. */
 export const DEFAULT_REQUIRED_TASKS: TaskKey[] = ["review", "new_words", "daily_test", "sentences"];
 
 export const QUIZ_DIRECTIONS = ["mixed", "tr_en", "en_tr"] as const;

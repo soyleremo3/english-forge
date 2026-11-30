@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isUserWordSource } from "@/lib/word-bank";
 
 // Günün yeni kelime planı (SPEC 5.3). study_days.tasks.new_words.plan içinde saklanır;
 // gün içinde değişmez (yalnızca "Bunu zaten biliyorum" bir kelimeyi aynı grupta yenisiyle değiştirir).
@@ -28,7 +29,7 @@ export function splitIntoGroups(wordIds: readonly number[], groupSize: number): 
  */
 /**
  * Önceki günlerden devreden ya da öne alınan, henüz bitirilmemiş (status='new') kayıt bugünün kelimelerine
- * ilk sırada girer mi (SPEC 5.1)? Evet: bir güne bağlanmış (introduced_on dolu), elle ya da kitaptan eklenmiş
+ * ilk sırada girer mi (SPEC 5.1)? Evet: bir güne bağlanmış (introduced_on dolu), elle/kitaptan/videodan eklenmiş
  * ya da okuyucudan öne alınmış (prioritized_at dolu). introduced_on'u boş sıradan NGSL kaydı kuyruktaki
  * yerini korur.
  */
@@ -37,7 +38,7 @@ export function isCarryoverCandidate(row: {
   prioritized_at: string | null;
   source: string | null;
 }): boolean {
-  return row.introduced_on !== null || row.prioritized_at !== null || row.source === "manual" || row.source === "book";
+  return row.introduced_on !== null || row.prioritized_at !== null || isUserWordSource(row.source);
 }
 
 export function composeDayWords(

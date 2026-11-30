@@ -17,6 +17,12 @@ describe("isActive", () => {
     expect(isActive("/words/42", "/words")).toBe(true);
     expect(isActive("/wordsmith", "/words")).toBe(false);
   });
+
+  it("Videolar Kitaplık sekmesinin altında (SPEC 8.2)", () => {
+    expect(isActive("/videos", "/library")).toBe(true);
+    expect(isActive("/videos/abc", "/library")).toBe(true);
+    expect(isActive("/videos", "/words")).toBe(false);
+  });
 });
 
 describe("AppNav", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEFAULT_REQUIRED_TASKS } from "@/lib/settings";
 import {
   buildTaskViews,
   dayProgress,
@@ -35,6 +36,7 @@ describe("buildTaskViews", () => {
       sentences: "pending",
       journal: "pending",
       reading: "pending",
+      listening: "pending",
     });
     expect(views.find((v) => v.key === "review")?.total).toBe(12);
     expect(views.find((v) => v.key === "new_words")?.total).toBe(8);
@@ -151,5 +153,23 @@ describe("Okuma görevi (SPEC 4, 8.1)", () => {
     const views = buildTaskViews({ review: { done: true, count: 0 } }, ctx(0));
     expect(dayProgress(views, ["review"]).complete).toBe(true);
     expect(dayProgress(views, ["review", "reading"]).complete).toBe(false);
+  });
+});
+
+describe("Dinleme görevi (SPEC 4, 8.2)", () => {
+  const listening = (tasks: Parameters<typeof buildTaskViews>[0]) =>
+    buildTaskViews(tasks, ctx(0)).find((v) => v.key === "listening");
+
+  it("her gün görünür, /videos'a gider", () => {
+    expect(listening({})).toMatchObject({ status: "pending", count: 0, total: null, href: "/videos" });
+    expect(listening({ listening: { done: false, count: 1 } })?.status).toBe("in_progress");
+    expect(listening({ listening: { done: true, count: 1 } })?.status).toBe("done");
+  });
+
+  it("varsayılan isteğe bağlı: zorunlu değilse günü engellemez", () => {
+    const views = buildTaskViews({ review: { done: true, count: 0 } }, ctx(0));
+    expect(DEFAULT_REQUIRED_TASKS).not.toContain("listening");
+    expect(dayProgress(views, ["review"]).complete).toBe(true);
+    expect(dayProgress(views, ["review", "listening"]).complete).toBe(false);
   });
 });

@@ -13,6 +13,7 @@
  *   "gamification": kart yok, zorunlu görev yalnızca Tekrar → açılan her gün kendiliğinden tamamlanır.
  *   "writing": günlük yazı, hata defteri ve hata alıştırması (yapay zekâ sahte modda).
  *   "reading": kitaplık ve okuyucu (yapay zekâ ve Gutenberg sahte modda; Storage dosyaları da temizlenir).
+ *   "videos": video ve konu kütüphanesi (yapay zekâ ve YouTube oEmbed sahte modda).
  *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
  *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
@@ -74,11 +75,13 @@ async function main() {
       "reading_sessions",
       "books",
       "word_lookups",
+      "videos",
+      "video_topics",
     ] as const) {
       await admin.from(t).delete().eq("user_id", userId);
     }
-    // Otomasyon hesabının elle ya da kitaptan eklediği kelimeler (paylaşılan katalogda durur).
-    await admin.from("words").delete().in("source", ["manual", "book"]).eq("created_by", userId);
+    // Otomasyon hesabının elle, kitaptan ya da videodan eklediği kelimeler (paylaşılan katalogda durur).
+    await admin.from("words").delete().in("source", ["manual", "book", "video"]).eq("created_by", userId);
     // Kitap dosyaları (Storage, books/<user_id>/...).
     const { data: files } = await admin.storage.from("books").list(userId, { limit: 1000 });
     if (files && files.length > 0) await admin.storage.from("books").remove(files.map((f) => `${userId}/${f.name}`));
@@ -170,6 +173,8 @@ async function main() {
     { name: "writing", specs: ["e2e/writing.dev.spec.ts"], prepare: prepareAi },
     // Kitaplık ve okuyucu (SPEC 8.1): sahte yapay zekâ + sahte Gutenberg; ağa ve Gemini'ye çıkılmaz.
     { name: "reading", specs: ["e2e/reading.dev.spec.ts"], prepare: prepareAi },
+    // Video ve konu kütüphanesi (SPEC 8.2): sahte yapay zekâ + sahte oEmbed; ağa ve Gemini'ye çıkılmaz.
+    { name: "videos", specs: ["e2e/videos.dev.spec.ts"], prepare: prepareAi },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.

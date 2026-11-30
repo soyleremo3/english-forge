@@ -38,6 +38,8 @@ export const storedTasksSchema = z.object({
   error_review: taskProgressSchema.optional(),
   /** Okuma (SPEC 4, 8.1): count = bugün okunan dakika; done = 15 dakika */
   reading: taskProgressSchema.optional(),
+  /** Dinleme (SPEC 4, 8.2): count = bugün kaydedilen "Ne öğrendin?" sayısı; done = 2+ cümle, 15+ kelime */
+  listening: taskProgressSchema.optional(),
 });
 
 export type StoredTasks = z.infer<typeof storedTasksSchema>;
@@ -79,6 +81,7 @@ export const TASK_HREFS: Record<TaskKey, string> = {
   journal: "/journal",
   error_review: "/errors/practice",
   reading: "/library",
+  listening: "/videos",
 };
 
 /** Hata tekrarı görevinin göründüğü günler (ISO: 3 = Çarşamba, 6 = Cumartesi). SPEC 7.4. */
@@ -114,6 +117,7 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
   const errorReview = tasks.error_review ?? { done: false, count: 0 };
   const reading = tasks.reading ?? { done: false, count: 0 };
   const readingDone = reading.done || reading.count >= READING_TASK_MINUTES;
+  const listening = tasks.listening ?? { done: false, count: 0 };
 
   // Tekrar: kart yoksa kendiliğinden tamam. Hedef, kalan kartlar + bugün yapılanlar (üst sınırlı).
   const reviewTotal = Math.min(ctx.dueCount + review.count, ctx.settings.review_cap);
@@ -175,6 +179,14 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
       total: READING_TASK_MINUTES,
       auto: false,
       href: TASK_HREFS.reading,
+    },
+    {
+      key: "listening",
+      status: statusOf(listening.done, listening.count),
+      count: listening.count,
+      total: null,
+      auto: false,
+      href: TASK_HREFS.listening,
     },
   ];
   // Hata tekrarı yalnızca haftanın iki gününde ve hata defteri boş değilse görünür.

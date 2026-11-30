@@ -10,6 +10,12 @@ const t = tr.reader.word;
 
 export type SheetState = { word: string; sentence: string; result: LookupResult | null };
 
+export type AddInput = {
+  word: string;
+  sentence: string;
+  lookup: { lemma: string; pos: string | null; meanings: string[]; definition: string | null; sentenceTr: string | null } | null;
+};
+
 function failText(reason: Exclude<LookupResult, { ok: true }>["reason"]): string {
   switch (reason) {
     case "disabled":
@@ -33,8 +39,19 @@ function addText(res: AddToDeckResult | null): { ok: boolean; text: string } {
   return { ok: false, text: t.noMeaning };
 }
 
-/** Kelimeye dokununca alttan açılan pencere (SPEC 8.1): anlam, telaffuz, "Desteme ekle". */
-export function WordSheet({ state, accent, onClose }: { state: SheetState; accent: string; onClose: () => void }) {
+/** Kelimeye dokununca alttan açılan pencere (SPEC 8.1, 8.2): anlam, telaffuz, "Desteme ekle". */
+export function WordSheet({
+  state,
+  accent,
+  onClose,
+  addAction = addToDeckAction,
+}: {
+  state: SheetState;
+  accent: string;
+  onClose: () => void;
+  /** "Desteme ekle" sunucu eylemi: okuyucuda kitap (varsayılan), video sayfasında video (SPEC 8.2) */
+  addAction?: (input: AddInput) => Promise<AddToDeckResult | null>;
+}) {
   const { supported, speak } = useSpeech(accent);
   const heading = useRef<HTMLHeadingElement>(null);
   const [adding, setAdding] = useState(false);
@@ -55,7 +72,7 @@ export function WordSheet({ state, accent, onClose }: { state: SheetState; accen
 
   const add = async () => {
     setAdding(true);
-    const res = await addToDeckAction({
+    const res = await addAction({
       word: state.word,
       sentence: state.sentence,
       lookup: info

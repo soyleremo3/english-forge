@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAutomationEmail, isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, resolveGutenbergMock, shiftDays } from "./dev-tools";
+import { isAutomationEmail, isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, resolveGutenbergMock, resolveOembedMock, shiftDays } from "./dev-tools";
 
 describe("isDevToolsEnabled", () => {
   it("yalnızca development ortamında açık", () => {
@@ -83,5 +83,18 @@ describe("resolveGutenbergMock", () => {
     expect(resolveGutenbergMock("1", { NODE_ENV: "development" })).toBe(true);
     expect(resolveGutenbergMock("1", { NODE_ENV: "test" })).toBe(false);
     expect(resolveGutenbergMock("0", { NODE_ENV: "development" })).toBe(false);
+  });
+});
+
+describe("resolveOembedMock (SPEC 8.2)", () => {
+  it("production'da her zaman kapalı", () => {
+    expect(resolveOembedMock("1", { NODE_ENV: "production", OEMBED_MOCK: "1" })).toBe(false);
+  });
+
+  it("ortam değişkeni ya da yalnızca next dev'de çerez", () => {
+    expect(resolveOembedMock(undefined, { NODE_ENV: "test", OEMBED_MOCK: "1" })).toBe(true);
+    expect(resolveOembedMock("1", { NODE_ENV: "development" })).toBe(true);
+    expect(resolveOembedMock("1", { NODE_ENV: "test" })).toBe(false);
+    expect(resolveOembedMock("0", { NODE_ENV: "development" })).toBe(false);
   });
 });

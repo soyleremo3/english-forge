@@ -11,7 +11,8 @@ Aşama 1 bitti; bu liste **telefonda, yayındaki adreste, tek oturumda** baştan
 3. Bölüm 2–13: Ben → Çıkış yap, **`+test` hesabıyla** gir. Yanlış cevap, itiraz, sıfırlama, ayar değiştirme gibi denemeler burada yapılır; gerçek veri bozulmaz.
 4. Bölüm 14: Ertesi gün, gerçek hesapla (tekrar kartları ve seri).
 5. Bölüm 15: Aşama 2 — yapay zekâ (`+test` hesabıyla; günlük yapay zekâ hakkından ~5 istek harcar).
-6. Ek A: Tarih kaydırma gerektirenler bilgisayarda (`npm run dev`, yalnızca `+test`).
+6. Bölüm 16–18: Aşama 2 yazma, Aşama 3 kitaplık ve videolar (`+test` hesabıyla).
+7. Ek A: Tarih kaydırma gerektirenler bilgisayarda (`npm run dev`, yalnızca `+test`).
 
 Her satır: **ne denenecek** → **ne görülmeli**.
 
@@ -258,6 +259,32 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Sözlükte listed
 | 17.23 | PDF yükle ve oku | Sayfa sayfa; "Sayfa n/N"; kelimeye dokununca sözlük; koyu temada renkler ters |
 | 17.24 | Sil → "Evet, sil" | Kitap listeden kalkar, depolama göstergesi azalır |
 | 17.25 | Ben → Verilerimi indir | JSON'da `books`, `reading_sessions`, `word_lookups` var (dosyaların kendisi yok) |
+
+## 18. Aşama 3 — Videolar (`+test` hesabı)
+
+Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. "Ne öğrendin?" kontrolü ve konu önerisi 1'er istek harcar (konu önerisi günde en fazla bir kez); videodan kelime aramak sözlükle aynı (günde en fazla 40).
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 18.1 | Alt menü → Kitaplık → üstte "Videolar" sekmesi | Videolar sayfası açılır; alt menüde Kitaplık seçili kalır; "Kitaplar" sekmesiyle geri dönülür |
+| 18.2 | Seviye ve konu filtresi (ör. B1, sonra "Yapay zekâ") | Liste süzülür; adres `/videos?level=B1&topic=ai` olur; "Hepsi" filtreyi kaldırır; telefonda yatay kaydırma yok |
+| 18.3 | "6 Minute English" → "İzle" | Oynatıcı açılır ve video telefonda **sayfanın içinde** oynar (tam ekrana kendiliğinden atlamaz); "Error 153" ya da "Video kullanılamıyor" görünmez |
+| 18.4 | Bir kanal (ör. TED-Ed) → "İzle" | Kanalın son videoları oynatma listesi olarak açılır |
+| 18.5 | "YouTube bağlantısı ekle" → `https://vimeo.com/1` | "Yalnızca youtube.com ve youtu.be bağlantıları kabul edilir." |
+| 18.6 | YouTube uygulamasından "Paylaş → Bağlantıyı kopyala" ile bir video bağlantısı yapıştır (youtu.be) | Video eklenir, başlık YouTube'dan gelir, izleme sayfası açılır; aynı bağlantı yeniden eklenince "Bu video zaten listende." |
+| 18.7 | Bir oynatma listesi bağlantısı (`youtube.com/playlist?list=…`) ekle | Liste oynatıcıda açılır |
+| 18.8 | "Ne öğrendin?" → 2–3 cümle yaz (bilerek bir hata yap: "a elephant") → "Kaydet ve kontrol et" | "Dinleme görevi tamamlandı, +20 XP."; Türkçe yorum, düzeltilmiş hali fark görünümüyle, hatalar; Hata defterinde kaynak "video" |
+| 18.9 | Aynı gün ikinci bir videoda "Ne öğrendin?" | Kaydedilir ve kontrol edilir; XP yeniden verilmez ("Dinleme görevi tamamlandı.") |
+| 18.10 | Tek kısa cümle yaz (15 kelimeden az) | "Kaydedildi. Dinleme görevi için en az 2 cümle ve 15 kelime yaz." |
+| 18.11 | Yapay zekâ kapalıyken "Ne öğrendin?" | Yazı kaydedilir, görev tamamlanır; "Yapay zekâ kapalı; yazın kaydedildi ama kontrol edilmedi." |
+| 18.12 | Sayfayı yenile | Son yazdığın ve geri bildirimi görünür |
+| 18.13 | "Videodan kelime ekle" → listede olmayan bir kelime + cümle → "Anlamını bul" → "Desteme ekle" | Sözlük penceresi (okuyucudakiyle aynı); "Destene eklendi…"; Kelimeler → kaynak "Video" süzgecinde görünür; ertesi gün yeni kelimelerin başında |
+| 18.14 | Listede olan, çalışmadığın kelime (ör. "house") → "Desteme ekle" | "Öne alındı…" |
+| 18.15 | Bugün ekranı | "Dinleme" görevi "Tamamlandı" ve "isteğe bağlı"; Ayarlar → Zorunlu görevler'de "Dinleme" seçilebilir |
+| 18.16 | "Bu hafta çalışman gereken 3 konu" → "Konu öner" | 3 konu, her birinde Türkçe gerekçe ve "YouTube'da ara: …" bağlantısı; bağlantı YouTube **arama sonuçlarını** açar (belirli bir video değil) |
+| 18.17 | Sayfayı yenile / başka gün aç | Aynı gün aynı konular (yeni istek yok, kullanım sayacı artmaz); ertesi gün düğme yeniden çıkar |
+| 18.18 | Kendi videon → "Sil" | Listeden kalkar |
+| 18.19 | Ben → Verilerimi indir | JSON'da `videos` ve `video_topics` var |
 
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 

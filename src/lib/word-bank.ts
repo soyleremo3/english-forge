@@ -8,14 +8,14 @@ import { addDays, type IsoDate } from "@/lib/time";
 export const BANK_STATUSES = ["new", "learning", "review", "mature", "known", "suspended"] as const;
 export type BankStatus = (typeof BANK_STATUSES)[number];
 
-export const BANK_SOURCES = ["ngsl", "nawl", "book", "manual"] as const;
+export const BANK_SOURCES = ["ngsl", "nawl", "book", "video", "manual"] as const;
 
-/** Kullanıcının kendi eklediği kelime kaynakları: elle ya da kitaptan (SPEC 5.1, 8.1). Yalnızca sahibine görünür. */
-export const USER_WORD_SOURCES = ["manual", "book"] as const;
+/** Kullanıcının kendi eklediği kelime kaynakları: elle, kitaptan ya da videodan (SPEC 5.1, 8.1, 8.2). Yalnızca sahibine görünür. */
+export const USER_WORD_SOURCES = ["manual", "book", "video"] as const;
 export type UserWordSource = (typeof USER_WORD_SOURCES)[number];
 
 export function isUserWordSource(source: string | null | undefined): source is UserWordSource {
-  return source === "manual" || source === "book";
+  return (USER_WORD_SOURCES as readonly string[]).includes(source ?? "");
 }
 export const BANK_CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 export const BANK_ADDED = ["all", "7", "30"] as const;

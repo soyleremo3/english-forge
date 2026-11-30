@@ -18,6 +18,7 @@ import {
   percentOf,
   previousWeekStart,
   readingMinuteXp,
+  videoXp,
   replayStreak,
   reviewXp,
   sentenceAiBonusXp,
@@ -427,5 +428,13 @@ describe("Aşama 2 XP (SPEC 6, 7.3, 7.4)", () => {
     expect(errorReviewXp(5, true)).toBe(35);
     expect(errorReviewXp(5, false)).toBe(15);
     expect(errorReviewXp(-1, false)).toBe(0);
+  });
+});
+
+describe("videoXp (SPEC 6, 8.2)", () => {
+  it("Dinleme görevi ilk kez tamamlanınca 20, sonra 0", () => {
+    expect(XP.video).toBe(20);
+    expect(videoXp(true)).toBe(20);
+    expect(videoXp(false)).toBe(0);
   });
 });

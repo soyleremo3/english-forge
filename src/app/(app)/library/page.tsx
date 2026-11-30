@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LibraryTabs } from "@/components/library/library-tabs";
 import { LibraryView } from "@/components/library/library-view";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
@@ -13,6 +14,7 @@ const t = tr.library;
 export default function LibraryPage() {
   return (
     <section className="space-y-4">
+      <LibraryTabs active="books" />
       <h1 className="text-2xl font-semibold">{t.title}</h1>
       <p className="text-muted">{t.intro}</p>
       <Suspense fallback={<p className="text-muted">{tr.today.loading}</p>}>

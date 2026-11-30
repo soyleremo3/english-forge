@@ -26,6 +26,8 @@ export const XP = {
   readingMinute: 1,
   /** Okuma XP'sinin günlük üst sınırı (SPEC 6) */
   readingDailyCap: 60,
+  /** Video: "Ne öğrendin?" kaydı, günde bir kez (SPEC 6, 8.2) */
+  video: 20,
 } as const;
 
 /** Bugünün n'inci okuma dakikası XP verir mi: ilk 60 dakika 1'er XP, sonrası 0. */
@@ -35,6 +37,11 @@ export function readingMinuteXp(minutesTodayAfter: number): number {
 
 /** "İlk kitap" rozeti için kitabın bitmiş sayıldığı oran (SPEC 6, 8.1). */
 export const BOOK_FINISHED_FRACTION = 0.98;
+
+/** Video XP'si: yalnızca Dinleme görevi bugün ilk kez tamamlandığında (SPEC 6, 8.2). */
+export function videoXp(firstToday: boolean): number {
+  return firstToday ? XP.video : 0;
+}
 
 /** Günlük yazı XP'si: yalnızca görev bugün ilk kez tamamlandığında. */
 export function journalXp(firstToday: boolean): number {

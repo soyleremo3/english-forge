@@ -68,3 +68,19 @@ export function resolveGutenbergMock(
   if (env.GUTENBERG_MOCK === "1") return true;
   return isDevToolsEnabled(env) && cookieValue === "1";
 }
+
+/** Sahte YouTube oEmbed çerezi (e2e): "1" = YouTube'a çıkmadan sahte başlık (SPEC 8.2). */
+export const OEMBED_MOCK_COOKIE = "ef-oembed-mock";
+
+/**
+ * Sahte oEmbed modu (testler ağa çıkmasın). Production'da her zaman kapalı.
+ * Önce OEMBED_MOCK=1 ortam değişkeni, sonra yalnızca `next dev`'de çerez (e2e).
+ */
+export function resolveOembedMock(
+  cookieValue: string | undefined,
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  if (env.NODE_ENV === "production") return false;
+  if (env.OEMBED_MOCK === "1") return true;
+  return isDevToolsEnabled(env) && cookieValue === "1";
+}

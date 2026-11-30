@@ -92,8 +92,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
     5. **Günlük yazı** (Aşama 2): O gün en az 50 kelimelik bir yazı kaydedilince tamamlanır.
     6. **Hata tekrarı** (Aşama 2): Haftada 2 kez, Çarşamba ve Cumartesi görünür; hata defteri boşsa görünmez. "Hatalarımdan çalış" alıştırması bitince tamamlanır.
     7. **Okuma (15 dk)** (Aşama 3): O gün okuyucuda 15 dakika okununca tamamlanır (8.1).
-    8. Sonraki aşamalarda açılanlar: Dinleme ve video, Konuşma.
-  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı ve Okuma varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
+    8. **Dinleme** (Aşama 3): Bir videodan sonra "Ne öğrendin?" (en az 2 cümle, en az 15 kelime) kaydedilince tamamlanır (8.2).
+    9. Sonraki aşamalarda açılanlar: Konuşma.
+  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı, Okuma ve Dinleme varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
 - **Gün tamamlanınca:** Kutlama ekranı (konfeti, kapatılabilir), "Gün tamamlandı", seri +1, günün özeti (kelime, doğruluk, süre, XP).
 
 ---
@@ -101,7 +102,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 ## 5. Kelime çalışması (Aşama 1, çekirdek)
 
 ### 5.1 Kelime kaynağı ve kart içeriği
-- **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik). Kullanıcının elle eklediği kelime (kitaptan ya da elle) sıra beklemez: bitirilmemiş kelimeler gibi ertesi günün yeni kelimelerinde ilk sırada gelir ve o günün N kelimesinin içinde sayılır. Okuyucudan "Desteme ekle" denen ve henüz çalışılmamış (ya da seviye tespitinde "Biliyorum" denmiş) liste kelimesi de öne alınır (`user_words.prioritized_at`) ve aynı şekilde ilk sırada gelir.
+- **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik). Kullanıcının elle eklediği kelime (elle, kitaptan ya da videodan) sıra beklemez: bitirilmemiş kelimeler gibi ertesi günün yeni kelimelerinde ilk sırada gelir ve o günün N kelimesinin içinde sayılır. Okuyucudan ya da videodan "Desteme ekle" denen ve henüz çalışılmamış (ya da seviye tespitinde "Biliyorum" denmiş) liste kelimesi de öne alınır (`user_words.prioritized_at`) ve aynı şekilde ilk sırada gelir.
 - **Lisans:** NGSL ve NAWL, Creative Commons Attribution-ShareAlike 4.0 lisanslı. "Hakkında" sayfasında atıf yapılır. Repodaki türetilmiş veri dosyası (Türkçe anlamlarla birlikte) `data/` klasöründe aynı CC BY-SA 4.0 lisansıyla yayınlanır (`data/LICENSE`).
 - **Kart alanları:**
   - `lemma`, kelime türü
@@ -228,7 +229,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - **Sıfırla:** Kelime hiç görülmemiş gibi olur (`status='new'`, `introduced_on` boş, FSRS alanları varsayılan). Özel anlamlar, alternatifler ve geçmiş korunur. NGSL kelimesi kuyruktaki sırasına, elle eklenen kelime ertesi günün başına döner.
   - **Askıya al:** Kelime ne yeni kelimelerde ne tekrarda görünür. Askıdan çıkınca kartı varsa FSRS durumuna döner.
 - **Dışa aktarma:** CSV ve Anki uyumlu TSV (mevcut filtrelerle).
-- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları (kitap kayıtları, okuma oturumları ve sözlük önbelleği dahil; kitap dosyaları hariç) ve elle/kitaptan eklediği kelimeler tek JSON dosyası olarak iner.
+- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları (kitap kayıtları, okuma oturumları, sözlük önbelleği, videolar ve konu önerileri dahil; kitap dosyaları hariç) ve elle/kitaptan/videodan eklediği kelimeler tek JSON dosyası olarak iner.
 
 ### 5.9 Uyarlamalı günlük kelime sayısı
 - Başlangıç: Günde 8 kelime (1 grup).
@@ -264,7 +265,8 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   | Günlük yazı (≥50 kelime, günde bir kez) | 30 |
   | Hata tekrarı: doğru cevap başına + bitirme (günde bir kez) | 3 + 20 |
   | Okuma: dakika başına (günde en fazla 60) | 1 |
-  | Sonraki aşamalar: video 20, konuşma 30 | |
+  | Video: "Ne öğrendin?" kaydı (günde bir kez) | 20 |
+  | Sonraki aşamalar: konuşma 30 | |
 
 - **Seviye:** XP eşikleri, seviye n için yaklaşık `100 · n^1.5` toplam XP.
 - **Aktivite takvimi:** GitHub tarzı ısı haritası, son 12 ay. Renk koyuluğu o günün XP'sini gösterir. Donmuş günler farklı renkte.
@@ -329,7 +331,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 
 ### 7.4 Hata defteri
 - **Rota:** `/errors` (liste), `/errors/practice` (alıştırma).
-- **Kaynaklar:** Cümleler, günlük, okuma özeti, IELTS yazma, konuşma.
+- **Kaynaklar:** Cümleler, günlük, okuma özeti, video ("Ne öğrendin?"), IELTS yazma, konuşma.
 - **Alanlar:** Orijinal, düzeltilmiş, kategori, Türkçe kural, görülme sayısı, örnek cümle (hatanın geçtiği cümle ve düzeltilmişi). Kategoriler: article, tense, preposition, word choice, word order, spelling, agreement, other.
 - **Aynı hata:** Kategori + orijinal + düzeltilmiş (küçük harf, baş/son boşluksuz) aynıysa yeni kayıt açılmaz, görülme sayısı artar ve son görülme güncellenir.
 - **Liste:** Kategori filtresi (sayılarıyla), en sık görülen hatalar üstte.
@@ -369,10 +371,17 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - **Rozet:** "İlk kitap": bir kitabın %98'ine ilk ulaşınca.
 
 ### 8.2 Video ve konu kütüphanesi
-- **Hazır liste** (`data/videos.json`): BBC Learning English 6 Minute English, TED-Ed, Harvard CS50, 3Blue1Brown, Kurzgesagt gibi kanal ve oynatma listesi bağlantıları. Her biri seviyeyle etiketlenir.
-- Kullanıcı kendi bağlantısını ekleyebilir. Videolar gömülü YouTube oynatıcıda izlenir.
-- **İzledikten sonra:** "Ne öğrendin? 2–3 cümle yaz" ve yeni kelimeleri desteye ekleme. Bu, "Dinleme" görevini tamamlar.
-- **Yapay zekâ önerileri:** Hata defterine ve zayıf becerilere göre "Bu hafta çalışman gereken 3 konu". Her konu için yalnızca bir YouTube **arama** bağlantısı üretilir (`https://www.youtube.com/results?search_query=...`). **Yapay zekâ video adresi uydurmaz.**
+- **Rota:** `/videos`. Kitaplık ekranının üstündeki "Kitaplar | Videolar" sekmesinden açılır; `/videos`'ta alt menüde Kitaplık seçili görünür.
+- **Hazır liste** (`data/videos.json`): BBC Learning English (6 Minute English), TED-Ed, Harvard CS50, 3Blue1Brown, Kurzgesagt ve İngilizce yazılım/yapay zekâ kanalları. Her öğe: anahtar, başlık, kanal, sayfa adresi, gömülecek oynatma listesi (`PL…`; kanal için yüklemeler listesi `UU…`), seviye (CEFR) ve konu etiketleri. Listede yalnızca ağdan doğrulanmış gerçek kanal ve oynatma listeleri durur (`scripts/verify-videos.ts`; yalnızca liste değişince çalıştırılır). Liste seviye ve konu filtresiyle gösterilir (URL parametreleri).
+- **Kendi bağlantın:** Yalnızca `youtube.com` (`www.`, `m.` dahil) ve `youtu.be` adresleri kabul edilir: video (`watch?v=`, `shorts/`, `live/`, `embed/`, `youtu.be/<id>`) ya da oynatma listesi (`playlist?list=`). Başka her adres reddedilir. Başlık YouTube oEmbed'den alınır (API anahtarı yok; yanıt yoksa kullanıcının yazdığı başlık ya da "YouTube videosu"). Testler sahte oEmbed kullanır (`OEMBED_MOCK=1` / yalnızca `next dev`'de `ef-oembed-mock` çerezi).
+- **Oynatıcı:** Gömülü oynatıcı yalnızca `https://www.youtube-nocookie.com/embed/...` üzerinden açılır; adreste her zaman `playsinline=1` (iPhone'da tam ekrana atlamasın) ve `rel=0` olur. iframe `referrerpolicy="strict-origin-when-cross-origin"` taşır; referrer gitmezse YouTube "Error 153" verir. Bu yüzden sitenin genelinde `Referrer-Policy: no-referrer` kullanılmaz.
+- **İzledikten sonra "Ne öğrendin?":** 2–3 İngilizce cümle (10–600 karakter). Kaydedilince Bugün'deki "Dinleme" görevi tamamlanır (en az 2 cümle ve 15 kelime), +20 XP (günde bir kez). Yazı `videos.summary`'ye kaydedilir. Yapay zekâ açıksa tek istekte kontrol edilir (video başlığı + yazı): içerik yorumu (Türkçe), düzeltilmiş hal (fark görünümüyle), en önemli 3 hata. Geri bildirim `videos.ai_feedback`'e, hatalar hata defterine (`source='video'`) yazılır. Yapay zekâ kapalıysa ya da hata verirse yazı yine kaydedilir, görev tamamlanır.
+- **Videodan kelime ekleme:** Kelime (ve isteğe bağlı içinde geçtiği cümle) yazılır; anlam okuyucudaki sözlükle aynı yoldan bulunur (kelime bankası → `word_lookups` → yapay zekâ, günde en fazla 40 istek, 8.1). "Desteme ekle" okuyucudaki kuralların aynısıdır; tek fark yeni kelimenin `source='video'` olmasıdır.
+- **Yapay zekâ konu önerileri:** "Konu öner" düğmesi hata defterine (en sık kategoriler ve örnekleri) ve zayıf becerilere (son 7 günün günlük test ortalaması, okuma ve dinleme miktarı, CEFR) göre "Bu hafta çalışman gereken 3 konu" üretir (tek istek).
+  - Yapay zekâ yalnızca konu adı (Türkçe), İngilizce arama ifadesi ve kısa gerekçe döndürür. Şemada adres alanı yoktur; fazladan alan reddedilir.
+  - Cevabın herhangi bir alanında adres benzeri bir şey (`http`, `www`, `youtu`, `://`, `.com` gibi) varsa cevap reddedilir. **Yapay zekâ video adresi uydurmaz.**
+  - YouTube arama bağlantısını kod üretir: `https://www.youtube.com/results?search_query=<ifade>`.
+  - Öneriler günde bir kez üretilir ve `video_topics`'e (gün başına bir satır) kaydedilir; aynı gün yeniden istek atılmaz. Yapay zekâ kapalıysa, cevap reddedilirse ya da hata verirse hata defterindeki en sık kategorilerden kodla 3 konu çıkarılır.
 
 ---
 
@@ -430,12 +439,12 @@ Statik bir Markdown sayfası. Kısa, uygulanabilir kurallar:
 
 ## 11. Veri modeli (Supabase / Postgres)
 
-Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca `words` paylaşılan kataloğu kullanıcıya bağlı değildir: Herkes okuyabilir; liste kelimelerini yalnızca service role yazar, kullanıcı yalnızca kendi elle ya da kitaptan eklediği (`source='manual'|'book'`) kelimeyi ekleyip düzenler.
+Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca `words` paylaşılan kataloğu kullanıcıya bağlı değildir: Herkes okuyabilir; liste kelimelerini yalnızca service role yazar, kullanıcı yalnızca kendi elle, kitaptan ya da videodan eklediği (`source='manual'|'book'|'video'`) kelimeyi ekleyip düzenler.
 
 | Tablo | Önemli kolonlar |
 |---|---|
 | `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
-| `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual` ve `book` kelimesini ekleyip düzenleyebilir |
+| `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/video/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual/book/video ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual`, `book` ve `video` kelimesini ekleyip düzenleyebilir |
 | `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1) |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
 | `study_days` | `user_id`, `study_date` (PK birlikte), `tasks jsonb` (her görevin durumu ve sayıları), `daily_test_score`, `xp`, `completed_at`, `frozen bool`, `minutes` |
@@ -443,12 +452,13 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `sentences` | `id`, `user_id`, `word_id`, `text`, `ai_feedback jsonb`, `corrected`, `ok bool`, `created_at` |
 | `badges` | `user_id`, `badge_key`, `earned_at` |
 | `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `created_at` |
-| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
+| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/video/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
 | `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `books` (A3) | `id`, `user_id`, `title`, `author`, `format` (epub/pdf), `storage_path` (yerel kitapta boş), `local_only bool`, `source` (upload/gutenberg), `gutenberg_id` (`(user_id, gutenberg_id)` tekil), `size_bytes`, `progress jsonb` (konum, yüzde), `minutes_read`, `coverage` (0–1), `coverage_at`, `finished_at` (%98), `created_at`, `updated_at` |
 | `reading_sessions` (A3) | `id`, `user_id`, `book_id`, `study_date`, `minutes`, `updated_at`; `(user_id, book_id, study_date)` tekil |
 | `word_lookups` (A3) | `user_id`, `lemma` (kök; PK birlikte), `data jsonb` (sözlük cevabı), `created_at` |
-| `videos` (A3) | `id`, `user_id`, `title`, `url`, `level`, `tags`, `watched_at`, `summary` |
+| `videos` (A3) | `id`, `user_id`, `source` (catalog/user), `catalog_key` (`(user_id, catalog_key)` tekil), `kind` (video/playlist), `youtube_id`, `list_id`, `title`, `url` (`(user_id, url)` tekil), `level` (CEFR), `tags text[]`, `watched_at`, `summary` ("Ne öğrendin?"), `ai_feedback jsonb`, `created_at`, `updated_at` |
+| `video_topics` (A3) | `user_id`, `study_date` (PK birlikte), `topics jsonb` (konu, arama ifadesi, gerekçe), `origin` (ai/fallback), `created_at` |
 | `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing1/writing2/speaking1/2/3/reading/listening), `prompt`, `response`, `audio_path`, `feedback jsonb`, `band_estimate`, `created_at` |
 
 Şema değişiklikleri `supabase/migrations/` altında SQL migration olarak tutulur.
@@ -473,7 +483,8 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/journal` Günlük yazı, `/journal/[id]` yazı ve geri bildirimi
   - `/errors` Hata defteri, `/errors/practice` Hatalarımdan çalış
   - `/library` Kitaplık, `/read/[id]` Okuyucu
-  - Sonraki aşamalar: `/videos`, `/ielts/*`
+  - `/videos` Videolar (Kitaplık sekmesi)
+  - Sonraki aşamalar: `/ielts/*`
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim
@@ -517,11 +528,12 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `NEXT_PUBLIC_SUPABASE_URL` | yerel + Vercel | Supabase proje adresi |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yerel + Vercel | Supabase publishable/anon anahtarı (herkese açık olabilir, RLS korur) |
 | `SUPABASE_SERVICE_ROLE_KEY` | yalnızca yerel | Seed ve zenginleştirme betikleri için. **Asla** Vercel'e ya da repoya konmaz |
-| `SUPABASE_DB_PASSWORD` | yalnızca yerel | Supabase veritabanı şifresi. CLI işlemleri için. **Asla** Vercel'e ya da repoya konmaz |
+| `SUPABASE_DB_PASSWORD` | yalnızca yerel, isteğe bağlı | Supabase veritabanı şifresi. Boşsa CLI (`db:push`) `supabase login` hesabının geçici giriş rolüyle bağlanır; varsayılan yol budur. **Asla** Vercel'e ya da repoya konmaz |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | yerel + Vercel | Gemini anahtarı, yalnızca sunucuda kullanılır |
 | `GEMINI_MODELS` | yerel + Vercel | Virgülle ayrılmış model sırası. Önce Flash-Lite |
 | `AI_DAILY_LIMIT` | yerel + Vercel | Varsayılan 150 |
 | `AI_MOCK` | yalnızca yerel/test, isteğe bağlı | `ok` ya da `fail`: Gemini yerine sahte cevap (testler kota harcamasın). Production'da yok sayılır. Boş bırakılır |
+| `OEMBED_MOCK`, `GUTENBERG_MOCK` | yalnızca yerel/test, isteğe bağlı | `1`: YouTube oEmbed / Gutenberg yerine sahte cevap (testler ağa çıkmasın). Production'da yok sayılır |
 | `ALLOWED_EMAILS` | yerel + Vercel | Giriş yapabilecek e-postalar |
 | `EMAIL_CODE_LOGIN` | yerel + Vercel | `true` ise 6 haneli e-posta koduyla giriş açılır (SMTP ve `{{ .Token }}` şablonu gerekir). Varsayılan kapalı |
 | `E2E_EMAIL`, `E2E_PASSWORD` | yalnızca yerel, isteğe bağlı | Playwright testleri için test kullanıcısı. `E2E_PASSWORD` boşsa giriş gerektiren testler atlanır |

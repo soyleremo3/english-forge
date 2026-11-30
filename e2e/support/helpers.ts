@@ -1,6 +1,6 @@
 import { type BrowserContext, expect as baseExpect, type Locator, type Page } from "@playwright/test";
 import { addDays } from "../../src/lib/time";
-import { AI_MOCK_COOKIE, GUTENBERG_MOCK_COOKIE } from "./preflight";
+import { AI_MOCK_COOKIE, GUTENBERG_MOCK_COOKIE, OEMBED_MOCK_COOKIE } from "./preflight";
 
 // Geliştirici araçlı e2e testlerinin ortak yardımcıları.
 //
@@ -84,6 +84,16 @@ export async function gutenbergMock(context: BrowserContext, page: Page) {
   const body: unknown = res.ok() ? await res.json() : null;
   if (!(typeof body === "object" && body !== null && (body as { gutenbergMock?: unknown }).gutenbergMock === true)) {
     throw new Error("Sahte Gutenberg modu etkin değil: test gerçek Gutenberg'e bağlanabilirdi, durduruldu.");
+  }
+}
+
+/** Sahte oEmbed modu çerezi: video başlığı YouTube'a çıkmadan sahte gelir (SPEC 8.2). */
+export async function oembedMock(context: BrowserContext, page: Page) {
+  await context.addCookies([{ name: OEMBED_MOCK_COOKIE, value: "1", url: new URL(page.url()).origin }]);
+  const res = await page.request.get("/api/dev/preflight");
+  const body: unknown = res.ok() ? await res.json() : null;
+  if (!(typeof body === "object" && body !== null && (body as { oembedMock?: unknown }).oembedMock === true)) {
+    throw new Error("Sahte oEmbed modu etkin değil: test YouTube'a bağlanabilirdi, durduruldu.");
   }
 }
 

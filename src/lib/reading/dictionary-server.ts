@@ -169,18 +169,22 @@ export type AddToDeckResult =
   | { status: "already"; wordId: number }
   | { status: "no_meaning" };
 
+/** Kelimenin eklendiği yer: okuyucu (kitap) ya da video (SPEC 8.1, 8.2). Kurallar aynı. */
+export type DeckSource = "book" | "video";
+
 /**
- * "Desteme ekle" (SPEC 5.1, 8.1):
+ * "Desteme ekle" (SPEC 5.1, 8.1, 8.2):
  * - Kelime listede (ya da kullanıcının eklediklerinde) varsa ve henüz çalışılmadıysa (ya da seviye tespitinde
  *   "Biliyorum" denmişse) öne alınır: prioritized_at, kitaptaki cümle notlara.
  * - Öğreniliyor/tekrarda/bugünün planındaysa "zaten destende".
- * - Yoksa source='book' olarak eklenir: örnek cümle kitaptaki cümle, Türkçesi yapay zekâ çevirisi.
+ * - Yoksa source='book' (videoda 'video') olarak eklenir: örnek cümle kitaptaki/videodaki cümle, Türkçesi yapay zekâ çevirisi.
  */
 export async function addToDeck(
   supabase: Db,
   userId: string,
   now: Date,
   input: { word: string; sentence: string; lookup: Pick<LookupInfo, "lemma" | "pos" | "meanings" | "definition" | "sentenceTr"> | null },
+  source: DeckSource = "book",
 ): Promise<AddToDeckResult> {
   const word = cleanWord(input.word);
   const sentence = input.sentence.trim().slice(0, DICTIONARY_SENTENCE_MAX);
@@ -191,7 +195,7 @@ export async function addToDeck(
   if (hit) {
     const uw = await userWordState(supabase, userId, hit.id);
     if (isInDeck(uw)) return { status: "already", wordId: hit.id };
-    const note = sentence ? appendNote(uw?.notes ?? null, sentence) : (uw?.notes ?? null);
+    const note = sentence ? appendNote(uw?.notes ?? null, sentence, source) : (uw?.notes ?? null);
     if (!uw) {
       const { error } = await supabase
         .from("user_words")
@@ -224,14 +228,14 @@ export async function addToDeck(
       exampleTr: input.lookup.sentenceTr,
       cefr: null,
     },
-    "book",
+    source,
   );
   return created.status === "created" ? { status: "created", wordId: created.id } : { status: "already", wordId: created.id };
 }
 
-/** Notlara kitap cümlesini ekler (aynısı varsa eklemez), en fazla 2000 karakter. */
-export function appendNote(notes: string | null, sentence: string): string {
-  const line = `📖 ${sentence}`;
+/** Notlara kitap/video cümlesini ekler (aynısı varsa eklemez), en fazla 2000 karakter. */
+export function appendNote(notes: string | null, sentence: string, source: DeckSource = "book"): string {
+  const line = `${source === "video" ? "🎬" : "📖"} ${sentence}`;
   if (!notes) return line;
   if (notes.includes(sentence)) return notes;
   return `${notes}\n${line}`.slice(-2000);
