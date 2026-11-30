@@ -1,39 +1,10 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { test } from "@playwright/test";
+import { advanceOneDay, expect, login, press, resetClock } from "./support/helpers";
 
 // Günlük test + "Tarihi 1 gün ileri al" ile ertesi günün tekrarı (SPEC 5.4, 5.5).
 // Geliştirici araçları gerektirir: yalnızca `npm run test:e2e:dev` ile (çalışan `npm run dev`e karşı) koşar.
 
-const email = process.env.E2E_EMAIL ?? "";
-const password = process.env.E2E_PASSWORD ?? "";
-
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır (geliştirici araçları gerekir)");
-
-/**
- * Önce öğeyi ekranın ortasına getirip dokun. Windows'ta ekran ölçeği %100 değilse WebKit iPhone öykünmesi
- * sabit alt menünün yerini yanlış hesaplar; tıklama reddedilirse öğenin kendi click olayı tetiklenir.
- */
-async function press(locator: Locator) {
-  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  try {
-    await locator.click({ timeout: 5_000 });
-  } catch {
-    await locator.dispatchEvent("click");
-  }
-}
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("E-posta").fill(email);
-  await page.getByLabel("Şifre").fill(password);
-  await press(page.getByRole("button", { name: "Giriş yap" }));
-  await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible({ timeout: 60_000 });
-}
-
-async function resetClock(page: Page) {
-  await page.goto("/me");
-  const back = page.getByRole("button", { name: "Gerçek tarihe dön" });
-  if (await back.isVisible()) await press(back);
-}
 
 test("günlük test, sonra ertesi gün tekrar ve 'Bilemedim' döngüsü", async ({ page }) => {
   test.setTimeout(240_000);
@@ -62,8 +33,7 @@ test("günlük test, sonra ertesi gün tekrar ve 'Bilemedim' döngüsü", async 
     // --- Ertesi gün: geliştirici aracıyla tarihi ileri al ---
     await page.goto("/me");
     await expect(page.getByText("TEST", { exact: true })).toBeVisible();
-    await press(page.getByRole("button", { name: "Tarihi 1 gün ileri al" }));
-    await expect(page).toHaveURL(/\/$/);
+    await advanceOneDay(page);
     await expect(page.getByText(/Geliştirici: tarih \+1 gün/)).toBeVisible();
     await expect(page.getByRole("link", { name: /Tekrar/ })).toContainText("0/8");
 

@@ -1,6 +1,6 @@
-import { tr } from "@/i18n/tr";
 import type { SentenceFeedback as Feedback } from "@/lib/sentences-server";
-import { isUnchanged, wordDiff } from "@/lib/text/word-diff";
+import { DiffView, ErrorList } from "@/components/text/diff-view";
+import { tr } from "@/i18n/tr";
 
 const t = tr.sentences.feedback;
 
@@ -27,7 +27,6 @@ export function SentenceFeedback({ text, feedback }: { text: string; feedback: F
       </p>
     );
   }
-  const diff = wordDiff(text, feedback.corrected);
   return (
     <div className="mt-3 space-y-2 text-sm" data-testid="sentence-feedback">
       <div className="flex flex-wrap items-center gap-2">
@@ -44,55 +43,13 @@ export function SentenceFeedback({ text, feedback }: { text: string; feedback: F
       </div>
       <div>
         <p className="text-xs font-medium text-muted">{t.corrected}</p>
-        {isUnchanged(diff) ? (
-          <p className="text-muted">{t.noChange}</p>
-        ) : (
-          <p lang="en" className="leading-relaxed">
-            {diff.map((part, i) => {
-              const space = i > 0 ? " " : "";
-              if (part.type === "equal") return <span key={i}>{space + part.text}</span>;
-              if (part.type === "del") {
-                return (
-                  <span key={i}>
-                    {space}
-                    <del className="rounded bg-danger/15 px-0.5 text-danger line-through">
-                      <span className="sr-only">{t.removed}: </span>
-                      {part.text}
-                    </del>
-                  </span>
-                );
-              }
-              return (
-                <span key={i}>
-                  {space}
-                  <ins className="rounded bg-success/15 px-0.5 text-success underline">
-                    <span className="sr-only">{t.added}: </span>
-                    {part.text}
-                  </ins>
-                </span>
-              );
-            })}
-          </p>
-        )}
+        <DiffView before={text} after={feedback.corrected} />
       </div>
       {feedback.explanation_tr && <p>{feedback.explanation_tr}</p>}
       {feedback.errors.length > 0 && (
         <div>
           <p className="text-xs font-medium text-muted">{t.errors}</p>
-          <ul className="list-disc space-y-1 pl-5">
-            {feedback.errors.map((e, i) => (
-              <li key={i}>
-                <span lang="en" className="text-danger line-through">
-                  {e.original}
-                </span>{" "}
-                →{" "}
-                <span lang="en" className="text-success">
-                  {e.corrected}
-                </span>
-                <span className="text-muted"> · {e.rule_tr}</span>
-              </li>
-            ))}
-          </ul>
+          <ErrorList errors={feedback.errors} />
         </div>
       )}
     </div>

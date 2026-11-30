@@ -65,4 +65,17 @@ describe("runAiTask", () => {
     expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "unavailable" });
     expect(generateText).toHaveBeenCalledTimes(1);
   });
+
+  it("otomasyon (+e2e) hesabı sahte mod yoksa Gemini'ye hiç ulaşmaz", async () => {
+    generateText.mockClear();
+    const db = fakeSupabase({ email: "ad+e2e@gmail.com" });
+    expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "unavailable" });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(db.inserts).toEqual([]);
+  });
+
+  it("otomasyon hesabı sahte modda çalışır", async () => {
+    const db = fakeSupabase({ email: "ad+e2e@gmail.com" });
+    expect(await runAiTask({ ...base(db), mockMode: "ok" })).toMatchObject({ ok: true, model: "mock" });
+  });
 });

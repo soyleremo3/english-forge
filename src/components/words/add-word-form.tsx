@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { addManualWordAction, suggestWordAction } from "@/app/(app)/words/actions";
 import { tr } from "@/i18n/tr";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { CEFR_LEVELS, POS_VALUES } from "@/lib/words/enriched-word";
 
 const FIELD_NAMES = ["lemma", "pos", "meanings", "alternatives", "definition", "exampleEn", "exampleTr", "cefr"] as const;
@@ -27,6 +28,7 @@ const inputClass = "min-h-11 w-full rounded-xl border border-border bg-backgroun
 
 export function AddWordForm({ aiEnabled }: { aiEnabled: boolean }) {
   const router = useRouter();
+  const hydrated = useHydrated();
   const formRef = useRef<HTMLFormElement>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [existingId, setExistingId] = useState<number | null>(null);
@@ -204,7 +206,7 @@ export function AddWordForm({ aiEnabled }: { aiEnabled: boolean }) {
       <p className="text-xs text-muted">{tr.words.form.queueHint}</p>
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || !hydrated}
         className="min-h-12 w-full rounded-xl bg-accent px-4 font-semibold text-white hover:opacity-90 disabled:opacity-60"
       >
         {pending ? tr.words.form.saving : tr.words.form.save}

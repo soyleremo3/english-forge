@@ -21,6 +21,8 @@ const EXISTING = process.env.E2E_BASE_URL;
 
 export default defineConfig({
   testDir: "./e2e",
+  // Kota güvenliği: E2E_DEV=1 iken sahte yapay zekâ modu doğrulanmadan hiçbir test başlamaz.
+  globalSetup: "./e2e/global-setup.ts",
   fullyParallel: false,
   workers: 1,
   retries: 0,

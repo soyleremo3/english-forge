@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildTaskViews, dayProgress, parseTasks, type TaskContext, updateTaskProgress } from "./tasks";
+import {
+  buildTaskViews,
+  dayProgress,
+  ERROR_REVIEW_WEEKDAYS,
+  parseTasks,
+  type TaskContext,
+  updateTaskProgress,
+} from "./tasks";
 
 const ctx = (dueCount: number): TaskContext => ({
   dueCount,
@@ -25,6 +32,7 @@ describe("buildTaskViews", () => {
       new_words: "pending",
       daily_test: "locked",
       sentences: "pending",
+      journal: "pending",
     });
     expect(views.find((v) => v.key === "review")?.total).toBe(12);
     expect(views.find((v) => v.key === "new_words")?.total).toBe(8);
@@ -88,5 +96,37 @@ describe("dayProgress", () => {
     const tasks = { review: { done: true, count: 1 }, new_words: { done: true, count: 8 } };
     const p = dayProgress(buildTaskViews(tasks, ctx(0)), ["review", "new_words"]);
     expect(p.complete).toBe(true);
+  });
+
+  it("görünmeyen zorunlu görev (Hata tekrarı başka gün) günü engellemez", () => {
+    const required = ["review", "new_words", "daily_test", "sentences", "error_review"] as const;
+    expect(dayProgress(buildTaskViews(allDone, ctx(0)), required)).toEqual({ done: 4, total: 4, complete: true });
+    const wednesday = { ...ctx(0), errorReviewDay: true, hasErrors: true };
+    expect(dayProgress(buildTaskViews(allDone, wednesday), required)).toEqual({ done: 4, total: 5, complete: false });
+  });
+
+  it("zorunlu günlük yazı 50+ kelimelik yazı kaydedilince tamam", () => {
+    const required = ["review", "journal"] as const;
+    expect(dayProgress(buildTaskViews({ journal: { done: false, count: 1 } }, ctx(0)), required).complete).toBe(false);
+    expect(dayProgress(buildTaskViews({ journal: { done: true, count: 1 } }, ctx(0)), required).complete).toBe(true);
+  });
+});
+
+describe("hata tekrarı görevi", () => {
+  const keys = (c: TaskContext, tasks = {}) => buildTaskViews(tasks, c).map((v) => v.key);
+
+  it("yalnızca hata tekrarı gününde ve hata defteri boş değilse görünür", () => {
+    expect(keys({ ...ctx(0), errorReviewDay: true, hasErrors: true })).toContain("error_review");
+    expect(keys({ ...ctx(0), errorReviewDay: false, hasErrors: true })).not.toContain("error_review");
+    expect(keys({ ...ctx(0), errorReviewDay: true, hasErrors: false })).not.toContain("error_review");
+  });
+
+  it("bugün yapıldıysa tamamlanmış görünür", () => {
+    const views = buildTaskViews({ error_review: { done: true, count: 1 } }, ctx(0));
+    expect(views.find((v) => v.key === "error_review")).toMatchObject({ status: "done", href: "/errors/practice" });
+  });
+
+  it("Çarşamba ve Cumartesi", () => {
+    expect(ERROR_REVIEW_WEEKDAYS).toEqual([3, 6]);
   });
 });

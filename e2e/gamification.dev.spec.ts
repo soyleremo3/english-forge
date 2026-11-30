@@ -1,4 +1,5 @@
-import { expect as baseExpect, type Locator, type Page, test } from "@playwright/test";
+import { type Page, test } from "@playwright/test";
+import { advanceDays as advance, expect, login, press, resetClock, studyDate } from "./support/helpers";
 import { addDays, isoWeekday } from "../src/lib/time";
 
 // Seri, dondurma hakkı, rozet bildirimi, haftalık rapor ve uyarlamalı öneri (SPEC 5.9, 6).
@@ -6,48 +7,7 @@ import { addDays, isoWeekday } from "../src/lib/time";
 // yalnızca Tekrar → açılan her gün kendiliğinden tamamlanır) ve bitince veriyi temizler.
 // Günler geliştirici aracının "N gün ileri al" formuyla atlanır: aradaki günler hiç açılmaz (kaçırılmış gün).
 
-const expect = baseExpect.configure({ timeout: 30_000 });
-const email = process.env.E2E_EMAIL ?? "";
-const password = process.env.E2E_PASSWORD ?? "";
-
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır");
-
-async function press(locator: Locator) {
-  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  try {
-    await locator.click({ timeout: 5_000 });
-  } catch {
-    await locator.dispatchEvent("click");
-  }
-}
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("E-posta").fill(email);
-  await page.getByLabel("Şifre").fill(password);
-  await press(page.getByRole("button", { name: "Giriş yap" }));
-  await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible({ timeout: 60_000 });
-}
-
-async function studyDate(page: Page): Promise<string> {
-  const attr = await page.locator("[data-study-date]").getAttribute("data-study-date");
-  if (!attr) throw new Error("Bugün ekranında data-study-date yok");
-  return attr;
-}
-
-/** Tarihi `days` gün ileri alır; Bugün ekranının beklenen güne geldiğini doğrular. */
-async function advance(page: Page, days: number, expected: string) {
-  await page.goto("/me");
-  await page.locator("#dev-advance-days").fill(String(days));
-  await press(page.getByRole("button", { name: "İleri al" }));
-  await expect(page.locator(`[data-study-date="${expected}"]`)).toBeAttached({ timeout: 60_000 });
-}
-
-async function resetClock(page: Page) {
-  await page.goto("/me");
-  const back = page.getByRole("button", { name: "Gerçek tarihe dön" });
-  if (await back.isVisible()) await press(back);
-}
 
 const streakValue = (page: Page) => page.getByTestId("streak-value");
 

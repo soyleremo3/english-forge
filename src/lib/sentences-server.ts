@@ -2,6 +2,8 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type AiFailReason, runAiTask } from "@/lib/ai-task";
 import { loadStudyWords } from "@/lib/new-words";
+import { type ErrorLogItem, toLogItems } from "@/lib/error-log";
+import { logErrors } from "@/lib/error-log-server";
 import { sentenceAiBonusXp, sentenceXp } from "@/lib/gamification";
 import {
   mockSentenceCheck,
@@ -268,6 +270,7 @@ export async function checkTodaysSentences(supabase: Db, userId: string, now: Da
   const byId = new Map(res.data.sentences.map((r) => [r.id, r]));
   let checked = 0;
   let okCount = 0;
+  const errorItems: ErrorLogItem[] = [];
   for (const [i, s] of unchecked.entries()) {
     const r = byId.get(items[i]?.id ?? "");
     if (!r) continue;
@@ -283,7 +286,10 @@ export async function checkTodaysSentences(supabase: Db, userId: string, now: Da
     if (data.length === 0) continue;
     checked += 1;
     if (feedback.ok) okCount += 1;
+    errorItems.push(...toLogItems(feedback.errors, s.text, feedback.corrected || null));
   }
+  // Bulunan hatalar hata defterine (SPEC 7.2, 7.4); aynı hata tekrar gelirse görülme sayısı artar.
+  await logErrors(supabase, "sentence", errorItems, now);
 
   const xpGained = sentenceAiBonusXp(okCount);
   if (xpGained > 0) await updateDayTasks(supabase, userId, date, (tasks) => tasks, { xpDelta: xpGained });

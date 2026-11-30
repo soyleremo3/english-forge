@@ -62,6 +62,93 @@ export type Database = {
         }
         Relationships: []
       }
+      error_log: {
+        Row: {
+          category: string
+          corrected: string
+          example: string | null
+          example_corrected: string | null
+          first_seen: string
+          id: number
+          last_seen: string
+          norm_key: string | null
+          original: string
+          rule_tr: string
+          source: string
+          times_seen: number
+          user_id: string
+        }
+        Insert: {
+          category: string
+          corrected: string
+          example?: string | null
+          example_corrected?: string | null
+          first_seen?: string
+          id?: never
+          last_seen?: string
+          norm_key?: string | null
+          original: string
+          rule_tr?: string
+          source: string
+          times_seen?: number
+          user_id?: string
+        }
+        Update: {
+          category?: string
+          corrected?: string
+          example?: string | null
+          example_corrected?: string | null
+          first_seen?: string
+          id?: never
+          last_seen?: string
+          norm_key?: string | null
+          original?: string
+          rule_tr?: string
+          source?: string
+          times_seen?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      journal_entries: {
+        Row: {
+          ai_feedback: Json | null
+          body: string
+          created_at: string
+          entry_date: string
+          id: number
+          sent_to_ai: boolean
+          title: string
+          updated_at: string
+          user_id: string
+          word_count: number
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          body: string
+          created_at?: string
+          entry_date: string
+          id?: never
+          sent_to_ai?: boolean
+          title?: string
+          updated_at?: string
+          user_id?: string
+          word_count?: number
+        }
+        Update: {
+          ai_feedback?: Json | null
+          body?: string
+          created_at?: string
+          entry_date?: string
+          id?: never
+          sent_to_ai?: boolean
+          title?: string
+          updated_at?: string
+          user_id?: string
+          word_count?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -373,6 +460,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      log_errors: {
+        Args: { p_items: Json; p_now: string; p_source: string }
+        Returns: number
+      }
       next_fresh_words: {
         Args: { p_limit: number }
         Returns: {

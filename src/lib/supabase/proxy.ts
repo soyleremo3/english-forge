@@ -7,7 +7,8 @@ import { getSupabaseEnv } from "./env";
 // Giriş yapmadan açılabilen yollar.
 // Giriş yapmadan açılabilen tek sayfa: /login (şifre ya da e-posta koduyla giriş, kayıt yok).
 // /api/cron: Vercel Cron çağırır; kendi CRON_SECRET kontrolü var (src/lib/cron-auth.ts).
-const PUBLIC_PATHS = ["/login", "/api/cron"];
+// /api/dev/preflight: e2e ön kontrolü; production'da 404, gizli bilgi döndürmez.
+const PUBLIC_PATHS = ["/login", "/api/cron", "/api/dev/preflight"];
 
 export function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));

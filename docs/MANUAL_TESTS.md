@@ -201,6 +201,32 @@ Gerçek Gemini kullanılır: her kontrol 1 istek (model yedeğe geçerse 2). Aya
 | 15.14 | Yapay zekâyı kapat, sınavda yanlış cevap yaz | Eski davranış: "Yanlış" + "Aslında doğruydu"; kontrol ekranı yok; Cümlelerde düğme yok |
 | 15.15 | (Bilgisayarda, `npm run dev`, `+test`) Tarayıcı geliştirici araçlarında `ef-ai-mock=fail` çerezi ekle, yapay zekâ açıkken sınavı bitir | "Yapay zekâ şu an kontrol edemedi, yarın tekrar dene…"; belirsizler yanlış, itiraz çalışıyor, Kaydet çalışıyor. Sonra çerezi sil |
 
+## 16. Aşama 2 — Günlük yazı ve hata defteri (`+test` hesabı)
+
+Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Her geri bildirim, konu önerisi ve alıştırma 1 istek harcar.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 16.1 | Çalış menüsü | "Kelime çalışması" ve "Yazma" bölümleri; Günlük yazı ve Hata defteri bağlantıları |
+| 16.2 | Bugün ekranı | Listede "Günlük yazı", yanında "isteğe bağlı"; Çarşamba ve Cumartesi (hata defteri boş değilse) "Hata tekrarı" da |
+| 16.3 | Günlük yazı → metne 20 kelime yaz | Sayaç anlık artar; "Görev için 30 kelime daha" |
+| 16.4 | Telefonda yazarken uygulamayı kapat/arka plana at, sonra aç | Taslak geri gelir: "Kaldığın taslak geri yüklendi." |
+| 16.5 | "Konu öner" | Bir konu ve kaynağı ("yapay zekâdan"); "Başlık yap" başlığa yazar. Yapay zekâ kapalıyken "hazır listeden" |
+| 16.6 | "Yapay zekâya gönder" anahtarının yanı | Kişisel bilgi uyarısı görünür |
+| 16.7 | Anahtarı kapat, 50+ kelimeyle "Kaydet" | Yazı sayfası: "Kaydedildi. +30 XP", geri bildirim yok, "Bu yazı yapay zekâya gönderilmedi."; Ayarlar'da kullanım sayacı artmadı; Bugün'de Günlük yazı "Tamamlandı" |
+| 16.8 | Aynı yazıda "Yapay zekâya gönder ve geri bildirim al" | Öğretmen notu, düzeltilmiş metin fark görünümüyle (silinen kırmızı üstü çizili, eklenen yeşil), 3–5 hata Türkçe kuralıyla, varsa daha iyi kelime önerileri |
+| 16.9 | 150 kelimeyi geçen yeni yazı, anahtar açık | Ek olarak dört kriterli tahmini band ve sarı "Resmi değildir — yalnızca tahmin" etiketi |
+| 16.10 | Uygunsuz içerikli kısa bir metin dene | Düzeltilmez, kibar not |
+| 16.11 | Geçmiş yazılar | Tarih, kelime sayısı, "geri bildirim var / gönderilmedi" etiketi; tıklayınca yazı açılır |
+| 16.12 | Hata defteri | Cümle ve yazı hataları; en sık görülen üstte, "N kez"; kategori çipleriyle süzme |
+| 16.13 | Aynı hatayı başka bir yazıda tekrar yap ve gönder | Aynı satırın sayısı artar (yeni satır açılmaz) |
+| 16.14 | "Hatalarımdan çalış" → "Alıştırmayı başlat" | 8 soru (boşluk doldurma / düzeltme); cevap → anında Doğru / Neredeyse / Yanlış, yanlışta doğrusu ve fark görünümü; Enter ile sonraki |
+| 16.15 | Sayfayı yenile (alıştırmanın ortasında) | Aynı sorudan devam; yeni istek harcanmaz |
+| 16.16 | Sonuç → itiraz → Kaydet | "Kaydedildi. +N XP" (doğru başına 3, günün ilk alıştırmasında +20); Bugün'de Hata tekrarı "Tamamlandı" |
+| 16.17 | Yapay zekâyı kapat, "Yeni alıştırma" | Kendi hatalı cümlelerin: "Bu cümlede hata var. Düzeltip yeniden yaz" |
+| 16.18 | Ayarlar → Zorunlu görevler | Günlük yazı ve Hata tekrarı seçilebilir; Hata tekrarı seçiliyken Pazartesi günü yine tamamlanabilir |
+| 16.19 | Ben → Verilerimi indir | JSON'da `error_log` ve `journal_entries` var |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

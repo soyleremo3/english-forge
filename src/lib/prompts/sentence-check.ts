@@ -9,7 +9,7 @@ import {
 
 // Cümle kontrolü (SPEC 5.7, 7.2): günün kontrol edilmemiş cümleleri TEK istekte.
 // Dönenler: kelime doğru kullanılmış mı, dilbilgisi, doğallık, düzeltilmiş hali, Türkçe açıklama, 1–5 puan.
-// Hatalar şimdilik sentences.ai_feedback içinde saklanır; hata defteri (error_log) SPEC 7.4 ile gelir.
+// Hatalar hata defterine (error_log, SPEC 7.4) de yazılır: src/lib/error-log-server.ts.
 
 export const ERROR_CATEGORIES = [
   "article",

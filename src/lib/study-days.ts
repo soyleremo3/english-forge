@@ -4,11 +4,12 @@ import { resolveSettings, type Settings, type TaskKey } from "@/lib/settings";
 import { type LevelInfo, levelFromXp, replayStreak, type StreakState, XP } from "@/lib/gamification";
 import { estimateDayMinutes, syncBadges } from "@/lib/gamification-server";
 import type { Database, Json } from "@/lib/supabase/database.types";
-import { endOfStudyDay, getStudyDate, type IsoDate } from "@/lib/time";
+import { endOfStudyDay, getStudyDate, type IsoDate, isoWeekday } from "@/lib/time";
 import {
   buildTaskViews,
   type DayProgress,
   dayProgress,
+  ERROR_REVIEW_WEEKDAYS,
   parseTasks,
   type StoredTasks,
   type TaskProgress,
@@ -114,20 +115,33 @@ export type TodayState = {
   newBadges: string[];
 };
 
+/** Hata defterinde en az bir kayıt var mı (SPEC 7.4: Hata tekrarı görevi). */
+async function hasErrorLog(supabase: Db, userId: string): Promise<boolean> {
+  const { count, error } = await supabase
+    .from("error_log")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+  if (error) fail("Hata defteri okunamadı", error.message);
+  return (count ?? 0) > 0;
+}
+
 /** Bugün ekranının ihtiyaç duyduğu her şey. Gün kaydı yoksa oluşturur. */
 export async function loadToday(supabase: Db, userId: string, now: Date = new Date()): Promise<TodayState> {
   const date = getStudyDate(now);
-  const [profile, initialDay, dueCount, history, minutes] = await Promise.all([
+  const errorReviewDay = ERROR_REVIEW_WEEKDAYS.includes(isoWeekday(date));
+  const [profile, initialDay, dueCount, history, minutes, hasErrors] = await Promise.all([
     loadProfile(supabase, userId),
     ensureStudyDay(supabase, userId, date),
     countDueReviews(supabase, userId, now),
     loadHistory(supabase, userId),
     estimateDayMinutes(supabase, userId, date),
+    // Hata tekrarı yalnızca haftanın iki gününde görünür; diğer günlerde sorgu yapılmaz.
+    errorReviewDay ? hasErrorLog(supabase, userId) : Promise.resolve(false),
   ]);
   const { settings } = profile;
 
   const tasks = parseTasks(initialDay.tasks);
-  const views = buildTaskViews(tasks, { dueCount, settings });
+  const views = buildTaskViews(tasks, { dueCount, settings, errorReviewDay, hasErrors });
   const progress = dayProgress(views, settings.required_tasks);
 
   // Zorunlu görevler bir görev güncellemesi olmadan da tamamlanmış olabilir

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  errorReviewXp,
+  journalXp,
   BADGES,
   buildActivityCalendar,
   CALENDAR_WEEKS,
@@ -385,5 +387,19 @@ describe("haftalık tarihler ve öneri kartı", () => {
     expect(shouldShowSuggestion(decrease, "2026-11-30", null, "2026-11-25")).toBe(false);
     expect(shouldShowSuggestion(decrease, "2026-11-30", null, "2026-11-23")).toBe(true);
     expect(shouldShowSuggestion(decrease, "2026-11-30", null, null)).toBe(false);
+  });
+});
+
+describe("Aşama 2 XP (SPEC 6, 7.3, 7.4)", () => {
+  it("günlük yazı 30 XP, günde bir kez", () => {
+    expect(journalXp(true)).toBe(30);
+    expect(journalXp(false)).toBe(0);
+  });
+
+  it("hata tekrarı: doğru başına 3, ilk bitirişte +20 (en çok 44)", () => {
+    expect(errorReviewXp(8, true)).toBe(44);
+    expect(errorReviewXp(5, true)).toBe(35);
+    expect(errorReviewXp(5, false)).toBe(15);
+    expect(errorReviewXp(-1, false)).toBe(0);
   });
 });

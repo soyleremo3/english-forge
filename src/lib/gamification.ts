@@ -16,7 +16,23 @@ export const XP = {
   sentenceAiBonus: 5,
   perfectDailyTest: 50,
   dayComplete: 50,
+  /** Günlük yazı: 50+ kelime, günde bir kez (SPEC 6, 7.3) */
+  journal: 30,
+  /** Hata tekrarı: doğru cevap başına (SPEC 7.4) */
+  errorReviewCorrect: 3,
+  /** Hata tekrarı: alıştırmayı bitirme, günde bir kez (SPEC 7.4) */
+  errorReviewFinish: 20,
 } as const;
+
+/** Günlük yazı XP'si: yalnızca görev bugün ilk kez tamamlandığında. */
+export function journalXp(firstToday: boolean): number {
+  return firstToday ? XP.journal : 0;
+}
+
+/** Hata tekrarı: doğru başına 3; bitirme +20 yalnızca bugünün ilk alıştırmasında. */
+export function errorReviewXp(correct: number, firstToday: boolean): number {
+  return Math.max(0, Math.floor(correct)) * XP.errorReviewCorrect + (firstToday ? XP.errorReviewFinish : 0);
+}
 
 /** Grup sınavı: gruptaki her kelime için 10 (öğrenme) + her doğru cevap için 3. */
 export function groupQuizXp(groupSize: number, correct: number): number {

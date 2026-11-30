@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { AnswerForm, AnswerResult } from "@/components/quiz/answer-parts";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { tr } from "@/i18n/tr";
@@ -23,18 +24,10 @@ type Props = {
   onNext: () => void;
 };
 
-const RESULT_STYLE = {
-  correct: "border-success/50 bg-success/10",
-  almost: "border-warning/50 bg-warning/10",
-  wrong: "border-danger/50 bg-danger/10",
-  unsure: "border-accent/50 bg-accent-soft",
-} as const;
-
 // Tek soru: yazılı cevap → anında geri bildirim (doğru / neredeyse / yanlış, yanlışsa doğrusu) → Enter ile sonraki.
 export function QuizRunner({ items, words, index, answer, allowAppeal, hideCounter, unsureText, onSubmit, onAppeal, onNext }: Props) {
   const item = items[index];
   const word = item ? words.get(item.wordId) : undefined;
-  const [text, setText] = useState("");
   const sectionRef = useRef<HTMLElement>(null);
   // Telefon klavyesi açıkken soru ve cevap kutusu görünür kalsın.
   useKeepInView(sectionRef, answer === undefined);
@@ -59,39 +52,17 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
       </div>
 
       {answer === undefined ? (
-        <form
-          className="space-y-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            onSubmit(text);
-            setText("");
-          }}
-        >
-          <label htmlFor="quiz-answer" className="sr-only">
-            {tr.quiz.answerLabel}
-          </label>
-          <input
-            id="quiz-answer"
-            key={index}
-            autoFocus
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            lang={trToEn ? "en" : "tr"}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder={trToEn ? tr.quiz.answerPlaceholderEn : tr.quiz.answerPlaceholderTr}
-            className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-lg"
-          />
-          <button type="submit" className="w-full rounded-xl bg-accent px-4 py-3 font-semibold text-white hover:opacity-90">
-            {tr.quiz.check} <span className="opacity-70">(Enter)</span>
-          </button>
-        </form>
+        <AnswerForm
+          questionKey={index}
+          onSubmit={onSubmit}
+          lang={trToEn ? "en" : "tr"}
+          placeholder={trToEn ? tr.quiz.answerPlaceholderEn : tr.quiz.answerPlaceholderTr}
+        />
       ) : (
-        <div className={`space-y-3 rounded-2xl border p-4 ${RESULT_STYLE[shown ?? "wrong"]}`} role="status" aria-live="polite">
-          <p className="text-lg font-semibold">
-            {answer.appealed
+        <AnswerResult
+          shown={shown ?? "wrong"}
+          title={
+            answer.appealed
               ? tr.quiz.appealed
               : shown === "correct"
                 ? tr.quiz.correct
@@ -99,34 +70,21 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
                   ? tr.quiz.almost
                   : shown === "unsure"
                     ? (unsureText ?? tr.ai.unsure)
-                    : tr.quiz.wrong}
-          </p>
+                    : tr.quiz.wrong
+          }
+          isLast={index + 1 >= items.length}
+          onNext={onNext}
+          onAppeal={
+            allowAppeal && (answer.result === "wrong" || answer.result === "unsure") && !answer.appealed ? onAppeal : undefined
+          }
+        >
           {shown !== "correct" || answer.appealed ? (
             <>
               <p className="text-sm">{tr.quiz.yourAnswer(answer.answer)}</p>
               <p className="text-sm font-medium">{tr.quiz.correctAnswer(expectedAnswer(word, item.direction))}</p>
             </>
           ) : null}
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              autoFocus
-              onClick={onNext}
-              className="rounded-xl bg-accent px-5 py-2.5 font-semibold text-white hover:opacity-90"
-            >
-              {index + 1 < items.length ? tr.quiz.next : tr.quiz.seeResults} <span className="opacity-70">(Enter)</span>
-            </button>
-            {allowAppeal && (answer.result === "wrong" || answer.result === "unsure") && !answer.appealed && (
-              <button
-                type="button"
-                onClick={onAppeal}
-                className="rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium hover:bg-surface-hover"
-              >
-                {tr.quiz.appeal}
-              </button>
-            )}
-          </div>
-        </div>
+        </AnswerResult>
       )}
     </section>
   );

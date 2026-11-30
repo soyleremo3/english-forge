@@ -32,6 +32,10 @@ export const storedTasksSchema = z.object({
   new_words: newWordsProgressSchema.optional(),
   daily_test: dailyTestProgressSchema.optional(),
   sentences: taskProgressSchema.optional(),
+  /** Günlük yazı (SPEC 7.3): count = bugün kaydedilen yazı sayısı; done = 50+ kelimelik yazı */
+  journal: taskProgressSchema.optional(),
+  /** Hata tekrarı (SPEC 7.4): count = bugün bitirilen alıştırma sayısı */
+  error_review: taskProgressSchema.optional(),
 });
 
 export type StoredTasks = z.infer<typeof storedTasksSchema>;
@@ -70,12 +74,24 @@ export const TASK_HREFS: Record<TaskKey, string> = {
   new_words: "/study/new",
   daily_test: "/study/daily-test",
   sentences: "/sentences",
+  journal: "/journal",
+  error_review: "/errors/practice",
 };
+
+/** Hata tekrarı görevinin göründüğü günler (ISO: 3 = Çarşamba, 6 = Cumartesi). SPEC 7.4. */
+export const ERROR_REVIEW_WEEKDAYS: readonly number[] = [3, 6];
+
+/** Günlük yazı görevini tamamlayan en az kelime sayısı (SPEC 4, 7.3). */
+export const JOURNAL_TASK_MIN_WORDS = 50;
 
 export type TaskContext = {
   /** Şu an vadesi gelmiş tekrar kartı sayısı */
   dueCount: number;
   settings: Pick<Settings, "daily_new" | "min_sentences" | "review_cap">;
+  /** Bugün haftanın hata tekrarı günlerinden biri mi (ERROR_REVIEW_WEEKDAYS) */
+  errorReviewDay?: boolean;
+  /** Hata defterinde en az bir kayıt var mı */
+  hasErrors?: boolean;
 };
 
 function statusOf(done: boolean, count: number): TaskStatus {
@@ -88,6 +104,8 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
   const newWords: NewWordsProgress = tasks.new_words ?? { done: false, count: 0 };
   const dailyTest = tasks.daily_test ?? { done: false, count: 0 };
   const sentences = tasks.sentences ?? { done: false, count: 0 };
+  const journal = tasks.journal ?? { done: false, count: 0 };
+  const errorReview = tasks.error_review ?? { done: false, count: 0 };
 
   // Tekrar: kart yoksa kendiliğinden tamam. Hedef, kalan kartlar + bugün yapılanlar (üst sınırlı).
   const reviewTotal = Math.min(ctx.dueCount + review.count, ctx.settings.review_cap);
@@ -100,7 +118,7 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
 
   const sentencesDone = sentences.done || sentences.count >= ctx.settings.min_sentences;
 
-  return [
+  const views: TaskView[] = [
     {
       key: "review",
       status: statusOf(reviewDone, review.count),
@@ -134,14 +152,39 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
       auto: false,
       href: TASK_HREFS.sentences,
     },
+    {
+      key: "journal",
+      status: statusOf(journal.done, journal.count),
+      count: journal.count,
+      total: null,
+      auto: false,
+      href: TASK_HREFS.journal,
+    },
   ];
+  // Hata tekrarı yalnızca haftanın iki gününde ve hata defteri boş değilse görünür.
+  // Bugün yapıldıysa (ör. tarih değişse de) tamamlanmış hâliyle görünmeye devam eder.
+  if (errorReview.done || (ctx.errorReviewDay && ctx.hasErrors)) {
+    views.push({
+      key: "error_review",
+      status: statusOf(errorReview.done, errorReview.count),
+      count: errorReview.count,
+      total: null,
+      auto: false,
+      href: TASK_HREFS.error_review,
+    });
+  }
+  return views;
 }
 
 export type DayProgress = { done: number; total: number; complete: boolean };
 
-/** Zorunlu görevlerin kaçı bitti; hepsi bittiyse gün tamamdır. */
+/**
+ * Zorunlu görevlerin kaçı bitti; hepsi bittiyse gün tamamdır.
+ * O gün görünmeyen görev (ör. Hata tekrarı Pazartesi) zorunlu olsa da sayılmaz, günü engellemez.
+ */
 export function dayProgress(views: readonly TaskView[], required: readonly TaskKey[]): DayProgress {
-  const req = required.length > 0 ? required : taskKeys;
+  const visible = new Set(views.map((v) => v.key));
+  const req = (required.length > 0 ? required : taskKeys).filter((k) => visible.has(k));
   const done = views.filter((v) => req.includes(v.key) && v.status === "done").length;
   return { done, total: req.length, complete: done === req.length };
 }

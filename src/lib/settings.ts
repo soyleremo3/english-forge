@@ -1,8 +1,11 @@
 import { z } from "zod";
 
 // profiles.settings (SPEC bölüm 11). Varsayılanlar SPEC 4, 5 ve 6'dan.
-export const taskKeys = ["review", "new_words", "daily_test", "sentences"] as const;
+export const taskKeys = ["review", "new_words", "daily_test", "sentences", "journal", "error_review"] as const;
 export type TaskKey = (typeof taskKeys)[number];
+
+/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı ve Hata tekrarı varsayılan isteğe bağlı. */
+export const DEFAULT_REQUIRED_TASKS: TaskKey[] = ["review", "new_words", "daily_test", "sentences"];
 
 export const QUIZ_DIRECTIONS = ["mixed", "tr_en", "en_tr"] as const;
 export const TTS_ACCENTS = ["en-US", "en-GB"] as const;
@@ -49,7 +52,7 @@ export const DEFAULT_SETTINGS: Settings = {
   group_size: 8,
   shuffle_rounds: true,
   quiz_direction: "mixed",
-  required_tasks: [...taskKeys],
+  required_tasks: [...DEFAULT_REQUIRED_TASKS],
   min_sentences: 3,
   desired_retention: 0.9,
   review_cap: 150,

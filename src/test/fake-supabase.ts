@@ -8,9 +8,10 @@ export type FakeDb = {
   client: SupabaseClient<Database>;
   inserts: { table: string; row: unknown }[];
   updates: { table: string; values: unknown }[];
+  rpcs: { fn: string; args: unknown }[];
 };
 
-export function fakeSupabase(options: { usedToday?: number } = {}): FakeDb {
+export function fakeSupabase(options: { usedToday?: number; email?: string } = {}): FakeDb {
   const inserts: FakeDb["inserts"] = [];
   const updates: FakeDb["updates"] = [];
   const from = (table: string) => {
@@ -42,5 +43,11 @@ export function fakeSupabase(options: { usedToday?: number } = {}): FakeDb {
     });
     return builder;
   };
-  return { client: { from } as unknown as SupabaseClient<Database>, inserts, updates };
+  const auth = { getClaims: async () => ({ data: { claims: { sub: "u1", email: options.email ?? "ad@example.com" } }, error: null }) };
+  const rpcs: { fn: string; args: unknown }[] = [];
+  const rpc = (fn: string, args: unknown) => {
+    rpcs.push({ fn, args });
+    return Promise.resolve({ data: null, error: null });
+  };
+  return { client: { from, auth, rpc } as unknown as SupabaseClient<Database>, inserts, updates, rpcs };
 }

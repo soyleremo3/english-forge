@@ -1,40 +1,14 @@
 import { readFileSync } from "node:fs";
-import { expect as baseExpect, type Locator, type Page, test } from "@playwright/test";
-
-// Dev sunucusu sayfaları ilk açılışta derler; varsayılan 5 sn bazen yetmez.
-const expect = baseExpect.configure({ timeout: 20_000 });
+import { type Page, test } from "@playwright/test";
+import { expect, login, press } from "./support/helpers";
 
 // Seviye tespiti, cümleler, kelime bankası ve veri indirme (SPEC 5.2, 5.7, 5.8).
 // Yalnızca `npm run test:e2e:dev` ile çalışır: betik otomasyon hesabını hazırlar (bugünün ilk grubu 2 yanlışla
 // bitmiş, seviye tespiti yapılmamış) ve bitince veriyi temizler.
 
-const email = process.env.E2E_EMAIL ?? "";
-const password = process.env.E2E_PASSWORD ?? "";
 const MANUAL = "zorptastic";
 
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır");
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("E-posta").fill(email);
-  await page.getByLabel("Şifre").fill(password);
-  await press(page.getByRole("button", { name: "Giriş yap" }));
-  await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible({ timeout: 60_000 });
-}
-
-/**
- * Önce öğeyi ekranın ortasına getirip dokun. Windows'ta ekran ölçeği %100 değilse Playwright'ın WebKit iPhone
- * öykünmesi sabit alt menünün yerini yanlış hesaplar (gerçek cihazda olmaz); tıklama "menü üstte" diye
- * reddedilirse öğenin kendi click olayı tetiklenir. Gerçek telefondaki yerleşim docs/MANUAL_TESTS.md'de.
- */
-async function press(locator: Locator) {
-  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  try {
-    await locator.click({ timeout: 5_000 });
-  } catch {
-    await locator.dispatchEvent("click");
-  }
-}
 
 async function downloadText(page: Page, click: () => Promise<void>): Promise<{ name: string; text: string }> {
   const [download] = await Promise.all([page.waitForEvent("download"), click()]);
@@ -94,7 +68,11 @@ test("seviye tespiti, cümleler, kelime bankası ve veri indirme", async ({ page
   await page.goto("/words/new");
   await page.getByLabel("İngilizce kelime").fill(MANUAL);
   await page.getByLabel("Türkçe anlamlar").fill("deneme kelimesi");
-  await press(page.getByRole("button", { name: "Kelimeyi ekle" }));
+  // Enter ile gönder (gerçek kullanımda da böyle). Düğme uzun formun en altında, sabit alt menünün üstünde:
+  // Windows'ta ekran ölçeği %100 değilken WebKit öykünmesi tıklamayı yanlış koordinata gönderiyor (trace:
+  // "click action done" ama submit yok). Düğmenin etkin olması (hidrasyon bitti) önce beklenir.
+  await expect(page.getByRole("button", { name: "Kelimeyi ekle" })).toBeEnabled({ timeout: 60_000 });
+  await page.getByLabel("Türkçe anlamlar").press("Enter");
   await expect(page).toHaveURL(/\/words\/\d+/);
   await expect(page.getByRole("heading", { name: MANUAL })).toBeVisible();
   const detailUrl = page.url().replace(/\?.*$/, "");
@@ -103,7 +81,11 @@ test("seviye tespiti, cümleler, kelime bankası ve veri indirme", async ({ page
   await page.goto("/words/new");
   await page.getByLabel("İngilizce kelime").fill(MANUAL);
   await page.getByLabel("Türkçe anlamlar").fill("deneme");
-  await press(page.getByRole("button", { name: "Kelimeyi ekle" }));
+  // Enter ile gönder (gerçek kullanımda da böyle). Düğme uzun formun en altında, sabit alt menünün üstünde:
+  // Windows'ta ekran ölçeği %100 değilken WebKit öykünmesi tıklamayı yanlış koordinata gönderiyor (trace:
+  // "click action done" ama submit yok). Düğmenin etkin olması (hidrasyon bitti) önce beklenir.
+  await expect(page.getByRole("button", { name: "Kelimeyi ekle" })).toBeEnabled({ timeout: 60_000 });
+  await page.getByLabel("Türkçe anlamlar").press("Enter");
   await expect(page.getByText("Bu kelime zaten bankada.")).toBeVisible();
 
   // Türkçe ve İngilizce arama, kaynak filtresi.

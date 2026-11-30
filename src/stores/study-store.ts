@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import type { PracticeAnswer, PracticeQuestion, PracticeSource } from "@/lib/error-practice";
+import type { AiFailReason } from "@/lib/ai-task";
 import type { GroupSessionState } from "@/lib/study/group-session";
 import type { QuizAnswer, QuizItem } from "@/lib/study/quiz";
 import type { ReviewPayload, ReviewSessionState } from "@/lib/study/review-session";
@@ -34,7 +36,21 @@ export type QuizProgress = {
   aiError?: "budget" | "unavailable";
 };
 
+/** "Hatalarımdan çalış" alıştırması (SPEC 7.4): sorular üretildikten sonra bu cihazda saklanır (yeni istek yok). */
+export type PracticeProgress = {
+  source: PracticeSource;
+  aiFailed?: AiFailReason;
+  questions: PracticeQuestion[];
+  index: number;
+  answers: PracticeAnswer[];
+  phase: "question" | "feedback" | "result" | "saved";
+  saved?: { xpGained: number; correct: number; total: number; percent: number; dayJustCompleted: boolean };
+};
+
 type StudyStore = {
+  practices: Record<string, PracticeProgress>;
+  setPractice: (key: string, p: PracticeProgress) => void;
+  clearPractice: (key: string) => void;
   sessions: Record<string, GroupSessionState>;
   quizzes: Record<string, QuizProgress>;
   reviews: Record<string, ReviewSessionState>;
@@ -59,6 +75,14 @@ export const useStudyStore = create<StudyStore>()(
     (set) => ({
       sessions: {},
       quizzes: {},
+      practices: {},
+      setPractice: (key, p) => set((s) => ({ practices: { ...s.practices, [key]: p } })),
+      clearPractice: (key) =>
+        set((s) => {
+          const practices = { ...s.practices };
+          delete practices[key];
+          return { practices };
+        }),
       reviews: {},
       setReview: (key, state) => set((s) => ({ reviews: { ...s.reviews, [key]: state } })),
       reviewOutbox: {},
@@ -90,6 +114,7 @@ export const useStudyStore = create<StudyStore>()(
           sessions: keepPrefix(s.sessions, `${date}:`),
           quizzes: keepPrefix(s.quizzes, `${date}:`),
           reviews: keepPrefix(s.reviews, `${date}:`),
+          practices: keepPrefix(s.practices, `${date}:`),
           // Giden kutusu da yalnızca bugünü tutar: eski günün cevabı bugüne işlenmemeli.
           reviewOutbox: keepPrefix(s.reviewOutbox, `${date}:`),
         })),
@@ -98,7 +123,13 @@ export const useStudyStore = create<StudyStore>()(
       name: "ef-study-v1",
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ sessions: s.sessions, quizzes: s.quizzes, reviews: s.reviews, reviewOutbox: s.reviewOutbox }),
+      partialize: (s) => ({
+        sessions: s.sessions,
+        quizzes: s.quizzes,
+        reviews: s.reviews,
+        reviewOutbox: s.reviewOutbox,
+        practices: s.practices,
+      }),
     },
   ),
 );

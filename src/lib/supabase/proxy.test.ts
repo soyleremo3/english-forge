@@ -12,6 +12,8 @@ describe("isPublicPath", () => {
     expect(isPublicPath("/auth/signout")).toBe(false);
     expect(isPublicPath("/loginx")).toBe(false);
     expect(isPublicPath("/api/cron/keepalive")).toBe(true);
+    expect(isPublicPath("/api/dev/preflight")).toBe(true);
+    expect(isPublicPath("/api/dev/other")).toBe(false);
     expect(isPublicPath("/api/other")).toBe(false);
   });
 });

@@ -1,35 +1,13 @@
-import { expect as baseExpect, type Locator, type Page, test } from "@playwright/test";
-
-// Dev sunucusu sayfaları ilk açılışta derler; varsayılan 5 sn bazen yetmez.
-const expect = baseExpect.configure({ timeout: 20_000 });
+import { type Page, test } from "@playwright/test";
+import { expect, login } from "./support/helpers";
 
 // Mobil kontrol (İstem 8): bütün ekranlar 360 px genişlikte yatay taşma olmadan çizilir; telefon klavyesi
 // açıkken (görünür alan kısalınca) sınav sorusu ve cevap kutusu görünür kalır.
 // Yalnızca `npm run test:e2e:dev` ile çalışır ("mobile" aşaması: bugünün grubu bitmiş, günlük test açık).
 // Ekran görüntüleri: test-results/mobile-360/*.png
 
-const email = process.env.E2E_EMAIL ?? "";
-const password = process.env.E2E_PASSWORD ?? "";
-
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır");
 test.use({ viewport: { width: 360, height: 780 }, hasTouch: true });
-
-async function press(locator: Locator) {
-  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  try {
-    await locator.click({ timeout: 5_000 });
-  } catch {
-    await locator.dispatchEvent("click");
-  }
-}
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("E-posta").fill(email);
-  await page.getByLabel("Şifre").fill(password);
-  await press(page.getByRole("button", { name: "Giriş yap" }));
-  await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible({ timeout: 60_000 });
-}
 
 async function expectNoHorizontalOverflow(page: Page, name: string, projectName: string) {
   await page.waitForLoadState("networkidle");

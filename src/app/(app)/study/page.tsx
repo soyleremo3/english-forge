@@ -1,6 +1,48 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import Link from "next/link";
 import { tr } from "@/i18n/tr";
 
+const t = tr.studyHub;
+
+const WORD_ITEMS = [
+  { href: "/study/review", ...t.items.review },
+  { href: "/study/new", ...t.items.new },
+  { href: "/study/daily-test", ...t.items.dailyTest },
+  { href: "/sentences", ...t.items.sentences },
+] as const;
+
+const WRITING_ITEMS = [
+  { href: "/journal", ...t.items.journal },
+  { href: "/errors", ...t.items.errors },
+] as const;
+
+function Group({ title, items }: { title: string; items: readonly { href: string; title: string; hint: string }[] }) {
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="block rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover">
+              <span className="block font-medium">{item.title}</span>
+              <span className="block text-sm text-muted">{item.hint}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Çalış menüsü: kelime çalışması ve yazma (günlük yazı, hata defteri) bölümlerine bağlantılar.
 export default function StudyPage() {
-  return <PlaceholderPage title={tr.nav.study} />;
+  return (
+    <section className="space-y-6">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold">{t.title}</h1>
+        <p className="text-muted">{t.intro}</p>
+      </div>
+      <Group title={t.words} items={WORD_ITEMS} />
+      <Group title={t.writing} items={WRITING_ITEMS} />
+    </section>
+  );
 }

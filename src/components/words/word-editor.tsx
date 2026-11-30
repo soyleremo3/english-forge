@@ -10,6 +10,7 @@ import {
   updateMeaningsAction,
   type WordActionResult,
 } from "@/app/(app)/words/actions";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
 import type { BankStatus } from "@/lib/word-bank";
 
@@ -31,6 +32,7 @@ const secondaryButton =
 export function WordEditor(props: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const hydrated = useHydrated();
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   // Kontrolsüz alanlar: sayfa tam yüklenmeden yazılan metin de kaybolmaz.
   const meaningRef = useRef<HTMLInputElement>(null);
@@ -79,7 +81,7 @@ export function WordEditor(props: Props) {
         </p>
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || !hydrated}
           className="min-h-11 rounded-xl bg-accent px-4 font-semibold text-white hover:opacity-90 disabled:opacity-60"
         >
           {tr.words.edit.saveMeanings}
@@ -136,7 +138,7 @@ export function WordEditor(props: Props) {
             autoCapitalize="none"
             placeholder={tr.words.edit.altPlaceholder}
           />
-          <button type="submit" disabled={pending} className={secondaryButton}>
+          <button type="submit" disabled={pending || !hydrated} className={secondaryButton}>
             {tr.words.edit.addAlt}
           </button>
         </div>

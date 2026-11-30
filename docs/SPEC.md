@@ -89,8 +89,10 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
     2. **Yeni kelimeler:** N kelime, 8'lik gruplar halinde.
     3. **Günlük test:** Yazılı.
     4. **Cümleler:** En az 3 (ayarlanabilir).
-    5. Sonraki aşamalarda açılanlar: Okuma (15 dk), Dinleme ve video, Günlük yazı, Konuşma, Hata tekrarı.
-  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Aşama 1'de varsayılan 1–4.
+    5. **Günlük yazı** (Aşama 2): O gün en az 50 kelimelik bir yazı kaydedilince tamamlanır.
+    6. **Hata tekrarı** (Aşama 2): Haftada 2 kez, Çarşamba ve Cumartesi görünür; hata defteri boşsa görünmez. "Hatalarımdan çalış" alıştırması bitince tamamlanır.
+    7. Sonraki aşamalarda açılanlar: Okuma (15 dk), Dinleme ve video, Konuşma.
+  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı ve Hata tekrarı varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
 - **Gün tamamlanınca:** Kutlama ekranı (konfeti, kapatılabilir), "Gün tamamlandı", seri +1, günün özeti (kelime, doğruluk, süre, XP).
 
 ---
@@ -258,7 +260,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   | Cümle (yapay zekâ doğru bulursa +5, Aşama 2) | 15 (+5) |
   | Günlük testten tam puan | +50 |
   | Günü tamamlama | +50 |
-  | Sonraki aşamalar: Günlük yazı 30, okumada dakika başı 1, video 20, konuşma 30 | |
+  | Günlük yazı (≥50 kelime, günde bir kez) | 30 |
+  | Hata tekrarı: doğru cevap başına + bitirme (günde bir kez) | 3 + 20 |
+  | Sonraki aşamalar: okumada dakika başı 1, video 20, konuşma 30 | |
 
 - **Seviye:** XP eşikleri, seviye n için yaklaşık `100 · n^1.5` toplam XP.
 - **Aktivite takvimi:** GitHub tarzı ısı haritası, son 12 ay. Renk koyuluğu o günün XP'sini gösterir. Donmuş günler farklı renkte.
@@ -301,26 +305,35 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Arayüzde düzeltilmiş hal kelime düzeyinde fark görünümüyle (silinen kırmızı üstü çizili, eklenen yeşil) gösterilir.
   - "Doğru" = kelime doğru kullanılmış ve dilbilgisi hatası yok. Doğru bulunan her cümle +5 XP (bir kez).
   - Yaşa uygun olmayan cümle düzeltilmez; kibar bir notla başka cümle istenir.
-  - Bulunan hatalar hata defterine yazılır. Hata defteri (7.4) gelene kadar hatalar `sentences.ai_feedback` içinde saklanır (kategori, orijinal, düzeltilmiş, Türkçe kural).
-- **Ortak kurallar:** Bütün yapay zekâ çağrıları tek giriş noktasından geçer (`src/lib/ai-task.ts`): ayar (`ai_enabled`) → günlük bütçe + `ai_usage` → model zinciri. Kullanıcı metni istemde sınırlanmış veri bloğunda durur, talimat sayılmaz. Girdi sınırları: toplu kontrolde en fazla 60 cevap, cevap başına 100 karakter; cümle kontrolünde istekte en fazla 20 cümle.
+  - Bulunan hatalar hata defterine (`error_log`, 7.4) yazılır; `sentences.ai_feedback` geri bildirimin tamamını da saklar. 7.4 öncesinde yalnızca `ai_feedback` içinde duran hatalar bir kez `error_log`'a aktarılmıştır.
+- **Ortak kurallar:** Bütün yapay zekâ çağrıları tek giriş noktasından geçer (`src/lib/ai-task.ts`): ayar (`ai_enabled`) → günlük bütçe + `ai_usage` → model zinciri. Kullanıcı metni istemde sınırlanmış veri bloğunda durur, talimat sayılmaz. Girdi sınırları: toplu kontrolde en fazla 60 cevap, cevap başına 100 karakter; cümle kontrolünde istekte en fazla 20 cümle; günlük yazıda en fazla 10.000 karakter.
+- **Kota güvenliği:** Otomasyon (`+e2e`) hesabı sahte mod dışında Gemini'yi hiç çağıramaz (`runAiTask` reddeder). Geliştirici araçlı e2e, sunucunun `next dev` olduğunu ve sahte modun etkin olduğunu `/api/dev/preflight` ile doğrulamadan başlamaz (production'da bu yol 404).
 - **Ayarlar:** "Yapay zekâ özellikleri açık" anahtarı ve bugünkü kullanım sayacı ("X / AI_DAILY_LIMIT istek").
 - **Testler:** Birim ve e2e testleri Gemini'yi çağırmaz. `AI_MOCK=ok|fail` (birim/betik) ya da yalnızca `next dev`'de `ef-ai-mock` çerezi (e2e) deterministik sahte cevap verir; production'da ikisi de yok sayılır.
 
 ### 7.3 Günlük ve serbest yazı
-- **Editör:** Tarih, başlık, metin ve kelime sayacı. "Konu öner" butonu yapay zekâdan ya da 100 konuluk hazır listeden konu getirir.
-- "Yapay zekâya gönder" anahtarı. Varsayılan açık, yanında kişisel bilgi uyarısı olur.
+- **Rota:** `/journal` (editör + geçmiş yazılar), `/journal/[id]` (yazı ve geri bildirimi).
+- **Editör:** Tarih (varsayılan bugünün çalışma günü), başlık, metin ve kelime sayacı. Taslak tarayıcıda (localStorage) saklanır; sayfa yenilense ya da kapansa da yazılan kaybolmaz, kayıttan sonra silinir. Günde birden çok yazı olabilir.
+- "Konu öner" butonu yapay zekâdan (açıksa) ya da 100 konuluk hazır listeden (`src/lib/journal-topics.ts`) konu getirir.
+- "Yapay zekâya gönder" anahtarı. Varsayılan ayarlardaki `journal_ai` (açık), yanında kişisel bilgi uyarısı olur. Kapalıysa metin yapay zekâya hiç gönderilmez (sunucu da denetler), yalnızca kaydedilir. Kaydedilmiş bir yazı sonradan da gönderilebilir.
+- **Görev:** 50 kelime ve üstü bir yazı kaydedilince Bugün'deki "Günlük yazı" görevi tamamlanır, +30 XP (günde bir kez).
 - **Geri bildirim:**
   - Düzeltilmiş metin, fark görünümüyle: Silinenler kırmızı, eklenenler yeşil.
+  - Tek istekte gelir.
   - En önemli 3–5 hata ve Türkçe açıklamaları
   - Daha iyi kelime önerileri, mümkünse öğrendiğin kelimelerden
   - Metin 150 kelimeyi geçiyorsa IELTS'in dört yazma kriterine göre **tahmini** band. "Resmi değildir" etiketiyle gösterilir. Kriterler: Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.
   - Hatalar hata defterine yazılır.
 
 ### 7.4 Hata defteri
+- **Rota:** `/errors` (liste), `/errors/practice` (alıştırma).
 - **Kaynaklar:** Cümleler, günlük, IELTS yazma, konuşma.
-- **Alanlar:** Orijinal, düzeltilmiş, kategori, Türkçe kural, görülme sayısı. Kategoriler: article, tense, preposition, word choice, word order, spelling, agreement, other.
-- **"Hatalarımdan çalış":** En sık hata kategorilerinden 8 soruluk bir boşluk doldurma ya da düzeltme alıştırması üretilir. Yapay zekâ kapalıysa kendi hatalı cümlelerini düzeltip yeniden yazarsın.
-- Bugün ekranında haftada 2 kez isteğe bağlı "Hata tekrarı" görevi çıkar.
+- **Alanlar:** Orijinal, düzeltilmiş, kategori, Türkçe kural, görülme sayısı, örnek cümle (hatanın geçtiği cümle ve düzeltilmişi). Kategoriler: article, tense, preposition, word choice, word order, spelling, agreement, other.
+- **Aynı hata:** Kategori + orijinal + düzeltilmiş (küçük harf, baş/son boşluksuz) aynıysa yeni kayıt açılmaz, görülme sayısı artar ve son görülme güncellenir.
+- **Liste:** Kategori filtresi (sayılarıyla), en sık görülen hatalar üstte.
+- **"Hatalarımdan çalış":** En sık 3 hata kategorisinden 8 soruluk bir boşluk doldurma ya da düzeltme alıştırması üretilir (tek istek). Yapay zekâ kapalıysa ya da cevap vermezse kendi hatalı cümlelerini düzeltip yeniden yazarsın (en sık hatalardan 8 tane; daha azsa olduğu kadar). Cevap kontrolü: büyük harf, noktalama ve fazla boşluk önemsiz (hata yalnızca büyük harfse, ör. "i" → "I", harf duyarlı); boşluk doldurmada 5+ harfli cevapta tek harf farkı "neredeyse" (doğru sayılır), cümlede birebir. Yanlışta doğrusu ve fark görünümü gösterilir, "Aslında doğruydu" ile itiraz edilebilir. Alıştırmadaki yanlışlar hata defterine yeniden yazılmaz.
+- Sonuç `quiz_attempts` (`kind='error_review'`) tablosuna yazılır. XP: doğru başına 3, bitirme +20 (günde bir kez).
+- Bugün ekranında haftada 2 kez (Çarşamba, Cumartesi) isteğe bağlı "Hata tekrarı" görevi çıkar.
 
 ---
 
@@ -412,8 +425,8 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `sentences` | `id`, `user_id`, `word_id`, `text`, `ai_feedback jsonb`, `corrected`, `ok bool`, `created_at` |
 | `badges` | `user_id`, `badge_key`, `earned_at` |
 | `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `created_at` |
-| `error_log` (A2) | `id`, `user_id`, `source`, `original`, `corrected`, `category`, `rule_tr`, `times_seen`, `last_seen` |
-| `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb` |
+| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
+| `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `books` (A3) | `id`, `user_id`, `title`, `author`, `format`, `storage_path`, `local_only bool`, `source`, `progress jsonb`, `minutes_read`, `coverage` |
 | `reading_sessions` (A3) | `id`, `user_id`, `book_id`, `study_date`, `minutes` |
 | `videos` (A3) | `id`, `user_id`, `title`, `url`, `level`, `tags`, `watched_at`, `summary` |
@@ -438,7 +451,9 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/me` İstatistik, takvim, rozetler, `/me/settings` Ayarlar
   - `/methods` Yöntemler
   - `/about` Lisans ve atıflar
-  - Sonraki aşamalar: `/journal`, `/errors`, `/library`, `/read/[id]`, `/videos`, `/ielts/*`
+  - `/journal` Günlük yazı, `/journal/[id]` yazı ve geri bildirimi
+  - `/errors` Hata defteri, `/errors/practice` Hatalarımdan çalış
+  - Sonraki aşamalar: `/library`, `/read/[id]`, `/videos`, `/ielts/*`
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim

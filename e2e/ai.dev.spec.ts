@@ -1,35 +1,12 @@
-import { type BrowserContext, expect, type Locator, type Page, test } from "@playwright/test";
+import { type Locator, type Page, test } from "@playwright/test";
+import { advanceOneDay, aiMock, assertMockActive, expect, login, press, resetClock } from "./support/helpers";
 
 // Aşama 2 yapay zekâ akışları (SPEC 5.6, 5.7, 7.1, 7.2). Gemini HİÇ çağrılmaz: geliştirmede `ef-ai-mock` çerezi
 // sahte cevabı açar ("ok" = sahte cevap, "fail" = Gemini hatası gibi). Sahte kural: cevapta "dogru" geçerse kabul;
 // cümle hedef kelimeyi içerip noktayla biterse doğru. Hazırlık (scripts/e2e-dev.ts, "ai" aşaması): yapay zekâ açık,
 // her tekrar kartı yazılı, günün grubu (8 kelime) henüz sınavsız.
 
-const email = process.env.E2E_EMAIL ?? "";
-const password = process.env.E2E_PASSWORD ?? "";
-
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır (geliştirici araçları gerekir)");
-
-async function press(locator: Locator) {
-  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  try {
-    await locator.click({ timeout: 5_000 });
-  } catch {
-    await locator.dispatchEvent("click");
-  }
-}
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("E-posta").fill(email);
-  await page.getByLabel("Şifre").fill(password);
-  await press(page.getByRole("button", { name: "Giriş yap" }));
-  await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible({ timeout: 60_000 });
-}
-
-async function aiMock(context: BrowserContext, page: Page, value: "ok" | "fail") {
-  await context.addCookies([{ name: "ef-ai-mock", value, url: new URL(page.url()).origin }]);
-}
 
 /** Sınavın bütün sorularını cevaplar; i. soruya answerFor(i) yazılır. */
 async function answerAll(page: Page, answerFor: (i: number) => string, stopAt: Locator) {
@@ -49,6 +26,7 @@ test("yapay zekâ: sınav sonu toplu kontrol, hata modu, cümle kontrolü, tekra
   test.setTimeout(300_000);
   await login(page);
   await aiMock(context, page, "ok");
+  await assertMockActive(page);
 
   try {
     // --- Grup sınavı: bütün cevaplar belirsiz; yarısı "dogru" (kabul), yarısı ret ---
@@ -105,8 +83,7 @@ test("yapay zekâ: sınav sonu toplu kontrol, hata modu, cümle kontrolü, tekra
     await expect(page.getByLabel("Yapay zekâ özellikleri açık")).toBeChecked();
 
     // --- Ertesi gün tekrar: her kart yazılı; belirsizler ana tur sonunda TEK istekte ---
-    await page.goto("/me");
-    await press(page.getByRole("button", { name: "Tarihi 1 gün ileri al" }));
+    await advanceOneDay(page);
     await expect(page.getByText(/Geliştirici: tarih \+1 gün/)).toBeVisible();
     await page.goto("/study/review");
     for (let i = 0; i < 8; i++) {
@@ -129,9 +106,7 @@ test("yapay zekâ: sınav sonu toplu kontrol, hata modu, cümle kontrolü, tekra
     await expect(page.getByText("✓ Tekrar bitti!")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/Cevaplar kaydediliyor/)).toHaveCount(0, { timeout: 60_000 });
   } finally {
-    await page.goto("/me");
-    const back = page.getByRole("button", { name: "Gerçek tarihe dön" });
-    if (await back.isVisible()) await press(back);
+    await resetClock(page);
     await context.clearCookies({ name: "ef-ai-mock" });
   }
 });

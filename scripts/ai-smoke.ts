@@ -1,46 +1,53 @@
-// Gerçek Gemini ile tek seferlik, küçük elle doğrulama (Aşama 2):
-//   npm run ai:smoke
-// Tam olarak 2 görev çalışır: 3 belirsiz cevaplık toplu cevap kontrolü + 2 cümlelik cümle kontrolü.
-// Fallback olursa model denemesi artabilir; betik sonunda toplam deneme (istek) sayısını yazar.
-// Kullanıcı verisine dokunmaz, ai_usage'a yazmaz (oturum yok). Anahtar yazdırılmaz.
+// Gerçek Gemini ile tek seferlik, küçük elle doğrulama:
+//   npm run ai:smoke              → Aşama 2a: 3 belirsiz cevaplık toplu cevap kontrolü + 2 cümlelik cümle kontrolü
+//   npm run ai:smoke -- writing   → Aşama 2b: günlük yazı geri bildirimi (150+ kelime, band dahil) + hata alıştırması
+// Her modda tam olarak 2 görev çalışır. Model zinciri ilk modelle sınırlanır: en fazla 2 Gemini isteği
+// (yedek modele geçilmez). Kullanıcı verisine dokunmaz, ai_usage'a yazmaz (oturum yok). Anahtar yazdırılmaz.
 
-import { generateStructured } from "@/lib/ai";
-import {
-  ANSWER_CHECK_SYSTEM,
-  type AnswerCheckItem,
-  answerCheckPrompt,
-  answerCheckSchema,
-} from "@/lib/prompts/answer-check";
+import { type AiAttempt, generateStructured, getModelChain } from "@/lib/ai";
+import { ANSWER_CHECK_SYSTEM, type AnswerCheckItem, answerCheckPrompt, answerCheckSchema } from "@/lib/prompts/answer-check";
+import { errorPracticePrompt, errorPracticeSchema, errorPracticeSystem } from "@/lib/prompts/error-practice";
+import { journalFeedbackPrompt, journalFeedbackSchema, journalFeedbackSystem } from "@/lib/prompts/journal-feedback";
 import {
   type SentenceCheckItem,
   sentenceCheckPrompt,
   sentenceCheckSchema,
   sentenceCheckSystem,
 } from "@/lib/prompts/sentence-check";
+import { countWords, wantsBand } from "@/lib/journal";
 import { loadLocalEnv } from "./load-env";
 
 loadLocalEnv();
 
+const MAX_REQUESTS = 2;
+
 async function main() {
   if (process.env.AI_MOCK) throw new Error("AI_MOCK açık; gerçek doğrulama için kapat.");
+  // Kota: yalnızca ilk model; hata olursa yedeğe geçilmez (en fazla 2 istek).
+  const first = getModelChain()[0];
+  if (!first) throw new Error("GEMINI_MODELS boş.");
+  process.env.GEMINI_MODELS = first;
+
   let attempts = 0;
-  const onAttempt = (a: { model: string; ok: boolean; reason?: string }) => {
+  const onAttempt = (a: AiAttempt) => {
     attempts += 1;
-    console.log(`  deneme ${attempts}: ${a.model} ${a.ok ? "başarılı" : `başarısız (${a.reason})`}`);
+    console.log(`  istek ${attempts}: ${a.model} ${a.ok ? "başarılı" : `başarısız (${a.reason})`}`);
+    if (attempts > MAX_REQUESTS) throw new Error("İstek sınırı aşıldı.");
   };
 
+  if (process.argv.includes("writing")) await writing(onAttempt);
+  else await phase2a(onAttempt);
+  console.log(`Toplam Gemini isteği: ${attempts} (sınır ${MAX_REQUESTS})`);
+}
+
+async function phase2a(onAttempt: (a: AiAttempt) => void) {
   const answers: AnswerCheckItem[] = [
     { id: "1", direction: "en_tr", question: "happy", pos: "adjective", known_answers: ["mutlu"], answer: "sevinçli" },
     { id: "2", direction: "en_tr", question: "happy", pos: "adjective", known_answers: ["mutlu"], answer: "üzgün" },
     { id: "3", direction: "tr_en", question: "büyük", pos: "adjective", known_answers: ["big"], answer: "large" },
   ];
   console.log("1) Toplu cevap kontrolü (3 cevap, tek istek)");
-  const a = await generateStructured({
-    schema: answerCheckSchema,
-    system: ANSWER_CHECK_SYSTEM,
-    prompt: answerCheckPrompt(answers),
-    onAttempt,
-  });
+  const a = await generateStructured({ schema: answerCheckSchema, system: ANSWER_CHECK_SYSTEM, prompt: answerCheckPrompt(answers), onAttempt });
   for (const r of a.data.items) console.log(`  #${r.id} kabul=${r.accepted} · ${r.note_tr}`);
 
   const sentences: SentenceCheckItem[] = [
@@ -59,8 +66,38 @@ async function main() {
     console.log(`     düzeltilmiş: ${r.corrected}`);
     console.log(`     açıklama: ${r.explanation_tr}`);
   }
+}
 
-  console.log(`Toplam Gemini isteği (model denemesi): ${attempts}`);
+const JOURNAL_TEXT = `Last weekend i went to the basketball court with my friends. We played for three hours and i was very tired after the game. My team lose the first match but we won the second one. I think practise every day is the most important thing for a good player. After the game we eat a hamburger and talk about the NBA. My friend say that Stephen Curry is the best shooter in the history, and I agree with him. In the evening I worked on my robot project. It is a small car that follow a black line on the floor. I wrote the code in Python but there was a bug in the motor function. I spended two hours to find the problem. Finally I found it: I used the wrong pin number. When the robot moved correctly I felt very happy. Next week I want to add a distance sensor so the robot can stop before it hit a wall. Writing in English every day is difficult for me, but I believe it will help me in the IELTS exam.`;
+
+async function writing(onAttempt: (a: AiAttempt) => void) {
+  const words = countWords(JOURNAL_TEXT);
+  const withBand = wantsBand(words);
+  console.log(`1) Günlük yazı geri bildirimi (${words} kelime, band=${withBand}, tek istek, CEFR B1)`);
+  const j = await generateStructured({
+    schema: journalFeedbackSchema,
+    system: journalFeedbackSystem("B1", withBand),
+    prompt: journalFeedbackPrompt({ title: "My weekend", text: JOURNAL_TEXT, known_words: ["exhausted", "improve", "careful", "achieve"] }),
+    onAttempt,
+  });
+  console.log(`  not: ${j.data.comment_tr}`);
+  console.log(`  hatalar (${j.data.errors.length}):`);
+  for (const e of j.data.errors) console.log(`   - [${e.category}] ${e.original} → ${e.corrected} · ${e.rule_tr}`);
+  console.log(`  daha iyi kelimeler: ${j.data.better_words.map((w) => `${w.original}→${w.suggestion}`).join(", ") || "—"}`);
+  console.log(`  band: ${j.data.band ? JSON.stringify(j.data.band) : "yok"}`);
+
+  console.log("2) Hatalarımdan çalış (en sık 3 kategori, tek istek)");
+  const categories = [...new Set(j.data.errors.map((e) => e.category))].slice(0, 3);
+  const p = await generateStructured({
+    schema: errorPracticeSchema,
+    system: errorPracticeSystem("B1"),
+    prompt: errorPracticePrompt({
+      categories,
+      examples: j.data.errors.map((e) => ({ category: e.category, original: e.original, corrected: e.corrected, rule_tr: e.rule_tr })),
+    }),
+    onAttempt,
+  });
+  for (const [i, q] of p.data.questions.entries()) console.log(`   ${i + 1}. [${q.kind}/${q.category}] ${q.prompt} → ${q.answer}`);
 }
 
 main().catch((e: unknown) => {

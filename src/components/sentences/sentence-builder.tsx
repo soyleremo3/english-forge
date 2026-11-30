@@ -5,6 +5,7 @@ import { useRef, useState, useTransition } from "react";
 import { checkSentencesAction, saveSentenceAction } from "@/app/(app)/sentences/actions";
 import { SentenceFeedback } from "@/components/sentences/sentence-feedback";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
 import { SENTENCE_MAX_LENGTH } from "@/lib/sentences";
 import type { SavedSentence, SentencesState, SentenceWord } from "@/lib/sentences-server";
@@ -151,6 +152,7 @@ function SentenceBox({
   const textRef = useRef<HTMLTextAreaElement>(null);
   const [error, setError] = useState(false);
   const [pending, startTransition] = useTransition();
+  const hydrated = useHydrated();
   const id = `sentence-${word.wordId}`;
   const formRef = useRef<HTMLFormElement>(null);
   // Telefon klavyesi açıkken kelime, yazı alanı ve Kaydet düğmesi görünür kalsın.
@@ -211,7 +213,7 @@ function SentenceBox({
         )}
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || !hydrated}
           className="min-h-11 rounded-xl bg-accent px-5 font-semibold text-white hover:opacity-90 disabled:opacity-50"
         >
           {pending ? tr.sentences.saving : tr.sentences.save}

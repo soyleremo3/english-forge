@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, shiftDays } from "./dev-tools";
+import { isAutomationEmail, isDevToolsEnabled, isTestEmail, parseDayOffset, resolveAiMockMode, shiftDays } from "./dev-tools";
 
 describe("isDevToolsEnabled", () => {
   it("yalnızca development ortamında açık", () => {
@@ -22,6 +22,16 @@ describe("isTestEmail", () => {
     expect(isTestEmail("ad+work@gmail.com")).toBe(false);
     expect(isTestEmail("ad+testing@gmail.com")).toBe(false);
     expect(isTestEmail(null)).toBe(false);
+  });
+});
+
+describe("isAutomationEmail", () => {
+  it("yalnızca +e2e adresini otomasyon hesabı sayar", () => {
+    expect(isAutomationEmail("ad+e2e@gmail.com")).toBe(true);
+    expect(isAutomationEmail(" AD+E2E@gmail.com")).toBe(true);
+    expect(isAutomationEmail("ad+test@gmail.com")).toBe(false);
+    expect(isAutomationEmail("ad@gmail.com")).toBe(false);
+    expect(isAutomationEmail(null)).toBe(false);
   });
 });
 

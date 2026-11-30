@@ -27,7 +27,7 @@ npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words
 npm run seed       # data/words.ngsl.json → words tablosu (service role, yalnızca yerel)
 npm run words:report   # kalite özeti: işlev kelimeleri, alternatifler, kural uyarıları, --only komutu
 npm run models     # Gemini model listesi
-npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (2 istek harcar; yalnızca gerektiğinde)
+npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma görevleri: npm run ai:smoke -- writing
 ```
 
 Kelime içerik kuralları SPEC 5.1'de. Alternatif yazım kuralının istisnaları `data/alternative-exceptions.json` dosyasında (`kind: "exclude" | "allow"`); koda gömülmez.
@@ -77,7 +77,13 @@ src/lib/ai-budget.ts      yapay zekâ günlük bütçesi (ai_usage, AI_DAILY_LIM
 src/lib/ai-task.ts        BÜTÜN yapay zekâ çağrılarının giriş noktası: ai_enabled → bütçe + ai_usage → generateStructured; hata atmaz, sebep döner
 src/lib/dev/ai-mock.ts    sahte mod (AI_MOCK env / dev'de ef-ai-mock çerezi); testler Gemini kotası harcamaz
 src/lib/answer-check-server.ts  sınav sonu toplu cevap kontrolü (tek istek, kabul listesine yazar)
-src/lib/text/word-diff.ts kelime düzeyinde fark (cümle düzeltmesi)
+src/lib/text/word-diff.ts kelime düzeyinde fark (cümle düzeltmesi); görünümü src/components/text/diff-view.tsx
+src/lib/journal.ts, journal-server.ts, journal-topics.ts  günlük yazı (SPEC 7.3): kelime sayacı, kayıt + görev/XP, geri bildirim (tek istek), 100 hazır konu
+src/lib/error-log.ts, error-log-server.ts  hata defteri (SPEC 7.4); yazma yalnızca log_errors RPC'siyle (aynı hata → times_seen artar)
+src/lib/error-practice.ts, error-practice-server.ts  "Hatalarımdan çalış": soru üretimi, cevap kontrolü, kayıt (quiz_attempts error_review)
+src/components/quiz/answer-parts.tsx  ORTAK cevap formu + sonuç paneli (kelime sınavı ve hata alıştırması)
+src/hooks/use-hydrated.ts  onSubmit'li formların gönder düğmesi hidrasyona kadar kapalı (erken gönderim sayfayı yeniler)
+e2e/support/            e2e ortak yardımcıları (helpers.ts) ve kota ön kontrolü (preflight.ts, global-setup.ts)
 src/lib/data-export.ts    "Verilerimi indir" JSON'u
 src/stores/               Zustand + persist (localStorage) çalışma oturumları
 src/components/study, quiz  kart, grup çalışması, sınav ekranları
@@ -122,6 +128,7 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 - Elle eklenen kelime (`source='manual'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle eklenenler devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8).
 - Yönlendirmelerde `request.nextUrl.origin` yerine `requestOrigin()` (`src/lib/request-origin.ts`) kullanılır: `dev:lan` ile `0.0.0.0` üzerinde çalışırken doğru adrese dönülür.
 - SPEC'te olmayan bir karar gerekirse önce kullanıcıya sorulur, tahminle ilerlenmez.
+- **Kota güvenliği:** e2e sahte yapay zekâ modu doğrulanmadan başlamaz (`/api/dev/preflight`, `e2e/global-setup.ts`, `scripts/e2e-dev.ts`); `+e2e` hesabı sahte mod dışında Gemini'yi hiç çağıramaz (`runAiTask`). Gerçek Gemini yalnızca `npm run ai:smoke` (en fazla 2 istek; `-- writing` yazma görevleri).
 - **Elle denemeler en sonda, İstem 8 bittikten sonra toplu yapılır.** Her adımda kullanıcıdan deneme beklenmez. Her görev otomatik testlerle (birim testleri, Playwright, `+e2e` otomasyon hesabı) olabildiğince doğrulanır ve sonraki adıma geçmeye hazır bırakılır.
 - Kullanıcının elle denemesi gereken her şey `docs/MANUAL_TESTS.md` dosyasında toplanır: hangi adım, ne denenecek, ne görülmeli. Bu liste her görevde güncellenir.
 

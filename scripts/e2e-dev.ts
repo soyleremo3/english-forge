@@ -11,6 +11,7 @@
  *   "login": giriş testleri (doğru şifreyle giriş dahil).
  *   "study": bugünün ilk grubu sunucu tarafında (2 yanlışla) bitirilir.
  *   "gamification": kart yok, zorunlu görev yalnızca Tekrar → açılan her gün kendiliğinden tamamlanır.
+ *   "writing": günlük yazı, hata defteri ve hata alıştırması (yapay zekâ sahte modda).
  *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
  *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
@@ -22,7 +23,11 @@ import { ensureNewWordsPlan, loadStudyWords, submitGroupQuiz } from "@/lib/new-w
 import { DEFAULT_SETTINGS } from "@/lib/settings";
 import { buildQuizItems, expectedAnswer } from "@/lib/study/quiz";
 import type { Database } from "@/lib/supabase/database.types";
+import { assertAiMockReady } from "../e2e/support/preflight";
 import { loadLocalEnv } from "./load-env";
+
+// E2E_PROD=1 (yayındaki adres) iken koşabilen aşamalar: yapay zekâ çağırmaz, geliştirici araçlarına muhtaç değil.
+const PROD_SAFE_PHASES = new Set(["login", "production"]);
 
 async function main() {
   loadLocalEnv();
@@ -33,13 +38,20 @@ async function main() {
   const email = (process.env.ALLOWED_EMAILS ?? "").split(",").map((e) => e.trim()).find((e) => e.includes("+e2e@"));
   if (!url || !anon || !service) throw new Error("Supabase anahtarları .env.local içinde olmalı.");
   if (!email) throw new Error("ALLOWED_EMAILS içinde '+e2e' adresi yok (ör. ad+e2e@gmail.com).");
+  // Kota güvenliği: hesaba dokunmadan önce sunucunun `next dev` olduğunu ve sahte yapay zekâ modunun
+  // etkin olduğunu doğrula. Production (E2E_PROD=1) yalnızca yapay zekâsız giriş/production testlerini koşar.
+  const prodRun = process.env.E2E_PROD === "1";
+  if (!prodRun) await assertAiMockReady(baseUrl);
 
   const admin = createClient<Database>(url, service, { auth: { persistSession: false } });
   const password = randomBytes(18).toString("base64url");
   const { data: list, error: listError } = await admin.auth.admin.listUsers({ perPage: 1000 });
   if (listError) throw listError;
   let user = list.users.find((u) => u.email === email);
-  if (user) await admin.auth.admin.updateUserById(user.id, { password, email_confirm: true });
+  if (user) {
+    const { error: pwError } = await admin.auth.admin.updateUserById(user.id, { password, email_confirm: true });
+    if (pwError) throw new Error(`Otomasyon hesabının şifresi ayarlanamadı: ${pwError.message}`);
+  }
   else {
     const created = await admin.auth.admin.createUser({ email, password, email_confirm: true });
     if (!created.data.user) throw new Error("Otomasyon hesabı oluşturulamadı.");
@@ -56,6 +68,8 @@ async function main() {
       "user_words",
       "study_days",
       "badges",
+      "error_log",
+      "journal_entries",
     ] as const) {
       await admin.from(t).delete().eq("user_id", userId);
     }
@@ -145,6 +159,8 @@ async function main() {
     { name: "gamification", specs: ["e2e/gamification.dev.spec.ts"], prepare: prepareGamification },
     // Yapay zekâ (Aşama 2): sahte mod çerezi; Gemini kotası harcanmaz.
     { name: "ai", specs: ["e2e/ai.dev.spec.ts"], prepare: prepareAi },
+    // Günlük yazı, hata defteri, "Hatalarımdan çalış", Bugün'deki yeni görevler (SPEC 7.3, 7.4): sahte mod.
+    { name: "writing", specs: ["e2e/writing.dev.spec.ts"], prepare: prepareAi },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.
@@ -160,7 +176,11 @@ async function main() {
     for (const phase of phases) {
       const specs = only ? phase.specs.filter((x) => only.includes(x)) : phase.specs;
       if (specs.length === 0) continue;
-      if (phase.name === "production" && process.env.E2E_PROD !== "1") continue;
+      if (phase.name === "production" && !prodRun) continue;
+      if (prodRun && !PROD_SAFE_PHASES.has(phase.name)) {
+        console.log(`Atlandı (${phase.name}): E2E_PROD=1 iken yalnızca yapay zekâsız aşamalar koşar.`);
+        continue;
+      }
       await wipe();
       await phase.prepare();
       console.log(`Hazır (${phase.name}): ${email} — test ${baseUrl} üzerinde başlıyor.`);
@@ -180,6 +200,6 @@ async function main() {
 }
 
 main().catch((e: unknown) => {
-  console.error(e instanceof Error ? e.message : e);
+  console.error(e instanceof Error ? (process.env.E2E_DEBUG ? e.stack : e.message) : e);
   process.exit(1);
 });

@@ -16,6 +16,14 @@ export function isTestEmail(email: string | null | undefined): boolean {
   return typeof email === "string" && /\+(test|e2e)@/i.test(email.trim());
 }
 
+/**
+ * Otomasyon (e2e) hesabı mı? Kural: e-postanın yerel kısmı "+e2e" ile biter.
+ * Bu hesap gerçek Gemini'yi asla çağıramaz (src/lib/ai-task.ts): yalnızca sahte modda yapay zekâ cevabı alır.
+ */
+export function isAutomationEmail(email: string | null | undefined): boolean {
+  return typeof email === "string" && /\+e2e@/i.test(email.trim());
+}
+
 /** Çerez değerini güvenle gün sayısına çevirir (0–3650, geçersizse 0). */
 export function parseDayOffset(value: string | undefined): number {
   const n = Number(value);

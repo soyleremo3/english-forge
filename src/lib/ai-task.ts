@@ -4,13 +4,15 @@ import type { z } from "zod";
 import { AiQuotaError, AiUnavailableError, generateStructured } from "@/lib/ai";
 import { AiBudgetError, withAiBudget } from "@/lib/ai-budget";
 import { getAiMockMode } from "@/lib/dev/ai-mock";
-import type { AiMockMode } from "@/lib/dev/dev-tools";
+import { type AiMockMode, isAutomationEmail } from "@/lib/dev/dev-tools";
 import type { Database } from "@/lib/supabase/database.types";
 
 // Bütün yapay zekâ özelliklerinin tek giriş noktası (SPEC 3, 7.1, 13):
 // ayar (ai_enabled) → günlük bütçe + ai_usage kaydı (withAiBudget) → model zinciri (generateStructured).
 // Hata fırlatmaz: sonuç ok:false + sebep döner; arayüz "yarın tekrar dene" gösterir, çekirdek akış sürer.
 // Testlerde ve e2e'de sahte mod (AI_MOCK / ef-ai-mock) Gemini'yi hiç çağırmaz.
+// Kota kilidi: otomasyon (+e2e) hesabı sahte mod dışında Gemini'ye hiç ulaşamaz (ör. e2e yanlışlıkla
+// production sunucuya karşı koşarsa çerez yok sayılır; bu kilit yine de gerçek isteği engeller).
 
 type Db = SupabaseClient<Database>;
 
@@ -46,6 +48,7 @@ export async function runAiTask<S extends z.ZodType>(options: AiTaskOptions<S>):
             throw new AiUnavailableError("Sahte mod: yapay zekâ hatası.");
           }
         : undefined;
+  if (!mock && (await isAutomationSession(options.supabase))) return { ok: false, reason: "unavailable" };
   try {
     const { data, model } = await withAiBudget(options.supabase, options.userId, options.now, options.feature, (onAttempt) =>
       generateStructured({ schema: options.schema, system: options.system, prompt: options.prompt, onAttempt, mock }),
@@ -53,6 +56,17 @@ export async function runAiTask<S extends z.ZodType>(options: AiTaskOptions<S>):
     return { ok: true, data, model };
   } catch (error) {
     return { ok: false, reason: failReason(error) };
+  }
+}
+
+/** Oturumdaki hesap otomasyon (+e2e) hesabı mı? Oturum okunamazsa false (gerçek kullanıcı akışı bozulmasın). */
+async function isAutomationSession(supabase: Db): Promise<boolean> {
+  try {
+    const { data } = await supabase.auth.getClaims();
+    const email = data?.claims?.email;
+    return isAutomationEmail(typeof email === "string" ? email : null);
+  } catch {
+    return false;
   }
 }
 

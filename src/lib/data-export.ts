@@ -16,6 +16,8 @@ export const USER_TABLES = [
   "sentences",
   "badges",
   "ai_usage",
+  "error_log",
+  "journal_entries",
 ] as const;
 
 type UserTable = (typeof USER_TABLES)[number];
