@@ -31,6 +31,16 @@ export default function MePage() {
         </span>
         <span aria-hidden="true">→</span>
       </Link>
+      <Link
+        href="/about"
+        className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover"
+      >
+        <span>
+          <span className="block font-medium">{T.about}</span>
+          <span className="block text-sm text-muted">{T.aboutHint}</span>
+        </span>
+        <span aria-hidden="true">→</span>
+      </Link>
       <DevToolsPanel />
       <form action="/auth/signout" method="post">
         <button

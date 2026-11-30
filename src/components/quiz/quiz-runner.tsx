@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useHotkeys } from "@/hooks/use-hotkeys";
+import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { tr } from "@/i18n/tr";
 import type { StudyWord } from "@/lib/new-words";
 import { expectedAnswer, type QuizAnswer, type QuizItem } from "@/lib/study/quiz";
@@ -31,6 +32,9 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
   const item = items[index];
   const word = item ? words.get(item.wordId) : undefined;
   const [text, setText] = useState("");
+  const sectionRef = useRef<HTMLElement>(null);
+  // Telefon klavyesi açıkken soru ve cevap kutusu görünür kalsın.
+  useKeepInView(sectionRef, answer === undefined);
 
   useHotkeys([{ key: "Enter", handler: onNext, inButtons: false }], answer !== undefined);
 
@@ -40,7 +44,7 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
   const shown = answer?.appealed ? "correct" : answer?.result;
 
   return (
-    <section className="space-y-4">
+    <section ref={sectionRef} className="space-y-4">
       {!hideCounter && <p className="text-sm text-muted tabular-nums">{tr.quiz.question(index + 1, items.length)}</p>}
 
       <div className="rounded-3xl border border-border bg-surface p-6 text-center">

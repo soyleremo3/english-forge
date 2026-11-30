@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { saveSentenceAction } from "@/app/(app)/sentences/actions";
+import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { tr } from "@/i18n/tr";
 import { SENTENCE_MAX_LENGTH } from "@/lib/sentences";
 import type { SavedSentence, SentencesState, SentenceWord } from "@/lib/sentences-server";
@@ -117,6 +118,9 @@ function SentenceBox({
   const [error, setError] = useState(false);
   const [pending, startTransition] = useTransition();
   const id = `sentence-${word.wordId}`;
+  const formRef = useRef<HTMLFormElement>(null);
+  // Telefon klavyesi açıkken kelime, yazı alanı ve Kaydet düğmesi görünür kalsın.
+  useKeepInView(formRef);
 
   const submit = () => {
     const text = textRef.current?.value ?? "";
@@ -136,6 +140,7 @@ function SentenceBox({
 
   return (
     <form
+      ref={formRef}
       className="grid gap-3 rounded-2xl border border-border bg-surface p-4 md:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();

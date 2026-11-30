@@ -18,6 +18,7 @@ export function AppNav() {
 export function AppNavView({ pathname }: { pathname: string | null }) {
   return (
     <nav
+      data-app-nav
       aria-label={tr.nav.label}
       className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-56 md:border-t-0 md:border-r md:pb-0"
     >

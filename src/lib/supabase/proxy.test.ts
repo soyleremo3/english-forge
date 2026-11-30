@@ -11,5 +11,7 @@ describe("isPublicPath", () => {
     expect(isPublicPath("/words")).toBe(false);
     expect(isPublicPath("/auth/signout")).toBe(false);
     expect(isPublicPath("/loginx")).toBe(false);
+    expect(isPublicPath("/api/cron/keepalive")).toBe(true);
+    expect(isPublicPath("/api/other")).toBe(false);
   });
 });

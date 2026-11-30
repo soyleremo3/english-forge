@@ -73,8 +73,8 @@ test.describe("giriş", () => {
     expect(authCookies.length).toBeGreaterThan(0);
     const minExpiry = Date.now() / 1000 + 300 * 24 * 60 * 60;
     for (const c of authCookies) expect(c.expires).toBeGreaterThan(minExpiry);
-    // http üzerinden (telefondan yerel ağ) çalışabilmesi için Secure olmamalı.
-    for (const c of authCookies) expect(c.secure).toBe(false);
+    // http üzerinden (telefondan yerel ağ) çalışabilmesi için Secure olmamalı. https'de (Vercel) denetlenmez.
+    if (page.url().startsWith("http:")) for (const c of authCookies) expect(c.secure).toBe(false);
 
     // Sayfa yenilenince ve yeni sekmede oturum sürer.
     await page.reload();

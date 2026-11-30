@@ -20,6 +20,7 @@ npm test           # vitest run (birim testleri)
 npm run test:e2e   # Playwright (uçtan uca; masaüstü Chromium + iPhone Safari/WebKit; E2E_PASSWORD gerekir)
 npm run users      # hesap oluştur / şifre belirle (şifre terminalde gizli girilir)
 npm run test:e2e:dev   # geliştirici araçlı e2e, aşamalı (giriş, seviye tespiti, cümleler, kelime bankası, günlük test, ertesi gün tekrar, seri/dondurma/haftalık rapor); çalışan `npm run dev` gerekir. Telefon: E2E_PROJECT=iphone-safari, tek dosya: E2E_SPECS=e2e/x.dev.spec.ts
+E2E_PROD=1 E2E_BASE_URL=https://<vercel adresi> E2E_SPECS=e2e/login.spec.ts,e2e/production.prod.spec.ts npm run test:e2e:dev   # yayındaki adrese karşı giriş + production kontrolü
 npm run db:types   # Supabase tiplerini yeniden üret (supabase login gerekir)
 npm run db:push    # migration'ları uzak veritabanına uygula (supabase link gerekir)
 npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words.ngsl.json (kaldığı yerden devam eder)
@@ -48,7 +49,11 @@ docs/SPEC.md              ürün ve teknik şartname (tek kaynak)
 docs/MANUAL_TESTS.md      kullanıcının elle deneyeceği adımlar (her görevde güncellenir)
 src/app/(app)/            giriş gerektiren rotalar (menülü düzen), SPEC bölüm 12
 src/app/login, auth/      giriş sayfası, callback ve çıkış
-src/proxy.ts              oturum yenileme ve giriş zorunluluğu
+src/proxy.ts              oturum yenileme ve giriş zorunluluğu (PWA dosyaları ve /api/cron hariç)
+src/app/manifest.ts, icon.tsx, apple-icon.tsx, icon.svg  PWA (ikon çizimi src/lib/pwa/icon-art.tsx)
+src/app/api/cron/keepalive  Supabase duraklamasını önleyen günlük cron (CRON_SECRET, src/lib/cron-auth.ts; vercel.json)
+src/app/(app)/about       lisans ve atıflar
+src/hooks/use-keep-in-view.ts  telefon klavyesi açıkken soru + cevap kutusunu görünür tutar
 src/components/           arayüz bileşenleri (nav/ = alt ve sol menü)
 src/i18n/tr.ts            BÜTÜN arayüz metinleri
 src/lib/                  iş mantığı (time.ts, ai.ts, fsrs, cevap kontrolü ...)

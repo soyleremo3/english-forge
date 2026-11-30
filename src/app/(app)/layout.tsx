@@ -13,7 +13,7 @@ export default function AppLayout({
         <AppNav />
       </Suspense>
       <div className="md:pl-56">
-        <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-28 md:px-10 md:pt-10 md:pb-10">
+        <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-10 md:pt-10 md:pb-10">
           {children}
         </main>
       </div>

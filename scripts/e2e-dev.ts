@@ -11,6 +11,8 @@
  *   "login": giriş testleri (doğru şifreyle giriş dahil).
  *   "study": bugünün ilk grubu sunucu tarafında (2 yanlışla) bitirilir.
  *   "gamification": kart yok, zorunlu görev yalnızca Tekrar → açılan her gün kendiliğinden tamamlanır.
+ *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
+ *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
  */
 import { spawnSync } from "node:child_process";
@@ -127,6 +129,10 @@ async function main() {
       prepare: prepareStudy,
     },
     { name: "gamification", specs: ["e2e/gamification.dev.spec.ts"], prepare: prepareGamification },
+    // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
+    { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
+    // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.
+    { name: "production", specs: ["e2e/production.prod.spec.ts"], prepare: prepareGamification },
   ];
   // E2E_SPECS=e2e/x.dev.spec.ts ile yalnızca seçilen dosyalar (kendi aşamalarının hazırlığıyla) koşar.
   const only = process.env.E2E_SPECS?.split(",").map((x) => x.trim());
@@ -138,6 +144,7 @@ async function main() {
     for (const phase of phases) {
       const specs = only ? phase.specs.filter((x) => only.includes(x)) : phase.specs;
       if (specs.length === 0) continue;
+      if (phase.name === "production" && process.env.E2E_PROD !== "1") continue;
       await wipe();
       await phase.prepare();
       console.log(`Hazır (${phase.name}): ${email} — test ${baseUrl} üzerinde başlıyor.`);

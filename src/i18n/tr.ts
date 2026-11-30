@@ -316,6 +316,8 @@ export const tr = {
     title: "Ben",
     settings: "Ayarlar",
     settingsHint: "Günlük hedefler, sınav yönü, telaffuz ve diğerleri",
+    about: "Lisans ve atıflar",
+    aboutHint: "Kelime listesi kaynakları, lisanslar, gizlilik",
     loading: "Yükleniyor…",
     statsTitle: "İstatistikler",
     streak: "Seri",
@@ -610,6 +612,29 @@ export const tr = {
     wrongCode: "Kod hatalı ya da süresi dolmuş.",
     codeDisabled: "E-posta koduyla giriş şu an kapalı. Şifrenle gir.",
     signOut: "Çıkış yap",
+  },
+  about: {
+    title: "Lisans ve atıflar",
+    back: "Ben'e dön",
+    intro: "EnglishForge kişisel bir çalışma uygulaması. Kelime verisi ve kod ayrı lisanslarla paylaşılır.",
+    wordsTitle: "Kelime listesi",
+    wordsBody:
+      "Kelimeler New General Service List (NGSL) 1.2 ve New Academic Word List (NAWL) 1.2 listelerinden gelir. Hazırlayanlar: Browne, C., Culligan, B. ve Phillips, J. (2013).",
+    ngslLink: "NGSL",
+    nawlLink: "NAWL",
+    dataLicenseTitle: "Veri lisansı: CC BY-SA 4.0",
+    dataLicenseBody:
+      "NGSL ve NAWL, Creative Commons Atıf-AynıLisanslaPaylaş 4.0 lisansıyla yayımlanır. Kelimelere eklenen Türkçe anlamlar, tanımlar, örnek cümleler ve seviye tahminleri Google Gemini ile üretildi, elle düzeltilebilir ve aynı lisansla paylaşılır.",
+    dataLicenseLink: "CC BY-SA 4.0 lisans metni",
+    codeLicenseTitle: "Kod lisansı: MIT",
+    codeLicenseBody: "Uygulamanın kaynak kodu MIT lisansıyla paylaşılır.",
+    codeLicenseLink: "MIT lisans metni",
+    privacyTitle: "Yapay zekâ ve gizlilik",
+    privacyBody:
+      "Yapay zekâ özellikleri Google Gemini API'nin ücretsiz katmanını kullanır. Ücretsiz katmanda gönderilen içerik Google tarafından ürünlerini geliştirmek için kullanılabilir. Bu yüzden yapay zekâya gönderilen metinlere kişisel bilgi (ad, adres, telefon, sağlık, okul bilgisi gibi) yazma. Uygulama yapay zekâ olmadan da kullanılabilir.",
+    dataTitle: "Verilerin",
+    dataBody:
+      "Çalışma verilerin Supabase'de, yalnızca senin hesabının okuyabildiği tablolarda (RLS) durur. Ayarlar → \"Verilerimi indir\" ile hepsini JSON olarak indirebilirsin.",
   },
   placeholder: {
     comingSoon: "Bu sayfa yakında hazır olacak.",
