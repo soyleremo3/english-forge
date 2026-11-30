@@ -2,7 +2,22 @@
 
 Tek kullanıcılı İngilizce çalışma uygulaması: 8'lik gruplarla kelime kartları, yazılı sınavlar, FSRS aralıklı tekrar, cümle kurma, kelime bankası, seri ve motivasyon. Sonraki aşamalarda yapay zekâ geri bildirimi, okuyucu, video kütüphanesi ve IELTS hazırlığı.
 
-**Kuralların tek kaynağı `docs/SPEC.md`.** Her işe başlamadan önce ilgili bölümü oku. Bir kural değişecekse önce SPEC güncellenir, sonra kod.
+**Kuralların tek kaynağı `docs/SPEC.md`.** Her işe başlamadan önce ilgili bölümü oku. Bir kural değişecekse önce SPEC güncellenir, sonra kod. SPEC'te olmayan bir karar gerekirse önce kullanıcıya sorulur, tahminle ilerlenmez.
+
+## Ajanlar
+
+Bu dosya bütün kodlama ajanları için çalışma kurallarının tek kaynağıdır (Claude Code doğrudan okur; Google Antigravity `AGENTS.md` üzerinden buraya bağlanır). Kurallar başka dosyaya kopyalanmaz; `GEMINI.md` ve `.agents/rules/` oluşturulmaz (Antigravity'de `AGENTS.md`'den öncelikli olup çakışma yaratır).
+
+- **Aynı anda iki ajan (Claude Code ve Antigravity) bu repoda çalışmaz.** Biri bitirip commit + push yapmadan diğeri başlamaz; başlayan ajan önce `git status` ve `git pull` ile temiz ve güncel durumdan başlar.
+- Ajana özel kalıcı hafızaya proje kuralı yazılmaz; yeni kalıcı kural/tercih bu dosyaya eklenir.
+- Özet (ayrıntılar aşağıdaki bölümlerde):
+  1. Önce `docs/SPEC.md`'nin ilgili bölümü okunur; SPEC'te olmayan karar için kullanıcıya sorulur.
+  2. İş bitti denmeden önce `npm run lint`, `npm run typecheck`, `npm test` çalışır ve geçer; derlemeyi etkileyen değişikliklerde (yapılandırma, bağımlılık, rota, sunucu/istemci sınırı) `npm run build` de çalışır.
+  3. Testler gerçek Gemini kotası harcamaz (sahte mod + preflight). Gerçek Gemini doğrulaması yalnızca `npm run ai:smoke`, en fazla 2 istek.
+  4. Gizli anahtarlar asla ekrana yazdırılmaz, loglanmaz, commit edilmez.
+  5. Her görevin sonunda sormadan commit + push; öncesinde `git status` ile `.env*` dosyalarının (yalnızca `.env.example` hariç) girmediği kontrol edilir.
+  6. Elle denemeler en sonda; her görev otomatik testlerle doğrulanır, elle denenecekler `docs/MANUAL_TESTS.md`'ye yazılır.
+  7. Rapor üç başlıkla biter: "Ne yaptım", "Nasıl denersin", "Senden istediklerim".
 
 ## Yığın
 
@@ -38,6 +53,7 @@ Betikler `tsx --conditions=react-server` ile çalışır; böylece `server-only`
 
 - Proje: `english-forge`, ref `nqjbtiuygrxyvlmfrklt`, bölge eu-central-1.
 - Şema yalnızca `supabase/migrations/` içindeki SQL dosyalarıyla değişir. Yeni migration dosya adı uzak veritabanındaki sürümle aynı olmalı (`supabase_migrations.schema_migrations`).
+- Migration'lar `npm run db:push` ile uygulanır (önce `supabase link` gerekir), tipler `npm run db:types` ile üretilir (`supabase login` gerekir). Supabase MCP gerekmez; her şey Supabase CLI ile yapılabilir. MCP varsa yalnızca okuma/inceleme için kullanılabilir, şema değişikliği yine migration dosyası + `db:push` ile yapılır. CLI giriş/bağlantı yoksa kullanıcıdan `supabase login` / `supabase link` istenir.
 - Tipler: `src/lib/supabase/database.types.ts` (üretilmiş, elle düzenlenmez).
 - Client'lar: `src/lib/supabase/client.ts` (tarayıcı), `server.ts` (sunucu), `proxy.ts` (oturum yenileme + giriş zorunluluğu, `src/proxy.ts` çağırır). Next.js 16'da middleware'in adı `proxy`.
 - Giriş: e-posta + şifre (`src/app/login/actions.ts`). Kayıt yok, Supabase'de kayıt kapalı; hesaplar `npm run users` ile oluşturulur. Yedek: 6 haneli e-posta kodu (`EMAIL_CODE_LOGIN=true` + SMTP gerekir). `ALLOWED_EMAILS` kontrolü sunucuda: giriş action'ları ve proxy. Tek açık sayfa `/login`.
@@ -121,9 +137,9 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 
 ## Çalışma kuralları
 
-- İş bitti demeden önce `npm run lint`, `npm run typecheck` ve `npm test` çalıştırılır; hepsi geçmeli.
+- İş bitti demeden önce `npm run lint`, `npm run typecheck` ve `npm test` çalıştırılır; hepsi geçmeli. Derlemeyi etkileyebilecek değişikliklerde (yapılandırma, bağımlılık, rota, sunucu/istemci sınırı, `server-only`) `npm run build` de çalıştırılır.
 - Kayıt zamanları (`review_logs.created_at`, `quiz_attempts.created_at`) uygulamanın saatiyle (`now`) yazılır; böylece geliştirici aracıyla simüle edilen günde de "bugün" ve "son 7 gün" hesapları doğru çalışır.
-- Her görevin sonunda değişiklikler **sormadan commit edilip push edilir** (kullanıcının kalıcı isteği). Öncesinde `git status` ile `.env*` (yalnızca `.env.example` hariç) ve gizli anahtar olmadığı kontrol edilir. Kullanıcının dışarıda tutulmasını istediği dosyalar (ör. enrich çalışırken `data/words.ngsl.json`) eklenmez. Raporda commit hash'i yazılır.
+- Her görevin sonunda değişiklikler **sormadan commit edilip push edilir** (kullanıcının 2026-11-25 tarihli kalıcı isteği: "her seferinde uyarmak istemiyorum"; kullanıcıya sorulmaz). Commit lint/typecheck/test geçtikten sonra yapılır. Öncesinde `git status` ile `.env*` (yalnızca `.env.example` hariç) ve gizli anahtar olmadığı kontrol edilir. Kullanıcının dışarıda tutulmasını istediği dosyalar (ör. enrich çalışırken `data/words.ngsl.json`) eklenmez. Raporda commit hash'i yazılır.
 - Form alanları kontrolsüz (ref/FormData) tutulur: telefonda sayfa tam yüklenmeden yazılan metin hidrasyonda kaybolmasın.
 - Elle eklenen kelime (`source='manual'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle eklenenler devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8).
 - Yönlendirmelerde `request.nextUrl.origin` yerine `requestOrigin()` (`src/lib/request-origin.ts`) kullanılır: `dev:lan` ile `0.0.0.0` üzerinde çalışırken doğru adrese dönülür.
