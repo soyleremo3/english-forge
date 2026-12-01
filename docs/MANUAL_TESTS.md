@@ -192,6 +192,7 @@ Ben → Çıkış yap; `+test` e-postasıyla devam et.
 |---|---|---|
 | 12.1 | Ben → "Lisans ve atıflar" | NGSL / NAWL atfı, CC BY-SA 4.0, kod MIT, Gemini gizlilik notu |
 | 12.2 | Bağlantılara dokun | Yeni sekmede açılır; ana ekran uygulamasına geri dönülebilir |
+| 12.3 | Çalış → en altta "Rehber" → "Yöntemler" | Kelime, Dinleme ve okuma, Konuşma, Yazma, IELTS taktikleri kartları; alt menüde Çalış seçili; yatay kaydırma yok; "← Çalış'a dön" geri götürür |
 
 ## 13. Telefona özgü
 

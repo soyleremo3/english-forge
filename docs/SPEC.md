@@ -103,6 +103,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 
 ### 5.1 Kelime kaynağı ve kart içeriği
 - **Kaynak sırası:** NGSL 1.2 (2.809 kelime, sıklık sırasına göre) → NAWL (akademik). Kullanıcının elle eklediği kelime (elle, kitaptan ya da videodan) sıra beklemez: bitirilmemiş kelimeler gibi ertesi günün yeni kelimelerinde ilk sırada gelir ve o günün N kelimesinin içinde sayılır. Okuyucudan ya da videodan "Desteme ekle" denen ve henüz çalışılmamış (ya da seviye tespitinde "Biliyorum" denmiş) liste kelimesi de öne alınır (`user_words.prioritized_at`) ve aynı şekilde ilk sırada gelir.
+- **NAWL ertelendi (2026-12-01 kararı):** Şu an yalnızca NGSL yüklü (`data/words.ngsl.json`). NAWL, NGSL'nin bitişine yaklaşınca (Ben'deki tahmini NGSL bitiş tarihine birkaç hafta kala) aynı zenginleştirme (`scripts/enrich-words.ts`) ve seed yoluyla eklenecek. Kod `source='nawl'`'ı zaten tanıyor. NAWL 1.2: 957 kelime, NGSL 1.2 ile birlikte kullanılmak üzere tasarlanmış. Lisans doğrulandı (https://www.newgeneralservicelist.com/new-academic-word-list, "CREATIVE COMMONS LICENSE" bölümü): "New Academic Word List by Browne, C., Culligan, B., and Phillips, J. is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License." NGSL ile aynı lisans; türetilmiş veri `data/` altında CC BY-SA 4.0 ile yayınlanır.
 - **Lisans:** NGSL ve NAWL, Creative Commons Attribution-ShareAlike 4.0 lisanslı. "Hakkında" sayfasında atıf yapılır. Repodaki türetilmiş veri dosyası (Türkçe anlamlarla birlikte) `data/` klasöründe aynı CC BY-SA 4.0 lisansıyla yayınlanır (`data/LICENSE`).
 - **Kart alanları:**
   - `lemma`, kelime türü
@@ -440,6 +441,7 @@ Bütün IELTS puanları **tahminidir**: Her bandın yanında "Tahmini, resmi de�
 ### 9.3 4/3/2 akıcılık egzersizi
 - Aynı konu üç kez anlatılır: 4, 3 ve 2 dakikada; üç kayıt. Her turda süre dolunca kayıt durur. Konu Part 2 bankasından gelir ya da kendin yazarsın.
 - Üç kayıt bitince **tek istekte** üç ses gönderilir: üç transkript ve kısa Türkçe karşılaştırma (band yok). Toplam boyut 4 MB'ı geçerse kayıtlar ayrı isteklerle gönderilir.
+  - **Henüz kodda yok (2026-12-01 kararı: ertelendi).** Şu an 4 MB'ı geçen kayıtlarda "çok büyük" uyarısı çıkar, ses gönderilmez. 32 kbps'de 9 dakika ≈ 2,2 MB olduğu için sınır ancak tarayıcı hedef bit hızına uymazsa aşılır. Karar iPhone Safari elle denemesine (`docs/MANUAL_TESTS.md` 20.14b) göre verilecek: uyarı çıkarsa bölme yapılır.
 - Dakika başına kelime ve tekrar eden kelime oranı (işlev kelimeleri dışında, tekrar eden kelime sayısı / toplam) kodla hesaplanıp üç tur yan yana karşılaştırılır.
 - Yapay zekâ yoksa Web Speech transkripti kullanılır; o da yoksa yalnızca süreler gösterilir.
 - Kayıt `ielts_attempts` (`kind='speaking_432'`).
@@ -460,7 +462,7 @@ Bütün IELTS puanları **tahminidir**: Her bandın yanında "Tahmini, resmi de�
 
 ## 10. Uygulama içi "Yöntemler" sayfası
 
-Statik bir Markdown sayfası. Kısa, uygulanabilir kurallar:
+Statik bir sayfa (`/methods`; metin `src/i18n/tr.ts` → `methods`, bu bölümle aynı tutulur). Çalış sayfasının "Rehber" grubundan açılır; alt menüde Çalış seçili görünür. Kısa, uygulanabilir kurallar:
 
 **Kelime**
 - Önce en sık kullanılan 3.000 kelime (NGSL), sonra akademik kelimeler (NAWL). Yazılı bir metnin %98'ini rahat anlamak için 8.000–9.000 kelime ailesi gerekiyor. Konuşulan metin için 6.000–7.000 yeterli.
@@ -531,7 +533,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/words` Kelime bankası, `/words/[id]` kelime detayı
   - `/placement` Seviye tespiti
   - `/me` İstatistik, takvim, rozetler, `/me/settings` Ayarlar
-  - `/methods` Yöntemler
+  - `/methods` Yöntemler (Çalış sekmesi)
   - `/about` Lisans ve atıflar
   - `/journal` Günlük yazı, `/journal/[id]` yazı ve geri bildirimi
   - `/errors` Hata defteri, `/errors/practice` Hatalarımdan çalış

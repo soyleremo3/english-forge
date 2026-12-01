@@ -235,7 +235,9 @@ export const tr = {
     words: "Kelime çalışması",
     writing: "Yazma",
     ielts: "IELTS",
+    guide: "Rehber",
     items: {
+      methods: { title: "Yöntemler", hint: "Nasıl çalışmalı: kelime, okuma, konuşma, yazma, IELTS" },
       review: { title: "Tekrar", hint: "Vadesi gelen kartlar" },
       new: { title: "Yeni kelimeler", hint: "8'lik gruplar ve grup sınavı" },
       dailyTest: { title: "Günlük test", hint: "Bugünün kelimeleri, yazılı" },
@@ -249,6 +251,55 @@ export const tr = {
       ieltsReading: { title: "Reading alıştırması", hint: "Akademik metin · 10 soru" },
       ieltsListening: { title: "Listening alıştırması", hint: "Konuşma dinle · 8 soru" },
     },
+  },
+  // Yöntemler sayfası (SPEC 10): kısa, uygulanabilir kurallar. Metin SPEC 10 ile aynı tutulur.
+  methods: {
+    title: "Yöntemler",
+    back: "Çalış'a dön",
+    intro: "Kısa, uygulanabilir kurallar. Uygulamadaki her bölüm bunlardan birine dayanır.",
+    sections: [
+      {
+        title: "Kelime",
+        items: [
+          "Önce en sık kullanılan 3.000 kelime (NGSL), sonra akademik kelimeler (NAWL). Yazılı bir metnin %98'ini rahat anlamak için 8.000–9.000 kelime ailesi gerekiyor. Konuşulan metin için 6.000–7.000 yeterli.",
+          "Kelimeyi tek başına değil, cümle içinde öğren. Hep örnek cümleyle çalış.",
+          "Aralıklı tekrar, aynı gün defalarca tekrar etmekten daha kalıcı. Tekrarları atlama, yeni kelimeyi azalt.",
+          "Tanımaktan çok hatırlamaya çalış. Yazılı sınavlar bu yüzden var.",
+        ],
+      },
+      {
+        title: "Dinleme ve okuma",
+        items: [
+          "Bol ve kolay girdi: Metnin büyük kısmını anlıyorsan bilmediğin kelimeleri bağlamdan öğrenirsin.",
+          "Gölgeleme: Konuşmacıyı 1 saniye geriden sesli takip et. Özellikle dinlemeyi geliştirir.",
+        ],
+      },
+      {
+        title: "Konuşma",
+        items: [
+          "4/3/2 tekniği: Aynı konuyu üç kez anlat, 4, 3 ve 2 dakikada. Araştırmalarda konuşma hızını artırdığı ve duraksamaları azalttığı görülmüş.",
+          "Hata korkusuyla susma. Akıcılık önce gelir, doğruluk geri bildirimle düzelir.",
+          "Projelerini, basketbolu ve robotiği İngilizce anlatan hazır anlatımlar oluştur.",
+        ],
+      },
+      {
+        title: "Yazma",
+        items: [
+          "Yaz → geri bildirim al → yeniden yaz. Asıl öğrenme yeniden yazarken olur.",
+          "Kendi hata defterinden çalış. Aynı 5 hata çoğu zaman bütün puanı düşürür.",
+        ],
+      },
+      {
+        title: "IELTS taktikleri",
+        items: [
+          "Kriterleri ezberle. Writing'de 4 kriter var: Task Response (Task 1'de Task Achievement), Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy. Speaking'de de 4: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation. Her geri bildirimi bu kriterlere göre oku.",
+          "Writing Task 2, Task 1'den daha çok puan getirir. Sürenin 40 dakikasını Task 2'ye ayır.",
+          "Speaking Part 1'de her cevabı 2–3 cümleye genişlet. Ezber cevap verme, sınav görevlileri bunu fark eder ve puan kırar.",
+          "Reading'de \"False\" ile \"Not Given\" farkını iyi öğren. Her metne yaklaşık 20 dakika ayır.",
+          "Listening'de sorulara önceden göz at. Yazım hataları cevabı yanlış yapar.",
+        ],
+      },
+    ],
   },
   errorCategories: {
     article: "Article (a/an/the)",

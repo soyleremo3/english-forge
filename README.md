@@ -6,14 +6,6 @@ It runs as an installable web app (PWA) on the phone and in the desktop browser.
 
 > Phase 1 (core study loop and motivation) is complete. AI feedback, a reader, a video library and IELTS practice are planned for later phases.
 
-## Screenshots
-
-| Today | Group study | Typed quiz | Word bank | Me |
-|---|---|---|---|---|
-| ![Today](docs/screenshots/today.png) | ![Group study](docs/screenshots/study.png) | ![Quiz](docs/screenshots/quiz.png) | ![Word bank](docs/screenshots/words.png) | ![Me](docs/screenshots/me.png) |
-
-_Screenshots go in `docs/screenshots/` (phone, 390 px wide)._
-
 ## Features
 
 **Daily routine**

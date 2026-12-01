@@ -25,6 +25,9 @@ const IELTS_ITEMS = [
   { href: "/ielts/listening", ...t.items.ieltsListening },
 ] as const;
 
+// Yöntemler (SPEC 10): nasıl çalışılacağı; Çalış sayfasının sonunda.
+const GUIDE_ITEMS = [{ href: "/methods", ...t.items.methods }] as const;
+
 function Group({ title, items }: { title: string; items: readonly { href: string; title: string; hint: string }[] }) {
   return (
     <section className="space-y-2">
@@ -54,6 +57,7 @@ export default function StudyPage() {
       <Group title={t.words} items={WORD_ITEMS} />
       <Group title={t.writing} items={WRITING_ITEMS} />
       <Group title={t.ielts} items={IELTS_ITEMS} />
+      <Group title={t.guide} items={GUIDE_ITEMS} />
     </section>
   );
 }

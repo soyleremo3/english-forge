@@ -26,6 +26,9 @@ describe("isActive", () => {
     expect(isActive("/ielts", "/study")).toBe(true);
     expect(isActive("/ielts/write/task1", "/study")).toBe(true);
     expect(isActive("/ielts", "/me")).toBe(false);
+    // Yöntemler Çalış sekmesinin altında (SPEC 10)
+    expect(isActive("/methods", "/study")).toBe(true);
+    expect(isActive("/methods", "/me")).toBe(false);
   });
 });
 
