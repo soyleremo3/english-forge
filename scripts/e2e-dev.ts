@@ -179,6 +179,10 @@ async function main() {
     { name: "videos", specs: ["e2e/videos.dev.spec.ts"], prepare: prepareAi },
     // IELTS Writing (SPEC 9.1): sahte yapay zekâ; sınav tarihi boş başlar (DEFAULT_SETTINGS).
     { name: "ielts", specs: ["e2e/ielts.dev.spec.ts"], prepare: prepareAi },
+    // IELTS Speaking, 4/3/2, Konuşma görevi, rozet (SPEC 9.2, 9.3): sahte yapay zekâ + sahte mikrofon.
+    { name: "speaking", specs: ["e2e/speaking.dev.spec.ts"], prepare: prepareAi },
+    // IELTS Reading ve Listening alıştırmaları (SPEC 9.4): sahte yapay zekâ.
+    { name: "ielts-practice", specs: ["e2e/ielts-practice.dev.spec.ts"], prepare: prepareAi },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.

@@ -28,6 +28,8 @@ export const XP = {
   readingDailyCap: 60,
   /** Video: "Ne öğrendin?" kaydı, günde bir kez (SPEC 6, 8.2) */
   video: 20,
+  /** Konuşma: günde toplam 2 dk, günde bir kez (SPEC 6, 9.2) */
+  speaking: 30,
 } as const;
 
 /** Bugünün n'inci okuma dakikası XP verir mi: ilk 60 dakika 1'er XP, sonrası 0. */
@@ -41,6 +43,11 @@ export const BOOK_FINISHED_FRACTION = 0.98;
 /** Video XP'si: yalnızca Dinleme görevi bugün ilk kez tamamlandığında (SPEC 6, 8.2). */
 export function videoXp(firstToday: boolean): number {
   return firstToday ? XP.video : 0;
+}
+
+/** Konuşma XP'si: yalnızca Konuşma görevi bugün ilk kez tamamlandığında (SPEC 6, 9.2). */
+export function speakingXp(firstToday: boolean): number {
+  return firstToday ? XP.speaking : 0;
 }
 
 /** Günlük yazı XP'si: yalnızca görev bugün ilk kez tamamlandığında. */
@@ -297,6 +304,8 @@ export type BadgeStats = {
   sentences: number;
   /** Bir kitabın %98'ine ulaşıldı mı (SPEC 8.1) */
   finishedBook: boolean;
+  /** Kaydedilmiş Writing ya da Speaking (Part 1/2/3) denemesi sayısı (SPEC 6, 9.2) */
+  ieltsAttempts: number;
 };
 
 export type BadgeGroup = "streak" | "words" | "ngsl" | "other";
@@ -345,6 +354,7 @@ export const BADGES: readonly BadgeDef[] = [
   { key: "perfect_daily_test", group: "other", target: 1, earned: (s) => s.perfectDailyTest },
   { key: "sentences_50", group: "other", target: 50, earned: (s) => s.sentences >= 50 },
   { key: "first_book", group: "other", target: 1, earned: (s) => s.finishedBook },
+  { key: "first_ielts", group: "other", target: 1, earned: (s) => s.ieltsAttempts >= 1 },
 ];
 
 /** İstatistiklere göre kazanılmış rozet anahtarları (BADGES sırasıyla). */

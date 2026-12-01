@@ -32,8 +32,12 @@ import { bankTask1Data, bankTask2, task1Prompt } from "./banks";
 import { CHART_TYPES, type ChartType, obtainTask1Data } from "./chart-data";
 import { buildIeltsFeedback, type IeltsFeedback, parseIeltsFeedback, splitParagraphs } from "./feedback";
 import { type IeltsPrompt, ieltsPromptSchema, TASK2_TYPES } from "./prompt";
+import { practicePromptSchema, practiceResultSchema } from "./practice";
+import { speakingPromptSchema, speakingPromptText } from "./speaking";
 import {
   IELTS_MAX_DURATION_SECONDS,
+  type IeltsKind,
+  ieltsKindSchema,
   IELTS_RESPONSE_MAX,
   ieltsJournalProgress,
   overtimeMinutes,
@@ -45,7 +49,7 @@ import {
   writingKindSchema,
 } from "./tasks";
 
-// IELTS Writing (SPEC 9.1): konu üretimi (Task 1 verisi / Task 2 konusu), kayıt + Günlük yazı görevi + XP,
+// IELTS Writing (SPEC 9.1) ve bütün türlerin deneme geçmişi (SPEC 9.5): konu üretimi (Task 1 verisi / Task 2 konusu), kayıt + Günlük yazı görevi + XP,
 // tek istekli geri bildirim, deneme geçmişi ve sınav tarihi / hedef band ayarı.
 
 type Db = SupabaseClient<Database>;
@@ -58,17 +62,20 @@ const RECENT_LIMIT = 20;
 
 export type IeltsAttemptListItem = {
   id: string;
-  kind: WritingKind;
+  kind: IeltsKind;
   studyDate: IsoDate;
   promptText: string;
   wordCount: number;
   durationSeconds: number;
   overtimeSeconds: number;
   band: number | null;
+  /** Reading/Listening puanı; diğer türlerde null */
+  score: { correct: number; total: number } | null;
   createdAt: string;
 };
 
-export type IeltsAttempt = IeltsAttemptListItem & {
+export type IeltsAttempt = Omit<IeltsAttemptListItem, "kind" | "score"> & {
+  kind: WritingKind;
   prompt: IeltsPrompt;
   response: string;
   timeLimitSeconds: number;
@@ -273,33 +280,56 @@ export async function getIeltsAttempt(supabase: Db, userId: string, id: string):
   };
 }
 
+/** Deneme geçmişi: bütün türler (SPEC 9.5). Cevaplanmamış Reading/Listening alıştırmaları da görünür ("Cevaplanmadı"). */
 export async function listIeltsAttempts(supabase: Db, userId: string, limit = 50): Promise<IeltsAttemptListItem[]> {
   const { data, error } = await supabase
     .from("ielts_attempts")
-    .select("id, kind, study_date, prompt, word_count, duration_seconds, overtime_seconds, band_estimate, created_at")
+    .select("id, kind, study_date, prompt, feedback, word_count, duration_seconds, overtime_seconds, band_estimate, created_at")
     .eq("user_id", userId)
-    .in("kind", [...WRITING_KINDS])
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) fail("Denemeler okunamadı", error.message);
   return data.flatMap((r) => {
-    const kind = asWritingKind(r.kind);
-    if (!kind) return [];
-    const prompt = ieltsPromptSchema.safeParse(r.prompt);
+    const kind = ieltsKindSchema.safeParse(r.kind);
+    if (!kind.success) return [];
     return [
       {
         id: r.id,
-        kind,
+        kind: kind.data,
         studyDate: r.study_date,
-        promptText: prompt.success ? prompt.data.text : "",
+        promptText: attemptPromptText(r.prompt),
         wordCount: r.word_count,
         durationSeconds: r.duration_seconds,
         overtimeSeconds: r.overtime_seconds,
         band: r.band_estimate === null ? null : Number(r.band_estimate),
+        score: practiceScore(r.feedback),
         createdAt: r.created_at,
       },
     ];
   });
+}
+
+/** Bir denemenin türü (sayfa yönlendirmesi için); bulunamazsa null. */
+export async function ieltsAttemptKind(supabase: Db, userId: string, id: string): Promise<IeltsKind | null> {
+  const { data, error } = await supabase.from("ielts_attempts").select("kind").eq("user_id", userId).eq("id", id).maybeSingle();
+  if (error) fail("Deneme okunamadı", error.message);
+  const kind = ieltsKindSchema.safeParse(data?.kind);
+  return kind.success ? kind.data : null;
+}
+
+function attemptPromptText(raw: unknown): string {
+  const writing = ieltsPromptSchema.safeParse(raw);
+  if (writing.success) return writing.data.text;
+  const speaking = speakingPromptSchema.safeParse(raw);
+  if (speaking.success) return speakingPromptText(speaking.data);
+  const practice = practicePromptSchema.safeParse(raw);
+  if (practice.success) return practice.data.set.title;
+  return "";
+}
+
+function practiceScore(raw: unknown): { correct: number; total: number } | null {
+  const r = practiceResultSchema.safeParse(raw);
+  return r.success ? { correct: r.data.correct, total: r.data.total } : null;
 }
 
 /**

@@ -42,6 +42,13 @@ async function pressAfterLoad(locator: Locator) {
   await press(locator);
 }
 
+/** /ielts/* sayfalarında alt menüde Çalış seçili (SPEC 9.1); masaüstü ve iPhone (WebKit). */
+async function expectStudyTab(page: Page) {
+  const nav = page.locator("[data-app-nav]");
+  await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
+  await expect(nav.getByRole("link", { name: "Çalış" })).toHaveAttribute("aria-current", "page");
+}
+
 const draft = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k) ?? "", key);
 
 test("IELTS: hedef, Task 1 grafik + taslak + geri bildirim, Task 2 konu + süre aşımı, kota yokken kayıt", async ({
@@ -63,6 +70,7 @@ test("IELTS: hedef, Task 1 grafik + taslak + geri bildirim, Task 2 konu + süre 
     await expect(page.getByTestId("stat-ielts")).toContainText("Tarih belirle");
     await press(page.getByTestId("stat-ielts").getByRole("link"));
     await expect(page).toHaveURL(/\/ielts$/);
+    await expectStudyTab(page);
 
     const today = await studyDate(page); // Bugün ekranına gider
     await page.goto("/ielts");
@@ -79,6 +87,7 @@ test("IELTS: hedef, Task 1 grafik + taslak + geri bildirim, Task 2 konu + süre 
     await page.goto("/study");
     await press(page.getByRole("link", { name: /Writing Task 1/ }));
     await expect(page).toHaveURL(/\/ielts\/write\/task1$/);
+    await expectStudyTab(page);
     await pressAfterLoad(page.getByRole("button", { name: "Başla" }));
     const chart = page.getByTestId("task1-chart");
     await expect(chart.locator("svg")).toBeVisible();
@@ -100,6 +109,7 @@ test("IELTS: hedef, Task 1 grafik + taslak + geri bildirim, Task 2 konu + süre 
     // --- Kaydet: +30 XP (Günlük yazı görevi), tek istekli geri bildirim, band 6,5 (aşağı yuvarlama) ---
     await press(page.getByRole("button", { name: "Kaydet ve geri bildirim al" }));
     await expect(page).toHaveURL(/\/ielts\/[0-9a-f-]{36}/, { timeout: 60_000 });
+    await expectStudyTab(page);
     await expect(page.getByText("Kaydedildi. +30 XP", { exact: false })).toBeVisible();
     const feedback = page.getByTestId("ielts-feedback");
     await expect(feedback).toBeVisible();
@@ -150,6 +160,7 @@ test("IELTS: hedef, Task 1 grafik + taslak + geri bildirim, Task 2 konu + süre 
     await aiMock(context, page, "fail");
     await pressAfterLoad(page.getByRole("button", { name: "Kaydet ve geri bildirim al" }));
     await expect(page).toHaveURL(/\/ielts\/[0-9a-f-]{36}/, { timeout: 60_000 });
+    await expectStudyTab(page);
     await expect(page.getByText("Kaydedildi.", { exact: true })).toBeVisible(); // Günlük yazı zaten tamam: XP yok
     // Yavaş tarayıcıda bekleme sırasında süre ilerlemeye devam eder: +1 dk ya da daha fazlası.
     await expect(page.getByText(/Süre aşıldı \+\d+ dk/)).toBeVisible();

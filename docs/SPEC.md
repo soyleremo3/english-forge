@@ -66,7 +66,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Cümleler tek istekte kontrol edilir.
   - Kelime çevirileri bir kez üretilir ve veritabanında saklanır.
   - Günlük bütçe `AI_DAILY_LIMIT` (varsayılan 150). Her çağrı `ai_usage` tablosuna yazılır. Bütçe dolunca yapay zekâ özellikleri "yarın tekrar dene" moduna geçer.
-- **Gizlilik:** Ücretsiz katmanda gönderilen içerik Google ürünlerini geliştirmek için kullanılabiliyor. Günlük ve yazı ekranlarında "Kişisel bilgi yazma" uyarısı ve bir "Yapay zekâya gönderme" anahtarı olur.
+- **Gizlilik:** Ücretsiz katmanda gönderilen içerik Google ürünlerini geliştirmek için kullanılabiliyor. Günlük ve yazı ekranlarında "Kişisel bilgi yazma" uyarısı ve bir "Yapay zekâya gönderme" anahtarı olur. Ses kaydı ilk kez değerlendirmeye gönderilmeden önce bir kerelik bilgi notu gösterilir ve onaylanması istenir (9.2); Ayarlar'ın yapay zekâ bölümünde notun kısa hali durur.
 - **Kullanım şartları:** Gemini API şartlarında yaş şartı var. Anahtarın kimin hesabından alınacağına aileyle birlikte karar verilir. Uygulama yapay zekâ olmadan da kullanılabilir şekilde tasarlanır.
 
 ### Erişim güvenliği
@@ -93,8 +93,8 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
     6. **Hata tekrarı** (Aşama 2): Haftada 2 kez, Çarşamba ve Cumartesi görünür; hata defteri boşsa görünmez. "Hatalarımdan çalış" alıştırması bitince tamamlanır.
     7. **Okuma (15 dk)** (Aşama 3): O gün okuyucuda 15 dakika okununca tamamlanır (8.1).
     8. **Dinleme** (Aşama 3): Bir videodan sonra "Ne öğrendin?" (en az 2 cümle, en az 15 kelime) kaydedilince tamamlanır (8.2).
-    9. Sonraki aşamalarda açılanlar: Konuşma.
-  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı, Okuma ve Dinleme varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
+    9. **Konuşma** (Aşama 4): Speaking Part 1/2/3 ya da 4/3/2 kayıtlarından o gün toplam en az 2 dakika konuşulunca tamamlanır (değerlendirme başarısız olsa da sayılır, 9.2).
+  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı, Okuma, Dinleme ve Konuşma varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
 - **Gün tamamlanınca:** Kutlama ekranı (konfeti, kapatılabilir), "Gün tamamlandı", seri +1, günün özeti (kelime, doğruluk, süre, XP).
 
 ---
@@ -266,7 +266,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   | Hata tekrarı: doğru cevap başına + bitirme (günde bir kez) | 3 + 20 |
   | Okuma: dakika başına (günde en fazla 60) | 1 |
   | Video: "Ne öğrendin?" kaydı (günde bir kez) | 20 |
-  | Sonraki aşamalar: konuşma 30 | |
+  | Konuşma: günde toplam ≥ 2 dk (günde bir kez) | 30 |
 
 - **Seviye:** XP eşikleri, seviye n için yaklaşık `100 · n^1.5` toplam XP.
 - **Aktivite takvimi:** GitHub tarzı ısı haritası, son 12 ay. Renk koyuluğu o günün XP'sini gösterir. Donmuş günler farklı renkte.
@@ -277,7 +277,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Diğer: İlk tam puanlı günlük test, 50 cümle, İlk kitap (bir kitabın %98'ine ulaşmak, A3)
   - Kelime rozetleri çalışılıp öğrenilen kelimeleri sayar (`learning`/`review`; seviye tespitinde "Biliyorum" denenler sayılmaz). NGSL yüzdesi ise NGSL kelimelerinden (işlev kelimeleri hariç) çalışılanlarla seviye tespitinde bilinenleri birlikte sayar.
   - Kazanılan rozet küçük bir bildirimle gösterilir.
-  - Sonraki aşamalar: İlk IELTS denemesi
+  - "İlk IELTS denemesi": kaydedilmiş ilk Writing ya da Speaking (Part 1/2/3) denemesi. Geriye dönük çalışır: Rozet eklenmeden önce kaydedilmiş denemeler de sayılır.
 - **Haftalık rapor (Pazar):**
   - Öğrenilen kelime sayısı, hatırlama oranı, toplam süre, en zor 5 kelime
   - Uyarlamalı kelime sayısı önerisi (5.9)
@@ -419,16 +419,42 @@ Bütün IELTS puanları **tahminidir**: Her bandın yanında "Tahmini, resmi de�
   - Bulunan hatalar hata defterine (`source='ielts_writing'`) yazılır.
   - Yapay zekâ kapalıysa ya da kota yoksa metin yine kaydedilir; geri bildirim sonradan istenebilir.
 
-### 9.2 Sonraki adımlar
-- **Speaking:**
-  - Part 1: Kısa sorular.
-  - Part 2: Konu kartı, 1 dk hazırlık, 2 dk konuşma.
-  - Part 3: Tartışma soruları.
-  - Ses mikrofondan kaydedilir (MediaRecorder).
-  - Değerlendirme: Ses dosyası Gemini'ye gönderilir. Dönen transkript ve dört kritere göre **tahmini** geri bildirim gösterilir: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation. Kota yoksa tarayıcının konuşma tanımasıyla (Web Speech API) yalnızca transkript çıkarılır.
-- **4/3/2 akıcılık egzersizi:** Aynı konu üç kez anlatılır: 4, 3 ve 2 dakikada. Zamanlayıcı ve kayıt vardır. Dakika başına kelime sayısı karşılaştırılır.
-- **Reading ve Listening:** Yapay zekâ akademik bir metin ve IELTS soru tipleri üretir: True/False/Not Given, başlık eşleştirme, boşluk doldurma. "Alıştırmadır, gerçek sınav değildir" etiketi taşır. Resmi ücretsiz denemeler için British Council IELTS Ready bağlantısı verilir.
-- **Deneme sonuçları:** Zaman içindeki gelişim grafiği.
+### 9.2 Speaking
+- **Rotalar:** `/ielts/speaking` (Part 1, 2, 3 ve 4/3/2 seçimi), `/ielts/speaking/part1|part2|part3`, `/ielts/speaking/432`.
+- **Soru bankası** `data/ielts-speaking.json`: Uygulama için yazılmış özgün sorular (kitaplardan ya da sitelerden kopyalanmaz). En az 15 Part 1 seti (4 soru) ve en az 20 Part 2 kartı (konu, 3–4 madde, kartla ilgili 4 Part 3 sorusu). İsteğe bağlı "Yapay zekâ konu üretsin" düğmesi (tek istek); başarısızsa bankadan.
+- **Part 1:** 4 kısa soru, her soru için ayrı kayıt (en fazla 60 sn, süre dolunca durur).
+- **Part 2:** Konu kartı → 1 dk hazırlık (not alanı; notlar yalnızca denemeyle saklanır, yapay zekâya gitmez) → 2 dk konuşma. Süre dolunca kayıt otomatik durur; erken bitirilebilir.
+- **Part 3:** Part 2 kartıyla ilgili 4 tartışma sorusu, soru başına en fazla 90 sn. Part 2 sonucundan aynı kartla Part 3'e geçilebilir.
+- **Kayıt (MediaRecorder):** Tarayıcının desteklediği ilk biçim seçilir: `audio/webm;codecs=opus` (Chrome), `audio/mp4;codecs=mp4a.40.2`, `audio/mp4` (iPhone Safari), `audio/aac`. Hedef bit hızı 32 kbps. Kayıt aynı ekranda dinlenebilir.
+  - Gemini'nin kabul ettiği ses türleri (ai.google.dev/gemini-api/docs/audio): wav, mp3, aiff, aac, ogg, flac, mpeg, m4a, opus, webm vb. `audio/mp4` listede yoktur. Sunucu türü eşler: `audio/webm*` → `audio/webm`; `audio/mp4*`, `audio/x-m4a` → `audio/m4a` (aynı MP4/AAC kapsayıcısı); `audio/aac`, `audio/ogg`, `audio/wav` aynen; başka tür reddedilir. Dönüştürme yapılmaz.
+  - Mikrofon yalnızca güvenli bağlamda (HTTPS ya da localhost) çalışır. İzin reddedilirse, mikrofon yoksa ya da tarayıcı kaydı desteklemiyorsa Türkçe açıklama gösterilir (iPhone: Ayarlar → Safari → Mikrofon; Chrome: adres çubuğundaki site ayarları).
+- **Ses dosyaları sunucuya kaydedilmez** (Storage 1 GB sınırı). Veritabanında yalnızca transkript ve geri bildirim durur (`ielts_attempts.audio_path` boş kalır). Ses cihazda, IndexedDB'de (ArrayBuffer) son 10 deneme için saklanır; daha eskisi silinir. Deneme sayfasında ses yalnızca kaydedildiği cihazda dinlenebilir.
+- **Bilgi notu:** İlk ses değerlendirmesinden önce bir kez gösterilir: "Ses kaydın değerlendirme için Google Gemini'ye gönderilir. Ücretsiz katmanda gönderilen veriler Google tarafından ürün geliştirme için kullanılabilir ve incelenebilir. Konuşurken adını, adresini, okulunu ya da başka kişisel bilgileri söyleme." Onaylanınca `profiles.settings.speaking_ai_notice_at` kaydedilir, bir daha sorulmaz. Onay yoksa sunucu sesi göndermez.
+- **Değerlendirme (tek istek):** Bölümün bütün kayıtları (Part 1'de 4, Part 2'de 1, Part 3'te 4) Gemini'ye inline gönderilir; istek gövdesi en fazla 4 MB (Vercel fonksiyon sınırı 4,5 MB; Gemini inline sınırı 20 MB). Her kaydın önüne "Recording N" etiketi konur ve kayıt başına ayrı transkript istenir (etiketsiz denemede model iki kaydı tek transkriptte birleştirdi). Dönen: her kaydın transkripti ve dört kriter (Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation); her kriter için 0,5 adımlı tahmini band, Türkçe gerekçe ve bir öneri.
+  - **Görev bandı** kodla hesaplanır: Dört kriterin ortalaması en yakın 0,5'e **aşağı** yuvarlanır (Writing ile aynı). Kaynak notu: ielts.org ("IELTS scoring in detail") Speaking puanının dört eşit ağırlıklı kriterin ortalaması olduğunu söyler; yayımlanmış tek yuvarlama kuralı genel band içindir (.25 → yukarı yarım, .75 → yukarı tam). Bölüm puanı için resmi bir yuvarlama kuralı yayımlanmadığından uygulama temkinli olarak aşağı yuvarlar.
+  - "Tahmini, resmi değildir" etiketi taşır. Bulunan hatalar hata defterine (`source='speaking'`) yazılır.
+  - Deneme her zaman kaydedilir. Yapay zekâ cevap vermezse geri bildirim sonradan istenebilir (ses bu cihazda duruyorsa).
+- **Yapay zekâ kapalıysa ya da bütçe dolmuşsa:** Kayıt sırasında tarayıcının konuşma tanıması (Web Speech API, `en-US`) çalışır ve yalnızca transkript kaydedilir, band verilmez. Desteklemeyen tarayıcıda bu açıkça söylenir; kayıt yine dinlenebilir ve görev süresine sayılır.
+- **Görev:** O gün kaydedilen Speaking ve 4/3/2 denemelerinin toplam konuşma süresi 2 dakikaya ulaşınca Bugün'deki "Konuşma" görevi tamamlanır, +30 XP (günde bir kez).
+
+### 9.3 4/3/2 akıcılık egzersizi
+- Aynı konu üç kez anlatılır: 4, 3 ve 2 dakikada; üç kayıt. Her turda süre dolunca kayıt durur. Konu Part 2 bankasından gelir ya da kendin yazarsın.
+- Üç kayıt bitince **tek istekte** üç ses gönderilir: üç transkript ve kısa Türkçe karşılaştırma (band yok). Toplam boyut 4 MB'ı geçerse kayıtlar ayrı isteklerle gönderilir.
+- Dakika başına kelime ve tekrar eden kelime oranı (işlev kelimeleri dışında, tekrar eden kelime sayısı / toplam) kodla hesaplanıp üç tur yan yana karşılaştırılır.
+- Yapay zekâ yoksa Web Speech transkripti kullanılır; o da yoksa yalnızca süreler gösterilir.
+- Kayıt `ielts_attempts` (`kind='speaking_432'`).
+
+### 9.4 Reading ve Listening alıştırmaları
+- **Rotalar:** `/ielts/reading`, `/ielts/listening`; sonuç `/ielts/[id]`.
+- **Reading:** Yapay zekâ (tek istek) 5 paragraflık (A–E) akademik bir metin (350–550 kelime) ve 10 soru üretir: 4 True/False/Not Given, 3 başlık eşleştirme (7 başlıklık liste), 3 boşluk doldurma (en fazla iki kelime, cevap metinde birebir geçer).
+- **Listening:** Yapay zekâ (tek istek) iki konuşmacılı ya da tek kişilik bir konuşma metni (250–400 kelime) ve 8 soru üretir: 4 çoktan seçmeli (A/B/C), 4 boşluk doldurma (cevap metinde birebir geçer). Metin tarayıcının `speechSynthesis`'iyle İngilizce okunur (cümle cümle); metin cevaplar gönderilene kadar gizlidir, sonra gösterilir.
+- Üretilen içerik kodla doğrulanır (soru sayıları, başlık ve seçenek geçerliliği, boşluk cevabının metinde geçmesi). Geçersizse bir kez yeniden üretilir; yine olmazsa ya da yapay zekâ kapalıysa yerel bankadan (`data/ielts-reading.json`, `data/ielts-listening.json`; özgün metinler) bir set gelir.
+- **Cevapları kod kontrol eder:** Seçmeli sorularda birebir; boşluk doldurmada büyük harf, baş/son boşluk ve noktalama önemsiz, yazım birebir (IELTS'te yazım hatası yanlış sayılır), kelime sınırı aşılırsa yanlış. Sonuç puan olarak gösterilir (ör. 7/10), band verilmez.
+- Cevaplar cevaplanmadan istemciye gönderilmez; deneme satırı üretimde açılır, sunucu kontrol eder.
+- Her iki ekranda "Alıştırmadır, gerçek sınav değildir" etiketi ve resmi ücretsiz denemeler için British Council IELTS Ready bağlantısı bulunur.
+
+### 9.5 Deneme sonuçları
+- `/ielts` geçmişi bütün türleri gösterir. Band grafiği Writing ve Speaking tahmini bandlarını ayrı çizgilerle gösterir; Reading/Listening puanları geçmişte görünür.
 
 ---
 
@@ -470,7 +496,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `speaking_ai_notice_at` (ses bilgi notu onayı, boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
 | `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/video/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual/book/video ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual`, `book` ve `video` kelimesini ekleyip düzenleyebilir |
 | `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1) |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
@@ -486,7 +512,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `word_lookups` (A3) | `user_id`, `lemma` (kök; PK birlikte), `data jsonb` (sözlük cevabı), `created_at` |
 | `videos` (A3) | `id`, `user_id`, `source` (catalog/user), `catalog_key` (`(user_id, catalog_key)` tekil), `kind` (video/playlist), `youtube_id`, `list_id`, `title`, `url` (`(user_id, url)` tekil), `level` (CEFR), `tags text[]`, `watched_at`, `summary` ("Ne öğrendin?"), `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `video_topics` (A3) | `user_id`, `study_date` (PK birlikte), `topics jsonb` (konu, arama ifadesi, gerekçe), `origin` (ai/fallback), `created_at` |
-| `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing_task1/writing_task2; ileride speaking_part1/2/3, reading, listening), `study_date`, `prompt jsonb` (konu metni, Task 2 türü, Task 1 grafik verisi, köken ai/bank), `response`, `word_count`, `duration_seconds`, `time_limit_seconds`, `overtime_seconds`, `band_estimate` (tahmini görev bandı), `bands jsonb` (dört kriter), `feedback jsonb`, `sent_to_ai`, `audio_path`, `created_at`, `updated_at` |
+| `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing_task1/writing_task2/speaking_part1/speaking_part2/speaking_part3/speaking_432/reading/listening), `study_date`, `prompt jsonb` (konu metni, Task 2 türü, Task 1 grafik verisi, köken ai/bank), `response`, `word_count`, `duration_seconds`, `time_limit_seconds`, `overtime_seconds`, `band_estimate` (tahmini görev bandı), `bands jsonb` (dört kriter), `feedback jsonb`, `sent_to_ai`, `audio_path` (kullanılmaz; ses sunucuya kaydedilmez, 9.2), `created_at`, `updated_at` |
 
 Şema değişiklikleri `supabase/migrations/` altında SQL migration olarak tutulur.
 
@@ -511,7 +537,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/errors` Hata defteri, `/errors/practice` Hatalarımdan çalış
   - `/library` Kitaplık, `/read/[id]` Okuyucu
   - `/videos` Videolar (Kitaplık sekmesi)
-  - `/ielts` IELTS ana ekranı, `/ielts/write/task1|task2` yazma, `/ielts/[id]` deneme (Çalış sekmesi)
+  - `/ielts` IELTS ana ekranı, `/ielts/write/task1|task2` yazma, `/ielts/speaking` (Part 1/2/3) ve `/ielts/speaking/432`, `/ielts/reading`, `/ielts/listening`, `/ielts/[id]` deneme (Çalış sekmesi)
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim

@@ -1,0 +1,125 @@
+{
+  "note": "EnglishForge IELTS Reading practice sets. Written for this app; not copied from Cambridge books, past papers or websites. SPEC 9.4.",
+  "items": [
+    {
+      "key": "urban-beekeeping",
+      "set": {
+        "title": "Bees on the Rooftops",
+        "paragraphs": [
+          "In the last twenty years, beekeeping has moved from the countryside into the centre of many large cities. Hives can now be found on the roofs of hotels, offices and even railway stations. Supporters say that city bees are surprisingly healthy, partly because urban gardens and parks contain a wide variety of flowers that bloom at different times of the year. In farming areas, by contrast, bees may depend on a single crop that flowers for only a few weeks.",
+          "The movement began with a small number of enthusiasts who kept hives on their balconies. Their honey quickly attracted attention, and local shops started to sell jars labelled with the name of the street where the bees lived. Within a decade, some cities had more than a thousand registered hives. Several councils responded by creating simple rules about how far hives must be placed from schools and playgrounds.",
+          "Not everyone welcomes this growth. Some ecologists warn that honeybees compete with wild bees for the same limited supply of nectar and pollen. Wild species are often smaller and travel shorter distances, so they can be pushed out of a neighbourhood when hundreds of thousands of honeybees arrive. A study in one European capital found that the number of wild bee species fell in areas where hive density was highest.",
+          "Researchers therefore suggest that cities should focus on planting rather than on adding more hives. Green roofs, flowering trees along streets and unmown strips of grass in parks can feed all kinds of insects. One city replaced ornamental lawns around its public buildings with wildflower meadows and recorded a sharp rise in butterflies as well as bees within two summers.",
+          "For many residents, however, rooftop hives have an educational value that is hard to measure. Schools organise visits so that children can watch bees at work and learn where food comes from. Beekeepers argue that people who understand bees are more likely to support environmental policies. The challenge for the future is to balance this enthusiasm with the needs of the wild insects that were in the city first."
+        ],
+        "tfng": [
+          { "statement": "City bees can find flowers over a longer period of the year than some bees in farming areas.", "answer": "TRUE" },
+          { "statement": "Most city councils have banned beehives near schools.", "answer": "FALSE" },
+          { "statement": "Honey from city hives is more expensive than honey from the countryside.", "answer": "NOT_GIVEN" },
+          { "statement": "Wild bees usually fly shorter distances than honeybees.", "answer": "TRUE" }
+        ],
+        "headings": {
+          "options": [
+            "A risk for other insects",
+            "How the trend started and spread",
+            "Why city bees can thrive",
+            "The price of urban honey",
+            "Feeding insects instead of adding hives",
+            "Learning from bees",
+            "Bees that refuse to leave the countryside"
+          ],
+          "answers": [
+            { "paragraph": "B", "heading": 1 },
+            { "paragraph": "C", "heading": 0 },
+            { "paragraph": "D", "heading": 4 }
+          ]
+        },
+        "gaps": [
+          { "sentence": "Early urban beekeepers kept hives on their ____.", "answer": "balconies", "alternatives": [] },
+          { "sentence": "One city replaced lawns with ____ and soon saw more butterflies.", "answer": "wildflower meadows", "alternatives": ["meadows"] },
+          { "sentence": "Schools take children to see bees so they learn where ____ comes from.", "answer": "food", "alternatives": [] }
+        ]
+      }
+    },
+    {
+      "key": "sleep-teenagers",
+      "set": {
+        "title": "Why Teenagers Go to Bed Late",
+        "paragraphs": [
+          "Parents often complain that teenagers stay up too late and then struggle to get out of bed in the morning. For a long time this was seen simply as a question of discipline. Over the past few decades, however, sleep scientists have shown that the body clock itself changes during adolescence. As a result, many teenagers do not feel sleepy until close to midnight, even when they are tired.",
+          "The change is linked to melatonin, a hormone that tells the body it is time to sleep. In younger children and adults, melatonin levels rise in the early evening. In teenagers the rise happens about two hours later. This delay means that a fifteen-year-old who goes to bed at ten o'clock may lie awake for a long time, not because of a phone or a game, but because the brain is not ready for rest.",
+          "Screens can make the situation worse. The blue light from phones and computers reduces the production of melatonin, and messages or videos keep the mind active. Researchers recommend switching devices off at least an hour before bed. Some families leave all phones to charge in the kitchen overnight, which also prevents notifications from waking anyone up.",
+          "Because of these findings, some schools have experimented with later start times. In one American district, classes moved from 7:30 to 8:30 in the morning. Over the following year, attendance improved and fewer students fell asleep in lessons. Teachers also reported that students seemed calmer, although test results changed only slightly.",
+          "Not every school can change its timetable easily, since buses, sports clubs and parents' working hours all depend on it. Experts therefore suggest smaller steps as well. Students can keep a regular wake-up time at the weekend, spend time in daylight in the morning, and avoid heavy meals late at night. Together, these habits help the body clock stay as steady as possible."
+        ],
+        "tfng": [
+          { "statement": "Scientists now believe that teenagers' late nights are only a question of discipline.", "answer": "FALSE" },
+          { "statement": "In teenagers, melatonin rises about two hours later than in younger children.", "answer": "TRUE" },
+          { "statement": "Most teenagers prefer to read books rather than use phones at night.", "answer": "NOT_GIVEN" },
+          { "statement": "After the later start time, test results improved dramatically.", "answer": "FALSE" }
+        ],
+        "headings": {
+          "options": [
+            "A hormone that arrives late",
+            "An experiment with the school day",
+            "Teenagers who sleep too much",
+            "The effect of devices",
+            "A problem that is more than discipline",
+            "Small daily habits that help",
+            "Why adults need less sleep"
+          ],
+          "answers": [
+            { "paragraph": "B", "heading": 0 },
+            { "paragraph": "C", "heading": 3 },
+            { "paragraph": "E", "heading": 5 }
+          ]
+        },
+        "gaps": [
+          { "sentence": "Blue light from screens reduces the production of ____.", "answer": "melatonin", "alternatives": [] },
+          { "sentence": "Some families leave phones to charge in the ____ overnight.", "answer": "kitchen", "alternatives": [] },
+          { "sentence": "After the change, ____ improved and fewer students fell asleep in lessons.", "answer": "attendance", "alternatives": [] }
+        ]
+      }
+    },
+    {
+      "key": "robot-competitions",
+      "set": {
+        "title": "Learning Through Robot Competitions",
+        "paragraphs": [
+          "Robotics competitions for school students have grown rapidly around the world. Teams usually receive a challenge a few months before the event, such as building a machine that can sort coloured blocks or climb a ramp. They must then design, build and program a robot within strict rules about size, weight and cost. On competition day, the robots perform the task in front of judges and other teams.",
+          "Organisers say the main aim is not to produce engineers but to develop skills that are useful in any career. Students learn to plan a project, share work fairly and solve problems under time pressure. Because robots rarely work perfectly the first time, teams also get used to testing an idea, failing and trying again. Many participants say this is the most valuable lesson of all.",
+          "There are, however, concerns about fairness. Schools with more money can buy better parts and pay for experienced coaches, while others have to rely on donated equipment. To reduce this gap, some competitions provide every team with an identical starter kit and limit how much extra material can be added. A few events also give awards for teamwork and creative thinking, not only for winning matches.",
+          "Research on the long-term effects of these competitions is still limited. One survey of former participants found that a large number went on to study science or technology at university. The authors admit, though, that students who join robotics clubs may already be interested in these subjects, so the competitions may not be the real cause of their choices.",
+          "Teachers who lead teams point out an advantage that surveys rarely measure: confidence. Students who explain their robot to judges practise speaking in public, often in a second language at international events. Some shy students discover that they enjoy presenting. For many teachers, this personal growth is as important as any trophy the team brings home."
+        ],
+        "tfng": [
+          { "statement": "Teams normally get their challenge on the day of the competition.", "answer": "FALSE" },
+          { "statement": "Many participants think that learning from failure is the most valuable lesson.", "answer": "TRUE" },
+          { "statement": "Robotics competitions are more popular in Asia than in Europe.", "answer": "NOT_GIVEN" },
+          { "statement": "Some competitions give every team the same starter kit.", "answer": "TRUE" }
+        ],
+        "headings": {
+          "options": [
+            "How a competition works",
+            "The cost of becoming an engineer",
+            "Skills beyond engineering",
+            "Uncertain evidence about the future",
+            "Making the contest fairer",
+            "Robots that replace teachers",
+            "A boost to self-belief"
+          ],
+          "answers": [
+            { "paragraph": "A", "heading": 0 },
+            { "paragraph": "D", "heading": 3 },
+            { "paragraph": "E", "heading": 6 }
+          ]
+        },
+        "gaps": [
+          { "sentence": "Robots must follow strict rules about size, weight and ____.", "answer": "cost", "alternatives": [] },
+          { "sentence": "Schools with less money may rely on ____ equipment.", "answer": "donated", "alternatives": [] },
+          { "sentence": "Explaining a robot to judges helps students practise speaking in ____.", "answer": "public", "alternatives": [] }
+        ]
+      }
+    }
+  ]
+}

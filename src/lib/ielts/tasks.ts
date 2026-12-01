@@ -1,20 +1,45 @@
 import { z } from "zod";
 
-// IELTS Writing görevleri (SPEC 9.1): süre, asgari kelime, süre aşımı, Günlük yazı görevi ve XP. Saf fonksiyonlar.
+// IELTS görevleri (SPEC 9): türler, Writing süreleri, asgari kelime, süre aşımı, Günlük yazı görevi ve XP. Saf fonksiyonlar.
 
-/** ielts_attempts.kind: şimdilik Writing; konuşma ve okuma/dinleme ileride (SPEC 11). */
+/** ielts_attempts.kind (SPEC 11). */
 export const IELTS_KINDS = [
   "writing_task1",
   "writing_task2",
   "speaking_part1",
   "speaking_part2",
   "speaking_part3",
+  "speaking_432",
   "reading",
   "listening",
 ] as const;
 export type IeltsKind = (typeof IELTS_KINDS)[number];
 
+export const ieltsKindSchema = z.enum(IELTS_KINDS);
+
+export const SPEAKING_PARTS = ["speaking_part1", "speaking_part2", "speaking_part3"] as const;
+export type SpeakingPart = (typeof SPEAKING_PARTS)[number];
+export const speakingPartSchema = z.enum(SPEAKING_PARTS);
+export function isSpeakingPart(kind: string): kind is SpeakingPart {
+  return (SPEAKING_PARTS as readonly string[]).includes(kind);
+}
+
+/** Adres parçası (/ielts/speaking/part1) ↔ bölüm */
+export const SPEAKING_SLUGS = { part1: "speaking_part1", part2: "speaking_part2", part3: "speaking_part3" } as const satisfies Record<string, SpeakingPart>;
+export function speakingSlugToPart(slug: string): SpeakingPart | null {
+  return Object.hasOwn(SPEAKING_SLUGS, slug) ? SPEAKING_SLUGS[slug as keyof typeof SPEAKING_SLUGS] : null;
+}
+export function speakingPartToSlug(part: SpeakingPart): keyof typeof SPEAKING_SLUGS {
+  return part === "speaking_part1" ? "part1" : part === "speaking_part2" ? "part2" : "part3";
+}
+
+export const PRACTICE_KINDS = ["reading", "listening"] as const;
+export type PracticeKind = (typeof PRACTICE_KINDS)[number];
+
 export const WRITING_KINDS = ["writing_task1", "writing_task2"] as const;
+
+/** "İlk IELTS denemesi" rozetini veren türler (SPEC 6): Writing ve Speaking Part 1/2/3. */
+export const BADGE_IELTS_KINDS = ["writing_task1", "writing_task2", ...SPEAKING_PARTS] as const;
 export type WritingKind = (typeof WRITING_KINDS)[number];
 export const writingKindSchema = z.enum(WRITING_KINDS);
 

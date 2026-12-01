@@ -315,6 +315,38 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Task 1 başlatmak
 | 19.21 | Koyu temada grafikler | Renkler ve yazılar okunur |
 | 19.22 | Ben → Verilerimi indir | JSON'da `ielts_attempts` var |
 
+## 20. Aşama 4 — Speaking, 4/3/2, Reading ve Listening (`+test` hesabı)
+
+Mikrofon yalnızca HTTPS'te çalışır: telefonda **Vercel adresinden** (https://…) dene; `dev:lan` (http) adresinde mikrofon açılmaz ve ekran bunu Türkçe söyler. Bilgisayarda `http://localhost:3000` de olur. Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Speaking değerlendirmesi 1 istek (bölümün bütün kayıtları tek istekte), 4/3/2 1 istek, Reading/Listening üretimi 1 istek (içerik geçersizse en fazla 2). Bandlar **tahminidir**.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 20.1 | Ayarlar → Yapay zekâ bölümü | Kısa not: ses kayıtları Google Gemini'ye gönderilir, kişisel bilgi söyleme, ses sunucuya kaydedilmez |
+| 20.2 | **iPhone Safari (Vercel adresi)**: IELTS → Speaking → Part 1 → "Başla (hazır konu)" → "Kaydı başlat" | Mikrofon izni sorulur; kırmızı "Kaydediliyor" ve geri sayım |
+| 20.3 | İzni reddet (ya da Ayarlar → Safari → Mikrofon → Reddet) ve yeniden dene | Türkçe açıklama: iPhone'da Ayarlar → Safari → Mikrofon yolu |
+| 20.4 | İzin ver, 4 soruyu kaydet; her kayıttan sonra oynatıcıda dinle | Kendi sesin duyulur; "Yeniden kaydet" ve "Sonraki soru" çalışır |
+| 20.5 | "Gönder ve değerlendir" (ilk kez) | Bilgi notu çıkar ("Ses kaydın değerlendirme için Google Gemini'ye gönderilir…"); "Anladım, gönder" |
+| 20.6 | Sonuç sayfası | 4 transkript (söylediklerinle uyumlu, her soru ayrı), tahmini görev bandı ve dört kriter (gerekçe + öneri), "Tahmini, resmi değildir", hatalar; "Kayıt bu cihazda duruyor" ve 4 oynatıcı |
+| 20.7 | Bir Speaking denemesi daha gönder | Bilgi notu **bir daha çıkmaz** |
+| 20.8 | Aynı denemeyi bilgisayarda aç | Transkript ve geri bildirim görünür; ses yok: "Ses yalnızca kaydedildiği cihazda…" |
+| 20.9 | Part 2: kart, 1 dk hazırlık (not yaz), 2 dk konuş, sona kadar konuş | Hazırlık bitince konuşmaya geçer, notlar görünür kalır; 2 dk dolunca kayıt kendiliğinden durur ("Süre doldu…") |
+| 20.10 | Part 2 sonucunda "Aynı kartla Part 3'e geç" | Aynı kartın 4 tartışma sorusu; kaydet ve değerlendir |
+| 20.11 | Bugün ekranı | "Konuşma" görevi (isteğe bağlı): toplam 2 dk konuşunca Tamamlandı, bir kez +30 XP |
+| 20.12 | Ben → Rozetler | "İlk IELTS denemesi" kazanılmış (önceki Writing denemeleri de sayılır) |
+| 20.13 | Hata defteri | Konuşmadaki hatalar "konuşma" kaynağıyla |
+| 20.14 | 4/3/2: hazır konu ya da kendi konun → 3 tur (4, 3, 2 dk) | Her tur süresi dolunca durur; sonuçta tabloda kelime/dk ve tekrar oranı (artış/azalış), kısa yorum, 3 transkript |
+| 20.15 | Chrome (bilgisayar) ile Part 1 | Kayıt ve değerlendirme iPhone'daki gibi çalışır |
+| 20.16 | Yapay zekâyı kapat → Speaking Part 1 (Chrome) | Uyarı: tarayıcının konuşma tanımasıyla yalnızca transkript; kayıt sırasında canlı transkript; sonuçta band yok |
+| 20.17 | Aynısını iPhone Safari'de | Konuşma tanıma destekleniyorsa transkript, desteklenmiyorsa bunu açıkça söyleyen uyarı; kayıt yine kaydedilir |
+| 20.18 | Yapay zekâyı aç → kapalıyken kaydedilen denemede "Değerlendirme iste" (aynı cihazda) | Ses cihazdan gönderilir, geri bildirim gelir |
+| 20.19 | IELTS → Reading alıştırması → Başla | "Alıştırmadır, gerçek sınav değildir" etiketi; British Council bağlantısı yeni sekmede IELTS Ready sayfasını açar; 5 paragraf (A–E), 10 soru |
+| 20.20 | Cevapla ve gönder | Puan (ör. 7 / 10), her soruda cevabın ve yanlışsa doğrusu; band yok |
+| 20.21 | Listening alıştırması → "Dinle" (iPhone'da sesi aç) | Metin İngilizce okunur (iki konuşmacıda mümkünse iki ses); Duraklat / Devam et çalışır; metin sayfada görünmez |
+| 20.22 | Cevapları gönder | Puan ve konuşma metni görünür |
+| 20.23 | IELTS ana ekranı | Geçmişte bütün türler (Speaking süresi, Reading/Listening puanı); band grafiğinde Writing ve Speaking ayrı çizgi ve renk |
+| 20.24 | IELTS sayfalarında alt menü (iPhone) | Her zaman Çalış seçili; Ben → IELTS sayacı → IELTS'te de Çalış seçili |
+| 20.25 | Speaking ve Reading ekranları 360 px genişlikte | Yatay kaydırma yok |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

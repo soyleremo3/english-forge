@@ -10,10 +10,11 @@ export const taskKeys = [
   "error_review",
   "reading",
   "listening",
+  "speaking",
 ] as const;
 export type TaskKey = (typeof taskKeys)[number];
 
-/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı, Okuma ve Dinleme varsayılan isteğe bağlı. */
+/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı, Okuma, Dinleme ve Konuşma varsayılan isteğe bağlı. */
 export const DEFAULT_REQUIRED_TASKS: TaskKey[] = ["review", "new_words", "daily_test", "sentences"];
 
 export const QUIZ_DIRECTIONS = ["mixed", "tr_en", "en_tr"] as const;
@@ -65,6 +66,8 @@ export const settingsSchema = z.object({
     .max(IELTS_BAND_LIMITS.max)
     .refine((n) => Number.isInteger(n * 2), "0.5 adım")
     .nullable(),
+  /** Speaking ses bilgi notu onaylandığı an (SPEC 9.2); null = henüz gösterilmedi */
+  speaking_ai_notice_at: z.iso.datetime({ offset: true }).nullable(),
   cefr: z.enum(CEFR_OPTIONS),
   /** Okuyucu yazı boyutu (%), bütün kitaplar için ortak (SPEC 8.1) */
   reader_font_size: z.number().int().min(L.reader_font_size.min).max(L.reader_font_size.max),
@@ -90,6 +93,7 @@ export const DEFAULT_SETTINGS: Settings = {
   journal_ai: true,
   ielts_target_date: null,
   ielts_target_band: null,
+  speaking_ai_notice_at: null,
   cefr: "A2",
   reader_font_size: 100,
   reader_theme: "light",
@@ -111,9 +115,14 @@ export function resolveSettings(raw: unknown): Settings {
 
 /**
  * Okuyucu ayarları Ayarlar formunda değil, okuyucunun kendisinde değişir (SPEC 8.1).
- * Hedef band IELTS ekranında ayarlanır (SPEC 9.1).
+ * Hedef band IELTS ekranında ayarlanır (SPEC 9.1). Ses bilgi notu Speaking ekranında onaylanır (SPEC 9.2).
  */
-export const formSettingsSchema = settingsSchema.omit({ reader_font_size: true, reader_theme: true, ielts_target_band: true });
+export const formSettingsSchema = settingsSchema.omit({
+  reader_font_size: true,
+  reader_theme: true,
+  ielts_target_band: true,
+  speaking_ai_notice_at: true,
+});
 export type FormSettings = z.infer<typeof formSettingsSchema>;
 export type FormSettingsKey = keyof FormSettings;
 

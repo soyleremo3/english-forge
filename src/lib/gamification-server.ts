@@ -12,6 +12,7 @@ import {
   shouldShowSuggestion,
   type WeekStats,
 } from "@/lib/gamification";
+import { BADGE_IELTS_KINDS } from "@/lib/ielts/tasks";
 import type { Database } from "@/lib/supabase/database.types";
 import { addDays, endOfStudyDay, type IsoDate, startOfStudyDay } from "@/lib/time";
 
@@ -45,12 +46,14 @@ export type WordStats = {
   perfectDailyTest: boolean;
   /** Bir kitabın %98'ine ulaşıldı mı (SPEC 8.1) */
   finishedBook: boolean;
+  /** Writing ya da Speaking (Part 1/2/3) denemesi sayısı ("İlk IELTS denemesi", SPEC 6) */
+  ieltsAttempts: number;
   /** Son 14 günde tanıtılan kelime sayısı (NGSL bitiş tahmini için) */
   introducedRecently: number;
 };
 
 export async function loadWordStats(supabase: Db, userId: string, today: IsoDate): Promise<WordStats> {
-  const [learned, ngslDone, ngslTotal, sentences, perfect, recent, finished] = await Promise.all([
+  const [learned, ngslDone, ngslTotal, sentences, perfect, recent, finished, ielts] = await Promise.all([
     supabase
       .from("user_words")
       .select("id", { count: "exact", head: true })
@@ -86,8 +89,13 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
       .select("id", { count: "exact", head: true })
       .eq("user_id", userId)
       .not("finished_at", "is", null),
+    supabase
+      .from("ielts_attempts")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .in("kind", [...BADGE_IELTS_KINDS]),
   ]);
-  for (const r of [learned, ngslDone, ngslTotal, sentences, perfect, recent, finished]) {
+  for (const r of [learned, ngslDone, ngslTotal, sentences, perfect, recent, finished, ielts]) {
     if (r.error) fail("İstatistikler okunamadı", r.error.message);
   }
   const done = ngslDone.count ?? 0;
@@ -101,6 +109,7 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
     perfectDailyTest: (perfect.count ?? 0) > 0,
     introducedRecently: recent.count ?? 0,
     finishedBook: (finished.count ?? 0) > 0,
+    ieltsAttempts: ielts.count ?? 0,
   };
 }
 
@@ -135,6 +144,7 @@ export async function syncBadges(
     perfectDailyTest: stats.perfectDailyTest,
     sentences: stats.sentences,
     finishedBook: stats.finishedBook,
+    ieltsAttempts: stats.ieltsAttempts,
   };
   const have = new Set(existing.map((b) => b.key));
   const fresh = earnedBadges(badgeStats).filter((k) => !have.has(k));

@@ -243,6 +243,9 @@ export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage:
             <p className="font-medium tabular-nums">{tr.ai.usage(aiUsage.used, aiUsage.limit)}</p>
             <p className="mt-1 text-muted">{tr.ai.usageHint}</p>
           </div>
+          <p className="rounded-xl bg-warning/10 p-3 text-sm" data-testid="speaking-ai-note">
+            {tr.ielts.speaking.notice.short}
+          </p>
         </>,
       )}
 

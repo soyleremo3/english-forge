@@ -8,7 +8,7 @@ import { requireUser } from "@/lib/auth/current-user";
 import { daysUntil } from "@/lib/gamification";
 import { formatBand } from "@/lib/ielts/band";
 import { listIeltsAttempts } from "@/lib/ielts/ielts-server";
-import { overtimeMinutes } from "@/lib/ielts/tasks";
+import { isSpeakingPart, overtimeMinutes } from "@/lib/ielts/tasks";
 import { loadSettings } from "@/lib/study-days";
 import { formatIsoDate, getStudyDate } from "@/lib/time";
 
@@ -35,8 +35,13 @@ async function IeltsHome() {
   const today = getStudyDate(now);
   const date = settings.ielts_target_date;
   const points: BandPoint[] = attempts
-    .filter((a) => a.band !== null)
-    .map((a) => ({ id: a.id, date: a.studyDate, kind: a.kind, band: a.band ?? 0 }))
+    .flatMap((a) => {
+      if (a.band === null) return [];
+      const kind = a.kind;
+      if (kind === "writing_task1" || kind === "writing_task2" || isSpeakingPart(kind))
+        return [{ id: a.id, date: a.studyDate, kind, band: a.band }];
+      return [];
+    })
     .reverse();
 
   return (
@@ -50,26 +55,29 @@ async function IeltsHome() {
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t.start.title}</h2>
-        <ul className="grid gap-2 sm:grid-cols-2">
-          <li>
-            <Link
-              href="/ielts/write/task1"
-              className="block rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover"
-            >
-              <span className="block font-medium">{t.start.task1}</span>
-              <span className="block text-sm text-muted">{t.start.task1Hint}</span>
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/ielts/write/task2"
-              className="block rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover"
-            >
-              <span className="block font-medium">{t.start.task2}</span>
-              <span className="block text-sm text-muted">{t.start.task2Hint}</span>
-            </Link>
-          </li>
-        </ul>
+        <StartGroup
+          title={t.start.writing}
+          items={[
+            { href: "/ielts/write/task1", title: t.start.task1, hint: t.start.task1Hint },
+            { href: "/ielts/write/task2", title: t.start.task2, hint: t.start.task2Hint },
+          ]}
+        />
+        <StartGroup
+          title={t.start.speaking}
+          items={[
+            { href: "/ielts/speaking/part1", title: t.speaking.parts.speaking_part1.title, hint: t.speaking.parts.speaking_part1.hint },
+            { href: "/ielts/speaking/part2", title: t.speaking.parts.speaking_part2.title, hint: t.speaking.parts.speaking_part2.hint },
+            { href: "/ielts/speaking/part3", title: t.speaking.parts.speaking_part3.title, hint: t.speaking.parts.speaking_part3.hint },
+            { href: "/ielts/speaking/432", title: t.speaking.parts.speaking_432.title, hint: t.speaking.parts.speaking_432.hint },
+          ]}
+        />
+        <StartGroup
+          title={t.start.practice}
+          items={[
+            { href: "/ielts/reading", title: t.start.reading, hint: t.start.readingHint },
+            { href: "/ielts/listening", title: t.start.listening, hint: t.start.listeningHint },
+          ]}
+        />
       </section>
 
       <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
@@ -100,14 +108,29 @@ async function IeltsHome() {
                       {a.promptText}
                     </span>
                     <span className="block text-xs text-muted tabular-nums">
-                      {t.history.words(a.wordCount)} · {t.history.duration(Math.max(1, Math.round(a.durationSeconds / 60)))}
-                      {a.overtimeSeconds > 0 && (
-                        <span className="text-warning"> · {t.history.over(overtimeMinutes(a.overtimeSeconds))}</span>
+                      {a.kind.startsWith("speaking") ? (
+                        t.history.seconds(a.durationSeconds)
+                      ) : a.kind === "reading" || a.kind === "listening" ? (
+                        t.history.duration(Math.max(1, Math.round(a.durationSeconds / 60)))
+                      ) : (
+                        <>
+                          {t.history.words(a.wordCount)} ·{" "}
+                          {t.history.duration(Math.max(1, Math.round(a.durationSeconds / 60)))}
+                          {a.overtimeSeconds > 0 && (
+                            <span className="text-warning"> · {t.history.over(overtimeMinutes(a.overtimeSeconds))}</span>
+                          )}
+                        </>
                       )}
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
-                    {a.band !== null ? (
+                    {a.score ? (
+                      <span className="block text-lg font-semibold tabular-nums">
+                        {t.history.score(a.score.correct, a.score.total)}
+                      </span>
+                    ) : a.kind === "reading" || a.kind === "listening" ? (
+                      <span className="block text-xs text-muted">{t.history.noScore}</span>
+                    ) : a.kind === "speaking_432" ? null : a.band !== null ? (
                       <>
                         <span className="block text-lg font-semibold tabular-nums">{formatBand(a.band)}</span>
                         <span className="block text-[11px] text-muted">{t.unofficial}</span>
@@ -123,5 +146,23 @@ async function IeltsHome() {
         )}
       </section>
     </>
+  );
+}
+
+function StartGroup({ title, items }: { title: string; items: { href: string; title: string; hint: string }[] }) {
+  return (
+    <div className="space-y-2">
+      <h3 className="text-sm font-semibold text-muted">{title}</h3>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {items.map((i) => (
+          <li key={i.href}>
+            <Link href={i.href} className="block rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover">
+              <span className="block font-medium">{i.title}</span>
+              <span className="block text-sm text-muted">{i.hint}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

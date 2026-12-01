@@ -20,9 +20,20 @@ export function writingTaskBand(criteria: readonly number[]): number {
   return Math.floor(mean * 2 + 1e-9) / 2;
 }
 
+export const SPEAKING_CRITERIA = ["fluency", "lexical", "grammar", "pronunciation"] as const;
+export type SpeakingCriterion = (typeof SPEAKING_CRITERIA)[number];
+
+/**
+ * Tek bir Speaking denemesinin bandı (SPEC 9.2): Writing ile aynı kural, dört kriterin ortalaması en yakın 0,5'e
+ * AŞAĞI yuvarlanır. ielts.org bölüm puanı için yuvarlama yayımlamadığından temkinli seçim.
+ */
+export function speakingTaskBand(criteria: readonly number[]): number {
+  return writingTaskBand(criteria);
+}
+
 /**
  * Genel sınav puanı (dört becerinin ortalaması) için IELTS yuvarlaması: .25 → .5, .75 → üst tam sayı.
- * Writing görev bandında KULLANILMAZ (SPEC 9.1); ileride Speaking/Reading/Listening ile genel puan için.
+ * Writing ve Speaking görev bandında KULLANILMAZ (SPEC 9.1, 9.2); yalnızca genel puan için.
  */
 export function roundIeltsBand(mean: number): number {
   return Math.floor(mean * 2 + 0.5 + 1e-9) / 2;

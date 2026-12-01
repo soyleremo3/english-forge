@@ -72,6 +72,8 @@ export type GenerateStructuredOptions<S extends z.ZodType> = {
   schema: S;
   system: string;
   prompt: string;
+  /** İsteğe bağlı dosyalar (ör. Speaking ses kayıtları, SPEC 9.2); istemin ardından sırayla eklenir. */
+  files?: readonly AiFile[];
   /** Varsayılan 20 sn (SPEC 7.1). */
   timeoutMs?: number;
   /** Her model denemesinden sonra çağrılır (ai_usage kaydı, konsol ilerlemesi). */
@@ -90,6 +92,14 @@ export type GenerateStructuredOptions<S extends z.ZodType> = {
 };
 
 export const MOCK_MODEL = "mock";
+
+/** İsteğe inline eklenen dosya (Gemini'nin kabul ettiği MIME türüyle). */
+export type AiFile = {
+  data: Uint8Array;
+  mediaType: string;
+  /** Dosyanın hemen önüne eklenen kısa metin (ör. "Recording 2"): model birden çok dosyayı karıştırmasın. */
+  label?: string;
+};
 
 const DEFAULT_RETRY_DELAYS_MS = [2_000, 5_000] as const;
 
@@ -116,7 +126,22 @@ export async function generateStructured<S extends z.ZodType>(
         const { output } = await generateText({
           model: google(model),
           system: options.system,
-          prompt: options.prompt,
+          ...(options.files && options.files.length > 0
+            ? {
+                messages: [
+                  {
+                    role: "user" as const,
+                    content: [
+                      { type: "text" as const, text: options.prompt },
+                      ...options.files.flatMap((f) => [
+                        ...(f.label ? [{ type: "text" as const, text: f.label }] : []),
+                        { type: "file" as const, data: f.data, mediaType: f.mediaType },
+                      ]),
+                    ],
+                  },
+                ],
+              }
+            : { prompt: options.prompt }),
           output: Output.object({ schema: options.schema }),
           maxRetries: 0,
           abortSignal: AbortSignal.timeout(timeout),

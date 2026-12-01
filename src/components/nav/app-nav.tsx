@@ -2,13 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
 import { NavIcon } from "./nav-icon";
 import { isActive, navItems } from "./nav-items";
 
 // Mobilde altta sabit menü, masaüstünde (md ve üstü) solda dikey menü.
+//
+// Hidrasyon yarışı (WebKit'te görülen "Ben seçili kalıyor" hatası): menü Suspense içinde olduğu için sayfa içeriğinden
+// SONRA hidrasyona girebilir. Kullanıcı (ya da test) hidrasyon bitmeden bir bağlantıya basarsa istemci içi gezinme
+// başlar ve menü yeni adresle (ör. /ielts) hidrasyona girer; sunucu HTML'i ise eski adresle (/me) çizilmiştir. React
+// hidrasyonda öznitelik farklarını DÜZELTMEZ ("attributes didn't match … won't be patched up"): DOM'da eski sekme
+// seçili kalır, React ise doğru sekmeyi seçili sanır ve bir daha güncellemez. Çözüm: hidrasyondan hemen sonra menü bir
+// kez yeniden kurulur (key değişir); DOM o anki adrese göre baştan çizilir. Menü küçük, maliyeti önemsiz.
 export function AppNav() {
-  return <AppNavView pathname={usePathname()} />;
+  const hydrated = useHydrated();
+  return <AppNavView key={hydrated ? "client" : "server"} pathname={usePathname()} />;
 }
 
 /**

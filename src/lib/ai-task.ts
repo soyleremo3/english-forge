@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { z } from "zod";
-import { AiQuotaError, AiUnavailableError, generateStructured } from "@/lib/ai";
+import { type AiFile, AiQuotaError, AiUnavailableError, generateStructured } from "@/lib/ai";
 import { AiBudgetError, withAiBudget } from "@/lib/ai-budget";
 import { getAiMockMode } from "@/lib/dev/ai-mock";
 import { type AiMockMode, isAutomationEmail } from "@/lib/dev/dev-tools";
@@ -31,6 +31,10 @@ export type AiTaskOptions<S extends z.ZodType> = {
   schema: S;
   system: string;
   prompt: string;
+  /** İsteğe bağlı inline dosyalar (ses). */
+  files?: readonly AiFile[];
+  /** Zaman aşımı (varsayılan 20 sn; ses için daha uzun). */
+  timeoutMs?: number;
   /** Sahte modda kullanılacak deterministik cevap */
   mock: () => z.infer<S>;
   /** Test için: sahte modu elle ver (verilmezse ortam/çerezden okunur). */
@@ -51,7 +55,15 @@ export async function runAiTask<S extends z.ZodType>(options: AiTaskOptions<S>):
   if (!mock && (await isAutomationSession(options.supabase))) return { ok: false, reason: "unavailable" };
   try {
     const { data, model } = await withAiBudget(options.supabase, options.userId, options.now, options.feature, (onAttempt) =>
-      generateStructured({ schema: options.schema, system: options.system, prompt: options.prompt, onAttempt, mock }),
+      generateStructured({
+        schema: options.schema,
+        system: options.system,
+        prompt: options.prompt,
+        files: options.files,
+        timeoutMs: options.timeoutMs,
+        onAttempt,
+        mock,
+      }),
     );
     return { ok: true, data, model };
   } catch (error) {

@@ -37,6 +37,7 @@ describe("buildTaskViews", () => {
       journal: "pending",
       reading: "pending",
       listening: "pending",
+      speaking: "pending",
     });
     expect(views.find((v) => v.key === "review")?.total).toBe(12);
     expect(views.find((v) => v.key === "new_words")?.total).toBe(8);
@@ -171,5 +172,23 @@ describe("Dinleme görevi (SPEC 4, 8.2)", () => {
     expect(DEFAULT_REQUIRED_TASKS).not.toContain("listening");
     expect(dayProgress(views, ["review"]).complete).toBe(true);
     expect(dayProgress(views, ["review", "listening"]).complete).toBe(false);
+  });
+});
+
+describe("Konuşma görevi (SPEC 4, 9.2)", () => {
+  const speaking = (tasks: Parameters<typeof buildTaskViews>[0]) =>
+    buildTaskViews(tasks, ctx(0)).find((v) => v.key === "speaking");
+
+  it("her gün görünür, /ielts/speaking'e gider; sayaç dakika (count saniye saklanır)", () => {
+    expect(speaking({})).toMatchObject({ status: "pending", count: 0, total: 2, href: "/ielts/speaking" });
+    expect(speaking({ speaking: { done: false, count: 90 } })).toMatchObject({ status: "in_progress", count: 1 });
+    expect(speaking({ speaking: { done: false, count: 120 } })?.status).toBe("done");
+    expect(speaking({ speaking: { done: false, count: 119 } })?.status).toBe("in_progress");
+  });
+
+  it("varsayılan isteğe bağlı", () => {
+    expect(DEFAULT_REQUIRED_TASKS).not.toContain("speaking");
+    const views = buildTaskViews({ review: { done: true, count: 0 } }, ctx(0));
+    expect(dayProgress(views, ["review", "speaking"]).complete).toBe(false);
   });
 });

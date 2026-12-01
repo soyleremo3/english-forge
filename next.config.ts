@@ -8,6 +8,11 @@ const baseConfig: NextConfig = {
   devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Speaking ses kayıtları server action ile gelir (SPEC 9.2): istemci en fazla 4 MB gönderir; Vercel'in fonksiyon
+    // gövdesi sınırı 4,5 MB. Varsayılan 1 MB yetmez.
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

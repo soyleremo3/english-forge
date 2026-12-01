@@ -1,0 +1,99 @@
+{
+  "note": "EnglishForge IELTS Listening practice sets (scripts read aloud by the browser). Written for this app; not copied from Cambridge books, past papers or websites. SPEC 9.4.",
+  "items": [
+    {
+      "key": "sports-centre",
+      "set": {
+        "title": "Joining a Sports Centre",
+        "lines": [
+          { "speaker": "A", "text": "Good morning, Riverside Sports Centre. How can I help you?" },
+          { "speaker": "B", "text": "Hi, I'd like some information about membership for students, please. I'm sixteen and I've just moved to the area." },
+          { "speaker": "A", "text": "Of course. We have a student membership which costs twenty-two pounds a month. It includes the gym, the swimming pool and two group classes a week." },
+          { "speaker": "B", "text": "That sounds good. Are there any basketball sessions? I used to play for my school team." },
+          { "speaker": "A", "text": "Yes, there's a junior basketball club on Tuesday and Thursday evenings, from six to half past seven. It's in the main hall, not the small hall, because they need the full court." },
+          { "speaker": "B", "text": "Great. Do I need to bring my own ball?" },
+          { "speaker": "A", "text": "No, we provide the equipment, but you'll need indoor shoes with clean soles. Outdoor trainers aren't allowed on the court." },
+          { "speaker": "B", "text": "Okay. And how do I sign up? Can I do it online?" },
+          { "speaker": "A", "text": "You can start online, but because you're under eighteen, a parent has to sign the form. The easiest way is to come to reception with a parent and bring a photo for your card." },
+          { "speaker": "B", "text": "What are your opening hours at the weekend?" },
+          { "speaker": "A", "text": "On Saturdays we open at eight and close at eight in the evening. On Sundays we close earlier, at five, because the pool is cleaned on Sunday evenings." },
+          { "speaker": "B", "text": "Thanks. One more thing, is there a car park? My mum would probably drive me." },
+          { "speaker": "A", "text": "Yes, there's free parking behind the building for up to three hours. Just enter your car number at the machine near the door." },
+          { "speaker": "B", "text": "Perfect. I think we'll come in on Saturday morning. Thank you for your help." }
+        ],
+        "mcq": [
+          { "question": "What does the student membership include?", "options": ["The gym and the pool only", "The gym, the pool and two classes a week", "Unlimited group classes"], "answer": 1 },
+          { "question": "Where does the junior basketball club meet?", "options": ["In the small hall", "Outside on the court", "In the main hall"], "answer": 2 },
+          { "question": "Why must a parent come to reception?", "options": ["The student is under eighteen", "The website is not working", "Payment can only be made in cash"], "answer": 0 },
+          { "question": "Why does the centre close early on Sundays?", "options": ["Staff have a meeting", "The pool is cleaned", "There are fewer visitors"], "answer": 1 }
+        ],
+        "gaps": [
+          { "sentence": "Student membership costs ____ pounds a month.", "answer": "twenty-two", "alternatives": ["22"] },
+          { "sentence": "Players need indoor shoes with clean ____.", "answer": "soles", "alternatives": [] },
+          { "sentence": "To get a card, the student should bring a ____.", "answer": "photo", "alternatives": ["photograph"] },
+          { "sentence": "Parking behind the building is free for up to ____ hours.", "answer": "three", "alternatives": ["3"] }
+        ]
+      }
+    },
+    {
+      "key": "science-museum",
+      "set": {
+        "title": "A School Trip to the Science Museum",
+        "lines": [
+          { "speaker": "A", "text": "Right, everyone, listen carefully, because I'm going to explain the plan for Friday's trip to the science museum." },
+          { "speaker": "A", "text": "The coach will leave from the school car park at a quarter to nine, so please arrive by half past eight. If you are late, we cannot wait for you, because the museum has given us a fixed entry time." },
+          { "speaker": "A", "text": "When we arrive, we'll go straight to the space gallery on the second floor. A museum guide will give a short talk about how satellites help us predict the weather. Please write down at least three facts from the talk, because you'll need them for your homework." },
+          { "speaker": "A", "text": "After that, you'll work in groups of four. Each group will receive a worksheet with questions about the energy exhibition. You can use your phones to take photos of the displays, but please don't use them to send messages during the visit." },
+          { "speaker": "A", "text": "Lunch will be at twelve thirty in the picnic area on the ground floor. The museum café is quite expensive, so I strongly recommend bringing a packed lunch and a bottle of water." },
+          { "speaker": "A", "text": "In the afternoon there's a robotics workshop. You'll build a simple robot arm using cardboard, string and small motors. The workshop lasts about ninety minutes, and you can take your robot arm home at the end." },
+          { "speaker": "A", "text": "We'll get back to school at around four o'clock. Remember that the trip costs eight pounds, which covers the coach and the workshop. Please give the money and the signed permission letter to Mr Patel by Wednesday at the latest." },
+          { "speaker": "A", "text": "Finally, the weather forecast says it might rain, so bring a jacket. Any questions? No? Good. See you on Friday." }
+        ],
+        "mcq": [
+          { "question": "Why can the teacher not wait for late students?", "options": ["The coach driver must leave early", "The museum has a fixed entry time", "The school car park closes"], "answer": 1 },
+          { "question": "What will the guide talk about?", "options": ["How satellites help forecast the weather", "The history of space travel", "How to build a satellite"], "answer": 0 },
+          { "question": "What are students not allowed to do with their phones?", "options": ["Take photos", "Look at the worksheet", "Send messages"], "answer": 2 },
+          { "question": "What will students make in the workshop?", "options": ["A small car", "A robot arm", "A weather station"], "answer": 1 }
+        ],
+        "gaps": [
+          { "sentence": "Students should arrive at school by half past ____.", "answer": "eight", "alternatives": ["8"] },
+          { "sentence": "Each group of four receives a ____ about the energy exhibition.", "answer": "worksheet", "alternatives": [] },
+          { "sentence": "The teacher recommends bringing a ____ because the café is expensive.", "answer": "packed lunch", "alternatives": [] },
+          { "sentence": "Money and the permission letter go to Mr Patel by ____.", "answer": "Wednesday", "alternatives": [] }
+        ]
+      }
+    },
+    {
+      "key": "library-project",
+      "set": {
+        "title": "Planning a Group Project",
+        "lines": [
+          { "speaker": "A", "text": "So, we need to choose a topic for our geography project. Have you had any ideas?" },
+          { "speaker": "B", "text": "I was thinking about water. Maybe how our city gets its drinking water and how much people waste every day." },
+          { "speaker": "A", "text": "That's interesting, but it might be too big. What if we focus only on water use at our school? We could actually measure it." },
+          { "speaker": "B", "text": "Good idea. The caretaker could tell us where the water meter is. If we read it every morning for two weeks, we'd have real data." },
+          { "speaker": "A", "text": "And we could do a survey too. Maybe ask fifty students how long they spend in the shower at home." },
+          { "speaker": "B", "text": "Fifty might be hard to collect. Let's say thirty, and we can put the questions online so people can answer on their phones." },
+          { "speaker": "A", "text": "Okay, thirty. Then for the presentation, I think we should make a chart showing water use on each day of the week." },
+          { "speaker": "B", "text": "Yes, and we should explain why Monday is probably the highest. The cleaners wash the floors on Monday mornings." },
+          { "speaker": "A", "text": "Right. What about the deadline? The teacher said the report is due on the twentieth, and the presentation is the week after." },
+          { "speaker": "B", "text": "So let's finish collecting data by the tenth. That gives us ten days to write the report." },
+          { "speaker": "A", "text": "Sounds sensible. I'll talk to the caretaker tomorrow, and you can write the survey questions." },
+          { "speaker": "B", "text": "Deal. Let's meet in the library on Thursday after lunch to check our progress." }
+        ],
+        "mcq": [
+          { "question": "Why does speaker A want to change the first topic?", "options": ["It is too big", "It is boring", "Another group chose it"], "answer": 0 },
+          { "question": "Who can tell them where the water meter is?", "options": ["The teacher", "The caretaker", "The cleaners"], "answer": 1 },
+          { "question": "Why will Monday probably have the highest water use?", "options": ["More students come to school", "The floors are washed", "There is a sports lesson"], "answer": 1 },
+          { "question": "Where will they meet on Thursday?", "options": ["In the library", "In the canteen", "In the classroom"], "answer": 0 }
+        ],
+        "gaps": [
+          { "sentence": "They plan to read the meter every morning for two ____.", "answer": "weeks", "alternatives": [] },
+          { "sentence": "The survey will ask ____ students about their showers.", "answer": "thirty", "alternatives": ["30"] },
+          { "sentence": "The presentation will include a ____ of water use on each day.", "answer": "chart", "alternatives": [] },
+          { "sentence": "Data collection should finish by the ____.", "answer": "tenth", "alternatives": ["10th"] }
+        ]
+      }
+    }
+  ]
+}

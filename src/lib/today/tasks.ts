@@ -40,6 +40,8 @@ export const storedTasksSchema = z.object({
   reading: taskProgressSchema.optional(),
   /** Dinleme (SPEC 4, 8.2): count = bugün kaydedilen "Ne öğrendin?" sayısı; done = 2+ cümle, 15+ kelime */
   listening: taskProgressSchema.optional(),
+  /** Konuşma (SPEC 4, 9.2): count = bugün kaydedilen konuşma saniyesi; done = 120 sn */
+  speaking: taskProgressSchema.optional(),
 });
 
 export type StoredTasks = z.infer<typeof storedTasksSchema>;
@@ -82,6 +84,7 @@ export const TASK_HREFS: Record<TaskKey, string> = {
   error_review: "/errors/practice",
   reading: "/library",
   listening: "/videos",
+  speaking: "/ielts/speaking",
 };
 
 /** Hata tekrarı görevinin göründüğü günler (ISO: 3 = Çarşamba, 6 = Cumartesi). SPEC 7.4. */
@@ -92,6 +95,9 @@ export const JOURNAL_TASK_MIN_WORDS = 50;
 
 /** Okuma görevini tamamlayan dakika (SPEC 4, 8.1). */
 export const READING_TASK_MINUTES = 15;
+
+/** Konuşma görevini tamamlayan toplam konuşma süresi (saniye; SPEC 4, 9.2). */
+export const SPEAKING_TASK_SECONDS = 120;
 
 export type TaskContext = {
   /** Şu an vadesi gelmiş tekrar kartı sayısı */
@@ -118,6 +124,8 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
   const reading = tasks.reading ?? { done: false, count: 0 };
   const readingDone = reading.done || reading.count >= READING_TASK_MINUTES;
   const listening = tasks.listening ?? { done: false, count: 0 };
+  const speaking = tasks.speaking ?? { done: false, count: 0 };
+  const speakingDone = speaking.done || speaking.count >= SPEAKING_TASK_SECONDS;
 
   // Tekrar: kart yoksa kendiliğinden tamam. Hedef, kalan kartlar + bugün yapılanlar (üst sınırlı).
   const reviewTotal = Math.min(ctx.dueCount + review.count, ctx.settings.review_cap);
@@ -187,6 +195,15 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
       total: null,
       auto: false,
       href: TASK_HREFS.listening,
+    },
+    {
+      key: "speaking",
+      status: statusOf(speakingDone, speaking.count),
+      // Ekranda dakika: count saniye olarak saklanır.
+      count: Math.min(Math.floor(speaking.count / 60), SPEAKING_TASK_SECONDS / 60),
+      total: SPEAKING_TASK_SECONDS / 60,
+      auto: false,
+      href: TASK_HREFS.speaking,
     },
   ];
   // Hata tekrarı yalnızca haftanın iki gününde ve hata defteri boş değilse görünür.

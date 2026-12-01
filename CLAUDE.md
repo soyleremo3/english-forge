@@ -42,10 +42,11 @@ npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words
 npm run seed       # data/words.ngsl.json → words tablosu (service role, yalnızca yerel)
 npm run words:report   # kalite özeti: işlev kelimeleri, alternatifler, kural uyarıları, --only komutu
 npm run models     # Gemini model listesi
-npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading, video: -- video, IELTS: -- ielts
+npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading, video: -- video, IELTS: -- ielts; tek istekli: -- speaking (webm + m4a ses), -- ielts-reading, -- ielts-listening
 npx tsx scripts/verify-book-suggestions.ts   # kitap önerilerini Gutenberg RDF'lerinden doğrula (ağa çıkar; yalnızca liste değişince)
 npx tsx scripts/verify-videos.ts             # data/videos.json kanal/oynatma listelerini YouTube'dan doğrula (ağa çıkar; yalnızca liste değişince)
 python scripts/make-test-books.py            # e2e deneme kitaplarını (e2e/fixtures/test-book.epub, .pdf) yeniden üret
+powershell -ExecutionPolicy Bypass -File scripts/make-speech-fixtures.ps1   # konuşma kayıtları (e2e/fixtures/speech.wav/.webm/.m4a; Windows sesi + ffmpeg)
 ```
 
 Kelime içerik kuralları SPEC 5.1'de. Alternatif yazım kuralının istisnaları `data/alternative-exceptions.json` dosyasında (`kind: "exclude" | "allow"`); koda gömülmez.
@@ -114,7 +115,13 @@ src/lib/videos/           YouTube adres kuralları + nocookie oynatıcı adresi 
 src/components/videos     video listesi, oynatıcı, "Ne öğrendin", kelime ekleme, konu önerileri
 src/app/(app)/ielts       IELTS ana ekranı, yazma (write/[task]) ve deneme ([id]) (SPEC 9.1)
 src/lib/ielts/            görev ayarları, süre/aşım (tasks.ts), Task 1 verisi ve kuralları (chart-data.ts), band hesabı (band.ts; Writing görev bandı 0,5'e AŞAĞI), konu/taslak (prompt.ts), yerel bankalar (banks.ts; data/ielts-task1.json, data/ielts-task2.json), geri bildirim işleme (feedback.ts), ielts-server.ts
-src/components/ielts      yazma ekranı, Task 1 grafiği ve band grafiği (elle SVG, renkler --series-1..8), geri bildirim, hedef formu
+src/components/ielts      yazma ekranı, Task 1 grafiği ve band grafiği (elle SVG, renkler --series-1..8; Writing/Speaking ayrı çizgi), geri bildirim, hedef formu, Reading/Listening alıştırması ve sonucu
+src/app/(app)/ielts/speaking, reading, listening  Speaking Part 1/2/3 ([part]) ve 4/3/2 (SPEC 9.2, 9.3), Reading/Listening (SPEC 9.4)
+src/lib/ielts/speaking.ts, speaking-server.ts  Speaking bankası (data/ielts-speaking.json), deneme konusu/sonucu şemaları, kayıt + Konuşma görevi + tek istekli ses değerlendirmesi (ses sunucuya KAYDEDİLMEZ; bilgi notu onayı settings.speaking_ai_notice_at)
+src/lib/ielts/practice.ts, practice-bank.ts, practice-server.ts  Reading/Listening şeması, kodla doğrulama ve cevap kontrolü, yerel bankalar (data/ielts-reading.json, data/ielts-listening.json); links.ts (doğrulanmış British Council adresi)
+src/lib/speaking/         ses biçimi eşlemesi (audio-format.ts: webm→audio/webm, mp4→audio/m4a), süreler + görev (limits.ts), akıcılık (fluency.ts), cihazdaki ses (local-audio.ts, IndexedDB, son 10 deneme)
+src/hooks/use-recorder.ts, use-speech-recognition.ts, use-speech-queue.ts  MediaRecorder (Türkçe hata sınıfları), Web Speech transkript yedeği, Listening metnini cümle cümle okuma
+src/components/speaking   kayıt paneli, bilgi notu, Part 1/2/3 ve 4/3/2 oturumları, sonuç görünümleri
 src/lib/text/word-count.ts  ORTAK kelime sayacı (günlük yazı + IELTS; kural testle belgeli)
 src/lib/supabase/json.ts  JsonValue: NOT NULL jsonb kolonlarına yazarken (Supabase CLI 3.x tipleri)
 src/lib/data-export.ts    "Verilerimi indir" JSON'u
@@ -160,6 +167,8 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 - Form alanları kontrolsüz (ref/FormData) tutulur: telefonda sayfa tam yüklenmeden yazılan metin hidrasyonda kaybolmasın.
 - Elle/kitaptan eklenen kelime (`source='manual'|'book'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle/kitaptan eklenenler ve okuyucudan öne alınanlar (`user_words.prioritized_at`) devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8; kural `isCarryoverCandidate`).
 - Kitap dosyaları tarayıcıda IndexedDB'de ArrayBuffer olarak saklanır (Safari özel sekmede Blob yazamaz); anahtar kitap id + boyut, dosya değişmedikçe Storage'dan yeniden indirilmez (aylık 5 GB veri çıkışı). Testler gerçek Gutenberg'e ve YouTube oEmbed'e çıkmaz (`ef-gutenberg-mock` / `GUTENBERG_MOCK=1`, `ef-oembed-mock` / `OEMBED_MOCK=1`).
+- Speaking sesi sunucuya ve Storage'a yazılmaz; yalnızca değerlendirme isteğinde bellekte kullanılır (server action gövdesi en fazla 4,5 MB, `next.config.ts`). Gemini'ye gönderimde türler `geminiAudioMime` ile eşlenir ve her dosyanın önüne "Recording N" etiketi eklenir (yoksa model kayıtları birleştirebiliyor). e2e: Chromium sahte mikrofon (`playwright.config.ts`), WebKit'te getUserMedia/MediaRecorder init script taklidi, uzun süreler `page.clock` ile.
+- Alt menü (`src/components/nav/app-nav.tsx`) hidrasyondan sonra bir kez yeniden kurulur: hidrasyon bitmeden gezinilirse React öznitelik farkını düzeltmiyor, eski sekme seçili kalıyordu (WebKit'te görüldü).
 - YouTube oynatıcısı yalnızca `youtube-nocookie.com` + `playsinline=1`, iframe `referrerpolicy="strict-origin-when-cross-origin"`; sitenin geneline `Referrer-Policy: no-referrer` eklenmez (YouTube "Error 153").
 - Yönlendirmelerde `request.nextUrl.origin` yerine `requestOrigin()` (`src/lib/request-origin.ts`) kullanılır: `dev:lan` ile `0.0.0.0` üzerinde çalışırken doğru adrese dönülür.
 - SPEC'te olmayan bir karar gerekirse önce kullanıcıya sorulur, tahminle ilerlenmez.

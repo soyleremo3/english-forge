@@ -259,7 +259,7 @@ describe("buildActivityCalendar", () => {
 // --- Rozetler ------------------------------------------------------------------
 
 describe("earnedBadges", () => {
-  const none = { longestStreak: 0, learnedWords: 0, ngslPercent: 0, perfectDailyTest: false, sentences: 0, finishedBook: false };
+  const none = { longestStreak: 0, learnedWords: 0, ngslPercent: 0, perfectDailyTest: false, sentences: 0, finishedBook: false, ieltsAttempts: 0 };
 
   it("başlangıçta rozet yok", () => {
     expect(earnedBadges(none)).toEqual([]);
@@ -267,7 +267,7 @@ describe("earnedBadges", () => {
 
   it("eşiklerde kazanılır", () => {
     expect(
-      earnedBadges({ longestStreak: 7, learnedWords: 500, ngslPercent: 25, perfectDailyTest: true, sentences: 50, finishedBook: true }),
+      earnedBadges({ ...none, longestStreak: 7, learnedWords: 500, ngslPercent: 25, perfectDailyTest: true, sentences: 50, finishedBook: true, ieltsAttempts: 1 }),
     ).toEqual([
       "streak_1",
       "streak_7",
@@ -277,7 +277,13 @@ describe("earnedBadges", () => {
       "perfect_daily_test",
       "sentences_50",
       "first_book",
+      "first_ielts",
     ]);
+  });
+
+  it("İlk IELTS denemesi: Writing ya da Speaking denemesi kaydı (geriye dönük sayım)", () => {
+    expect(earnedBadges({ ...none, ieltsAttempts: 0 })).not.toContain("first_ielts");
+    expect(earnedBadges({ ...none, ieltsAttempts: 3 })).toContain("first_ielts");
   });
 
   it("eşiğin bir altında kazanılmaz", () => {
@@ -289,7 +295,7 @@ describe("earnedBadges", () => {
   it("SPEC 6'daki bütün rozetler tanımlı ve anahtarlar tekil", () => {
     const keys = BADGES.map((b) => b.key);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(keys).toHaveLength(16);
+    expect(keys).toHaveLength(17);
   });
 });
 

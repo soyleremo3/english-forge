@@ -4,7 +4,12 @@
 //   npm run ai:smoke -- reading   → Aşama 3: okuyucu sözlüğü (kelime + cümle) + bölüm özeti kontrolü
 //   npm run ai:smoke -- video     → Aşama 3: "Ne öğrendin?" kontrolü + konu önerileri (adres reddi denetlenir)
 //   npm run ai:smoke -- ielts     → Aşama 4: IELTS Task 1 verisi (kurallar denetlenir) + Task 2 geri bildirimi
-// Her modda tam olarak 2 görev çalışır. Model zinciri ilk modelle sınırlanır: en fazla 2 Gemini isteği
+//   npm run ai:smoke -- speaking         → Aşama 4: TEK istek; Speaking Part 1 değerlendirmesi, iki kayıt: Chrome
+//                                          biçimi (e2e/fixtures/speech.webm → audio/webm) ve iPhone Safari biçimi
+//                                          (speech.m4a → audio/m4a). İki biçimin de kabul edildiğini doğrular.
+//   npm run ai:smoke -- ielts-reading    → Aşama 4: TEK istek; Reading seti (kurallar kodla denetlenir)
+//   npm run ai:smoke -- ielts-listening  → Aşama 4: TEK istek; Listening seti (kurallar kodla denetlenir)
+// Diğer modlarda tam olarak 2 görev çalışır. Model zinciri ilk modelle sınırlanır: en fazla 2 Gemini isteği
 // (yedek modele geçilmez). Kullanıcı verisine dokunmaz, ai_usage'a yazmaz (oturum yok). Anahtar yazdırılmaz.
 
 import { type AiAttempt, generateStructured, getModelChain } from "@/lib/ai";
@@ -31,6 +36,13 @@ import {
   ieltsWritingFeedbackSchema,
   ieltsWritingFeedbackSystem,
 } from "@/lib/prompts/ielts-writing-feedback";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { buildSpeakingAi } from "@/lib/ielts/speaking";
+import { listeningIssues, readingIssues } from "@/lib/ielts/practice";
+import { ieltsListeningSchema, ieltsListeningSystem, ieltsPracticePrompt, ieltsReadingSchema, ieltsReadingSystem } from "@/lib/prompts/ielts-practice";
+import { ieltsSpeakingFeedbackPrompt, ieltsSpeakingFeedbackSchema, ieltsSpeakingFeedbackSystem } from "@/lib/prompts/ielts-speaking-feedback";
+import { geminiAudioMime } from "@/lib/speaking/audio-format";
 import { loadLocalEnv } from "./load-env";
 
 loadLocalEnv();
@@ -51,12 +63,87 @@ async function main() {
     if (attempts > MAX_REQUESTS) throw new Error("İstek sınırı aşıldı.");
   };
 
-  if (process.argv.includes("writing")) await writing(onAttempt);
+  if (process.argv.includes("speaking")) await speaking(onAttempt);
+  else if (process.argv.includes("ielts-reading")) await practice("reading", onAttempt);
+  else if (process.argv.includes("ielts-listening")) await practice("listening", onAttempt);
+  else if (process.argv.includes("writing")) await writing(onAttempt);
   else if (process.argv.includes("reading")) await reading(onAttempt);
   else if (process.argv.includes("video")) await video(onAttempt);
   else if (process.argv.includes("ielts")) await ielts(onAttempt);
   else await phase2a(onAttempt);
   console.log(`Toplam Gemini isteği: ${attempts} (sınır ${MAX_REQUESTS})`);
+}
+
+/** Speaking: iki biçim (webm, m4a) tek istekte; transkript bilinen metne yakın olmalı. */
+async function speaking(onAttempt: (a: AiAttempt) => void) {
+  const dir = path.join(process.cwd(), "e2e", "fixtures");
+  const files = [
+    { file: "speech.webm", blobType: "audio/webm;codecs=opus" }, // Chrome MediaRecorder
+    { file: "speech.m4a", blobType: "audio/mp4" }, // iPhone Safari MediaRecorder
+  ].map(({ file, blobType }) => {
+    const mediaType = geminiAudioMime(blobType);
+    if (!mediaType) throw new Error(`Desteklenmeyen tür: ${blobType}`);
+    console.log(`  ${file}: ${blobType} → ${mediaType}`);
+    return { data: new Uint8Array(readFileSync(path.join(dir, file))), mediaType };
+  }).map((f, i) => ({ ...f, label: `Recording ${i + 1}` }));
+  const input = {
+    part: "speaking_part1" as const,
+    questions: ["What do you usually do at the weekend?", "How do you relax after school?"],
+    clip_seconds: [16, 16],
+  };
+  console.log("1) Speaking Part 1 değerlendirmesi (2 kayıt: webm + m4a, tek istek, CEFR B1)");
+  const r = await generateStructured({
+    schema: ieltsSpeakingFeedbackSchema,
+    system: ieltsSpeakingFeedbackSystem("speaking_part1", "B1"),
+    prompt: ieltsSpeakingFeedbackPrompt(input),
+    files,
+    timeoutMs: 60_000,
+    onAttempt,
+  });
+  const ai = buildSpeakingAi(r.data);
+  r.data.transcripts.forEach((t, i) => console.log(`  transkript ${i + 1} (${files[i]?.mediaType}): ${t}`));
+  const ok = r.data.transcripts.length === 2 && r.data.transcripts.every((t) => /basketball|robots|weekend/i.test(t));
+  console.log(`  iki biçim de anlaşıldı: ${ok ? "EVET" : "HAYIR"}`);
+  console.log(
+    `  kriterler: ${Object.entries(ai.criteria)
+      .map(([k, v]) => `${k} ${v.band}`)
+      .join(", ")} → görev bandı ${ai.band} (aşağı yuvarlama)`,
+  );
+  console.log(`  not: ${ai.comment_tr}`);
+  console.log(`  hatalar: ${ai.errors.map((e) => `${e.original} → ${e.corrected}`).join("; ") || "yok"}`);
+  if (!ok) process.exitCode = 1;
+}
+
+async function practice(kind: "reading" | "listening", onAttempt: (a: AiAttempt) => void) {
+  console.log(`1) IELTS ${kind === "reading" ? "Reading" : "Listening"} seti (tek istek, CEFR B1)`);
+  if (kind === "reading") {
+    const r = await generateStructured({
+      schema: ieltsReadingSchema,
+      system: ieltsReadingSystem("B1"),
+      prompt: ieltsPracticePrompt({ avoid: [] }),
+      timeoutMs: 45_000,
+      onAttempt,
+    });
+    const issues = readingIssues(r.data);
+    console.log(`  başlık: ${r.data.title}`);
+    console.log(`  TFNG: ${r.data.tfng.map((q) => q.answer).join(", ")} · başlıklar: ${r.data.headings.answers.map((a) => `${a.paragraph}=${a.heading}`).join(", ")}`);
+    console.log(`  boşluklar: ${r.data.gaps.map((g) => g.answer).join(", ")}`);
+    console.log(`  kural sorunları: ${issues.length === 0 ? "yok" : issues.join("; ")}`);
+    if (issues.length > 0) process.exitCode = 1;
+    return;
+  }
+  const r = await generateStructured({
+    schema: ieltsListeningSchema,
+    system: ieltsListeningSystem("B1"),
+    prompt: ieltsPracticePrompt({ avoid: [] }),
+    timeoutMs: 45_000,
+    onAttempt,
+  });
+  const issues = listeningIssues(r.data);
+  console.log(`  başlık: ${r.data.title} · ${r.data.lines.length} satır, konuşmacılar: ${[...new Set(r.data.lines.map((l) => l.speaker))].join("/")}`);
+  console.log(`  seçmeli: ${r.data.mcq.map((q) => q.answer).join(", ")} · boşluklar: ${r.data.gaps.map((g) => g.answer).join(", ")}`);
+  console.log(`  kural sorunları: ${issues.length === 0 ? "yok" : issues.join("; ")}`);
+  if (issues.length > 0) process.exitCode = 1;
 }
 
 async function phase2a(onAttempt: (a: AiAttempt) => void) {

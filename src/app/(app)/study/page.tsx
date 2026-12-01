@@ -20,6 +20,9 @@ const IELTS_ITEMS = [
   { href: "/ielts", ...t.items.ieltsHome },
   { href: "/ielts/write/task1", ...t.items.ieltsTask1 },
   { href: "/ielts/write/task2", ...t.items.ieltsTask2 },
+  { href: "/ielts/speaking", ...t.items.ieltsSpeaking },
+  { href: "/ielts/reading", ...t.items.ieltsReading },
+  { href: "/ielts/listening", ...t.items.ieltsListening },
 ] as const;
 
 function Group({ title, items }: { title: string; items: readonly { href: string; title: string; hint: string }[] }) {

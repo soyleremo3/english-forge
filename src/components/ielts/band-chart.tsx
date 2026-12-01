@@ -1,14 +1,17 @@
 import { tr } from "@/i18n/tr";
 import { formatBand } from "@/lib/ielts/band";
-import type { WritingKind } from "@/lib/ielts/tasks";
+import type { SpeakingPart, WritingKind } from "@/lib/ielts/tasks";
 import { formatIsoDate } from "@/lib/time";
 
 const t = tr.ielts.chart;
 
-export type BandPoint = { id: string; date: string; kind: WritingKind; band: number };
+export type BandPoint = { id: string; date: string; kind: WritingKind | SpeakingPart; band: number };
 
-// Zaman içinde tahmini band (SPEC 9.1): elle çizilmiş SVG, kütüphane yok. Tek çizgi (bütün denemeler, sırayla),
-// işaret şekli görevi gösterir (Task 1 daire, Task 2 kare), hedef band kesikli çizgi. Veriler tablo olarak da var.
+const isSpeaking = (k: BandPoint["kind"]) => k.startsWith("speaking");
+
+// Zaman içinde tahmini band (SPEC 9.1, 9.5): elle çizilmiş SVG, kütüphane yok. Writing ve Speaking ayrı çizgi
+// (--series-1, --series-2; denemeler sırayla), işaret şekli görevi gösterir (Task 1 daire, Task 2 kare, Speaking
+// eşkenar dörtgen), hedef band kesikli çizgi. Veriler tablo olarak da var.
 
 const W = 360;
 const H = 180;
@@ -60,19 +63,40 @@ export function BandChart({ points, target }: { points: readonly BandPoint[]; ta
             </text>
           </g>
         )}
-        {points.length > 1 && (
-          <polyline
-            points={points.map((p, i) => `${x(i)},${y(p.band)}`).join(" ")}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth={2}
-            strokeLinejoin="round"
-          />
-        )}
+        {(["writing", "speaking"] as const).map((series) => {
+          const idx = points.flatMap((p, i) => ((series === "speaking") === isSpeaking(p.kind) ? [i] : []));
+          if (idx.length < 2) return null;
+          return (
+            <polyline
+              key={series}
+              data-testid={`band-line-${series}`}
+              points={idx.map((i) => `${x(i)},${y(points[i]!.band)}`).join(" ")}
+              fill="none"
+              stroke={series === "speaking" ? "var(--series-2)" : "var(--series-1)"}
+              strokeWidth={2}
+              strokeLinejoin="round"
+            />
+          );
+        })}
         {points.map((p, i) => {
           const label = `${formatIsoDate(p.date)} · ${tr.ielts.kinds[p.kind]}: ${formatBand(p.band)}`;
+          if (isSpeaking(p.kind)) {
+            const cx = x(i);
+            const cy = y(p.band);
+            return (
+              <polygon
+                key={p.id}
+                points={`${cx},${cy - 6} ${cx + 6},${cy} ${cx},${cy + 6} ${cx - 6},${cy}`}
+                fill="var(--series-2)"
+                stroke="var(--surface)"
+                strokeWidth={2}
+              >
+                <title>{label}</title>
+              </polygon>
+            );
+          }
           return p.kind === "writing_task1" ? (
-            <circle key={p.id} cx={x(i)} cy={y(p.band)} r={5} fill="var(--accent)" stroke="var(--surface)" strokeWidth={2}>
+            <circle key={p.id} cx={x(i)} cy={y(p.band)} r={5} fill="var(--series-1)" stroke="var(--surface)" strokeWidth={2}>
               <title>{label}</title>
             </circle>
           ) : (
@@ -83,7 +107,7 @@ export function BandChart({ points, target }: { points: readonly BandPoint[]; ta
               width={10}
               height={10}
               rx={2}
-              fill="var(--accent)"
+              fill="var(--series-1)"
               stroke="var(--surface)"
               strokeWidth={2}
             >
@@ -102,12 +126,16 @@ export function BandChart({ points, target }: { points: readonly BandPoint[]; ta
       </svg>
       <ul className="flex flex-wrap gap-x-4 text-xs text-muted">
         <li className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="inline-block size-2.5 rounded-full bg-accent" />
+          <span aria-hidden="true" className="inline-block size-2.5 rounded-full bg-[var(--series-1)]" />
           {tr.ielts.kinds.writing_task1}
         </li>
         <li className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="inline-block size-2.5 rounded-sm bg-accent" />
+          <span aria-hidden="true" className="inline-block size-2.5 rounded-sm bg-[var(--series-1)]" />
           {tr.ielts.kinds.writing_task2}
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden="true" className="inline-block size-2.5 rotate-45 bg-[var(--series-2)]" />
+          {t.speaking}
         </li>
       </ul>
       <details className="text-sm">

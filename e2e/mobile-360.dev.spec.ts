@@ -53,6 +53,13 @@ test("bütün ekranlar 360 px genişlikte taşmadan çizilir", async ({ page, br
     ["ielts", "/ielts"],
     ["ielts-task1", "/ielts/write/task1"],
     ["ielts-task2", "/ielts/write/task2"],
+    ["ielts-speaking", "/ielts/speaking"],
+    ["ielts-part1", "/ielts/speaking/part1"],
+    ["ielts-part2", "/ielts/speaking/part2"],
+    ["ielts-part3", "/ielts/speaking/part3"],
+    ["ielts-432", "/ielts/speaking/432"],
+    ["ielts-reading", "/ielts/reading"],
+    ["ielts-listening", "/ielts/listening"],
   ];
   for (const [name, path] of routes) {
     await page.goto(path);

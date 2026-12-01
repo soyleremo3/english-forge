@@ -1,3 +1,4 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { loadLocalEnv } from "./scripts/load-env";
 
@@ -19,6 +20,9 @@ const HOST = process.env.E2E_HOST || "localhost";
 //   E2E_BASE_URL=http://localhost:3000 E2E_DEV=1
 const EXISTING = process.env.E2E_BASE_URL;
 
+/** Chromium'un sahte mikrofonunun çaldığı kayıt (scripts/make-speech-fixtures.ps1). */
+const FAKE_AUDIO = path.resolve("e2e", "fixtures", "speech.wav");
+
 export default defineConfig({
   testDir: "./e2e",
   // Kota güvenliği: E2E_DEV=1 iken sahte yapay zekâ modu doğrulanmadan hiçbir test başlamaz.
@@ -32,7 +36,21 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "masaüstü-chromium", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "masaüstü-chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Speaking (SPEC 9.2): sahte mikrofon; izin penceresi çıkmaz, mikrofon e2e/fixtures/speech.wav'ı çalar.
+        permissions: ["microphone"],
+        launchOptions: {
+          args: [
+            "--use-fake-ui-for-media-stream",
+            "--use-fake-device-for-media-stream",
+            `--use-file-for-fake-audio-capture=${FAKE_AUDIO}`,
+          ],
+        },
+      },
+    },
     { name: "iphone-safari", use: { ...devices["iPhone 14"] } },
   ],
   webServer: EXISTING
