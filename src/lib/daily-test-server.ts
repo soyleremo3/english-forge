@@ -9,7 +9,8 @@ import { MISTAKE_LOOKBACK_DAYS, selectDailyTestWords } from "@/lib/study/daily-t
 import { isPlanComplete } from "@/lib/study/new-words-plan";
 import { finalResult, gradeAnswer, type QuizAnswer, scoreQuiz, withAppeal } from "@/lib/study/quiz";
 import { ensureStudyDay, loadSettings, loadToday, updateDayTasks } from "@/lib/study-days";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 import { addDays, getStudyDate, type IsoDate, startOfStudyDay } from "@/lib/time";
 import { parseTasks } from "@/lib/today/tasks";
 
@@ -197,7 +198,7 @@ export async function submitDailyTest(
       result: a.result,
       appealed: a.appealed,
       final: finalResult(a),
-    })) as unknown as Json,
+    })) as unknown as JsonValue,
   });
   if (quizError) fail("Test kaydedilemedi", quizError.message);
 

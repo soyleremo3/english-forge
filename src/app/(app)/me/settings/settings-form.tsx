@@ -225,8 +225,7 @@ export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage:
               id="ielts_target_date"
               name="ielts_target_date"
               type="date"
-              defaultValue={values.ielts_target_date}
-              required
+              defaultValue={values.ielts_target_date ?? ""}
               aria-invalid={errors.ielts_target_date ? true : undefined}
               aria-describedby={describedBy("ielts_target_date")}
               className={inputClass}

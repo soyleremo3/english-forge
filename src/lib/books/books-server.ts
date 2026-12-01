@@ -10,7 +10,8 @@ import {
   parseProgress,
   storagePath,
 } from "@/lib/books/books";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 
 // Kitaplık (SPEC 8.1, 11): books kayıtları ve Storage dosyaları. Dosya tarayıcıdan doğrudan Storage'a
 // yüklenir; sunucu kaydı açar, yüklemeyi doğrular ve kaydı tamamlar. Yarım kalan yükleme temizlenir.
@@ -215,7 +216,7 @@ export async function saveProgress(
 ): Promise<{ finishedNow: boolean }> {
   const { data, error } = await supabase
     .from("books")
-    .update({ progress: progress as unknown as Json, updated_at: now.toISOString() })
+    .update({ progress: progress as unknown as JsonValue, updated_at: now.toISOString() })
     .eq("user_id", userId)
     .eq("id", id)
     .select("finished_at")

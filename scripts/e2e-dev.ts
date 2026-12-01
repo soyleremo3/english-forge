@@ -14,6 +14,7 @@
  *   "writing": günlük yazı, hata defteri ve hata alıştırması (yapay zekâ sahte modda).
  *   "reading": kitaplık ve okuyucu (yapay zekâ ve Gutenberg sahte modda; Storage dosyaları da temizlenir).
  *   "videos": video ve konu kütüphanesi (yapay zekâ ve YouTube oEmbed sahte modda).
+ *   "ielts": IELTS ana ekranı ve Writing Task 1/2 (yapay zekâ sahte modda).
  *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
  *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
@@ -77,6 +78,7 @@ async function main() {
       "word_lookups",
       "videos",
       "video_topics",
+      "ielts_attempts",
     ] as const) {
       await admin.from(t).delete().eq("user_id", userId);
     }
@@ -175,6 +177,8 @@ async function main() {
     { name: "reading", specs: ["e2e/reading.dev.spec.ts"], prepare: prepareAi },
     // Video ve konu kütüphanesi (SPEC 8.2): sahte yapay zekâ + sahte oEmbed; ağa ve Gemini'ye çıkılmaz.
     { name: "videos", specs: ["e2e/videos.dev.spec.ts"], prepare: prepareAi },
+    // IELTS Writing (SPEC 9.1): sahte yapay zekâ; sınav tarihi boş başlar (DEFAULT_SETTINGS).
+    { name: "ielts", specs: ["e2e/ielts.dev.spec.ts"], prepare: prepareAi },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.

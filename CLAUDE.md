@@ -42,7 +42,7 @@ npm run enrich -- --limit 50   # NGSL'yi Gemini ile zenginleştir → data/words
 npm run seed       # data/words.ngsl.json → words tablosu (service role, yalnızca yerel)
 npm run words:report   # kalite özeti: işlev kelimeleri, alternatifler, kural uyarıları, --only komutu
 npm run models     # Gemini model listesi
-npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading, video: -- video
+npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading, video: -- video, IELTS: -- ielts
 npx tsx scripts/verify-book-suggestions.ts   # kitap önerilerini Gutenberg RDF'lerinden doğrula (ağa çıkar; yalnızca liste değişince)
 npx tsx scripts/verify-videos.ts             # data/videos.json kanal/oynatma listelerini YouTube'dan doğrula (ağa çıkar; yalnızca liste değişince)
 python scripts/make-test-books.py            # e2e deneme kitaplarını (e2e/fixtures/test-book.epub, .pdf) yeniden üret
@@ -112,6 +112,11 @@ src/components/reader, library  okuyucu (EPUB/PDF görünümü, kelime penceresi
 src/app/(app)/videos      video ve konu kütüphanesi (SPEC 8.2)
 src/lib/videos/           YouTube adres kuralları + nocookie oynatıcı adresi (youtube.ts), katalog (catalog.ts, data/videos.json), konu önerisi kuralları (topics.ts), "Ne öğrendin" (video.ts); videos-server.ts, topics-server.ts, oembed-server.ts (sahte mod src/lib/dev/oembed-mock.ts)
 src/components/videos     video listesi, oynatıcı, "Ne öğrendin", kelime ekleme, konu önerileri
+src/app/(app)/ielts       IELTS ana ekranı, yazma (write/[task]) ve deneme ([id]) (SPEC 9.1)
+src/lib/ielts/            görev ayarları, süre/aşım (tasks.ts), Task 1 verisi ve kuralları (chart-data.ts), band hesabı (band.ts; Writing görev bandı 0,5'e AŞAĞI), konu/taslak (prompt.ts), yerel bankalar (banks.ts; data/ielts-task1.json, data/ielts-task2.json), geri bildirim işleme (feedback.ts), ielts-server.ts
+src/components/ielts      yazma ekranı, Task 1 grafiği ve band grafiği (elle SVG, renkler --series-1..8), geri bildirim, hedef formu
+src/lib/text/word-count.ts  ORTAK kelime sayacı (günlük yazı + IELTS; kural testle belgeli)
+src/lib/supabase/json.ts  JsonValue: NOT NULL jsonb kolonlarına yazarken (Supabase CLI 3.x tipleri)
 src/lib/data-export.ts    "Verilerimi indir" JSON'u
 src/stores/               Zustand + persist (localStorage) çalışma oturumları
 src/components/study, quiz  kart, grup çalışması, sınav ekranları

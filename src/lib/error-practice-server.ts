@@ -22,7 +22,8 @@ import {
   mockErrorPractice,
 } from "@/lib/prompts/error-practice";
 import { loadSettings, loadToday, updateDayTasks } from "@/lib/study-days";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 import { getStudyDate } from "@/lib/time";
 
 // "Hatalarımdan çalış" (SPEC 7.4): alıştırma üretimi (yapay zekâ, TEK istek; kapalıysa kendi hatalı cümlelerin)
@@ -123,7 +124,7 @@ export async function submitErrorPractice(
       result: a.result,
       appealed: a.appealed,
       final: isPracticePassing(a) ? "correct" : "wrong",
-    })) as unknown as Json,
+    })) as unknown as JsonValue,
   });
   if (error) throw new Error(`Alıştırma kaydedilemedi: ${error.message}`);
 

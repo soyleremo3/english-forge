@@ -3,6 +3,7 @@
 //   npm run ai:smoke -- writing   → Aşama 2b: günlük yazı geri bildirimi (150+ kelime, band dahil) + hata alıştırması
 //   npm run ai:smoke -- reading   → Aşama 3: okuyucu sözlüğü (kelime + cümle) + bölüm özeti kontrolü
 //   npm run ai:smoke -- video     → Aşama 3: "Ne öğrendin?" kontrolü + konu önerileri (adres reddi denetlenir)
+//   npm run ai:smoke -- ielts     → Aşama 4: IELTS Task 1 verisi (kurallar denetlenir) + Task 2 geri bildirimi
 // Her modda tam olarak 2 görev çalışır. Model zinciri ilk modelle sınırlanır: en fazla 2 Gemini isteği
 // (yedek modele geçilmez). Kullanıcı verisine dokunmaz, ai_usage'a yazmaz (oturum yok). Anahtar yazdırılmaz.
 
@@ -22,6 +23,14 @@ import { readingSummaryPrompt, readingSummarySchema, readingSummarySystem } from
 import { videoSummaryPrompt, videoSummarySchema, videoSummarySystem } from "@/lib/prompts/video-summary";
 import { videoTopicsPrompt, videoTopicsSchema, videoTopicsSystem } from "@/lib/prompts/video-topics";
 import { acceptTopics, toTopicViews } from "@/lib/videos/topics";
+import { task1DataIssues } from "@/lib/ielts/chart-data";
+import { buildIeltsFeedback, splitParagraphs } from "@/lib/ielts/feedback";
+import { ieltsTask1DataPrompt, ieltsTask1DataSchema, ieltsTask1DataSystem } from "@/lib/prompts/ielts-task1-data";
+import {
+  ieltsWritingFeedbackPrompt,
+  ieltsWritingFeedbackSchema,
+  ieltsWritingFeedbackSystem,
+} from "@/lib/prompts/ielts-writing-feedback";
 import { loadLocalEnv } from "./load-env";
 
 loadLocalEnv();
@@ -45,6 +54,7 @@ async function main() {
   if (process.argv.includes("writing")) await writing(onAttempt);
   else if (process.argv.includes("reading")) await reading(onAttempt);
   else if (process.argv.includes("video")) await video(onAttempt);
+  else if (process.argv.includes("ielts")) await ielts(onAttempt);
   else await phase2a(onAttempt);
   console.log(`Toplam Gemini isteği: ${attempts} (sınır ${MAX_REQUESTS})`);
 }
@@ -175,6 +185,50 @@ async function video(onAttempt: (a: AiAttempt) => void) {
   console.log(`  adres denetimi: ${accepted ? "temiz (kabul)" : "ADRES BENZERİ İÇERİK VAR (reddedildi)"}`);
   for (const topic of toTopicViews(t.data.topics)) console.log(`   - ${topic.title} · "${topic.query}" · ${topic.reason}
      ${topic.href}`);
+}
+
+
+const IELTS_ESSAY = [
+  "Nowadays many people think that schools should teach students how to cook. In my opinion, this is a good idea because cooking is a important life skill and it help young people to live healthy.",
+  "Firstly, a lot of teenagers eat fast food every day. If they learn to cook simple meals at school, they can prepare cheaper and more healthy food at home. For example, my friend learned to make soup and salad in a summer course, and now he cook for his family twice a week. This also teach responsibility and planning, because you need to buy ingredients and manage your time.",
+  "Secondly, cooking lessons can improve other subjects. Students use maths when they measure ingredients and they learn science when they see how heat change food. Moreover, working together in a kitchen is a good way to develop teamwork and communication skills, which are useful in every job.",
+  "On the other hand, some people says that schools already have too many subjects and there is not enough time. They also worry about the cost of kitchens and equipment. However, I believe that even one hour in a week would make a big difference, and schools could share kitchens with local community centres to reduce the cost.",
+  "In conclusion, I strongly agree that every school should teach cooking. It helps students to stay healthy, supports other lessons and prepares them for adult life. Governments should give schools the money they need for this.",
+].join("\n\n");
+
+async function ielts(onAttempt: (a: AiAttempt) => void) {
+  console.log("1) IELTS Task 1 verisi (tek istek; yeniden deneme yok)");
+  const d = await generateStructured({
+    schema: ieltsTask1DataSchema,
+    system: ieltsTask1DataSystem(),
+    prompt: ieltsTask1DataPrompt({ chart_type: "bar", avoid: [] }),
+    onAttempt,
+  });
+  console.log(`  ${d.data.chart_type}: ${d.data.title} · ${d.data.categories.length} kategori, ${d.data.series.length} seri`);
+  const issues = task1DataIssues(d.data);
+  console.log(issues.length === 0 ? "  kurallar: geçti" : `  kurallar: GEÇMEDİ (${issues.join("; ")})`);
+
+  console.log(`2) IELTS Task 2 geri bildirimi (${countWords(IELTS_ESSAY)} kelime, tek istek)`);
+  const input = {
+    task: "writing_task2" as const,
+    question: "Some people think that every school should teach students how to cook. To what extent do you agree or disagree?",
+    chart: null,
+    paragraphs: splitParagraphs(IELTS_ESSAY),
+    word_count: countWords(IELTS_ESSAY),
+    min_words: 250,
+    minutes_over_time_limit: 0,
+  };
+  const f = await generateStructured({
+    schema: ieltsWritingFeedbackSchema,
+    system: ieltsWritingFeedbackSystem("writing_task2", "B1"),
+    prompt: ieltsWritingFeedbackPrompt(input),
+    onAttempt,
+  });
+  const fb = buildIeltsFeedback(f.data, IELTS_ESSAY);
+  for (const [k, c] of Object.entries(fb.criteria)) console.log(`  ${k}: ${c.band} · ${c.reason_tr} · öneri: ${c.tip_tr}`);
+  console.log(`  görev bandı (kodla, 0,5'e aşağı): ${fb.band}`);
+  console.log(`  paragraf ${fb.paragraph ? fb.paragraph.index + 1 : "-"}: ${fb.paragraph?.improved.slice(0, 160) ?? ""}…`);
+  console.log(`  hatalar: ${fb.errors.map((e) => `${e.original} → ${e.corrected}`).join(" | ")}`);
 }
 
 main().catch((e: unknown) => {

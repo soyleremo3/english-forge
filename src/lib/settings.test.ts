@@ -14,7 +14,8 @@ describe("DEFAULT_SETTINGS", () => {
       min_sentences: 3,
       desired_retention: 0.9,
       review_cap: 150,
-      ielts_target_date: "2028-04-15",
+      ielts_target_date: null,
+      ielts_target_band: null,
     });
     expect(DEFAULT_SETTINGS.required_tasks).toEqual([
       "review",
@@ -32,6 +33,14 @@ describe("resolveSettings", () => {
     expect(s.group_size).toBe(8);
     expect(s.cefr).toBe("B1");
     expect(s.review_cap).toBe(150);
+  });
+
+  it("IELTS tarihi ve hedef band boş olabilir; kayıtlı değer korunur, bozuk band varsayılana döner", () => {
+    expect(resolveSettings({ ielts_target_date: null }).ielts_target_date).toBeNull();
+    expect(resolveSettings({ ielts_target_date: "2028-04-15" }).ielts_target_date).toBe("2028-04-15");
+    expect(resolveSettings({ ielts_target_band: 6.5 }).ielts_target_band).toBe(6.5);
+    expect(resolveSettings({ ielts_target_band: 6.3 }).ielts_target_band).toBeNull();
+    expect(resolveSettings({ ielts_target_band: 9.5 }).ielts_target_band).toBeNull();
   });
 
   it("nesne değilse bütün varsayılanları döner", () => {
@@ -97,6 +106,11 @@ describe("parseSettingsForm", () => {
     if (!res.ok) {
       expect(Object.keys(res.errors).sort()).toEqual(["daily_new", "group_size", "required_tasks"]);
     }
+  });
+
+  it("boş IELTS tarihi null olur", () => {
+    const res = parseSettingsForm(form({ ielts_target_date: "" }));
+    expect(res.ok && res.settings.ielts_target_date).toBeNull();
   });
 
   it("geçersiz tarih ve seçenekleri reddeder", () => {

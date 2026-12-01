@@ -12,7 +12,8 @@ import {
 } from "@/lib/prompts/dictionary";
 import { guessLemma, normalizeWord, stemCandidates } from "@/lib/reading/stem";
 import { loadSettings } from "@/lib/study-days";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 import { meaningsOf, RESET_CARD_FIELDS } from "@/lib/word-bank";
 import { addManualWord, findVisibleWords } from "@/lib/word-bank-server";
 
@@ -154,7 +155,7 @@ export async function lookupWord(
   const lemma = guessLemma(entry.lemma) || word;
   const keys = [...new Set([lemma, word])];
   const { error } = await supabase.from("word_lookups").upsert(
-    keys.map((k) => ({ user_id: userId, lemma: k, data: { ...entry, lemma } as unknown as Json, created_at: now.toISOString() })),
+    keys.map((k) => ({ user_id: userId, lemma: k, data: { ...entry, lemma } as unknown as JsonValue, created_at: now.toISOString() })),
     { onConflict: "user_id,lemma" },
   );
   if (error) console.error("Sözlük önbelleğe yazılamadı:", error.message);

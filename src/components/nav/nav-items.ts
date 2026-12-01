@@ -17,8 +17,10 @@ export const navItems: readonly NavItem[] = [
   { href: "/me", label: tr.nav.me, icon: "me" },
 ];
 
-/** Kitaplık sekmesinin altındaki diğer bölümler (SPEC 8.2: Videolar, Kitaplık içinde sekme). */
-const SECTION_ALIASES: Record<string, readonly string[]> = { "/library": ["/videos"] };
+/**
+ * Bir sekmenin altındaki diğer bölümler: Videolar Kitaplık içinde (SPEC 8.2), IELTS Çalış içinde (SPEC 9.1).
+ */
+const SECTION_ALIASES: Record<string, readonly string[]> = { "/library": ["/videos"], "/study": ["/ielts"] };
 
 export function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";

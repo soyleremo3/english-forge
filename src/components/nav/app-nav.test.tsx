@@ -22,6 +22,10 @@ describe("isActive", () => {
     expect(isActive("/videos", "/library")).toBe(true);
     expect(isActive("/videos/abc", "/library")).toBe(true);
     expect(isActive("/videos", "/words")).toBe(false);
+    // IELTS Çalış sekmesinin altında (SPEC 9.1)
+    expect(isActive("/ielts", "/study")).toBe(true);
+    expect(isActive("/ielts/write/task1", "/study")).toBe(true);
+    expect(isActive("/ielts", "/me")).toBe(false);
   });
 });
 

@@ -90,16 +90,27 @@ async function MeContent() {
             hint={T.ngslValue(stats.ngslPercent, stats.ngslDone, stats.ngslTotal)}
           />
           <Stat label={T.finish} value={finish ? formatIsoDate(finish) : T.finishDone} />
-          <Stat
-            label={T.ielts}
-            value={T.ieltsValue(daysUntil(date, settings.ielts_target_date))}
-            hint={T.ieltsDate(formatIsoDate(settings.ielts_target_date))}
-          />
+          <IeltsStat target={settings.ielts_target_date} today={date} />
         </dl>
       </section>
       <ActivityCalendar weeks={buildActivityCalendar(activity, date)} />
       <BadgeShowcase earned={badges} />
     </>
+  );
+}
+
+/** IELTS sayacı (SPEC 6, 9.1): /ielts'e götürür; tarih yoksa "Tarih belirle". */
+function IeltsStat({ target, today }: { target: string | null; today: string }) {
+  return (
+    <div data-testid="stat-ielts">
+      <dt className="text-xs text-muted">{T.ielts}</dt>
+      <dd>
+        <Link href="/ielts" className="text-xl font-semibold tabular-nums text-accent hover:underline">
+          {target ? T.ieltsValue(daysUntil(today, target)) : T.ieltsSetDate}
+        </Link>
+      </dd>
+      {target && <dd className="text-xs text-muted">{T.ieltsDate(formatIsoDate(target))}</dd>}
+    </div>
   );
 }
 

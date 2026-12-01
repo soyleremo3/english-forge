@@ -15,6 +15,13 @@ const WRITING_ITEMS = [
   { href: "/errors", ...t.items.errors },
 ] as const;
 
+// IELTS (SPEC 9.1): alt menüde ayrı sekme yok; buradan ve Ben'deki sayaçtan açılır.
+const IELTS_ITEMS = [
+  { href: "/ielts", ...t.items.ieltsHome },
+  { href: "/ielts/write/task1", ...t.items.ieltsTask1 },
+  { href: "/ielts/write/task2", ...t.items.ieltsTask2 },
+] as const;
+
 function Group({ title, items }: { title: string; items: readonly { href: string; title: string; hint: string }[] }) {
   return (
     <section className="space-y-2">
@@ -33,7 +40,7 @@ function Group({ title, items }: { title: string; items: readonly { href: string
   );
 }
 
-// Çalış menüsü: kelime çalışması ve yazma (günlük yazı, hata defteri) bölümlerine bağlantılar.
+// Çalış menüsü: kelime çalışması, yazma (günlük yazı, hata defteri) ve IELTS bölümlerine bağlantılar.
 export default function StudyPage() {
   return (
     <section className="space-y-6">
@@ -43,6 +50,7 @@ export default function StudyPage() {
       </div>
       <Group title={t.words} items={WORD_ITEMS} />
       <Group title={t.writing} items={WRITING_ITEMS} />
+      <Group title={t.ielts} items={IELTS_ITEMS} />
     </section>
   );
 }

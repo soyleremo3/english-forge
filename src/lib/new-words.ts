@@ -24,7 +24,8 @@ import {
   withAppeal,
 } from "@/lib/study/quiz";
 import { ensureStudyDay, loadSettings, loadToday } from "@/lib/study-days";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 import { getStudyDate, type IsoDate } from "@/lib/time";
 import { parseTasks, type StoredTasks } from "@/lib/today/tasks";
 import { groupQuizXp } from "@/lib/gamification";
@@ -67,7 +68,7 @@ async function writeNewWordsTask(
   };
   const { error } = await supabase
     .from("study_days")
-    .update({ tasks: next as unknown as Json, ...(xp === undefined ? {} : { xp }) })
+    .update({ tasks: next as unknown as JsonValue, ...(xp === undefined ? {} : { xp }) })
     .eq("user_id", userId)
     .eq("study_date", date);
   if (error) fail("Kelime planı kaydedilemedi", error.message);
@@ -326,7 +327,7 @@ export async function submitGroupQuiz(
       result: a.result,
       appealed: a.appealed,
       final: finalResult(a),
-    })) as unknown as Json,
+    })) as unknown as JsonValue,
   });
   if (quizError) fail("Sınav kaydedilemedi", quizError.message);
 

@@ -15,13 +15,8 @@ export const JOURNAL_LIMITS = {
 /** Taslağın tarayıcıda tutulduğu localStorage anahtarı. */
 export const JOURNAL_DRAFT_KEY = "ef-journal-draft-v1";
 
-/**
- * Kelime sayısı: harf ya da rakam içeren, boşlukla ayrılmış parçalar ("don't" 1, "—" 0, "2026" 1).
- * Editördeki sayaç ve sunucudaki kayıt aynı fonksiyonu kullanır.
- */
-export function countWords(text: string): number {
-  return text.split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
-}
+/** Kelime sayısı: ortak kural src/lib/text/word-count.ts (IELTS Writing de aynısını kullanır). */
+export { countWords } from "@/lib/text/word-count";
 
 /** Tahmini band yalnızca 150 kelimeyi geçen yazıya (SPEC 7.3). */
 export function wantsBand(wordCount: number): boolean {

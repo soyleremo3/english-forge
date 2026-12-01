@@ -11,7 +11,8 @@ import {
   videoTopicsSystem,
 } from "@/lib/prompts/video-topics";
 import { loadSettings } from "@/lib/study-days";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 import { addDays, getStudyDate } from "@/lib/time";
 import { parseTasks } from "@/lib/today/tasks";
 import { acceptTopics, fallbackTopics, storedTopicsSchema, type TopicView, toTopicViews } from "./topics";
@@ -89,7 +90,7 @@ export async function suggestTopics(supabase: Db, userId: string, now: Date): Pr
   const origin = accepted ? "ai" : "fallback";
 
   const { error } = await supabase.from("video_topics").upsert(
-    { user_id: userId, study_date: getStudyDate(now), topics: topics as unknown as Json, origin, created_at: now.toISOString() },
+    { user_id: userId, study_date: getStudyDate(now), topics: topics as unknown as JsonValue, origin, created_at: now.toISOString() },
     { onConflict: "user_id,study_date" },
   );
   if (error) console.error("Konu önerileri kaydedilemedi:", error.message);

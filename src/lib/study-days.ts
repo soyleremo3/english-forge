@@ -3,7 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { resolveSettings, type Settings, type TaskKey } from "@/lib/settings";
 import { type LevelInfo, levelFromXp, replayStreak, type StreakState, XP } from "@/lib/gamification";
 import { estimateDayMinutes, syncBadges } from "@/lib/gamification-server";
-import type { Database, Json } from "@/lib/supabase/database.types";
+import type { Database } from "@/lib/supabase/database.types";
+import type { JsonValue } from "@/lib/supabase/json";
 import { endOfStudyDay, getStudyDate, type IsoDate, isoWeekday } from "@/lib/time";
 import {
   buildTaskViews,
@@ -57,7 +58,7 @@ export async function loadProfile(supabase: Db, userId: string): Promise<Profile
 export async function saveSettings(supabase: Db, userId: string, settings: Settings): Promise<void> {
   const { error } = await supabase
     .from("profiles")
-    .upsert({ user_id: userId, settings: settings as unknown as Json }, { onConflict: "user_id" });
+    .upsert({ user_id: userId, settings: settings as unknown as JsonValue }, { onConflict: "user_id" });
   if (error) fail("Ayarlar kaydedilemedi", error.message);
 }
 
@@ -246,7 +247,7 @@ export async function updateDayTasks(
   const { error } = await supabase
     .from("study_days")
     .update({
-      tasks: tasks as unknown as Json,
+      tasks: tasks as unknown as JsonValue,
       ...(options.xpDelta ? { xp: day.xp + options.xpDelta } : {}),
       ...(options.extra ?? {}),
     })
@@ -317,7 +318,7 @@ export async function updateTask(
 
   const { error } = await supabase
     .from("study_days")
-    .update({ tasks: tasks as unknown as Json })
+    .update({ tasks: tasks as unknown as JsonValue })
     .eq("user_id", userId)
     .eq("study_date", before.date);
   if (error) fail("Görev güncellenemedi", error.message);

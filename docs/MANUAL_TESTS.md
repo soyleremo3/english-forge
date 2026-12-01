@@ -286,6 +286,35 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. "Ne öğrendin?" 
 | 18.18 | Kendi videon → "Sil" | Listeden kalkar |
 | 18.19 | Ben → Verilerimi indir | JSON'da `videos` ve `video_topics` var |
 
+## 19. Aşama 4 — IELTS Writing (`+test` hesabı)
+
+Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun. Task 1 başlatmak 1 istek (veri geçersizse en fazla 2), "Yapay zekâ konu üretsin" 1 istek, her geri bildirim 1 istek harcar. Bandların hepsi **tahminidir**.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 19.1 | Ben → "IELTS'e kalan" | Tarih ayarlanmadıysa "Tarih belirle" bağlantısı; dokununca IELTS ekranı açılır, alt menüde Çalış seçili |
+| 19.2 | Çalış → "IELTS" grubu | IELTS ana ekranı, Writing Task 1 ve Writing Task 2 bağlantıları |
+| 19.3 | IELTS → "Tarih belirle" → tarih + hedef band (ör. 6,5) → Kaydet | "Sınava N gün", "Hedef band: 6,5"; Ben'deki sayaç da aynı gün sayısını gösterir. Tarihi silip kaydedince yeniden "Tarih belirle" |
+| 19.4 | Writing Task 1 → "Başla" | Bir soru ve uygulamanın çizdiği grafik (sütun, çizgi, pasta ya da tablo); başlık, eksen adları, birim, lejant; "Verileri tablo olarak göster" ile sayılar; telefonda yatay kaydırma yok |
+| 19.5 | Grafikte bir sütuna/noktaya fareyle gel (bilgisayar) | Seri, kategori ve değer görünür |
+| 19.6 | Yanıt yaz | Üst çubukta kalan süre (20:00'dan geri) ve kelime sayacı; 150'ye ulaşınca sayaç yeşil |
+| 19.7 | **Telefonda** yazı alanına dokun, klavye açıkken yazmaya devam et, sayfayı aşağı kaydır | Zamanlayıcı ve kelime sayacı ekranın üstünde görünür kalır; alt menü gizlenir |
+| 19.8 | Sayaç kuralı: `well-known`, `2,500`, `25%`, `don't`, tek başına `-` yaz | Her biri 1 kelime, tek başına tire 0 |
+| 19.9 | Yazarken sekmeyi kapat (ya da telefonda uygulamayı kapat), sonra aynı göreve dön | Aynı konu, aynı grafik, yazdığın metin ve geçen süre geri gelir (sayfa kapalıyken süre ilerlemez) |
+| 19.10 | Süre dolana kadar bekle (ya da Task 1'de 20 dk geçir) | Yazma kilitlenmez; sarı "Süre aşıldı +X dk"; kaydedince denemede ve geçmişte aşım görünür |
+| 19.11 | 150+ kelimeyle "Kaydet ve geri bildirim al" | "Kaydedildi. +30 XP (Günlük yazı görevi tamamlandı)" (günlük yazı bugün yazılmadıysa); tahmini görev bandı + "Tahmini, resmi değildir"; dört kriter (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy) her biri band + Türkçe gerekçe + öneri |
+| 19.12 | Görev bandını kontrol et | Dört kriterin ortalaması 0,5'e **aşağı** yuvarlanmış (ör. 7 / 7 / 6,5 / 6,5 → 6,5) |
+| 19.13 | "Geliştirilmiş paragraf" | Yalnızca bir paragraf, fark görünümüyle (silinen kırmızı, eklenen yeşil); metnin tamamı yeniden yazılmamış |
+| 19.14 | Hata defteri | Bulunan hatalar kaynak "IELTS yazma" ile listede |
+| 19.15 | Bugün ekranı | "Günlük yazı" görevi tamamlandı; aynı gün ikinci IELTS ya da günlük yazı XP getirmez |
+| 19.16 | Writing Task 2 → "Başla (hazır konu)" | Hazır konulardan biri, türüyle (ör. "Sorun ve çözüm"); 40 dk, en az 250 kelime |
+| 19.17 | Task 2 → "Bu konuyu bırak" (iki kez) → "Yapay zekâ konu üretsin" | Yeni, özgün bir soru; etiket "Yapay zekâ konusu" |
+| 19.18 | Ayarlar → yapay zekâyı kapat → Task 1 başlat ve kaydet | Grafik yerel bankadan gelir; yanıt kaydedilir; denemede "Yapay zekâ kapalı…" notu, geri bildirim yok |
+| 19.19 | Yapay zekâyı aç → o denemede "Geri bildirim iste" | Geri bildirim gelir (kota dolunca kaydedilen denemeler için de aynı düğme) |
+| 19.20 | IELTS ana ekranı | Deneme geçmişi (tür, tarih, kelime, süre, band ya da "Geri bildirim yok"); band grafiğinde noktalar (Task 1 daire, Task 2 kare) ve kesikli hedef çizgisi; "Grafiğin verileri" tablosu |
+| 19.21 | Koyu temada grafikler | Renkler ve yazılar okunur |
+| 19.22 | Ben → Verilerimi indir | JSON'da `ielts_attempts` var |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

@@ -89,7 +89,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
     2. **Yeni kelimeler:** N kelime, 8'lik gruplar halinde.
     3. **Günlük test:** Yazılı.
     4. **Cümleler:** En az 3 (ayarlanabilir).
-    5. **Günlük yazı** (Aşama 2): O gün en az 50 kelimelik bir yazı kaydedilince tamamlanır.
+    5. **Günlük yazı** (Aşama 2): O gün en az 50 kelimelik bir yazı kaydedilince tamamlanır. Asgari kelime sayısına ulaşan bir IELTS Writing denemesi de (Aşama 4, 9.1) bu görevi tamamlar; ayrı bir IELTS görevi yoktur.
     6. **Hata tekrarı** (Aşama 2): Haftada 2 kez, Çarşamba ve Cumartesi görünür; hata defteri boşsa görünmez. "Hatalarımdan çalış" alıştırması bitince tamamlanır.
     7. **Okuma (15 dk)** (Aşama 3): O gün okuyucuda 15 dakika okununca tamamlanır (8.1).
     8. **Dinleme** (Aşama 3): Bir videodan sonra "Ne öğrendin?" (en az 2 cümle, en az 15 kelime) kaydedilince tamamlanır (8.2).
@@ -262,7 +262,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   | Cümle (yapay zekâ doğru bulursa +5, Aşama 2) | 15 (+5) |
   | Günlük testten tam puan | +50 |
   | Günü tamamlama | +50 |
-  | Günlük yazı (≥50 kelime, günde bir kez) | 30 |
+  | Günlük yazı (≥50 kelime) ya da IELTS Writing (Task 1 ≥150, Task 2 ≥250 kelime); ikisi ortak, günde bir kez | 30 |
   | Hata tekrarı: doğru cevap başına + bitirme (günde bir kez) | 3 + 20 |
   | Okuma: dakika başına (günde en fazla 60) | 1 |
   | Video: "Ne öğrendin?" kaydı (günde bir kez) | 20 |
@@ -283,7 +283,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Uyarlamalı kelime sayısı önerisi (5.9)
   - Veri yedeği hatırlatması
   - Yapay zekâ açıksa 3 cümlelik kişisel yorum
-- **Hedef göstergeleri:** Mevcut hızla (son 14 günde tanıtılan kelimelerin günlük ortalaması; veri yoksa günlük yeni kelime ayarı) tahmini NGSL bitiş tarihi. IELTS sınavına kalan gün sayacı (hedef tarih ayarlanabilir, varsayılan 2028-04-15).
+- **Hedef göstergeleri:** Mevcut hızla (son 14 günde tanıtılan kelimelerin günlük ortalaması; veri yoksa günlük yeni kelime ayarı) tahmini NGSL bitiş tarihi. IELTS sınavına kalan gün sayacı (hedef tarih ayarlanabilir, varsayılan boş; tarih yoksa sayaç yerine "Tarih belirle" bağlantısı görünür ve /ielts'e gider).
 - **Ton:** Suçlayıcı mesaj yok. Seri bozulunca "Yeniden başlamak en önemli adım" gibi bir mesaj gösterilir. Tek kullanıcılı uygulama olduğu için liderlik tablosu yok.
 
 ---
@@ -310,7 +310,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - "Doğru" = kelime doğru kullanılmış ve dilbilgisi hatası yok. Doğru bulunan her cümle +5 XP (bir kez).
   - Yaşa uygun olmayan cümle düzeltilmez; kibar bir notla başka cümle istenir.
   - Bulunan hatalar hata defterine (`error_log`, 7.4) yazılır; `sentences.ai_feedback` geri bildirimin tamamını da saklar. 7.4 öncesinde yalnızca `ai_feedback` içinde duran hatalar bir kez `error_log`'a aktarılmıştır.
-- **Ortak kurallar:** Bütün yapay zekâ çağrıları tek giriş noktasından geçer (`src/lib/ai-task.ts`): ayar (`ai_enabled`) → günlük bütçe + `ai_usage` → model zinciri. Kullanıcı metni istemde sınırlanmış veri bloğunda durur, talimat sayılmaz. Girdi sınırları: toplu kontrolde en fazla 60 cevap, cevap başına 100 karakter; cümle kontrolünde istekte en fazla 20 cümle; günlük yazıda en fazla 10.000 karakter.
+- **Ortak kurallar:** Bütün yapay zekâ çağrıları tek giriş noktasından geçer (`src/lib/ai-task.ts`): ayar (`ai_enabled`) → günlük bütçe + `ai_usage` → model zinciri. Kullanıcı metni istemde sınırlanmış veri bloğunda durur, talimat sayılmaz. Girdi sınırları: toplu kontrolde en fazla 60 cevap, cevap başına 100 karakter; cümle kontrolünde istekte en fazla 20 cümle; günlük yazıda ve IELTS Writing yanıtında en fazla 10.000 karakter.
 - **Kota güvenliği:** Otomasyon (`+e2e`) hesabı sahte mod dışında Gemini'yi hiç çağıramaz (`runAiTask` reddeder). Geliştirici araçlı e2e, sunucunun `next dev` olduğunu ve sahte modun etkin olduğunu `/api/dev/preflight` ile doğrulamadan başlamaz (production'da bu yol 404).
 - **Ayarlar:** "Yapay zekâ özellikleri açık" anahtarı ve bugünkü kullanım sayacı ("X / AI_DAILY_LIMIT istek").
 - **Testler:** Birim ve e2e testleri Gemini'yi çağırmaz. `AI_MOCK=ok|fail` (birim/betik) ya da yalnızca `next dev`'de `ef-ai-mock` çerezi (e2e) deterministik sahte cevap verir; production'da ikisi de yok sayılır.
@@ -387,12 +387,39 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 
 ## 9. Aşama 4: IELTS ve konuşma
 
-- **Sınav sayacı ve hedef band.**
-- **Writing:**
-  - Task 1: Yapay zekâ bir veri tablosu üretir, uygulama bunu SVG grafik olarak çizer.
-  - Task 2: Konu bankası ve yapay zekânın ürettiği konular.
-  - Zamanlayıcı (20 ve 40 dk) ve kelime sayacı.
-  - Geri bildirim dört kriterle ve **tahmini** bandla verilir. Metnin tamamı yeniden yazılmaz, sadece bir paragrafın nasıl geliştirileceği gösterilir.
+Bütün IELTS puanları **tahminidir**: Her bandın yanında "Tahmini, resmi değildir" etiketi durur. Resmi band açıklamaları kelimesi kelimesine kopyalanmaz; kriterler uygulamanın kendi cümleleriyle özetlenir.
+
+### 9.1 IELTS ana ekranı ve Writing
+- **Rotalar:** `/ielts` (ana ekran), `/ielts/write/task1` ve `/ielts/write/task2` (yazma), `/ielts/[id]` (deneme ve geri bildirimi).
+- **Menü:** Alt menüde ayrı sekme yoktur. Çalış sayfasında "IELTS" grubu ve Ben'deki IELTS sayacı `/ielts`'e götürür; `/ielts/*`'da alt menüde Çalış seçili görünür.
+- **Ana ekran:**
+  - Sınav tarihi (`profiles.settings.ielts_target_date`, varsayılan boş) ve hedef band (`ielts_target_band`, 4.0–9.0, 0.5 adım, varsayılan boş). Tarih varsa kalan gün sayacı, yoksa "Tarih belirle".
+  - Task 1 ve Task 2 başlatma düğmeleri.
+  - Deneme geçmişi (tür, tarih, kelime sayısı, süre ve aşım, tahmini band ya da "Geri bildirim iste").
+  - Zaman içinde tahmini band grafiği: Uygulamanın çizdiği SVG (grafik kütüphanesi yok); hedef band ayarlıysa kesikli çizgiyle gösterilir.
+- **Task 1 (Academic):**
+  - Yapay zekâ yalnızca **veri** üretir: grafik türü (bar, line, pie, table), başlık, eksen adları, birim, kategoriler ve seriler. Grafiği uygulama SVG olarak çizer.
+  - Veri zod ile doğrulanır: fazla alan yok; 2–8 kategori, 1–4 seri; her seri kategori sayısı kadar sayı; sayılar sonlu, 0 ile 1.000.000.000 arası; `%` birimde değer en fazla 100; tekrarlı kategori yok; line en az 4 kategori; pie tek seri ve toplamı 98–102. Geçersizse bir kez yeniden üretilir; yine olmazsa (ya da yapay zekâ kapalıysa, kota yoksa) yerel bankadan (`data/ielts-task1.json`) hazır bir veri kullanılır.
+  - Süre 20 dakika, en az 150 kelime.
+- **Task 2:**
+  - Yerel konu bankası `data/ielts-task2.json`: en az 30 özgün konu (opinion, discussion, problem-solution, advantages-disadvantages, two-part). Konular uygulama için yazılmıştır; Cambridge kitaplarından ya da sitelerden kopyalanmaz.
+  - İsteğe bağlı "Yapay zekâ konu üretsin" düğmesi (tek istek); başarısızsa bankadan konu gelir.
+  - Süre 40 dakika, en az 250 kelime.
+- **Yazma ekranı:**
+  - Zamanlayıcı süre dolunca yazmayı kilitlemez; "Süre aşıldı +X dk" gösterir. Süre yalnızca yazma sayfası açık ve görünürken ilerler. Geçen süre ve aşım kayda yazılır.
+  - Kelime sayacı (IELTS'e yakın): Boşlukla ayrılan ve en az bir harf ya da rakam içeren her parça bir kelimedir. Tireli kelime (`well-known`), sayı (`2,500`, `25%`, `2010–2020`), kısaltma (`don't`, `e.g.`) birer kelime; tek başına tire ya da noktalama sayılmaz. Sunucu sayıyı yeniden hesaplar.
+  - Taslak (konu, metin, geçen süre) birkaç saniyede bir ve sayfa gizlenince tarayıcıya (localStorage) kaydedilir; sayfa kapanıp açılınca kaldığın yerden devam edilir. Kayıttan sonra silinir.
+  - Mobilde klavye açıkken zamanlayıcı ve sayaç görünür kalır.
+- **Kayıt:** Metin her zaman kaydedilir (`ielts_attempts`). Asgari kelime sayısına ulaşan kayıt "Günlük yazı" görevini tamamlar ve +30 XP verir (Günlük yazı ile ortak, günde bir kez; süre aşımı XP'yi etkilemez).
+- **Geri bildirim (tek istek):**
+  - Dört kriter: Task Achievement (Task 1) / Task Response (Task 2), Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.
+  - Her kriter için 0,5 adımlı tahmini band, kısa Türkçe gerekçe ve bir somut iyileştirme önerisi.
+  - **Görev bandı** kodla hesaplanır: Dört kriterin ortalaması en yakın 0,5'e **aşağı** yuvarlanır (6,75 → 6,5; 6,25 → 6,0). (Genel sınav puanındaki .25/.75 yukarı yuvarlama ayrıdır, Writing görev bandında kullanılmaz.)
+  - Metnin tamamı yeniden yazılmaz: Yalnızca bir paragrafın geliştirilmiş hali fark görünümüyle gösterilir. Orijinal paragraf metinden kodla alınır.
+  - Bulunan hatalar hata defterine (`source='ielts_writing'`) yazılır.
+  - Yapay zekâ kapalıysa ya da kota yoksa metin yine kaydedilir; geri bildirim sonradan istenebilir.
+
+### 9.2 Sonraki adımlar
 - **Speaking:**
   - Part 1: Kısa sorular.
   - Part 2: Konu kartı, 1 dk hazırlık, 2 dk konuşma.
@@ -443,7 +470,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date`, `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (seviye tespiti bitti/geçildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
 | `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/video/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual/book/video ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual`, `book` ve `video` kelimesini ekleyip düzenleyebilir |
 | `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1) |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
@@ -459,7 +486,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `word_lookups` (A3) | `user_id`, `lemma` (kök; PK birlikte), `data jsonb` (sözlük cevabı), `created_at` |
 | `videos` (A3) | `id`, `user_id`, `source` (catalog/user), `catalog_key` (`(user_id, catalog_key)` tekil), `kind` (video/playlist), `youtube_id`, `list_id`, `title`, `url` (`(user_id, url)` tekil), `level` (CEFR), `tags text[]`, `watched_at`, `summary` ("Ne öğrendin?"), `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `video_topics` (A3) | `user_id`, `study_date` (PK birlikte), `topics jsonb` (konu, arama ifadesi, gerekçe), `origin` (ai/fallback), `created_at` |
-| `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing1/writing2/speaking1/2/3/reading/listening), `prompt`, `response`, `audio_path`, `feedback jsonb`, `band_estimate`, `created_at` |
+| `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing_task1/writing_task2; ileride speaking_part1/2/3, reading, listening), `study_date`, `prompt jsonb` (konu metni, Task 2 türü, Task 1 grafik verisi, köken ai/bank), `response`, `word_count`, `duration_seconds`, `time_limit_seconds`, `overtime_seconds`, `band_estimate` (tahmini görev bandı), `bands jsonb` (dört kriter), `feedback jsonb`, `sent_to_ai`, `audio_path`, `created_at`, `updated_at` |
 
 Şema değişiklikleri `supabase/migrations/` altında SQL migration olarak tutulur.
 
@@ -484,7 +511,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/errors` Hata defteri, `/errors/practice` Hatalarımdan çalış
   - `/library` Kitaplık, `/read/[id]` Okuyucu
   - `/videos` Videolar (Kitaplık sekmesi)
-  - Sonraki aşamalar: `/ielts/*`
+  - `/ielts` IELTS ana ekranı, `/ielts/write/task1|task2` yazma, `/ielts/[id]` deneme (Çalış sekmesi)
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim

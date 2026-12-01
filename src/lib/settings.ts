@@ -35,6 +35,9 @@ export const SETTINGS_LIMITS = {
 
 export const REVIEW_BUTTON_MODES = ["two", "four"] as const;
 
+/** Hedef IELTS bandı sınırları (SPEC 9.1) */
+export const IELTS_BAND_LIMITS = { min: 4, max: 9 } as const;
+
 const L = SETTINGS_LIMITS;
 
 export const settingsSchema = z.object({
@@ -53,7 +56,15 @@ export const settingsSchema = z.object({
   tts_accent: z.enum(TTS_ACCENTS),
   ai_enabled: z.boolean(),
   journal_ai: z.boolean(),
-  ielts_target_date: z.iso.date(),
+  /** IELTS sınav tarihi; null = belirlenmedi, "Tarih belirle" görünür (SPEC 6, 9.1) */
+  ielts_target_date: z.iso.date().nullable(),
+  /** Hedef IELTS bandı (4.0–9.0, 0.5 adım); null = belirlenmedi (SPEC 9.1) */
+  ielts_target_band: z
+    .number()
+    .min(IELTS_BAND_LIMITS.min)
+    .max(IELTS_BAND_LIMITS.max)
+    .refine((n) => Number.isInteger(n * 2), "0.5 adım")
+    .nullable(),
   cefr: z.enum(CEFR_OPTIONS),
   /** Okuyucu yazı boyutu (%), bütün kitaplar için ortak (SPEC 8.1) */
   reader_font_size: z.number().int().min(L.reader_font_size.min).max(L.reader_font_size.max),
@@ -77,7 +88,8 @@ export const DEFAULT_SETTINGS: Settings = {
   tts_accent: "en-US",
   ai_enabled: false,
   journal_ai: true,
-  ielts_target_date: "2028-04-15",
+  ielts_target_date: null,
+  ielts_target_band: null,
   cefr: "A2",
   reader_font_size: 100,
   reader_theme: "light",
@@ -97,8 +109,11 @@ export function resolveSettings(raw: unknown): Settings {
   return settingsSchema.parse(result);
 }
 
-/** Okuyucu ayarları Ayarlar formunda değil, okuyucunun kendisinde değişir (SPEC 8.1). */
-export const formSettingsSchema = settingsSchema.omit({ reader_font_size: true, reader_theme: true });
+/**
+ * Okuyucu ayarları Ayarlar formunda değil, okuyucunun kendisinde değişir (SPEC 8.1).
+ * Hedef band IELTS ekranında ayarlanır (SPEC 9.1).
+ */
+export const formSettingsSchema = settingsSchema.omit({ reader_font_size: true, reader_theme: true, ielts_target_band: true });
 export type FormSettings = z.infer<typeof formSettingsSchema>;
 export type FormSettingsKey = keyof FormSettings;
 
@@ -117,7 +132,7 @@ export const settingsFormSchema = z.object({
   tts_accent: z.string(),
   ai_enabled: z.boolean(),
   journal_ai: z.boolean(),
-  ielts_target_date: z.string(),
+  ielts_target_date: z.string().transform((v) => (v === "" ? null : v)),
   cefr: z.string(),
 }).pipe(formSettingsSchema);
 
