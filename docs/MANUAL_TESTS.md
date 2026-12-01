@@ -1,18 +1,39 @@
 # Elle denemeler
 
-Aşama 1 bitti; bu liste **telefonda, yayındaki adreste, tek oturumda** baştan sona izlenecek sırada. Otomatik testlerin (birim testleri, Playwright, `+e2e` otomasyon hesabı) doğruladıkları da burada; elle denemenin amacı **gerçek telefonda** görünüm, his ve akışın doğru olduğunu görmek.
+Bütün aşamalar bitti. Bu liste **telefonda, yayındaki adreste** izlenecek sırada. Otomatik testlerin (birim testleri, Playwright, `+e2e` otomasyon hesabı) doğruladıkları da burada; elle denemenin amacı **gerçek telefonda** görünüm, his ve akışın doğru olduğunu görmek.
 
 **Adres:** https://english-forge-two.vercel.app
 
-**Sıra**
+## Kural: hangi hesapla?
+
+| Hesap | Ne için | Ne yapılmaz |
+|---|---|---|
+| **Gerçek hesabın** (kendi e-postan) | Yalnızca **doğal kullanım**: ilk gün (Bölüm 1) ve sonraki günler (Bölüm 1b). Gerçekten çalışır gibi kullan. | Bilerek yanlış cevap, itiraz denemesi, sıfırlama, askıya alma, ayar değiştirme, kitap/video silme, yapay zekâ denemesi, tarih kaydırma **yapılmaz**. Gerçek verin bozulmasın. |
+| **`+test` hesabı** (`ALLOWED_EMAILS` içindeki `+test` adresi) | Geri kalan **her şey**: hata ve kenar durumları, ayarlar, yapay zekâ, kitaplık, videolar, IELTS. | — |
+| **`+test` + bilgisayar** (`npm run dev`, `http://localhost:3000`) | Geliştirici araçları ve tarih kaydırma (Ek A). Yayında bu araçlar yoktur. | Gerçek hesapla geliştirici araçları **asla** kullanılmaz. |
+| `+e2e` hesabı | Yalnızca otomatik testler. Elle **kullanılmaz** (her çalıştırmada şifresi değişir). | — |
+
+Hesap değiştirmek için: Ben → Çıkış yap → diğer e-postayla gir.
+
+## Öncelik sırası
+
+**Öncelik 1 — ilk gün kullanacakların (önce bunlar)**
 
 1. Bölüm 0: Ana ekrana ekle (bir kez).
-2. Bölüm 1: **Gerçek hesabınla** ilk gün. Uygulamayı gerçekten kullanmaya başlarsın; aynı zamanda ana akışın denemesi olur.
-3. Bölüm 2–13: Ben → Çıkış yap, **`+test` hesabıyla** gir. Yanlış cevap, itiraz, sıfırlama, ayar değiştirme gibi denemeler burada yapılır; gerçek veri bozulmaz.
-4. Bölüm 14: Ertesi gün, gerçek hesapla (tekrar kartları ve seri).
-5. Bölüm 15: Aşama 2 — yapay zekâ (`+test` hesabıyla; günlük yapay zekâ hakkından ~5 istek harcar).
-6. Bölüm 16–18: Aşama 2 yazma, Aşama 3 kitaplık ve videolar (`+test` hesabıyla).
-7. Ek A: Tarih kaydırma gerektirenler bilgisayarda (`npm run dev`, yalnızca `+test`).
+2. Bölüm 1: **Gerçek hesabınla** ilk gün: giriş → seviye tespiti → Bugün ekranı → yeni kelimeler (grup + sınav) → günlük test → cümleler → kutlama.
+3. Bölüm 1b: Ertesi gün, **gerçek hesabınla**: tekrar kartları, Bugün ekranı, seri.
+4. Bölüm 2–8: **`+test` hesabıyla** aynı çekirdek akışın hata ve kenar durumları: giriş hataları, Bugün ekranı, grup çalışması, grup sınavı (yanlış, neredeyse, itiraz), günlük test, cümleler, kutlama.
+
+**Öncelik 2 — ilk haftada (`+test`)**
+
+5. Bölüm 9–13: Kelime bankası, Ayarlar ve veri, Ben sayfası, Lisans, telefona özgü kontroller.
+6. Ek A ve Ek B: tarih kaydırma (seri, dondurma, haftalık rapor) ve klavye kısayolları, bilgisayarda.
+
+**Öncelik 3 — sonraki aşamalar (`+test`, yapay zekâ hakkı harcar)**
+
+7. Bölüm 15–16: Yapay zekâ cevap/cümle kontrolü, günlük yazı, hata defteri.
+8. Bölüm 17–18: Kitaplık, okuyucu, videolar.
+9. Bölüm 19–20: IELTS Writing, Speaking, 4/3/2, Reading, Listening.
 
 Her satır: **ne denenecek** → **ne görülmeli**.
 
@@ -47,6 +68,18 @@ Kendi e-postanla gir (şifreyi daha önce `npm run users` ile belirlemiş olmal�
 | 1.8 | Cümleler → 3 cümle | Klavye cümle kutusunu ve Kaydet düğmesini örtmüyor; 3. cümlede görev tamam |
 | 1.9 | Son görev bitince | Kutlama: konfeti, "Gün tamamlandı!", günün özeti; seri 1; "İlk gün" rozeti bildirimi |
 | 1.10 | Ben | Seri 1, takvimde bugün renkli, rozet vitrininde ilk rozet |
+
+## 1b. Ertesi gün (gerçek hesap)
+
+Doğal kullan; bilerek hata yapma. Dondurma hakkı 7 günlük seriden sonra kazanılır, 1b.5'i ancak o zaman görürsün (ya da Ek A'da `+test` ile).
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 1b.1 | Sabah 04:00'ten sonra uygulamayı aç | Yeni gün: görevler sıfırlanmış, seri 1 (bugün tamamlanınca 2) |
+| 1b.2 | Tekrar | Dünün kelimeleri; Türkçe yüzle başlar, her 5. kart yazılı soru |
+| 1b.3 | "Bilemedim" denen kart | Ana turdan sonra ek turda tekrar gelir |
+| 1b.4 | Günü tamamla | Seri 2, takvimde iki gün |
+| 1b.5 | Bir gün hiç açma, ertesi gün aç | Seri bozulmaz (dondurma hakkı varsa), takvimde kaçırılan gün mavi |
 
 ## 2. Giriş (`+test` hesabı)
 
@@ -167,16 +200,6 @@ Ben → Çıkış yap; `+test` e-postasıyla devam et.
 | 13.1 | Her sekmeyi gez | Hiçbir sayfa yana kaymıyor, yazı taşmıyor |
 | 13.2 | Telefonu yan çevir | İçerik çentik alanına girmiyor |
 | 13.3 | Uzun süre (bir gece) sonra aç | Oturum duruyor, giriş istemiyor |
-
-## 14. Ertesi gün (gerçek hesap)
-
-| # | Ne denenecek | Ne görülmeli |
-|---|---|---|
-| 14.1 | Sabah 04:00'ten sonra uygulamayı aç | Yeni gün: görevler sıfırlanmış, seri 1 (bugün tamamlanınca 2) |
-| 14.2 | Tekrar | Dünün kelimeleri; Türkçe yüzle başlar, her 5. kart yazılı soru |
-| 14.3 | "Bilemedim" denen kart | Ana turdan sonra ek turda tekrar gelir |
-| 14.4 | Günü tamamla | Seri 2, takvimde iki gün |
-| 14.5 | Bir gün hiç açma, ertesi gün aç | Seri bozulmaz (dondurma hakkı varsa), takvimde kaçırılan gün mavi |
 
 ---
 
@@ -335,6 +358,7 @@ Mikrofon yalnızca HTTPS'te çalışır: telefonda **Vercel adresinden** (https:
 | 20.12 | Ben → Rozetler | "İlk IELTS denemesi" kazanılmış (önceki Writing denemeleri de sayılır) |
 | 20.13 | Hata defteri | Konuşmadaki hatalar "konuşma" kaynağıyla |
 | 20.14 | 4/3/2: hazır konu ya da kendi konun → 3 tur (4, 3, 2 dk) | Her tur süresi dolunca durur; sonuçta tabloda kelime/dk ve tekrar oranı (artış/azalış), kısa yorum, 3 transkript |
+| 20.14b | 4/3/2'yi **iPhone Safari'de** sonuna kadar (toplam 9 dk) konuş ve gönder | Değerlendirme gelir. "Kayıtlar çok büyük" uyarısı çıkarsa not al: Safari hedef bit hızına uymuyor olabilir; SPEC 9.3'teki "4 MB'ı geçerse ayrı isteklerle gönder" kuralı henüz kodda yok |
 | 20.15 | Chrome (bilgisayar) ile Part 1 | Kayıt ve değerlendirme iPhone'daki gibi çalışır |
 | 20.16 | Yapay zekâyı kapat → Speaking Part 1 (Chrome) | Uyarı: tarayıcının konuşma tanımasıyla yalnızca transkript; kayıt sırasında canlı transkript; sonuçta band yok |
 | 20.17 | Aynısını iPhone Safari'de | Konuşma tanıma destekleniyorsa transkript, desteklenmiyorsa bunu açıkça söyleyen uyarı; kayıt yine kaydedilir |
