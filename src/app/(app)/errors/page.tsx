@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
 import { categoryCounts, parseCategoryFilter } from "@/lib/error-log";
@@ -80,13 +81,13 @@ async function ErrorsLoader({ searchParams }: Props) {
             <li key={e.id} className="space-y-1 rounded-xl border border-border bg-surface p-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <p>
-                  <span lang="en" className="text-danger line-through">
+                  <TappableText context="errors" className="text-danger line-through">
                     {e.original}
-                  </span>{" "}
+                  </TappableText>{" "}
                   →{" "}
-                  <span lang="en" className="font-medium text-success">
+                  <TappableText context="errors" className="font-medium text-success">
                     {e.corrected}
-                  </span>
+                  </TappableText>
                 </p>
                 <span
                   className="shrink-0 rounded-full bg-warning/15 px-2.5 py-0.5 text-xs font-semibold text-warning tabular-nums"
@@ -98,7 +99,7 @@ async function ErrorsLoader({ searchParams }: Props) {
               {e.ruleTr && <p className="text-sm">{e.ruleTr}</p>}
               {e.example && (
                 <p className="text-sm text-muted">
-                  {t.example}: <span lang="en">{e.example}</span>
+                  {t.example}: <TappableText context="errors">{e.example}</TappableText>
                 </p>
               )}
               <p className="text-xs text-muted">

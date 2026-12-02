@@ -24,6 +24,11 @@ Hesap değiştirmek için: Ben → Çıkış yap → diğer e-postayla gir.
 3. Bölüm 1b: Ertesi gün, **gerçek hesabınla**: tekrar kartları, Bugün ekranı, seri.
 4. Bölüm 2–8: **`+test` hesabıyla** aynı çekirdek akışın hata ve kenar durumları: giriş hataları, Bugün ekranı, grup çalışması, grup sınavı (yanlış, neredeyse, itiraz), günlük test, cümleler, kutlama.
 
+**Öncelik 1b — yeni (2026-12-02)**
+
+- Bölüm 22: **Gerçek hesabınla** seviye tespitine devam (doğal kullanım: kaldığın 3. sayfadan sürdür).
+- Bölüm 21: Her yerde sözlük, önce **iPhone Safari**'de okuyucu (21.1–21.3), sonra diğer ekranlar (`+test`; her yeni kelime 1 sözlük hakkı harcayabilir).
+
 **Öncelik 2 — ilk haftada (`+test`)**
 
 5. Bölüm 9–13: Kelime bankası, Ayarlar ve veri, Ben sayfası, Lisans, telefona özgü kontroller.
@@ -60,7 +65,7 @@ Kendi e-postanla gir (şifreyi daha önce `npm run users` ile belirlemiş olmal�
 |---|---|---|
 | 1.1 | Ana ekran ikonundan aç, e-posta + şifreyle gir | Bugün ekranı; telefonda klavye açıkken e-posta/şifre kutusu görünür |
 | 1.2 | Üstteki "Önce bildiğin kelimeleri işaretle" → Başla | Seviye tespiti, "Sayfa 1/N", 50 kelime, her satırda Biliyorum / Bilmiyorum |
-| 1.3 | Bildiklerini işaretle, birkaç sayfa ilerle, "Kaydet ve şimdilik bitir" | Bugün'e döner, davet kartı yok |
+| 1.3 | Bildiklerini işaretle, birkaç sayfa ilerle, "Şimdilik bitir" | Bugün'e döner; davet yerine küçük "Seviye tespitine devam et (X/Y)" kartı (Bölüm 22) |
 | 1.4 | Bugün ekranı | Seri "Bugün başla", ilerleme halkası 0/x, 4 görev: Tekrar (bugün kart yok → tamam), Yeni kelimeler, Günlük test (kilitli), Cümleler |
 | 1.5 | Yeni kelimeler → ilk grup | İşaretlediğin "biliyorum" kelimeleri gelmiyor; kart dokununca dönüyor |
 | 1.6 | Grubu bitir → sınav | Klavye açılınca soru ve cevap kutusu görünür; alt menü klavye açıkken gizli |
@@ -371,6 +376,47 @@ Mikrofon yalnızca HTTPS'te çalışır: telefonda **Vercel adresinden** (https:
 | 20.23 | IELTS ana ekranı | Geçmişte bütün türler (Speaking süresi, Reading/Listening puanı); band grafiğinde Writing ve Speaking ayrı çizgi ve renk |
 | 20.24 | IELTS sayfalarında alt menü (iPhone) | Her zaman Çalış seçili; Ben → IELTS sayacı → IELTS'te de Çalış seçili |
 | 20.25 | Speaking ve Reading ekranları 360 px genişlikte | Yatay kaydırma yok |
+
+## 21. Her yerde sözlük — dokununca anlam (`+test` hesabı, SPEC 5.10)
+
+Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun (bankada olmayan kelime günde en fazla 40 istek). Önce **iPhone Safari (Vercel adresi)**, sonra bilgisayarda Chrome. Otomatik testler WebKit'te konum hesabını taklit etmek zorunda kaldı (Windows ekran ölçeği); gerçek iPhone'daki dokunuş yalnızca burada doğrulanır.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 21.1 | **iPhone**: Kitaplık → EPUB kitap → paragrafın ortasındaki bir kelimeye tek dokun | Alttan sözlük kartı açılır: kelime, anlam, kaynak (Kelime bankandan / Önbellekten / Yapay zekâdan), cümle |
+| 21.2 | Aynı sayfada satır başındaki ve sonundaki kelimelere dokun | Kart açılır (sayfa çevrilmez); ekranın en kenarına (kenar boşluğu) dokununca sayfa çevrilir |
+| 21.3 | **iPhone**: PDF kitapta kelimeye dokun | Kart açılır |
+| 21.4 | Okuyucuda parmağını kaydırarak sayfa çevir; uzun basıp metin seç | Kart açılmaz; sayfa çevrilir / metin seçilir |
+| 21.5 | Kartı 360 px genişlikte (küçük iPhone ya da ekranı daralt) aç, uzun cümleli bir kelime seç | Kart ekrana sığar, üstten taşmaz, içi kayar; alt menünün üstünde durur |
+| 21.6 | Yeni kelimeler → kartı çevir → örnek cümlede bir kelimeye dokun | Kart açılır; kelime kartı geri dönmez. Çevirmeden önce dokunmak kartı çevirir |
+| 21.7 | Cümleler → hedef kelimeye ve örnek cümleye dokun; kendi kaydettiğin cümlede bir kelimeye dokun | Kart açılır; yazı kutusuna dokununca klavye açılır, kart açılmaz |
+| 21.8 | Yapay zekâ kontrolünden sonra düzeltilmiş cümlede (yeşil) bir kelimeye dokun | Kart açılır; cümle alanında silinen (kırmızı) kelimeler yok |
+| 21.9 | Günlük yazı geri bildirimi (düzeltme, hatalar, daha iyi kelimeler) ve yazının kendisi | Dokununca kart; Türkçe açıklamalara dokununca açılmaz |
+| 21.10 | Hata defteri: original / corrected / örnek | Kart açılır |
+| 21.11 | **Günlük test** ve grup sınavı: İngilizce soru kelimesine cevaptan ÖNCE dokun | Hiçbir şey açılmaz. Cevapladıktan sonra soru kelimesi ve "Doğrusu" kelimesi dokunulabilir |
+| 21.12 | Hatalarımdan çalış: soruya cevaptan önce dokun; cevapladıktan sonra dokun | Önce açılmaz, sonra açılır |
+| 21.13 | IELTS Reading: gönderimden önce metne dokun; soruya ve şıklara dokun | Metinde kart açılır; sorularda açılmaz. Gönderdikten sonra sonuç sayfasında sorular, cevaplar ve metin açılır |
+| 21.14 | Listening: gönderimden önce yedek metin (`Metni göster`) ve sorular; gönderdikten sonra konuşma metni | Önce açılmaz, sonuçta açılır |
+| 21.15 | IELTS Writing: soru metni ve Task 1 grafik başlığı/lejantı; geri bildirim | Kart açılır |
+| 21.16 | Speaking: konu, kart maddeleri, soru, transkriptler, sonuç sayfası | Kart açılır; kayıt sırasındaki canlı transkriptte açılmaz |
+| 21.17 | Video sayfası: başlık ve "Ne öğrendin" geri bildirimi | Kart açılır |
+| 21.18 | Seviye tespiti listesinde kelimeye dokun | Açılmaz (bilerek kapalı) |
+| 21.19 | Listede olmayan bir kelimede (ör. kendi cümlendeki uydurma kelime) "Desteme ekle" | "Destene eklendi."; Kelimeler → kaynak "Elle eklenen" filtresinde görünür. Listede olan, çalışılmamış kelimede "Öne alındı."; kelime detayında notta "📝 Cümle: …" |
+| 21.20 | Bilgisayarda: metni fareyle sürükleyip seç | Kart açılmaz, metin seçilir; seçili metnin üstüne tek tıklayınca kart açılır |
+
+## 22. Seviye tespitine devam (SPEC 5.2)
+
+22.1–22.3 **gerçek hesabınla** doğal kullanım (kaldığın yerden devam); 22.4–22.7 `+test` hesabıyla.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 22.1 | Gerçek hesap → Bugün | Küçük "Seviye tespitine devam et (2/Y)" kartı (1. ve 2. sayfadaki 86 işaretin duruyor) |
+| 22.2 | Karta dokun | 3. sayfa açılır; 1. ve 2. sayfaya geri dönünce eski "Biliyorum"ların seçili |
+| 22.3 | Kelimeler ve Ben sayfaları | "Seviye tespiti (X/Y) · Devam et" girişi |
+| 22.4 | `+test`: bir kelimeyi işaretle, yarım saniye bekle | "Kaydedildi" yazısı |
+| 22.5 | İşaretledikten hemen sonra uygulamayı kapat (ana ekrana dön, yukarı kaydırıp kapat), tekrar aç | İşaret duruyor, kart aynı sayfadan devam ettiriyor |
+| 22.6 | Sayfanın ortasında "Bugün'e dön" | Onay sorulmaz, işaretler kayıtlı |
+| 22.7 | Son sayfada "Bitir" | Bugün kartı kaybolur; Kelimeler/Ben'de "Seviye tespiti tamamlandı · Yeniden yap"; yeniden yapınca 1. sayfa, işaretler seçili |
 
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 

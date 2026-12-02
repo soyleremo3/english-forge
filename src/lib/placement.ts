@@ -65,3 +65,48 @@ export function diffChoices(
   }
   return { known, unknown };
 }
+
+/**
+ * Kaldığı sayfa (SPEC 5.2):
+ * - `placement_page` doluysa o sayfa (1..pages aralığına çekilir).
+ * - Boşsa (eski kayıt): "known" işaretli en ileri kelimenin sayfasından sonraki sayfa; işaret yoksa 1.
+ *   `lastKnownIndex` = o kelimenin seviye tespiti listesindeki 1 tabanlı sırası.
+ */
+export function resumePage(
+  savedPage: number | null,
+  lastKnownIndex: number | null,
+  pages: number,
+  pageSize: number = PLACEMENT_PAGE_SIZE,
+): number {
+  const raw = savedPage ?? (lastKnownIndex && lastKnownIndex > 0 ? Math.ceil(lastKnownIndex / pageSize) + 1 : 1);
+  return Math.min(Math.max(1, Math.floor(raw)), Math.max(1, pages));
+}
+
+/** Bir sayfada işaret ya da sayfa geçişi sonrası yeni `placement_page`: geri gidince azalmaz. */
+export function nextSavedPage(current: number | null, visited: number, pages: number): number {
+  return Math.min(Math.max(current ?? 1, visited), Math.max(1, pages));
+}
+
+export type PlacementStatus = {
+  completed: boolean;
+  started: boolean;
+  /** Devam edince açılacak sayfa. */
+  nextPage: number;
+  /** Bitmiş sayfa sayısı (kartta X). */
+  donePages: number;
+  /** Toplam sayfa (kartta Y). */
+  pages: number;
+};
+
+export function placementStatus(input: {
+  completedAt: string | null;
+  savedPage: number | null;
+  lastKnownIndex: number | null;
+  total: number;
+}): PlacementStatus {
+  const pages = pageCount(input.total);
+  const completed = input.completedAt !== null;
+  const nextPage = resumePage(input.savedPage, input.lastKnownIndex, pages);
+  const started = input.savedPage !== null || (input.lastKnownIndex ?? 0) > 0;
+  return { completed, started, nextPage, donePages: completed ? pages : nextPage - 1, pages };
+}

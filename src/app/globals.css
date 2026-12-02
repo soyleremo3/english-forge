@@ -169,3 +169,8 @@ body {
 .ef-pdf-text .markedContent {
   display: contents;
 }
+
+/* Dokununca anlam (SPEC 5.10): dokunuşta gri vurgu çıkmasın; kaydırma ve seçim varsayılan kalır. */
+.ef-tappable {
+  -webkit-tap-highlight-color: transparent;
+}

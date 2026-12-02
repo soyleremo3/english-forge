@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { JournalFeedbackView } from "@/components/journal/journal-feedback";
 import { RequestFeedbackButton } from "@/components/journal/request-feedback";
 import { tr } from "@/i18n/tr";
@@ -64,9 +65,9 @@ async function EntryLoader({ params, searchParams }: Props) {
         </p>
       )}
 
-      <article lang="en" className="whitespace-pre-wrap rounded-2xl border border-border bg-surface p-4 leading-relaxed">
+      <TappableText as="article" context="journal" className="whitespace-pre-wrap rounded-2xl border border-border bg-surface p-4 leading-relaxed">
         {entry.body}
-      </article>
+      </TappableText>
 
       <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
         <h2 className="text-lg font-semibold">{t.feedback.title}</h2>

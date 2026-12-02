@@ -42,7 +42,6 @@ async function ReadLoader({ params }: Props) {
       }}
       fontSize={settings.reader_font_size}
       theme={settings.reader_theme}
-      accent={settings.tts_accent}
       minutesToday={minutes}
     />
   );

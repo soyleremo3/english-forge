@@ -279,7 +279,9 @@ export type Database = {
         Row: {
           created_at: string
           freezes_available: number
+          placement_completed_at: string | null
           placement_done_at: string | null
+          placement_page: number | null
           settings: NonNullable<Json>
           user_id: string
           weekly_decision_week: string | null
@@ -288,7 +290,9 @@ export type Database = {
         Insert: {
           created_at?: string
           freezes_available?: number
+          placement_completed_at?: string | null
           placement_done_at?: string | null
+          placement_page?: number | null
           settings?: NonNullable<Json>
           user_id: string
           weekly_decision_week?: string | null
@@ -296,7 +300,9 @@ export type Database = {
         Update: {
           created_at?: string
           freezes_available?: number
+          placement_completed_at?: string | null
           placement_done_at?: string | null
+          placement_page?: number | null
           settings?: NonNullable<Json>
           user_id?: string
           weekly_decision_week?: string | null

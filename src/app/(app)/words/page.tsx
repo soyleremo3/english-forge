@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
+import { PlacementEntry } from "@/components/placement/placement-entry";
 import { StatusBadge } from "@/components/words/status-badge";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
@@ -30,6 +31,9 @@ export default function WordsPage({ searchParams }: { searchParams: SearchParams
           + {tr.words.add}
         </Link>
       </div>
+      <Suspense fallback={null}>
+        <PlacementEntry />
+      </Suspense>
       <Suspense fallback={<p className="text-muted">{tr.today.loading}</p>}>
         <WordsLoader searchParams={searchParams} />
       </Suspense>

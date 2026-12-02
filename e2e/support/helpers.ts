@@ -1,4 +1,4 @@
-import { type BrowserContext, expect as baseExpect, type Locator, type Page } from "@playwright/test";
+import { type BrowserContext, expect as baseExpect, type Frame, type Locator, type Page, test } from "@playwright/test";
 import { addDays } from "../../src/lib/time";
 import { AI_MOCK_COOKIE, GUTENBERG_MOCK_COOKIE, OEMBED_MOCK_COOKIE } from "./preflight";
 
@@ -106,5 +106,76 @@ export async function assertMockActive(page: Page) {
   const body: unknown = res.ok() ? await res.json() : null;
   if (!(typeof body === "object" && body !== null && (body as { aiMock?: unknown }).aiMock === "ok")) {
     throw new Error("Sahte yapay zekâ modu etkin değil: test gerçek Gemini'yi çağırabilirdi, durduruldu.");
+  }
+}
+
+/**
+ * Dokununca anlam (SPEC 5.10): `scope` (CSS seçici) içindeki `word` kelimesine dokunur. Sentetik "click" GÖNDERMEZ.
+ * - Chromium: kelimenin ekrandaki yerine gerçek fare tıklaması (pointerdown/up + click).
+ * - WebKit (iPhone): Windows'ta ekran ölçeği koordinatları kaydırabildiği için kelimenin üstünde yalnızca
+ *   pointerdown/pointerup (pointerType "touch") gönderilir; iOS'un düz metinde click üretmediği durumu taklit eder.
+ * `frame` verilirse (EPUB bölüm iframe'i) kelime orada aranır. `move` piksel kaydırma (kaydırma = dokunma değil).
+ */
+export async function tapWord(page: Page, scope: string, word: string, opts: { frame?: Frame; move?: number } = {}) {
+  const target = opts.frame ?? page.mainFrame();
+  const synthetic = test.info().project.name.includes("iphone");
+  const move = opts.move ?? 0;
+  const point = await target.evaluate(
+    ({ scope, word, synthetic, move }) => {
+      const root = document.querySelector(scope) ?? document.body;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        // word "*": görünen ilk 2+ harfli kelime (Türkçe harfler dahil).
+        const re = word === "*" ? /\p{L}{2,}/u : new RegExp(`\\b${word}\\b`);
+        const i = n.textContent?.search(re) ?? -1;
+        if (i < 0 || !n.parentElement || n.parentElement.getClientRects().length === 0) continue;
+        n.parentElement.scrollIntoView({ block: "center" });
+        const range = document.createRange();
+        range.setStart(n, i + 1);
+        range.setEnd(n, i + 2);
+        const r = range.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        if (synthetic) {
+          // Windows'ta ekran ölçeği %100 değilse WebKit öykünmesinin konumdan metin bulma API'leri kayar
+          // (innerWidth 312, DPR 3,75 ölçüldü; press() ile aynı ortam sorunu). Bu tek dokunuş için yalnızca bu
+          // noktada doğru aralığı döndür; pointer olayları ve uygulamanın kelime/cümle mantığı gerçek çalışır.
+          const originalRange: unknown = Reflect.get(document, "caretRangeFromPoint");
+          const originalPos: unknown = Reflect.get(document, "caretPositionFromPoint");
+          const at = document.createRange();
+          at.setStart(n, i + 1);
+          Reflect.set(document, "caretPositionFromPoint", undefined);
+          Reflect.set(document, "caretRangeFromPoint", (px: number, py: number) =>
+            px === x && py === y
+              ? at
+              : typeof originalRange === "function"
+                ? (originalRange as (a: number, b: number) => Range | null).call(document, px, py)
+                : null,
+          );
+          setTimeout(() => {
+            Reflect.set(document, "caretRangeFromPoint", originalRange);
+            Reflect.set(document, "caretPositionFromPoint", originalPos);
+          }, 0);
+          const el = n.parentElement;
+          const init = { bubbles: true, composed: true, pointerId: 7, isPrimary: true, pointerType: "touch", button: 0 };
+          el.dispatchEvent(new PointerEvent("pointerdown", { ...init, clientX: x, clientY: y }));
+          el.dispatchEvent(new PointerEvent("pointerup", { ...init, clientX: x, clientY: y + move }));
+          return null;
+        }
+        const f = window.frameElement?.getBoundingClientRect();
+        return { x: x + (f?.left ?? 0), y: y + (f?.top ?? 0) };
+      }
+      throw new Error(`Kelime bulunamadı: ${word}`);
+    },
+    { scope, word, synthetic, move },
+  );
+  if (!point) return;
+  if (move === 0) {
+    await page.mouse.click(point.x, point.y);
+  } else {
+    await page.mouse.move(point.x, point.y);
+    await page.mouse.down();
+    await page.mouse.move(point.x, point.y + move, { steps: 5 });
+    await page.mouse.up();
   }
 }

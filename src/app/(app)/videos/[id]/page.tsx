@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { LearnedForm } from "@/components/videos/learned-form";
 import { VideoPlayer } from "@/components/videos/video-player";
 import { VideoWordAdd } from "@/components/videos/video-word-add";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
-import { loadSettings } from "@/lib/study-days";
 import { getVideo, storedFeedback } from "@/lib/videos/videos-server";
 
 const t = tr.videos.watch;
@@ -33,15 +33,15 @@ async function WatchLoader({ params }: Props) {
   const { id } = await params;
   if (!UUID_RE.test(id)) notFound();
   const { supabase, userId } = await requireUser();
-  const [video, settings] = await Promise.all([getVideo(supabase, userId, id), loadSettings(supabase, userId)]);
+  const video = await getVideo(supabase, userId, id);
   if (!video) notFound();
   const kind = video.kind === "playlist" ? "playlist" : "video";
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold break-words" lang="en">
+      <TappableText as="h1" context="video" source="video" className="text-xl font-semibold break-words">
         {video.title}
-      </h1>
+      </TappableText>
       <VideoPlayer kind={kind} videoId={video.youtube_id} listId={video.list_id} title={video.title} />
       <p className="flex flex-wrap gap-x-3 text-sm text-muted">
         {video.level && <span>{t.level(video.level)}</span>}
@@ -53,7 +53,7 @@ async function WatchLoader({ params }: Props) {
         videoId={video.id}
         previous={video.summary ? { text: video.summary, feedback: storedFeedback(video) } : null}
       />
-      <VideoWordAdd accent={settings.tts_accent} />
+      <VideoWordAdd />
     </div>
   );
 }

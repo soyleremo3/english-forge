@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { tr } from "@/i18n/tr";
 import {
   listeningCorrectLabels,
@@ -43,9 +44,9 @@ export function PracticeResultView({ attempt }: { attempt: PracticeAttempt }) {
   return (
     <div className="space-y-5">
       <PracticeLabel />
-      <h2 className="text-xl font-semibold" lang="en">
+      <TappableText as="h2" context="ielts" className="text-xl font-semibold">
         {prompt.set.title}
-      </h2>
+      </TappableText>
 
       {result ? (
         <section className="space-y-3 rounded-2xl border border-border bg-surface p-4" data-testid="practice-result">
@@ -63,22 +64,22 @@ export function PracticeResultView({ attempt }: { attempt: PracticeAttempt }) {
                   data-testid={`result-${q.n}`}
                   data-correct={ok ? "1" : "0"}
                 >
-                  <p lang="en">
+                  <TappableText as="p" context="ielts">
                     <span className="font-semibold tabular-nums">{q.n}. </span>
                     {questionText(q)}
-                  </p>
+                  </TappableText>
                   <p className="text-sm">
                     <span className="text-muted">{t.result.your}: </span>
-                    <span lang="en" className={ok ? "text-success" : "text-danger"}>
+                    <TappableText context="ielts" className={ok ? "text-success" : "text-danger"}>
                       {answerLabel(q, result.answers[i] ?? "", headingOptions)}
-                    </span>
+                    </TappableText>
                   </p>
                   {!ok && (
                     <p className="text-sm">
                       <span className="text-muted">{t.result.correct}: </span>
-                      <span lang="en" className="font-medium">
+                      <TappableText context="ielts" className="font-medium">
                         {correct[i]}
-                      </span>
+                      </TappableText>
                     </p>
                   )}
                 </li>
@@ -93,7 +94,7 @@ export function PracticeResultView({ attempt }: { attempt: PracticeAttempt }) {
       {result && (
         <section className="space-y-2">
           <h2 className="text-sm font-semibold text-muted">{isReading ? t.passage : t.result.script}</h2>
-          <article className="space-y-2 rounded-2xl border border-border bg-surface p-4 leading-relaxed" lang="en" data-testid="script">
+          <TappableText as="article" context="ielts" className="space-y-2 rounded-2xl border border-border bg-surface p-4 leading-relaxed" data-testid="script">
             {prompt.task === "reading"
               ? prompt.set.paragraphs.map((p, i) => (
                   <p key={PARAGRAPH_LETTERS[i]}>
@@ -107,7 +108,7 @@ export function PracticeResultView({ attempt }: { attempt: PracticeAttempt }) {
                     {l.text}
                   </p>
                 ))}
-          </article>
+          </TappableText>
         </section>
       )}
 

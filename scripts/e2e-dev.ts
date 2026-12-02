@@ -95,13 +95,15 @@ async function main() {
     if (error) throw error;
   };
 
-  const prepareStudy = async () => {
-    // placement_done_at boş: Bugün ekranında seviye tespiti daveti görünür.
+  const prepareStudy = async (extra: Partial<typeof DEFAULT_SETTINGS> = {}) => {
+    // Seviye tespiti başlanmamış: Bugün ekranında davet görünür (SPEC 5.2).
     await admin.from("profiles").upsert(
       {
         user_id: userId,
-        settings: { ...DEFAULT_SETTINGS, daily_new: 8 },
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8, ...extra },
         placement_done_at: null,
+        placement_page: null,
+        placement_completed_at: null,
         freezes_available: 0,
         weekly_decision_week: null,
       },
@@ -137,7 +139,7 @@ async function main() {
       {
         user_id: userId,
         settings: { ...DEFAULT_SETTINGS, daily_new: 8, required_tasks: ["review"] },
-        placement_done_at: new Date().toISOString(),
+        placement_completed_at: new Date().toISOString(),
         freezes_available: 0,
         weekly_decision_week: null,
       },
@@ -151,7 +153,7 @@ async function main() {
       {
         user_id: userId,
         settings: { ...DEFAULT_SETTINGS, daily_new: 8, ai_enabled: true, typed_review_every: 1 },
-        placement_done_at: new Date().toISOString(),
+        placement_completed_at: new Date().toISOString(),
         freezes_available: 0,
         weekly_decision_week: null,
       },
@@ -166,7 +168,7 @@ async function main() {
     {
       name: "study",
       specs: ["e2e/phase1-pages.dev.spec.ts", "e2e/review-daily.dev.spec.ts"],
-      prepare: prepareStudy,
+      prepare: () => prepareStudy(),
     },
     { name: "gamification", specs: ["e2e/gamification.dev.spec.ts"], prepare: prepareGamification },
     // Yapay zekâ (Aşama 2): sahte mod çerezi; Gemini kotası harcanmaz.
@@ -184,7 +186,9 @@ async function main() {
     // IELTS Reading ve Listening alıştırmaları (SPEC 9.4): sahte yapay zekâ.
     { name: "ielts-practice", specs: ["e2e/ielts-practice.dev.spec.ts"], prepare: prepareAi },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
-    { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: prepareStudy },
+    // Her yerde sözlük (SPEC 5.10): bugünün grubu bitmiş, yapay zekâ açık (sahte mod).
+    { name: "dictionary", specs: ["e2e/dictionary.dev.spec.ts"], prepare: () => prepareStudy({ ai_enabled: true }) },
+    { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: () => prepareStudy() },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.
     { name: "production", specs: ["e2e/production.prod.spec.ts"], prepare: prepareGamification },
   ];

@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { attachTap, isTapBlocked } from "@/lib/reading/tap-detect";
 import { wordAtPoint } from "./tap";
 import { THEME_COLORS, type ReaderTheme, type ViewHandle, type ViewProps } from "./types";
 
@@ -34,7 +35,7 @@ function readerCss(fontSize: number, theme: ReaderTheme): string {
   return `
 html { color-scheme: ${theme === "dark" ? "dark" : "light"}; }
 html, body { background: ${c.bg} !important; color: ${c.fg} !important; }
-body { font-size: ${fontSize}% !important; line-height: 1.6 !important; -webkit-tap-highlight-color: transparent; }
+body { font-size: ${fontSize}% !important; line-height: 1.6 !important; -webkit-tap-highlight-color: transparent; cursor: pointer; }
 body * { color: inherit !important; background-color: transparent !important; }
 a, a * { color: ${c.link} !important; }
 img, svg { max-width: 100%; }
@@ -73,11 +74,15 @@ export const EpubView = forwardRef<ViewHandle, ViewProps>(function EpubView(prop
       v.addEventListener("load", (e) => {
         const { doc, index } = (e as CustomEvent<{ doc: Document; index: number }>).detail;
         texts.current.set(index, doc.body?.textContent ?? "");
-        doc.addEventListener("click", (ev) => {
+        // Dokununca anlam (SPEC 5.10): iOS Safari düz metne dokununca "click" üretmeyebiliyor ve foliate
+        // küçük kaymalarda touchmove'u engelliyor; bu yüzden pointer olaylarıyla çalışan ortak algılayıcı.
+        attachTap(doc, (x, y, target) => {
           callbacks.current.onInteract();
-          if ((ev.target as Element | null)?.closest?.("a[href]")) return;
-          const tap = wordAtPoint(doc, ev.clientX, ev.clientY);
-          if (tap) callbacks.current.onTap(tap);
+          if (isTapBlocked(target, doc.body)) return false;
+          const tap = wordAtPoint(doc, x, y);
+          if (!tap) return false;
+          callbacks.current.onTap(tap);
+          return true;
         });
         for (const type of INTERACTION_EVENTS) {
           doc.addEventListener(type, () => callbacks.current.onInteract(), { passive: true });

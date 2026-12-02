@@ -20,25 +20,59 @@ test("seviye tespiti, cümleler, kelime bankası ve veri indirme", async ({ page
   test.setTimeout(240_000);
   await login(page);
 
-  // --- Seviye tespiti: davet kartı → 1. sayfa hepsi biliyorum → 2. sayfa → şimdilik bitir ---
+  // --- Seviye tespiti (SPEC 5.2): davet → 1. sayfa hepsi biliyorum (otomatik kayıt) → 2. sayfa ---
   const invite = page.getByRole("heading", { name: "Önce bildiğin kelimeleri işaretle" });
   await expect(invite).toBeVisible();
+  await expect(page.getByRole("button", { name: "Şimdilik geç" })).toHaveCount(0);
   await press(page.getByRole("link", { name: "Başla" }));
   await expect(page.getByRole("heading", { name: "Seviye tespiti" })).toBeVisible();
   await expect(page.getByText(/^Sayfa 1\/\d+$/)).toBeVisible();
-  // Bugünün kelimeleri ilk sayfada ve kilitli.
+  const pages = Number((await page.getByText(/^Sayfa 1\/\d+$/).textContent())?.split("/")[1]);
+  // Bugünün kelimeleri ilk sayfada ve kilitli (çakışma kuralı: çalışılan kelime değişmez).
   await expect(page.getByText("Çalışılıyor").first()).toBeVisible();
   await expect(page.getByText("Bu sayfada 0 biliyorum")).toBeVisible();
   await press(page.getByRole("button", { name: "Hepsini biliyorum" }).first());
+  await expect(page.getByTestId("placement-save-state")).toHaveText("Kaydedildi");
+  // Kaydet düğmesine basmadan yenile: işaretler duruyor.
+  await page.reload();
+  await expect(page.getByText(/^Sayfa 1\//)).toBeVisible();
   await expect(page.getByText("Bu sayfada 0 biliyorum")).toHaveCount(0);
-  await press(page.getByRole("button", { name: "Kaydet ve sonraki sayfa" }));
+  await press(page.getByRole("button", { name: "Sonraki sayfa" }));
   await expect(page.getByText(/^Sayfa 2\/\d+$/)).toBeVisible();
-  await press(page.getByRole("button", { name: "Kaydet ve şimdilik bitir" }));
+
+  // Sayfanın ortasında bir işaret, hemen "Bugün'e dön": onay sorulmadan kaydedilir.
+  const firstRow = page.getByRole("group").first();
+  await press(firstRow.getByRole("button", { name: "Biliyorum" }));
+  await press(page.getByRole("link", { name: "Bugün'e dön" }));
   await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible();
   await expect(invite).toHaveCount(0);
+  const resume = page.getByTestId("placement-continue");
+  await expect(resume).toContainText(`Seviye tespitine devam et (1/${pages})`);
+  await press(resume);
+  await expect(page.getByText(new RegExp(`^Sayfa 2/${pages}$`))).toBeVisible();
+  await expect(page.getByText("Bu sayfada 1 biliyorum")).toBeVisible();
 
-  // Geri dönünce 1. sayfadaki seçimler korunmuş.
-  await page.goto("/placement");
+  // "Şimdilik bitir" testi bitirmez: kart durur, Kelimeler ve Ben'de kalıcı giriş.
+  await press(page.getByRole("button", { name: "Sonraki sayfa" }));
+  await expect(page.getByText(new RegExp(`^Sayfa 3/${pages}$`))).toBeVisible();
+  await press(page.getByRole("button", { name: "Şimdilik bitir" }));
+  await expect(resume).toContainText(`(2/${pages})`);
+  await page.goto("/words");
+  await expect(page.getByTestId("placement-entry")).toContainText(`Seviye tespiti (2/${pages})`);
+  await page.goto("/me");
+  await press(page.getByTestId("placement-entry"));
+  await expect(page.getByText(new RegExp(`^Sayfa 3/${pages}$`))).toBeVisible();
+
+  // Son sayfada "Bitir": kart kaybolur, giriş "Yeniden yap" olur; işaretler kalır.
+  await page.goto(`/placement?page=${pages}`);
+  await press(page.getByRole("button", { name: "Bitir", exact: true }));
+  await expect(page.getByRole("heading", { name: "Görevler" })).toBeVisible();
+  await expect(resume).toHaveCount(0);
+  await expect(invite).toHaveCount(0);
+  await page.goto("/words");
+  await expect(page.getByTestId("placement-entry")).toContainText("Seviye tespiti tamamlandı");
+  await press(page.getByTestId("placement-entry"));
+  await expect(page.getByText(/^Sayfa 1\//)).toBeVisible();
   await expect(page.getByText("Bu sayfada 0 biliyorum")).toHaveCount(0);
 
   // --- Cümleler: sınavda yanlış yapılanlar önce, 3 cümle → görev tamam, 4. cümle ek XP ---
@@ -148,5 +182,5 @@ test("seviye tespiti, cümleler, kelime bankası ve veri indirme", async ({ page
   expect(data.tables.sentences.length).toBe(4);
   expect(data.tables.manual_words.map((w) => w.lemma)).toContain(MANUAL);
   expect(data.tables.user_words.some((w) => w.status === "known")).toBe(true);
-  expect(data.tables.profiles[0]?.placement_done_at).toBeTruthy();
+  expect(data.tables.profiles[0]?.placement_completed_at).toBeTruthy();
 });

@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { addVideoWordAction, lookupVideoWordAction } from "@/app/(app)/videos/actions";
-import { type SheetState, WordSheet } from "@/components/reader/word-sheet";
+import { useDictionary } from "@/components/dictionary/dictionary-provider";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
 
@@ -10,21 +8,19 @@ const t = tr.videos.word;
 const inputClass = "min-h-11 w-full rounded-xl border border-border bg-background px-3 text-base";
 
 /**
- * Videodan kelime ekleme (SPEC 8.2): okuyucudaki sözlük ve "Desteme ekle" ile aynı yol; kaynak 'video'.
+ * Videodan kelime ekleme (SPEC 8.2): ortak sözlük kartı (SPEC 5.10); "Desteme ekle" kaynağı 'video'.
  */
-export function VideoWordAdd({ accent }: { accent: string }) {
+export function VideoWordAdd() {
   const hydrated = useHydrated();
-  const [sheet, setSheet] = useState<SheetState | null>(null);
+  const { openWord } = useDictionary();
 
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const word = String(data.get("word") ?? "").trim();
     const sentence = String(data.get("sentence") ?? "").trim();
     if (!word) return;
-    setSheet({ word, sentence, result: null });
-    const result = await lookupVideoWordAction({ word, sentence });
-    setSheet((s) => (s && s.word === word ? { ...s, result } : s));
+    openWord({ word, sentence, source: "video", context: "video" });
   };
 
   return (
@@ -53,7 +49,6 @@ export function VideoWordAdd({ accent }: { accent: string }) {
           {t.submit}
         </button>
       </form>
-      {sheet && <WordSheet key={sheet.word} state={sheet} accent={accent} onClose={() => setSheet(null)} addAction={addVideoWordAction} />}
     </section>
   );
 }

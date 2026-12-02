@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { skipPlacementAction } from "@/app/(app)/placement/actions";
 import { BadgeCheck } from "@/components/badges/badge-check";
 import { DevClockBanner } from "@/components/dev/dev-tools-panel";
 import { Celebration } from "@/components/today/celebration";
@@ -11,7 +10,8 @@ import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
 import { decideDailyNew, isSunday } from "@/lib/gamification";
 import { loadBadges, loadDaySummary, loadWeekReport, loadWeeklySuggestion } from "@/lib/gamification-server";
-import { isPlacementDone } from "@/lib/placement-server";
+import type { PlacementStatus } from "@/lib/placement";
+import { getPlacementStatus } from "@/lib/placement-server";
 import { loadToday } from "@/lib/study-days";
 import { getStudyDate, weekStart } from "@/lib/time";
 
@@ -37,8 +37,8 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
   const completed = day.completed_at !== null;
   const sunday = isSunday(date);
 
-  const [placementDone, summary, badges, weekReport, suggestion] = await Promise.all([
-    isPlacementDone(supabase, userId),
+  const [placement, summary, badges, weekReport, suggestion] = await Promise.all([
+    getPlacementStatus(supabase, userId),
     completed ? loadDaySummary(supabase, userId, date, today.tasks.new_words?.count ?? 0) : null,
     completed ? loadBadges(supabase, userId) : [],
     sunday ? loadWeekReport(supabase, userId, weekStart(date), date) : null,
@@ -65,7 +65,7 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
           force={celebrate === "1"}
         />
       )}
-      {!placementDone && <PlacementInvite />}
+      {!placement.completed && <PlacementCard status={placement} />}
       {streak.broken && <StreakBrokenCard longest={streak.longest} restarted={streak.todayDone} />}
       {suggestion?.show && <SuggestionCard decision={suggestion.decision} />}
 
@@ -153,8 +153,28 @@ function StreakBrokenCard({ longest, restarted }: { longest: number; restarted: 
   );
 }
 
-/** İlk girişte seviye tespitine davet (SPEC 5.2). Bitirilince ya da "Şimdilik geç" denince kaybolur. */
-function PlacementInvite() {
+/**
+ * Seviye tespiti kartı (SPEC 5.2): hiç başlanmadıysa davet, başlandıysa küçük "devam et (X/Y)".
+ * Tamamlanana kadar durur, gizlenemez.
+ */
+function PlacementCard({ status }: { status: PlacementStatus }) {
+  if (status.started) {
+    return (
+      <Link
+        href={`/placement?page=${status.nextPage}`}
+        data-testid="placement-continue"
+        className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent-soft px-4 py-3 hover:bg-accent/15"
+      >
+        <span className="min-w-0">
+          <span className="block font-semibold">{tr.placement.continueTitle(status.donePages, status.pages)}</span>
+          <span className="block text-xs text-muted">{tr.placement.continueBody}</span>
+        </span>
+        <span aria-hidden="true" className="shrink-0 text-accent">
+          →
+        </span>
+      </Link>
+    );
+  }
   return (
     <section
       aria-labelledby="placement-invite-title"
@@ -164,20 +184,13 @@ function PlacementInvite() {
         {tr.placement.inviteTitle}
       </h2>
       <p className="text-sm">{tr.placement.inviteBody}</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <Link href="/placement" className="min-h-11 rounded-xl bg-accent px-5 py-2.5 font-semibold text-white hover:opacity-90">
-          {tr.placement.inviteStart}
-        </Link>
-        <form action={skipPlacementAction}>
-          <button
-            type="submit"
-            className="min-h-11 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium hover:bg-surface-hover"
-          >
-            {tr.placement.inviteSkip}
-          </button>
-        </form>
-      </div>
-      <p className="text-xs text-muted">{tr.placement.inviteSkipHint}</p>
+      <Link
+        href="/placement?page=1"
+        className="inline-flex min-h-11 items-center rounded-xl bg-accent px-5 py-2.5 font-semibold text-white hover:opacity-90"
+      >
+        {tr.placement.inviteStart}
+      </Link>
+      <p className="text-xs text-muted">{tr.placement.inviteHint}</p>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { tr } from "@/i18n/tr";
 import type { StudyWord } from "@/lib/new-words";
 
@@ -75,7 +76,17 @@ export function Flashcard({ word, flipped, onFlip, onSpeak, speechSupported }: P
           {word.example_en && (
             <div className="mt-2 max-w-md space-y-1">
               <p className="text-xs text-muted">{tr.study.example}</p>
-              <p className="text-base">{word.example_en}</p>
+              {/* Dokununca anlam yalnızca kart çevrildikten sonra (SPEC 5.10). */}
+              <TappableText
+                as="p"
+                context="card"
+                disabled={!flipped}
+                className="text-base"
+                data-tap-sentence
+                data-testid="card-example"
+              >
+                {word.example_en}
+              </TappableText>
               {word.example_tr && <p className="text-sm text-muted">{word.example_tr}</p>}
             </div>
           )}

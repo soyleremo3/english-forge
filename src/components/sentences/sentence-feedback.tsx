@@ -43,13 +43,13 @@ export function SentenceFeedback({ text, feedback }: { text: string; feedback: F
       </div>
       <div>
         <p className="text-xs font-medium text-muted">{t.corrected}</p>
-        <DiffView before={text} after={feedback.corrected} />
+        <DiffView context="sentences" before={text} after={feedback.corrected} />
       </div>
       {feedback.explanation_tr && <p>{feedback.explanation_tr}</p>}
       {feedback.errors.length > 0 && (
         <div>
           <p className="text-xs font-medium text-muted">{t.errors}</p>
-          <ErrorList errors={feedback.errors} />
+          <ErrorList context="sentences" errors={feedback.errors} />
         </div>
       )}
     </div>

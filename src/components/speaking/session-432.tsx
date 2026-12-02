@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { acceptSpeakingNoticeAction, startSpeakingAction } from "@/app/(app)/ielts/speaking/actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import type { RecorderClip } from "@/hooks/use-recorder";
@@ -146,9 +147,9 @@ export function Session432({ aiAvailable, noticeAccepted }: { aiAvailable: boole
           {mode === "bank" ? (
             <div className="space-y-2">
               {topic?.origin === "bank" && (
-                <p className="font-medium" lang="en" data-testid="topic-432">
+                <TappableText as="p" context="speaking" className="font-medium" data-testid="topic-432">
                   {topic.text}
-                </p>
+                </TappableText>
               )}
               <button
                 type="button"
@@ -186,9 +187,9 @@ export function Session432({ aiAvailable, noticeAccepted }: { aiAvailable: boole
 
       {started && topic && (
         <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-          <p className="font-medium" lang="en">
+          <TappableText as="p" context="speaking" className="font-medium">
             {topic.text}
-          </p>
+          </TappableText>
           <ol className="flex gap-2 text-xs" aria-label={t.table.round}>
             {ROUNDS_432.map((s, i) => (
               <li

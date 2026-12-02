@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { checkAnswersAction } from "@/app/(app)/study/actions";
 import { tr } from "@/i18n/tr";
 import type { ReviewGrade } from "@/lib/fsrs";
@@ -88,7 +89,12 @@ export function ReviewCheck({
                 <span className="block font-medium">{w?.tr_meanings[0]}</span>
                 <span className="block text-sm">
                   {tr.quiz.yourAnswer(p.answer)}
-                  {w && !ok ? ` · ${tr.quiz.correctAnswer(w.lemma)}` : ""}
+                  {w && !ok ? (
+                    <>
+                      {" · "}
+                      {tr.quiz.correctLabel}: <TappableText context="quiz">{w.lemma}</TappableText>
+                    </>
+                  ) : null}
                 </span>
                 {v && (
                   <span className="mt-1 block text-sm text-muted">

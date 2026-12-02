@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { weeklySuggestionAction } from "@/app/(app)/weekly-actions";
 import { tr } from "@/i18n/tr";
 import type { DailyNewDecision, DecisionReason } from "@/lib/gamification";
@@ -56,7 +57,9 @@ export function WeeklyReportCard({ report, preview }: { report: WeekReport; prev
               {report.hardest.map((w) => (
                 <li key={w.userWordId} className="flex items-baseline justify-between gap-3">
                   <span>
-                    <span className="font-medium">{w.lemma}</span>
+                    <TappableText context="weekly" className="font-medium">
+                      {w.lemma}
+                    </TappableText>
                     <span className="text-muted"> — {w.meaning}</span>
                   </span>
                   <span className="text-xs text-danger tabular-nums">{T.mistakes(w.mistakes)}</span>

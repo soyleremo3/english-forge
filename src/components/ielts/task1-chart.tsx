@@ -1,3 +1,4 @@
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { tr } from "@/i18n/tr";
 import { formatValue, niceScale, type Task1Data } from "@/lib/ielts/chart-data";
 
@@ -28,8 +29,8 @@ function withUnit(v: number, unit: string): string {
 export function Task1Chart({ data }: { data: Task1Data }) {
   return (
     <figure className="space-y-2" data-testid="task1-chart">
-      <figcaption className="text-sm font-semibold" lang="en">
-        {data.title}
+      <figcaption className="text-sm font-semibold">
+        <TappableText context="ielts">{data.title}</TappableText>
       </figcaption>
       {data.chart_type === "table" ? <DataTable data={data} /> : <ChartSvg data={data} />}
       {data.chart_type !== "table" && <Legend data={data} />}
@@ -223,7 +224,7 @@ function Legend({ data }: { data: Task1Data }) {
       {items.map((item, i) => (
         <li key={item.name} className="flex items-center gap-1.5">
           <span aria-hidden="true" className="inline-block size-3 rounded-sm" style={{ background: seriesColor(i) }} />
-          <span>{item.name}</span>
+          <TappableText context="ielts">{item.name}</TappableText>
           {item.value && <span className="text-muted tabular-nums">{item.value}</span>}
         </li>
       ))}

@@ -1,14 +1,16 @@
 import type React from "react";
 import { Suspense } from "react";
 import { BadgeToaster } from "@/components/badges/badge-toaster";
+import { DictionaryProvider } from "@/components/dictionary/dictionary-provider";
 import { AppNav, AppNavView } from "@/components/nav/app-nav";
 
 // Giriş gerektiren bütün sayfalar bu grupta. Erişim kontrolü src/proxy.ts'de.
+// DictionaryProvider: her yerde sözlük için tek kart (SPEC 5.10).
 export default function AppLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <>
+    <DictionaryProvider>
       <Suspense fallback={<AppNavView pathname={null} />}>
         <AppNav />
       </Suspense>
@@ -20,6 +22,6 @@ export default function AppLayout({
       <Suspense fallback={null}>
         <BadgeToaster />
       </Suspense>
-    </>
+    </DictionaryProvider>
   );
 }

@@ -1,5 +1,5 @@
 import { type Frame, type Page, test } from "@playwright/test";
-import { aiMock, assertMockActive, expect, gutenbergMock, login, press } from "./support/helpers";
+import { aiMock, assertMockActive, expect, gutenbergMock, login, press, tapWord } from "./support/helpers";
 
 // Kitaplık ve okuyucu (SPEC 8.1). Gemini ve Gutenberg HİÇ çağrılmaz: `ef-ai-mock=ok` sahte sözlük/özet cevabı,
 // `ef-gutenberg-mock=1` içe aktarmada e2e/fixtures/test-book.epub'ı kullanır. Deneme kitabı "The Lantern":
@@ -32,27 +32,6 @@ async function chapterFrame(page: Page, text: string): Promise<Frame> {
   return found as unknown as Frame;
 }
 
-/** Bölüm iframe'inde bir kelimeye dokunur (kelimenin ekrandaki konumuna tıklama olayı). */
-async function tapWord(frame: Frame, word: string) {
-  const ok = await frame.evaluate((w) => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      const i = n.textContent?.indexOf(w) ?? -1;
-      if (i < 0) continue;
-      const range = document.createRange();
-      range.setStart(n, i + 1);
-      range.setEnd(n, i + 2);
-      const r = range.getBoundingClientRect();
-      const target = n.parentElement;
-      if (!target) return false;
-      target.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
-      return true;
-    }
-    return false;
-  }, word);
-  expect(ok).toBe(true);
-}
-
 test("kitaplık, okuyucu, sözlük, desteme ekle, özet, okuma süresi, PDF, Gutenberg, silme", async ({ page, context }) => {
   test.setTimeout(480_000);
   await login(page);
@@ -81,13 +60,16 @@ test("kitaplık, okuyucu, sözlük, desteme ekle, özet, okuma süresi, PDF, Gut
   await press(lantern.getByRole("link", { name: "Oku" }));
   await expect(page.getByTestId("epub-view")).toBeVisible({ timeout: 60_000 });
   const ch1 = await chapterFrame(page, "old lantern");
-  await tapWord(ch1, "lantern");
+  // Dokunuş gerçek: Chromium'da fare, iPhone'da click'siz pointer olayları (kaydırma kontrolü e2e/dictionary'de;
+  // foliate sürükleyerek seçimde sayfayı çevirdiği için burada yapılmaz).
   const sheet = page.getByTestId("word-sheet");
+  await tapWord(page, "body", "lantern", { frame: ch1 });
   await expect(sheet).toContainText("Yapay zekâdan", { timeout: 60_000 });
   await expect(sheet.getByTestId("word-meanings")).toContainText("sahte anlam (lantern)");
   await expect(sheet).toContainText("Sahte çeviri.");
+  await expectSheetFits(page);
   await press(sheet.getByRole("button", { name: "Kapat" }));
-  await tapWord(ch1, "lantern");
+  await tapWord(page, "body", "lantern", { frame: ch1 });
   await expect(sheet).toContainText("Önbellekten", { timeout: 60_000 });
 
   // --- Desteme ekle: listede olmayan kelime source='book' olarak eklenir ---
@@ -96,7 +78,7 @@ test("kitaplık, okuyucu, sözlük, desteme ekle, özet, okuma süresi, PDF, Gut
   await press(sheet.getByRole("button", { name: "Kapat" }));
 
   // --- Kelime bankası: "carried" → carry (kök), listede ve çalışılmamış → öne alınır ---
-  await tapWord(ch1, "carried");
+  await tapWord(page, "body", "carried", { frame: ch1 });
   await expect(sheet).toContainText("Kelime bankandan", { timeout: 60_000 });
   await expect(sheet).toContainText("(carry)");
   await press(sheet.getByRole("button", { name: "Desteme ekle" }));
@@ -177,6 +159,12 @@ test("kitaplık, okuyucu, sözlük, desteme ekle, özet, okuma süresi, PDF, Gut
   await press(pdf.getByRole("link", { name: "Oku" }));
   await expect(page.getByTestId("pdf-view")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("reading-progress")).toContainText("Sayfa 1/2", { timeout: 60_000 });
+  // PDF metin katmanında kelimeye dokununca da sözlük açılır (lantern artık destede: kelime bankasından, SPEC 5.10).
+  await expect(page.locator(".ef-pdf-text span").first()).toBeAttached({ timeout: 60_000 });
+  await tapWord(page, ".ef-pdf-text", "lantern");
+  await expect(sheet).toContainText("Kelime bankandan", { timeout: 60_000 });
+  await expectSheetFits(page);
+  await press(sheet.getByRole("button", { name: "Kapat" }));
   await press(page.getByRole("button", { name: "Sonraki sayfa" }).last());
   await expect(page.getByTestId("reading-progress")).toContainText("Sayfa 2/2");
 
@@ -201,3 +189,21 @@ test("kitaplık, okuyucu, sözlük, desteme ekle, özet, okuma süresi, PDF, Gut
   await expect(page.getByTestId("book-item").filter({ hasText: "The Time Machine" })).toHaveCount(0);
   await expect(page.getByTestId("book-item")).toHaveCount(2);
 });
+
+/**
+ * Sözlük kartı ekranın içinde kalır: üstten taşmaz, yatay taşma yok (SPEC 5.10). Yatay ölçüm Chromium'da:
+ * Windows'ta ekran ölçeği %100 değilse WebKit öykünmesi genişliği yanlış ölçer (e2e/mobile-360).
+ */
+async function expectSheetFits(page: Page) {
+  if (!test.info().project.name.includes("chromium")) {
+    await expect(page.getByTestId("word-sheet")).toBeVisible();
+    return;
+  }
+  const box = await page.getByTestId("word-sheet").boundingBox();
+  const vp = page.viewportSize();
+  expect(box).not.toBeNull();
+  if (!box || !vp) return;
+  expect(box.y, "sözlük kartı üstten taşıyor").toBeGreaterThanOrEqual(0);
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width, "sözlük kartı yatay taşıyor").toBeLessThanOrEqual(vp.width + 1);
+}

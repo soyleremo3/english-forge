@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BadgeCheck } from "@/components/badges/badge-check";
 import { DevToolsPanel } from "@/components/dev/dev-tools-panel";
+import { PlacementEntry } from "@/components/placement/placement-entry";
 import { ActivityCalendar } from "@/components/me/activity-calendar";
 import { BadgeShowcase } from "@/components/me/badge-showcase";
 import { tr } from "@/i18n/tr";
@@ -20,6 +21,9 @@ export default function MePage() {
       <h1 className="text-2xl font-semibold">{T.title}</h1>
       <Suspense fallback={<p className="text-muted">{T.loading}</p>}>
         <MeContent />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PlacementEntry />
       </Suspense>
       <Link
         href="/me/settings"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { AnswerForm, AnswerResult } from "@/components/quiz/answer-parts";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
@@ -47,7 +48,22 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
         <p className="text-xs font-medium tracking-wide text-muted uppercase">
           {trToEn ? tr.quiz.trToEn : tr.quiz.enToTr}
         </p>
-        <p className="mt-3 text-3xl font-semibold">{trToEn ? word.tr_meanings.join(" · ") : word.lemma}</p>
+        {trToEn ? (
+          <p className="mt-3 text-3xl font-semibold" data-testid="quiz-prompt">
+            {word.tr_meanings.join(" · ")}
+          </p>
+        ) : (
+          // Soru kelimesi cevaptan önce kapalı: anlamı cevabı ele verir (SPEC 5.10).
+          <TappableText
+            as="p"
+            context="quiz"
+            disabled={answer === undefined}
+            className="mt-3 text-3xl font-semibold"
+            data-testid="quiz-prompt"
+          >
+            {word.lemma}
+          </TappableText>
+        )}
         {pos && <p className="mt-2 text-sm text-muted">{pos}</p>}
       </div>
 
@@ -81,7 +97,14 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
           {shown !== "correct" || answer.appealed ? (
             <>
               <p className="text-sm">{tr.quiz.yourAnswer(answer.answer)}</p>
-              <p className="text-sm font-medium">{tr.quiz.correctAnswer(expectedAnswer(word, item.direction))}</p>
+              <p className="text-sm font-medium">
+                {tr.quiz.correctLabel}:{" "}
+                {trToEn ? (
+                  <TappableText context="quiz">{expectedAnswer(word, item.direction)}</TappableText>
+                ) : (
+                  expectedAnswer(word, item.direction)
+                )}
+              </p>
             </>
           ) : null}
         </AnswerResult>

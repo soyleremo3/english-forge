@@ -91,7 +91,7 @@ src/lib/reviews.ts        tekrar kuyruğu, ilk cevap kuralı, oturum bitişi (se
 src/lib/daily-test-server.ts  günlük test: sabit soru listesi, kayıt (server-only)
 src/lib/study/review-session.ts  tekrar durum makinesi: ana tur, "Bilemedim" ek turları (saf, testli)
 src/components/quiz/quiz-session.tsx  ORTAK yazılı sınav bileşeni (grup sınavı, mini sınav, günlük test)
-src/lib/placement.ts, placement-server.ts  seviye tespiti (saf + server-only); profiles.placement_done_at
+src/lib/placement.ts, placement-server.ts  seviye tespiti (saf + server-only); otomatik kayıt, kaldığı sayfa profiles.placement_page, bitiş placement_completed_at (placement_done_at artık okunmaz); kalıcı giriş src/components/placement/placement-entry.tsx
 src/lib/sentences.ts, sentences-server.ts  cümle kurma: kelime sırası, görev, XP
 src/lib/word-bank.ts, word-bank-server.ts  kelime bankası: URL filtreleri, durumlar, CSV/Anki TSV, sıfırlama, elle ekleme (search_words RPC)
 src/lib/ai-budget.ts      yapay zekâ günlük bütçesi (ai_usage, AI_DAILY_LIMIT)
@@ -109,7 +109,9 @@ e2e/fixtures/           deneme kitapları (test-book.epub/.pdf; scripts/make-tes
 src/app/(app)/library, read/[id]  kitaplık ve okuyucu (SPEC 8.1); okuyucu (foliate-js, pdfjs-dist) yalnızca /read/[id]'de, next/dynamic ssr:false
 src/lib/books/            kitap kuralları (books.ts), Gutenberg (gutenberg.ts + -server, sahte mod src/lib/dev/gutenberg-mock.ts), öneri listesi, books-server.ts (Storage + kayıt), IndexedDB kopyası (local-books.ts), tarayıcıda dosya/metin (book-file.ts)
 src/lib/reading/          kök bulma (stem), kapsama (coverage), okuma zamanlayıcısı (timer), dokunulan kelime/cümle (text); reading-server.ts (dakika, görev, XP, özet), dictionary-server.ts (sözlük, "Desteme ekle")
-src/components/reader, library  okuyucu (EPUB/PDF görünümü, kelime penceresi, özet) ve kitaplık ekranı (Kitaplar | Videolar sekmeleri)
+src/components/reader, library  okuyucu (EPUB/PDF görünümü, özet) ve kitaplık ekranı (Kitaplar | Videolar sekmeleri)
+src/components/dictionary  her yerde sözlük (SPEC 5.10): TEK sözlük kartı (word-sheet), DictionaryProvider ((app) düzeninde), <TappableText context disabled?> (kapalı yer = disabled; Türkçe parça lang="tr" ya da data-no-tap; fark görünümünde cümleye girmeyen data-tap-skip)
+src/lib/reading/tap-detect.ts  dokunma algılayıcı (pointer olayları; iOS düz metinde click üretmeyebilir), deck-note.ts ("Desteme ekle" kaynağı book/video/manual + not öneki); eylemler src/app/(app)/dictionary/actions.ts
 src/app/(app)/videos      video ve konu kütüphanesi (SPEC 8.2)
 src/lib/videos/           YouTube adres kuralları + nocookie oynatıcı adresi (youtube.ts), katalog (catalog.ts, data/videos.json), konu önerisi kuralları (topics.ts), "Ne öğrendin" (video.ts); videos-server.ts, topics-server.ts, oembed-server.ts (sahte mod src/lib/dev/oembed-mock.ts)
 src/components/videos     video listesi, oynatıcı, "Ne öğrendin", kelime ekleme, konu önerileri
@@ -164,6 +166,7 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 - İş bitti demeden önce `npm run lint`, `npm run typecheck` ve `npm test` çalıştırılır; hepsi geçmeli. Derlemeyi etkileyebilecek değişikliklerde (yapılandırma, bağımlılık, rota, sunucu/istemci sınırı, `server-only`) `npm run build` de çalıştırılır.
 - Kayıt zamanları (`review_logs.created_at`, `quiz_attempts.created_at`) uygulamanın saatiyle (`now`) yazılır; böylece geliştirici aracıyla simüle edilen günde de "bugün" ve "son 7 gün" hesapları doğru çalışır.
 - Her görevin sonunda değişiklikler **sormadan commit edilip push edilir** (kullanıcının 2026-11-25 tarihli kalıcı isteği: "her seferinde uyarmak istemiyorum"; kullanıcıya sorulmaz). Commit lint/typecheck/test geçtikten sonra yapılır. Öncesinde `git status` ile `.env*` (yalnızca `.env.example` hariç) ve gizli anahtar olmadığı kontrol edilir. Kullanıcının dışarıda tutulmasını istediği dosyalar (ör. enrich çalışırken `data/words.ngsl.json`) eklenmez. Raporda commit hash'i yazılır.
+- **Her yerde sözlük (SPEC 5.10):** Uygulamaya eklenen her İngilizce öğrenme metni `<TappableText context=…>` ile sarılır. Cevabı ele verecek yerlerde (sınav sorusu, cevaptan/gönderimden önceki sorular) `disabled`. Sözlük kartı tektir (`DictionaryProvider`); yeni kart ya da ayrı arama eylemi yazılmaz.
 - Form alanları kontrolsüz (ref/FormData) tutulur: telefonda sayfa tam yüklenmeden yazılan metin hidrasyonda kaybolmasın.
 - Elle/kitaptan eklenen kelime (`source='manual'|'book'`) ve "dokunulmamış" kayıt kuralı: `status='new'` + `introduced_on` boş kayıt kelimeyi kuyruktan çıkarmaz; yalnızca elle/kitaptan eklenenler ve okuyucudan öne alınanlar (`user_words.prioritized_at`) devreden kelime gibi ertesi gün ilk sırada gelir (SPEC 5.1, 5.8; kural `isCarryoverCandidate`).
 - Kitap dosyaları tarayıcıda IndexedDB'de ArrayBuffer olarak saklanır (Safari özel sekmede Blob yazamaz); anahtar kitap id + boyut, dosya değişmedikçe Storage'dan yeniden indirilmez (aylık 5 GB veri çıkışı). Testler gerçek Gutenberg'e ve YouTube oEmbed'e çıkmaz (`ef-gutenberg-mock` / `GUTENBERG_MOCK=1`, `ef-oembed-mock` / `OEMBED_MOCK=1`).

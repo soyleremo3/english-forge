@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { saveJournalAction, suggestTopicAction } from "@/app/(app)/journal/actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
@@ -178,9 +179,9 @@ export function JournalEditor({ today, aiEnabled, journalAi }: { today: string; 
             <p className="text-xs text-muted">
               {t.topicLabel} · {topic.source === "ai" ? t.topicFromAi : t.topicFromList}
             </p>
-            <p lang="en" className="font-medium">
+            <TappableText as="p" context="journal" className="font-medium">
               {topic.text}
-            </p>
+            </TappableText>
             <button type="button" onClick={useTopicAsTitle} className="mt-1 text-xs font-medium text-accent underline">
               {t.useTopic}
             </button>

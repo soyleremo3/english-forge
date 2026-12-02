@@ -1,35 +1,106 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { savePlacementAction } from "@/app/(app)/placement/actions";
 import { tr } from "@/i18n/tr";
-import { diffChoices, initialChoices, type PlacementChoice, setAll } from "@/lib/placement";
+import { diffChoices, initialChoices, type PlacementChoice, type PlacementItem, setAll } from "@/lib/placement";
 import type { PlacementWord } from "@/lib/placement-server";
 
 type Props = { page: number; pages: number; total: number; words: PlacementWord[] };
 
+/** İşaretten sonra otomatik kayda kadar beklenen süre (SPEC 5.2). */
+const AUTOSAVE_MS = 500;
+
+type SaveState = "idle" | "saving" | "saved" | "error";
+
 // Telefonda hızlı kullanım: her satırda iki büyük buton, sayfa başına toplu kısayollar.
+// Her işaret kısa gecikmeyle kaydedilir; sayfa yarıda kapansa da kaybolmaz.
 export function PlacementBoard({ page, pages, words }: Props) {
   const router = useRouter();
   const [choices, setChoices] = useState<Record<number, PlacementChoice>>(() => initialChoices(words));
-  const [error, setError] = useState(false);
+  const [saveState, setSaveState] = useState<SaveState>("idle");
   const [pending, startTransition] = useTransition();
   const knownCount = useMemo(() => Object.values(choices).filter((c) => c === "known").length, [choices]);
   const isLast = page >= pages;
 
+  // Sunucudaki son durum: fark buna göre hesaplanır. Kayıtlar sırayla gider (son durum kazanır).
+  const saved = useRef<PlacementItem[]>(words.map((w) => ({ id: w.id, state: w.state })));
+  const latest = useRef(choices);
+  const chain = useRef<Promise<boolean>>(Promise.resolve(true));
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const send = useCallback(
+    (extra: { page?: number; complete?: boolean } = {}): Promise<boolean> => {
+      if (timer.current) {
+        clearTimeout(timer.current);
+        timer.current = null;
+      }
+      const run = async (): Promise<boolean> => {
+        const snapshot = latest.current;
+        const diff = diffChoices(saved.current, snapshot);
+        const changed = diff.known.length > 0 || diff.unknown.length > 0;
+        if (!changed && extra.page === undefined && !extra.complete) return true;
+        setSaveState("saving");
+        const result = await savePlacementAction({
+          ...diff,
+          page: extra.page ?? page,
+          complete: extra.complete ?? false,
+        }).catch(() => ({ ok: false }));
+        if (!result.ok) {
+          setSaveState("error");
+          return false;
+        }
+        saved.current = saved.current.map((item) =>
+          item.state === "locked" ? item : { id: item.id, state: snapshot[item.id] ?? item.state },
+        );
+        setSaveState("saved");
+        return true;
+      };
+      chain.current = chain.current.then(run, run);
+      return chain.current;
+    },
+    [page],
+  );
+
+  // İşaret değişince kısa gecikmeyle kaydet.
+  useEffect(() => {
+    latest.current = choices;
+    const diff = diffChoices(saved.current, choices);
+    if (diff.known.length === 0 && diff.unknown.length === 0) return;
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => void send(), AUTOSAVE_MS);
+  }, [choices, send]);
+
+  // Sayfa gizlenince, kapanınca ya da başka sayfaya geçilince (ör. "Bugün'e dön") bekleyen kaydı hemen gönder.
+  useEffect(() => {
+    const flush = () => {
+      if (timer.current) void send();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, [send]);
+
   const choose = (id: number, choice: PlacementChoice) => setChoices((prev) => ({ ...prev, [id]: choice }));
 
-  const save = (target: "prev" | "next" | "finish") => {
-    setError(false);
+  const go = (target: "prev" | "next" | "finish" | "stop") => {
     startTransition(async () => {
-      const diff = diffChoices(words, choices);
-      const result = await savePlacementAction({ ...diff, finish: target === "finish" });
-      if (!result.ok) {
-        setError(true);
-        return;
-      }
-      if (target === "finish") router.push("/");
+      const ok =
+        target === "next"
+          ? await send({ page: page + 1 })
+          : target === "finish"
+            ? await send({ page, complete: true })
+            : await send();
+      if (!ok) return;
+      if (target === "finish" || target === "stop") router.push("/");
       else router.push(`/placement?page=${target === "next" ? page + 1 : page - 1}`);
     });
   };
@@ -59,6 +130,15 @@ export function PlacementBoard({ page, pages, words }: Props) {
         <span>{tr.placement.pageOf(page, pages)}</span>
         <span aria-live="polite">{tr.placement.knownCount(knownCount)}</span>
       </div>
+      <p className="text-xs text-muted" aria-live="polite" data-testid="placement-save-state">
+        {saveState === "saving"
+          ? tr.placement.saving
+          : saveState === "saved"
+            ? tr.placement.saved
+            : saveState === "error"
+              ? ""
+              : tr.placement.autosave}
+      </p>
       {bulk}
 
       <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
@@ -111,7 +191,7 @@ export function PlacementBoard({ page, pages, words }: Props) {
       </ul>
 
       {bulk}
-      {error && (
+      {saveState === "error" && (
         <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
           {tr.placement.saveError}
         </p>
@@ -122,7 +202,7 @@ export function PlacementBoard({ page, pages, words }: Props) {
           <button
             type="button"
             disabled={pending}
-            onClick={() => save("prev")}
+            onClick={() => go("prev")}
             className="min-h-12 rounded-xl border border-border bg-surface px-4 font-medium hover:bg-surface-hover disabled:opacity-60"
           >
             ← {tr.placement.prev}
@@ -131,19 +211,19 @@ export function PlacementBoard({ page, pages, words }: Props) {
         <button
           type="button"
           disabled={pending}
-          onClick={() => save(isLast ? "finish" : "next")}
+          onClick={() => go(isLast ? "finish" : "next")}
           className="min-h-12 flex-1 rounded-xl bg-accent px-4 font-semibold text-white hover:opacity-90 disabled:opacity-60"
         >
-          {pending ? tr.placement.saving : isLast ? tr.placement.saveFinish : tr.placement.saveNext}
+          {isLast ? tr.placement.finish : tr.placement.next}
         </button>
         {!isLast && (
           <button
             type="button"
             disabled={pending}
-            onClick={() => save("finish")}
+            onClick={() => go("stop")}
             className="min-h-12 rounded-xl border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-hover disabled:opacity-60"
           >
-            {tr.placement.saveStop}
+            {tr.placement.stop}
           </button>
         )}
       </div>

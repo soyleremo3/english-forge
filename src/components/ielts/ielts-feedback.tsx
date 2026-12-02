@@ -1,3 +1,4 @@
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { DiffView, ErrorList } from "@/components/text/diff-view";
 import { tr } from "@/i18n/tr";
 import { formatBand, WRITING_CRITERIA } from "@/lib/ielts/band";
@@ -67,9 +68,9 @@ export function IeltsFeedbackView({ kind, feedback }: { kind: WritingKind; feedb
       {feedback.paragraph && (
         <section className="space-y-1" data-testid="ielts-paragraph">
           <h3 className="text-sm font-semibold text-muted">{t.paragraph(feedback.paragraph.index + 1)}</h3>
-          <div className="rounded-xl bg-surface-hover p-3" lang="en">
-            <DiffView before={feedback.paragraph.original} after={feedback.paragraph.improved} />
-          </div>
+          <TappableText as="div" context="ielts" className="rounded-xl bg-surface-hover p-3">
+            <DiffView context="ielts" before={feedback.paragraph.original} after={feedback.paragraph.improved} />
+          </TappableText>
           {feedback.paragraph.why_tr && <p className="text-sm">{feedback.paragraph.why_tr}</p>}
           <p className="text-xs text-muted">{t.paragraphNote}</p>
         </section>
@@ -79,7 +80,7 @@ export function IeltsFeedbackView({ kind, feedback }: { kind: WritingKind; feedb
         <h3 className="text-sm font-semibold text-muted">{t.errors}</h3>
         {feedback.errors.length > 0 ? (
           <>
-            <ErrorList errors={feedback.errors} />
+            <ErrorList context="ielts" errors={feedback.errors} />
             <p className="text-xs text-muted">{t.savedToLog}</p>
           </>
         ) : (

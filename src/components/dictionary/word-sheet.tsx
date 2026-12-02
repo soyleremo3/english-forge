@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { addToDeckAction } from "@/app/(app)/read/[id]/actions";
 import { useSpeech } from "@/hooks/use-speech";
 import { tr } from "@/i18n/tr";
 import type { AddToDeckResult, LookupResult } from "@/lib/reading/dictionary-server";
@@ -39,18 +38,21 @@ function addText(res: AddToDeckResult | null): { ok: boolean; text: string } {
   return { ok: false, text: t.noMeaning };
 }
 
-/** Kelimeye dokununca alttan açılan pencere (SPEC 8.1, 8.2): anlam, telaffuz, "Desteme ekle". */
+/**
+ * Kelimeye dokununca alttan açılan TEK pencere (SPEC 5.10, 8.1, 8.2): anlam, telaffuz, "Desteme ekle".
+ * Uygulamanın her yerinde DictionaryProvider üzerinden açılır.
+ */
 export function WordSheet({
   state,
   accent,
   onClose,
-  addAction = addToDeckAction,
+  addAction,
 }: {
   state: SheetState;
   accent: string;
   onClose: () => void;
-  /** "Desteme ekle" sunucu eylemi: okuyucuda kitap (varsayılan), video sayfasında video (SPEC 8.2) */
-  addAction?: (input: AddInput) => Promise<AddToDeckResult | null>;
+  /** "Desteme ekle": kaynak ve ekran bilgisini sağlayıcı ekler. */
+  addAction: (input: AddInput) => Promise<AddToDeckResult | null>;
 }) {
   const { supported, speak } = useSpeech(accent);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -87,8 +89,9 @@ export function WordSheet({
     <div
       role="dialog"
       aria-labelledby="word-sheet-title"
-      className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-xl rounded-t-2xl border border-border bg-surface p-4 shadow-lg md:bottom-4 md:rounded-2xl"
+      className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-h-[70dvh] max-w-xl overflow-y-auto overscroll-contain rounded-t-2xl border border-border bg-surface p-4 shadow-lg [overflow-wrap:anywhere] md:bottom-4 md:rounded-2xl"
       data-testid="word-sheet"
+      data-no-tap
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">

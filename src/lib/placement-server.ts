@@ -2,11 +2,14 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   clampPage,
+  nextSavedPage,
   pageCount,
   PLACEMENT_MAX_RANK,
   PLACEMENT_PAGE_SIZE,
   type PlacementState,
   placementState,
+  type PlacementStatus,
+  placementStatus,
 } from "@/lib/placement";
 import type { Database } from "@/lib/supabase/database.types";
 import { RESET_CARD_FIELDS } from "@/lib/word-bank";
@@ -150,20 +153,76 @@ export async function savePlacementChoices(
   }
 }
 
-/** Seviye tespiti bitti ya da "Şimdilik geç" dendi: davet kartı bir daha çıkmaz. */
-export async function markPlacementDone(supabase: Db, userId: string, now: Date): Promise<void> {
+/**
+ * Kaldığı sayfayı yazar (SPEC 5.2): bir sayfada ilk işaret ya da sonraki sayfaya geçiş.
+ * Geri gidince azalmaz.
+ */
+export async function recordPlacementPage(supabase: Db, userId: string, visited: number): Promise<void> {
+  const [{ data, error }, total] = await Promise.all([
+    supabase.from("profiles").select("placement_page").eq("user_id", userId).maybeSingle(),
+    countPlacementWords(supabase),
+  ]);
+  if (error) fail("Profil okunamadı", error.message);
+  const current = data?.placement_page ?? null;
+  const next = nextSavedPage(current, visited, pageCount(total));
+  if (next === current) return;
+  const { error: upError } = await supabase
+    .from("profiles")
+    .upsert({ user_id: userId, placement_page: next }, { onConflict: "user_id" });
+  if (upError) fail("Seviye tespiti sayfası kaydedilemedi", upError.message);
+}
+
+/** Son sayfada "Bitir": seviye tespiti tamamlandı, Bugün kartı kaybolur. */
+export async function completePlacement(supabase: Db, userId: string, now: Date): Promise<void> {
+  const total = await countPlacementWords(supabase);
   const { error } = await supabase
     .from("profiles")
-    .upsert({ user_id: userId, placement_done_at: now.toISOString() }, { onConflict: "user_id" });
+    .upsert(
+      { user_id: userId, placement_completed_at: now.toISOString(), placement_page: pageCount(total) },
+      { onConflict: "user_id" },
+    );
   if (error) fail("Seviye tespiti durumu kaydedilemedi", error.message);
 }
 
-export async function isPlacementDone(supabase: Db, userId: string): Promise<boolean> {
+async function countPlacementWords(supabase: Db, maxRank?: number): Promise<number> {
+  let query = placementWordsQuery(supabase);
+  if (maxRank !== undefined) query = query.lte("rank", maxRank);
+  const { count, error } = await query.limit(1);
+  if (error) fail("Seviye tespiti kelimeleri sayılamadı", error.message);
+  return count ?? 0;
+}
+
+/**
+ * Eski kayıtlar için (placement_page boş): "known" işaretli en ileri placement kelimesinin
+ * listedeki 1 tabanlı sırası. Hiç yoksa null.
+ */
+async function lastKnownIndex(supabase: Db, userId: string): Promise<number | null> {
   const { data, error } = await supabase
-    .from("profiles")
-    .select("placement_done_at")
-    .eq("user_id", userId)
-    .maybeSingle();
+    .from("words")
+    .select("rank, user_words!inner(user_id, status)")
+    .eq("user_words.user_id", userId)
+    .eq("user_words.status", "known")
+    .eq("source", "ngsl")
+    .eq("is_function_word", false)
+    .lte("rank", PLACEMENT_MAX_RANK)
+    .not("tr_meanings", "eq", "{}")
+    .order("rank", { ascending: false })
+    .limit(1);
+  if (error) fail("Seviye tespiti işaretleri okunamadı", error.message);
+  const rank = data[0]?.rank;
+  if (rank === undefined || rank === null) return null;
+  return countPlacementWords(supabase, rank);
+}
+
+/** Bugün kartı, Kelimeler ve Ben girişleri için durum (SPEC 5.2). */
+export async function getPlacementStatus(supabase: Db, userId: string): Promise<PlacementStatus> {
+  const [{ data, error }, total] = await Promise.all([
+    supabase.from("profiles").select("placement_page, placement_completed_at").eq("user_id", userId).maybeSingle(),
+    countPlacementWords(supabase),
+  ]);
   if (error) fail("Profil okunamadı", error.message);
-  return Boolean(data?.placement_done_at);
+  const savedPage = data?.placement_page ?? null;
+  const completedAt = data?.placement_completed_at ?? null;
+  const lastIndex = savedPage === null && completedAt === null ? await lastKnownIndex(supabase, userId) : null;
+  return placementStatus({ completedAt, savedPage, lastKnownIndex: lastIndex, total });
 }

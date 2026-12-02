@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { checkAnswersAction } from "@/app/(app)/study/actions";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { tr } from "@/i18n/tr";
@@ -204,7 +205,9 @@ function QuizSessionInner({
               if (!w) return null;
               return (
                 <li key={a.wordId} className="rounded-xl border border-success/50 bg-success/10 p-3">
-                  <span className="block font-medium">{a.direction === "tr_en" ? w.tr_meanings[0] : w.lemma}</span>
+                  <span className="block font-medium">
+                    {a.direction === "tr_en" ? w.tr_meanings[0] : <TappableText context="quiz">{w.lemma}</TappableText>}
+                  </span>
                   <span className="block text-sm">
                     {tr.quiz.yourAnswer(a.answer)} · <span className="text-success">✓ {tr.ai.accepted}</span>
                   </span>
@@ -228,9 +231,16 @@ function QuizSessionInner({
               return (
                 <li key={a.wordId} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-3">
                   <span>
-                    <span className="block font-medium">{a.direction === "tr_en" ? w.tr_meanings[0] : w.lemma}</span>
+                    <span className="block font-medium">
+                      {a.direction === "tr_en" ? w.tr_meanings[0] : <TappableText context="quiz">{w.lemma}</TappableText>}
+                    </span>
                     <span className="block text-sm text-muted">
-                      {tr.quiz.yourAnswer(a.answer)} · {tr.quiz.correctAnswer(expectedAnswer(w, a.direction))}
+                      {tr.quiz.yourAnswer(a.answer)} · {tr.quiz.correctLabel}:{" "}
+                      {a.direction === "tr_en" ? (
+                        <TappableText context="quiz">{expectedAnswer(w, a.direction)}</TappableText>
+                      ) : (
+                        expectedAnswer(w, a.direction)
+                      )}
                     </span>
                     {a.ai && !a.ai.accepted && (
                       <span className="mt-1 block text-sm text-muted">

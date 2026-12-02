@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { startPracticeAction, submitPracticeAction } from "@/app/(app)/ielts/practice-actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useSpeechQueue } from "@/hooks/use-speech-queue";
@@ -103,18 +104,18 @@ export function PracticeSession({ kind }: { kind: PracticeKind }) {
           <p className="text-xs text-muted">
             {started.origin === "ai" ? t.fromAi : t.fromBank}
           </p>
-          <h2 className="text-xl font-semibold" lang="en">
+          <TappableText as="h2" context="ielts" className="text-xl font-semibold">
             {started.content.title}
-          </h2>
+          </TappableText>
           {started.kind === "reading" ? (
-            <article className="space-y-3 rounded-2xl border border-border bg-surface p-4" lang="en" data-testid="passage">
+            <TappableText as="article" context="ielts" className="space-y-3 rounded-2xl border border-border bg-surface p-4" data-testid="passage">
               {started.content.paragraphs.map((p, i) => (
                 <p key={PARAGRAPH_LETTERS[i]} className="leading-relaxed">
                   <span className="mr-2 font-semibold">{PARAGRAPH_LETTERS[i]}</span>
                   {p}
                 </p>
               ))}
-            </article>
+            </TappableText>
           ) : (
             <ListeningPlayer content={started.content} />
           )}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { saveAttemptAction, startWritingAction } from "@/app/(app)/ielts/actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useVisualViewportTop } from "@/hooks/use-visual-viewport-top";
@@ -283,9 +284,9 @@ export function IeltsWriter({ kind, aiEnabled }: { kind: WritingKind; aiEnabled:
           {t.question} · {prompt.origin === "ai" ? t.fromAi : t.fromBank}
           {prompt.task === "writing_task2" ? ` · ${tr.ielts.task2Types[prompt.task2_type]}` : ""}
         </p>
-        <p lang="en" className="font-medium leading-relaxed">
+        <TappableText as="p" context="ielts" className="font-medium leading-relaxed">
           {prompt.text}
-        </p>
+        </TappableText>
         {prompt.task === "writing_task1" && <Task1Chart data={prompt.chart} />}
       </section>
 

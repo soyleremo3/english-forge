@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { saveLearnedAction } from "@/app/(app)/videos/actions";
 import { DiffView } from "@/components/text/diff-view";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -102,9 +103,9 @@ export function LearnedForm({ videoId, previous }: { videoId: string; previous: 
       {shown && (
         <div className="space-y-2 border-t border-border pt-3" data-testid="learned-feedback">
           <p className="text-sm text-muted">{t.previous}</p>
-          <p lang="en" className="whitespace-pre-wrap">
+          <TappableText as="p" context="video" source="video" className="whitespace-pre-wrap">
             {shown.text}
-          </p>
+          </TappableText>
           {fb && (
             <>
               <p className="text-sm">
@@ -114,7 +115,7 @@ export function LearnedForm({ videoId, previous }: { videoId: string; previous: 
               {fb.corrected && (
                 <div>
                   <p className="text-sm text-muted">{t.corrected}</p>
-                  <DiffView before={shown.text} after={fb.corrected} />
+                  <DiffView context="video" source="video" before={shown.text} after={fb.corrected} />
                 </div>
               )}
               {fb.errors.length > 0 ? (
@@ -123,13 +124,13 @@ export function LearnedForm({ videoId, previous }: { videoId: string; previous: 
                   <ul className="list-disc space-y-1 pl-5 text-sm">
                     {fb.errors.map((err, i) => (
                       <li key={i}>
-                        <span lang="en" className="text-danger line-through">
+                        <TappableText context="video" source="video" className="text-danger line-through">
                           {err.original}
-                        </span>{" "}
+                        </TappableText>{" "}
                         →{" "}
-                        <span lang="en" className="text-success">
+                        <TappableText context="video" source="video" className="text-success">
                           {err.corrected}
-                        </span>
+                        </TappableText>
                         : {err.rule_tr}
                       </li>
                     ))}

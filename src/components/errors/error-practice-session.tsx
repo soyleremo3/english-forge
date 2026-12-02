@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { startErrorPracticeAction, submitErrorPracticeAction } from "@/app/(app)/errors/actions";
 import { AnswerForm, AnswerResult } from "@/components/quiz/answer-parts";
 import { DiffView } from "@/components/text/diff-view";
@@ -162,13 +163,13 @@ function Running({
               const a = answers.find((x) => x.questionId === qq.id);
               return (
                 <li key={qq.id} className="space-y-1 rounded-xl border border-danger/30 bg-danger/5 p-3 text-sm">
-                  <p lang="en">{qq.prompt}</p>
+                  <TappableText as="p" context="errors">{qq.prompt}</TappableText>
                   <p>
-                    {t.expected}: <span lang="en" className="font-medium text-success">{qq.answer}</span>
+                    {t.expected}: <TappableText context="errors" className="font-medium text-success">{qq.answer}</TappableText>
                   </p>
                   {a && (
                     <p className="text-muted">
-                      {t.yourAnswer}: <span lang="en">{a.answer || "—"}</span>
+                      {t.yourAnswer}: <TappableText context="errors">{a.answer || "—"}</TappableText>
                     </p>
                   )}
                   {phase === "result" && a && !a.appealed && (
@@ -243,9 +244,16 @@ function Running({
         <p className="text-xs font-medium tracking-wide text-muted uppercase">
           {t.kinds[q.kind]} · {tr.errorCategories[q.category]}
         </p>
-        <p lang="en" className="mt-3 text-xl font-semibold" data-testid="practice-prompt">
+        {/* Soru cevaptan önce kapalı: anlamı doğru biçimi ele verebilir (SPEC 5.10). */}
+        <TappableText
+          as="p"
+          context="errors"
+          disabled={phase === "question" || !answer}
+          className="mt-3 text-xl font-semibold"
+          data-testid="practice-prompt"
+        >
           {q.prompt}
-        </p>
+        </TappableText>
       </div>
 
       {phase === "question" || !answer || !shown ? (
@@ -267,12 +275,12 @@ function Running({
           {shown !== "correct" || answer.appealed ? (
             <div className="space-y-1 text-sm">
               <p>
-                {t.yourAnswer}: <span lang="en">{answer.answer || "—"}</span>
+                {t.yourAnswer}: <TappableText context="errors">{answer.answer || "—"}</TappableText>
               </p>
               <p className="font-medium">
-                {t.expected}: <span lang="en">{q.answer}</span>
+                {t.expected}: <TappableText context="errors">{q.answer}</TappableText>
               </p>
-              {sentence && answer.answer.trim() !== "" && <DiffView before={answer.answer} after={q.answer} />}
+              {sentence && answer.answer.trim() !== "" && <DiffView context="errors" before={answer.answer} after={q.answer} />}
             </div>
           ) : null}
           {q.explanationTr && <p className="text-sm">{q.explanationTr}</p>}

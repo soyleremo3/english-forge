@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { IeltsFeedbackView } from "@/components/ielts/ielts-feedback";
 import { RequestIeltsFeedback } from "@/components/ielts/request-ielts-feedback";
 import { Task1Chart } from "@/components/ielts/task1-chart";
@@ -130,17 +131,17 @@ async function AttemptLoader({ params, searchParams }: Props) {
 
       <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
         <h2 className="text-sm font-semibold text-muted">{t.question}</h2>
-        <p lang="en" className="font-medium leading-relaxed">
+        <TappableText as="p" context="ielts" className="font-medium leading-relaxed">
           {attempt.prompt.text}
-        </p>
+        </TappableText>
         {attempt.prompt.task === "writing_task1" && <Task1Chart data={attempt.prompt.chart} />}
       </section>
 
       <section className="space-y-2">
         <h2 className="text-sm font-semibold text-muted">{t.answer}</h2>
-        <article lang="en" className="whitespace-pre-wrap rounded-2xl border border-border bg-surface p-4 leading-relaxed">
+        <TappableText as="article" context="ielts" className="whitespace-pre-wrap rounded-2xl border border-border bg-surface p-4 leading-relaxed">
           {attempt.response}
-        </article>
+        </TappableText>
       </section>
 
       <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">

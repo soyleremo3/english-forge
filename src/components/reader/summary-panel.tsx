@@ -63,13 +63,13 @@ export function SummaryPanel({ chapter, onClose }: { chapter: string; onClose: (
           {result.feedback.corrected && (
             <>
               <h3 className="text-sm font-medium">{t.corrected}</h3>
-              <DiffView before={result.summary} after={result.feedback.corrected} />
+              <DiffView context="reader" before={result.summary} after={result.feedback.corrected} />
             </>
           )}
           {result.feedback.errors.length > 0 && (
             <>
               <h3 className="text-sm font-medium">{t.errors}</h3>
-              <ErrorList errors={result.feedback.errors} />
+              <ErrorList context="reader" errors={result.feedback.errors} />
             </>
           )}
         </div>

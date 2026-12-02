@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   addReadingMinuteAction,
-  lookupWordAction,
   saveProgressAction,
   saveReaderSettingsAction,
 } from "@/app/(app)/read/[id]/actions";
 import { BADGE_CHECK_EVENT } from "@/components/badges/badge-check";
+import { useDictionary } from "@/components/dictionary/dictionary-provider";
 import { useReadingTimer } from "@/hooks/use-reading-timer";
 import { tr } from "@/i18n/tr";
 import { type BookFileRef, getBookFile } from "@/lib/books/book-file";
@@ -20,7 +20,6 @@ import { PdfView } from "./pdf-view";
 import { SummaryPanel } from "./summary-panel";
 import type { TapResult } from "./tap";
 import type { ReaderLocation, ReaderTheme, ViewHandle, ViewProps } from "./types";
-import { type SheetState, WordSheet } from "./word-sheet";
 
 const t = tr.reader;
 const FONT_STEP = 10;
@@ -32,25 +31,23 @@ export type ReaderProps = {
   book: BookFileRef & { title: string; progress: BookProgress | null };
   fontSize: number;
   theme: ReaderTheme;
-  accent: string;
   minutesToday: number;
 };
 
 type FileState = { status: "loading" } | { status: "ready"; file: File } | { status: "error"; text: string };
 
-export function Reader({ book, fontSize: initialFont, theme: initialTheme, accent, minutesToday: initialMinutes }: ReaderProps) {
+export function Reader({ book, fontSize: initialFont, theme: initialTheme, minutesToday: initialMinutes }: ReaderProps) {
   const viewRef = useRef<ViewHandle>(null);
   const [fileState, setFileState] = useState<FileState>({ status: "loading" });
   const [fontSize, setFontSize] = useState(initialFont);
   const [theme, setTheme] = useState<ReaderTheme>(initialTheme);
   const [location, setLocation] = useState<ReaderLocation | null>(book.progress);
   const [minutes, setMinutes] = useState(initialMinutes);
-  const [sheet, setSheet] = useState<SheetState | null>(null);
   const [summary, setSummary] = useState<{ chapter: string; offered: boolean } | null>(null);
   const [finished, setFinished] = useState(false);
   const saveTimer = useRef<number | null>(null);
   const settingsTimer = useRef<number | null>(null);
-  const lookupSeq = useRef(0);
+  const { openWord } = useDictionary();
 
   useEffect(() => {
     let alive = true;
@@ -91,14 +88,10 @@ export function Reader({ book, fontSize: initialFont, theme: initialTheme, accen
     [book.id, interact],
   );
 
+  // Kelimeye dokununca ortak sözlük kartı (SPEC 5.10, 8.1); "Desteme ekle" kaynağı 'book'.
   const onTap = useCallback(
-    async (tap: TapResult) => {
-      const seq = ++lookupSeq.current;
-      setSheet({ word: tap.word, sentence: tap.sentence, result: null });
-      const result = await lookupWordAction({ word: tap.word, sentence: tap.sentence });
-      if (seq === lookupSeq.current) setSheet({ word: tap.word, sentence: tap.sentence, result });
-    },
-    [],
+    (tap: TapResult) => openWord({ word: tap.word, sentence: tap.sentence, source: "book", context: "reader" }),
+    [openWord],
   );
 
   const onChapterEnd = useCallback((chapter: string) => {
@@ -148,7 +141,6 @@ export function Reader({ book, fontSize: initialFont, theme: initialTheme, accen
     return () => window.removeEventListener("keydown", onKey);
   }, [turn, interact]);
 
-  const closeSheet = useCallback(() => setSheet(null), []);
   const pct = Math.floor((location?.fraction ?? 0) * 100);
   const ready = fileState.status === "ready";
 
@@ -190,18 +182,18 @@ export function Reader({ book, fontSize: initialFont, theme: initialTheme, accen
         )}
         {ready && book.format === "epub" && (
           <>
-            {/* Tek elle kullanım: kenarlara dokununca sayfa çevrilir. */}
+            {/* Tek elle kullanım: kenarlara dokununca sayfa çevrilir. Kenar şeridi sayfa boşluğundan dar: kelimeleri yutmaz. */}
             <button
               type="button"
               aria-label={t.prev}
               onClick={() => turn("prev")}
-              className="absolute inset-y-0 left-0 z-10 w-[12%] opacity-0 focus-visible:opacity-100"
+              className="absolute inset-y-0 left-0 z-10 w-[8%] opacity-0 focus-visible:opacity-100"
             />
             <button
               type="button"
               aria-label={t.next}
               onClick={() => turn("next")}
-              className="absolute inset-y-0 right-0 z-10 w-[12%] opacity-0 focus-visible:opacity-100"
+              className="absolute inset-y-0 right-0 z-10 w-[8%] opacity-0 focus-visible:opacity-100"
             />
           </>
         )}
@@ -271,7 +263,6 @@ export function Reader({ book, fontSize: initialFont, theme: initialTheme, accen
         </div>
       )}
       {summary && !summary.offered && <SummaryPanel chapter={summary.chapter} onClose={() => setSummary(null)} />}
-      {sheet && <WordSheet key={`${sheet.word}:${sheet.sentence}`} state={sheet} accent={accent} onClose={closeSheet} />}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { StatusBadge } from "@/components/words/status-badge";
 import { WordEditor } from "@/components/words/word-editor";
 import { tr } from "@/i18n/tr";
@@ -96,15 +97,17 @@ async function WordDetailLoader({ params }: { params: Promise<{ id: string }> })
         <section className="space-y-2 rounded-2xl border border-border bg-surface p-4">
           <h2 className="font-semibold">{tr.words.detail.examples}</h2>
           {word.en_definition && (
-            <p className="text-sm" lang="en">
+            <TappableText as="p" context="words" className="text-sm">
               {word.en_definition}
-            </p>
+            </TappableText>
           )}
           {word.example_en && (
-            <p lang="en">
-              {word.example_en}
-              {word.example_tr && <span className="block text-sm text-muted">{word.example_tr}</span>}
-            </p>
+            <div>
+              <TappableText as="p" context="words">
+                {word.example_en}
+              </TappableText>
+              {word.example_tr && <p className="text-sm text-muted">{word.example_tr}</p>}
+            </div>
           )}
         </section>
       )}
@@ -117,7 +120,9 @@ async function WordDetailLoader({ params }: { params: Promise<{ id: string }> })
           <ul className="space-y-2">
             {detail.sentences.map((s) => (
               <li key={s.id} className="rounded-xl border border-border bg-surface p-3">
-                <p lang="en">{s.text}</p>
+                <TappableText as="p" context="words">
+                  {s.text}
+                </TappableText>
                 <p className="text-xs text-muted">{dateTime.format(new Date(s.createdAt))}</p>
               </li>
             ))}

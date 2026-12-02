@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { UnofficialBadge } from "@/components/ielts/ielts-feedback";
 import { ErrorList } from "@/components/text/diff-view";
 import { tr } from "@/i18n/tr";
@@ -38,11 +39,11 @@ export function SpeakingResultView({
     <div className="space-y-5">
       <section className="space-y-2 rounded-2xl border border-border bg-surface p-4">
         {prompt.task === "speaking_part1" ? (
-          <h2 className="font-semibold" lang="en">
+          <TappableText as="h2" context="speaking" className="font-semibold">
             {prompt.topic}
-          </h2>
+          </TappableText>
         ) : (
-          <div lang="en" className="space-y-1">
+          <TappableText as="div" context="speaking" className="space-y-1">
             <h2 className="font-semibold">{prompt.card.topic}</h2>
             {prompt.task === "speaking_part2" && (
               <ul className="list-disc pl-5 text-sm text-muted">
@@ -51,7 +52,7 @@ export function SpeakingResultView({
                 ))}
               </ul>
             )}
-          </div>
+          </TappableText>
         )}
         <p className="text-xs text-muted tabular-nums">{t.totalSpeaking(attempt.durationSeconds)}</p>
         <DeviceAudioList attemptId={attempt.id} labels={questions} />
@@ -99,7 +100,7 @@ export function SpeakingResultView({
                 <h3 className="text-sm font-semibold text-muted">{ta.errors}</h3>
                 {ai.errors.length > 0 ? (
                   <>
-                    <ErrorList errors={ai.errors} />
+                    <ErrorList context="speaking" errors={ai.errors} />
                     <p className="text-xs text-muted">{ta.savedToLog}</p>
                   </>
                 ) : (
@@ -121,12 +122,12 @@ export function SpeakingResultView({
         <ol className="space-y-2">
           {result.clips.map((c, i) => (
             <li key={questions[i] ?? i} className="space-y-1 rounded-xl border border-border bg-surface p-3">
-              <p className="text-sm font-medium" lang="en">
+              <TappableText as="p" context="speaking" className="text-sm font-medium">
                 {questions[i]}
-              </p>
-              <p lang="en" className="whitespace-pre-wrap">
+              </TappableText>
+              <TappableText as="p" context="speaking" className="whitespace-pre-wrap">
                 {c.transcript?.trim() ? c.transcript : <span className="text-muted">{t.noTranscript}</span>}
-              </p>
+              </TappableText>
             </li>
           ))}
         </ol>
@@ -177,9 +178,9 @@ export function Result432View({
   return (
     <div className="space-y-5">
       <section className="space-y-2 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="font-semibold" lang="en">
+        <TappableText as="h2" context="speaking" className="font-semibold">
           {attempt.prompt.topic}
-        </h2>
+        </TappableText>
         <DeviceAudioList attemptId={attempt.id} labels={labels} />
       </section>
 
@@ -234,9 +235,9 @@ export function Result432View({
           {result.rounds.map((r, i) => (
             <li key={labels[i]} className="space-y-1 rounded-xl border border-border bg-surface p-3">
               <p className="text-sm font-medium">{labels[i]}</p>
-              <p lang="en" className="whitespace-pre-wrap">
+              <TappableText as="p" context="speaking" className="whitespace-pre-wrap">
                 {r.transcript?.trim() ? r.transcript : <span className="text-muted">{t.noTranscript}</span>}
-              </p>
+              </TappableText>
             </li>
           ))}
         </ol>

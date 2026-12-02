@@ -1,3 +1,4 @@
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { DiffView, ErrorList } from "@/components/text/diff-view";
 import { tr } from "@/i18n/tr";
 import type { JournalBand, JournalFeedback } from "@/lib/prompts/journal-feedback";
@@ -32,7 +33,7 @@ export function JournalFeedbackView({ text, feedback }: { text: string; feedback
       <section className="space-y-1">
         <h3 className="text-sm font-semibold text-muted">{t.corrected}</h3>
         <div className="rounded-xl bg-surface-hover p-3">
-          <DiffView before={text} after={feedback.corrected} />
+          <DiffView context="journal" before={text} after={feedback.corrected} />
         </div>
       </section>
 
@@ -40,7 +41,7 @@ export function JournalFeedbackView({ text, feedback }: { text: string; feedback
         <h3 className="text-sm font-semibold text-muted">{t.errors}</h3>
         {feedback.errors.length > 0 ? (
           <>
-            <ErrorList errors={feedback.errors} />
+            <ErrorList context="journal" errors={feedback.errors} />
             <p className="text-xs text-muted">{t.savedToLog}</p>
           </>
         ) : (
@@ -54,10 +55,10 @@ export function JournalFeedbackView({ text, feedback }: { text: string; feedback
           <ul className="space-y-1" data-testid="better-words">
             {feedback.better_words.map((w, i) => (
               <li key={i}>
-                <span lang="en">{w.original}</span> →{" "}
-                <span lang="en" className="font-semibold text-accent">
+                <TappableText context="journal">{w.original}</TappableText> →{" "}
+                <TappableText context="journal" className="font-semibold text-accent">
                   {w.suggestion}
-                </span>
+                </TappableText>
                 <span className="text-muted"> · {w.why_tr}</span>
               </li>
             ))}

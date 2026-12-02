@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { loadPdfJs } from "@/lib/books/book-file";
+import { attachTap, isTapBlocked } from "@/lib/reading/tap-detect";
 import { wordAtPoint } from "./tap";
 import { THEME_COLORS, type ViewHandle, type ViewProps } from "./types";
 
@@ -14,6 +15,7 @@ export const PdfView = forwardRef<ViewHandle, ViewProps>(function PdfView(props,
   const scroller = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const textLayer = useRef<HTMLDivElement>(null);
+  const pageBox = useRef<HTMLDivElement>(null);
   const callbacks = useRef(props);
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [page, setPage] = useState(() => Math.max(1, props.initial?.page ?? 1));
@@ -95,13 +97,19 @@ export const PdfView = forwardRef<ViewHandle, ViewProps>(function PdfView(props,
     [doc],
   );
 
-  const onClick = (e: React.MouseEvent) => {
-    callbacks.current.onInteract();
-    const layer = textLayer.current;
-    if (!layer) return;
-    const tap = wordAtPoint(document, e.clientX, e.clientY, ".ef-pdf-text");
-    if (tap) callbacks.current.onTap(tap);
-  };
+  // Dokununca anlam (SPEC 5.10): click yerine ortak dokunma algılayıcı (iOS düz metinde click üretmeyebilir).
+  useEffect(() => {
+    const el = pageBox.current;
+    if (!el) return;
+    return attachTap(el, (x, y, target) => {
+      callbacks.current.onInteract();
+      if (!textLayer.current || isTapBlocked(target, el)) return false;
+      const tap = wordAtPoint(document, x, y, ".ef-pdf-text");
+      if (!tap) return false;
+      callbacks.current.onTap(tap);
+      return true;
+    });
+  }, []);
 
   const dark = props.theme === "dark";
   return (
@@ -112,7 +120,7 @@ export const PdfView = forwardRef<ViewHandle, ViewProps>(function PdfView(props,
       onScroll={() => callbacks.current.onInteract()}
       data-testid="pdf-view"
     >
-      <div className="relative mx-auto w-fit" onClick={onClick}>
+      <div ref={pageBox} className="relative mx-auto w-fit">
         <canvas ref={canvas} className="block" style={dark ? { filter: "invert(0.92) hue-rotate(180deg)" } : undefined} />
         <div ref={textLayer} className="ef-pdf-text textLayer" />
       </div>

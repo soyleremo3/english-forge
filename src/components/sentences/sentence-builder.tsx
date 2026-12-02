@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { checkSentencesAction, saveSentenceAction } from "@/app/(app)/sentences/actions";
 import { SentenceFeedback } from "@/components/sentences/sentence-feedback";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
@@ -110,11 +111,13 @@ export function SentenceBuilder({ aiEnabled, min, count: initialCount, words, se
             {sentences.map((s) => (
               <li key={s.id} className="rounded-xl border border-border bg-surface p-3">
                 {s.lemma && (
-                  <span className="mr-2 rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent" lang="en">
+                  <TappableText context="sentences" className="mr-2 rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
                     {s.lemma}
-                  </span>
+                  </TappableText>
                 )}
-                <span lang="en">{s.text}</span>
+                <TappableText context="sentences" data-tap-sentence>
+                  {s.text}
+                </TappableText>
                 {s.feedback && <SentenceFeedback text={s.text} feedback={s.feedback} />}
               </li>
             ))}
@@ -185,7 +188,7 @@ function SentenceBox({
     >
       <div className="space-y-2">
         <label htmlFor={id} className="block font-semibold">
-          <span lang="en">{word.lemma}</span>
+          <TappableText context="sentences">{word.lemma}</TappableText>
           <span className="ml-2 text-sm font-normal text-muted">{word.meanings.join(", ")}</span>
         </label>
         <textarea
@@ -223,7 +226,9 @@ function SentenceBox({
         <p className="mb-1 text-xs font-medium text-muted">{tr.sentences.exampleLabel}</p>
         {word.example_en ? (
           <>
-            <p lang="en">{word.example_en}</p>
+            <TappableText as="p" context="sentences">
+              {word.example_en}
+            </TappableText>
             {word.example_tr && <p className="mt-1 text-muted">{word.example_tr}</p>}
           </>
         ) : (

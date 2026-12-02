@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { TappableText } from "@/components/dictionary/tappable-text";
 import { acceptSpeakingNoticeAction, startSpeakingAction } from "@/app/(app)/ielts/speaking/actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import type { RecorderClip } from "@/hooks/use-recorder";
@@ -166,12 +167,12 @@ export function SpeakingSession({
             {fallback && <span className="text-warning"> · {t.aiFallback}</span>}
           </p>
           {prompt.task === "speaking_part1" && (
-            <h2 className="font-semibold" lang="en">
+            <TappableText as="h2" context="speaking" className="font-semibold">
               {prompt.topic}
-            </h2>
+            </TappableText>
           )}
           {prompt.task !== "speaking_part1" && (
-            <div className="space-y-1" lang="en">
+            <TappableText as="div" context="speaking" className="space-y-1">
               <h2 className="text-sm font-semibold text-muted">{t.card}</h2>
               <p className="font-medium">{prompt.card.topic}</p>
               {prompt.task === "speaking_part2" && (
@@ -184,7 +185,7 @@ export function SpeakingSession({
                   </ul>
                 </>
               )}
-            </div>
+            </TappableText>
           )}
         </section>
       )}
@@ -211,9 +212,9 @@ export function SpeakingSession({
           {part !== "speaking_part2" && (
             <>
               <p className="text-xs text-muted tabular-nums">{t.question(index + 1, total)}</p>
-              <p className="text-lg font-medium" lang="en" data-testid="speaking-question">
+              <TappableText as="p" context="speaking" className="text-lg font-medium" data-testid="speaking-question">
                 {questions[index]}
-              </p>
+              </TappableText>
             </>
           )}
           {current ? (
@@ -227,9 +228,9 @@ export function SpeakingSession({
                 <track kind="captions" />
               </audio>
               {current.transcript && (
-                <p className="text-sm text-muted" lang="en">
+                <TappableText as="p" context="speaking" className="text-sm text-muted">
                   {current.transcript}
-                </p>
+                </TappableText>
               )}
               <div className="flex flex-col gap-2 sm:flex-row">
                 <button
@@ -281,9 +282,9 @@ export function SpeakingSession({
           <ol className="space-y-3">
             {clips.map((c, i) => (
               <li key={c.url} className="space-y-1">
-                <p className="text-sm font-medium" lang="en">
+                <TappableText as="p" context="speaking" className="text-sm font-medium">
                   {questions[i]} <span className="text-muted tabular-nums">· {t.seconds(c.seconds)}</span>
-                </p>
+                </TappableText>
                 <audio controls src={c.url} className="w-full">
                   <track kind="captions" />
                 </audio>
