@@ -102,6 +102,33 @@ describe("runAiTask", () => {
     db = fakeSupabase();
     expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "config" });
 
+    // 403 + ücretsiz katman kapalı → "billing"; Google'ın mesajı ai_usage.error_message'a yazılır.
+    generateText.mockReset();
+    const billing = () =>
+      new APICallError({
+        message: "x",
+        url: "u",
+        requestBodyValues: {},
+        statusCode: 403,
+        responseBody: '{"error":{"message":"The Gemini API free tier is not available for this project.","status":"PERMISSION_DENIED"}}',
+      });
+    generateText.mockRejectedValueOnce(billing()).mockRejectedValueOnce(billing());
+    db = fakeSupabase();
+    expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "billing" });
+    expect(db.inserts[0]?.row).toEqual(
+      expect.objectContaining({
+        reason: "billing",
+        status_code: 403,
+        error_message: "The Gemini API free tier is not available for this project.",
+      }),
+    );
+
+    // 400 (kota dışı) → "invalid_request"
+    generateText.mockReset();
+    generateText.mockRejectedValueOnce(api(400)).mockRejectedValueOnce(api(400));
+    db = fakeSupabase();
+    expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "invalid_request" });
+
     generateText.mockReset();
     generateText.mockRejectedValueOnce(new TypeError("fetch failed")).mockRejectedValueOnce(new TypeError("fetch failed"));
     db = fakeSupabase();

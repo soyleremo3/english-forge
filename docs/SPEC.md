@@ -355,16 +355,21 @@ Zor kelimeler daha sık, kolaylar daha seyrek gelsin diye her öğreniliyor/tekr
   - `busy`: 500/503 (model yoğun; aynı model 2 ve 5 sn sonra yeniden denenir)
   - `timeout`: zaman aşımı
   - `network`: bağlantı hatası (fetch failed, ECONNRESET, ENOTFOUND …)
-  - `config`: 400/401/403/404 (geçersiz anahtar, bulunamayan model, desteklenmeyen istek)
+  - `billing`: 403 ve Google "ücretsiz katman bu proje için kullanılamıyor / faturalandırma gerekli" diyor (2026-12-05)
+  - `config`: 401/403/404 (geçersiz anahtar, izin yok, bulunamayan model)
+  - `invalid_request`: 400 (kota dışı; istek ya da şema Google'a uymadı, INVALID_ARGUMENT / FAILED_PRECONDITION)
   - `invalid_output`: model şemaya uymayan cevap verdi
   - `error`: diğer
-- **Kullanıcıya gösterilen sebep:** Zincirin bütün denemelerinden tek sebep çıkarılır: bütün modeller kota → "kota"; yoksa öncelik sırası bağlantı → ayar → zaman aşımı → yoğun → bozuk cevap → bilinmeyen. Uygulama bütçesi doluysa "bütçe", ayar kapalıysa "kapalı". Bütün yapay zekâ ekranları aynı Türkçe metinleri kullanır (`tr.ai.fail`):
+- **Google'ın kısa hata mesajı** (`ai_usage.error_message`, en fazla 300 karakter) başarısız denemede yazılır. Yazmadan önce API anahtarı, anahtar biçimindeki dizgiler (`AIza…`) ve e-posta adresleri silinir; istem ya da kullanıcı metni yazılmaz.
+- **Kullanıcıya gösterilen sebep:** Zincirin bütün denemelerinden tek sebep çıkarılır: bütün modeller kota → "kota"; yoksa öncelik sırası faturalandırma → bağlantı → ayar → geçersiz istek → zaman aşımı → yoğun → bozuk cevap → bilinmeyen. Uygulama bütçesi doluysa "bütçe", ayar kapalıysa "kapalı". Bütün yapay zekâ ekranları aynı Türkçe metinleri kullanır (`tr.ai.fail`):
   - kota: "Google'ın günlük ücretsiz yapay zekâ kotası doldu. Her gün 11:00 civarı yenilenir."
   - bütçe: "Uygulamanın bugünkü yapay zekâ sınırı doldu, yarın tekrar dene."
   - yoğun: "Yapay zekâ modeli şu an çok yoğun. Birkaç dakika sonra tekrar dene."
   - zaman aşımı: "Yapay zekâ zamanında cevap vermedi. Biraz sonra tekrar dene."
   - bağlantı: "Yapay zekâya bağlanılamadı (bağlantı koptu). İnternetini kontrol edip tekrar dene."
+  - faturalandırma: "Google bu yapay zekâ anahtarının projesinde ücretsiz kullanımı kapattı. Yapay zekâ, anahtar değişene ya da faturalandırma açılana kadar çalışmaz; uygulamanın geri kalanı çalışır."
   - ayar: "Yapay zekâ ayarlarında sorun var (anahtar ya da model adı). Bu senin hatan değil; ayarların düzeltilmesi gerekiyor."
+  - geçersiz istek: "Yapay zekâ bu isteği kabul etmedi (istek biçimi). Bu senin hatan değil; düzeltilmesi gerekiyor."
   - bozuk cevap: "Yapay zekâ anlaşılmayan bir cevap verdi. Tekrar dene."
   - bilinmeyen: "Yapay zekâ şu an çalışmadı. Biraz sonra tekrar dene."
   - Ekranın kendi ek cümlesi (ör. "belirsiz cevaplar yanlış sayıldı, itiraz edebilirsin", "yazın kaydedildi") bu metnin ardına eklenir.
@@ -578,7 +583,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `quiz_attempts` | `id`, `user_id`, `kind` (group/daily/error_review), `study_date`, `items jsonb`, `score`, `created_at` |
 | `sentences` | `id`, `user_id`, `word_id`, `text`, `ai_feedback jsonb`, `corrected`, `ok bool`, `created_at` |
 | `badges` | `user_id`, `badge_key`, `earned_at` |
-| `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `reason` (başarısızsa: quota/busy/timeout/network/config/invalid_output/error), `status_code` (HTTP kodu, varsa), `created_at` |
+| `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `reason` (başarısızsa: quota/busy/timeout/network/billing/config/invalid_request/invalid_output/error), `status_code` (HTTP kodu, varsa), `error_message` (Google'ın kısa mesajı, anahtarsız), `created_at` |
 | `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/video/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
 | `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `books` (A3) | `id`, `user_id`, `title`, `author`, `format` (epub/pdf), `storage_path` (yerel kitapta boş), `local_only bool`, `source` (upload/gutenberg), `gutenberg_id` (`(user_id, gutenberg_id)` tekil), `size_bytes`, `progress jsonb` (konum, yüzde), `minutes_read`, `coverage` (0–1), `coverage_at`, `finished_at` (%98), `created_at`, `updated_at` |

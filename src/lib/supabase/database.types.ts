@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           created_at: string
           day: string
+          error_message: string | null
           feature: string
           id: number
           model: string | null
@@ -30,6 +31,7 @@ export type Database = {
         Insert: {
           created_at?: string
           day: string
+          error_message?: string | null
           feature: string
           id?: never
           model?: string | null
@@ -41,6 +43,7 @@ export type Database = {
         Update: {
           created_at?: string
           day?: string
+          error_message?: string | null
           feature?: string
           id?: never
           model?: string | null

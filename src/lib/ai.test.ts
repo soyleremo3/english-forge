@@ -10,7 +10,8 @@ vi.mock("ai", async (importOriginal) => {
 });
 vi.mock("@ai-sdk/google", () => ({ google: (name: string) => ({ modelId: name }) }));
 
-const { AiQuotaError, AiUnavailableError, chainReason, classifyAiError, generateStructured, getModelChain } = await import("./ai");
+const { AiQuotaError, AiUnavailableError, chainReason, classifyAiError, generateStructured, getModelChain, safeErrorMessage } =
+  await import("./ai");
 
 const schema = z.object({ word: z.string() });
 
@@ -62,7 +63,7 @@ describe("generateStructured", () => {
     });
     expect(res.model).toBe("flash");
     expect(attempts).toEqual([
-      { model: "lite", ok: false, reason: "quota", statusCode: 429 },
+      { model: "lite", ok: false, reason: "quota", statusCode: 429, message: "AI_APICallError: Resource has been exhausted" },
       { model: "flash", ok: true },
     ]);
   });
@@ -111,7 +112,7 @@ describe("generateStructured", () => {
       },
     });
     expect(res.model).toBe("flash");
-    expect(attempts[0]).toEqual({ model: "lite", ok: false, reason: "busy", statusCode: 503 });
+    expect(attempts[0]).toEqual({ model: "lite", ok: false, reason: "busy", statusCode: 503, message: "AI_APICallError: x" });
   });
 
   it("şemaya uymayan çıktıyı kabul etmez (sebep: bozuk cevap)", async () => {
@@ -121,10 +122,16 @@ describe("generateStructured", () => {
     expect((error as InstanceType<typeof AiUnavailableError>).reason).toBe("invalid_output");
   });
 
-  it("geçersiz anahtar / bulunamayan model: sebep 'config', HTTP kodu bildirilir", async () => {
+  it("bulunamayan model / izin yok: sebep 'config', HTTP kodu ve Google mesajı bildirilir", async () => {
     const attempts: unknown[] = [];
     generateText.mockImplementation(async () => {
-      throw new APICallError({ message: "API key not valid", url: "u", requestBodyValues: {}, statusCode: 400 });
+      throw new APICallError({
+        message: "x",
+        url: "u",
+        requestBodyValues: {},
+        statusCode: 404,
+        responseBody: '{"error":{"code":404,"message":"models/nope is not found","status":"NOT_FOUND"}}',
+      });
     });
     const error = await generateStructured({
       schema,
@@ -135,8 +142,8 @@ describe("generateStructured", () => {
     }).catch((e: unknown) => e);
     expect((error as InstanceType<typeof AiUnavailableError>).reason).toBe("config");
     expect(attempts).toEqual([
-      { model: "lite", ok: false, reason: "config", statusCode: 400 },
-      { model: "flash", ok: false, reason: "config", statusCode: 400 },
+      { model: "lite", ok: false, reason: "config", statusCode: 404, message: "models/nope is not found" },
+      { model: "flash", ok: false, reason: "config", statusCode: 404, message: "models/nope is not found" },
     ]);
   });
 
@@ -221,8 +228,10 @@ describe("classifyAiError (SPEC 7.1 sebepleri)", () => {
     expect(classifyAiError(api(400, '{"error":{"status":"RESOURCE_EXHAUSTED"}}'))).toBe("quota");
     expect(classifyAiError(api(503))).toBe("busy");
     expect(classifyAiError(api(500))).toBe("busy");
-    expect(classifyAiError(api(400))).toBe("config");
+    expect(classifyAiError(api(400))).toBe("invalid_request");
+    expect(classifyAiError(api(400, '{"error":{"status":"INVALID_ARGUMENT"}}'))).toBe("invalid_request");
     expect(classifyAiError(api(403))).toBe("config");
+    expect(classifyAiError(api(401))).toBe("config");
     expect(classifyAiError(api(404))).toBe("config");
   });
 
@@ -241,6 +250,41 @@ describe("classifyAiError (SPEC 7.1 sebepleri)", () => {
   });
 });
 
+describe("faturalandırma (403, ücretsiz katman kapalı) ve güvenli hata mesajı", () => {
+  const billing = new APICallError({
+    message: "Forbidden",
+    url: "https://generativelanguage.googleapis.com/v1beta/models/x:generateContent?key=AIzaSyFAKEFAKEFAKEFAKEFAKEFAKEFAKE12345",
+    requestBodyValues: {},
+    statusCode: 403,
+    responseBody:
+      '{"error":{"code":403,"message":"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier.","status":"PERMISSION_DENIED"}}',
+  });
+
+  it("403 + 'free tier is not available' → billing", () => {
+    expect(classifyAiError(billing)).toBe("billing");
+  });
+
+  it("mesaj Google'ın error.message'ından alınır, kısaltılır", () => {
+    expect(safeErrorMessage(billing, "")).toBe(
+      "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier.",
+    );
+    const long = new APICallError({ message: "x", url: "u", requestBodyValues: {}, statusCode: 400, responseBody: "a".repeat(900) });
+    expect(safeErrorMessage(long, "")?.length).toBe(300);
+  });
+
+  it("anahtar, anahtar biçimli dizgi ve e-posta silinir", () => {
+    const leaky = new APICallError({
+      message: "x",
+      url: "u",
+      requestBodyValues: {},
+      statusCode: 400,
+      responseBody: '{"error":{"message":"key SECRET123 and AIzaSyABCDEFGHIJKLMNOPQRSTUVWXYZ0123 for ad+e2e@gmail.com"}}',
+    });
+    const text = safeErrorMessage(leaky, "SECRET123") ?? "";
+    expect(text).toBe("key [anahtar] and [anahtar] for [e-posta]");
+  });
+});
+
 describe("chainReason: zincirden tek kullanıcı sebebi", () => {
   it("bütün denemeler kota ise kota", () => {
     expect(chainReason(["quota", "quota"])).toBe("quota");
@@ -250,6 +294,9 @@ describe("chainReason: zincirden tek kullanıcı sebebi", () => {
     expect(chainReason(["quota", "busy"])).toBe("busy");
     expect(chainReason(["timeout", "network"])).toBe("network");
     expect(chainReason(["busy", "config"])).toBe("config");
+    expect(chainReason(["network", "billing"])).toBe("billing");
+    expect(chainReason(["timeout", "invalid_request"])).toBe("invalid_request");
+    expect(chainReason(["invalid_request", "config"])).toBe("config");
     expect(chainReason(["busy", "timeout"])).toBe("timeout");
     expect(chainReason(["invalid_output", "busy"])).toBe("busy");
     expect(chainReason(["error", "invalid_output"])).toBe("invalid_output");

@@ -30,7 +30,16 @@ export class AiUnavailableError extends Error {
 }
 
 /** Başarısız denemenin sebebi (SPEC 7.1; ai_usage.reason). */
-export type AiAttemptReason = "quota" | "busy" | "timeout" | "network" | "config" | "invalid_output" | "error";
+export type AiAttemptReason =
+  | "quota"
+  | "busy"
+  | "timeout"
+  | "network"
+  | "billing"
+  | "config"
+  | "invalid_request"
+  | "invalid_output"
+  | "error";
 
 export type AiAttempt = {
   model: string;
@@ -39,6 +48,8 @@ export type AiAttempt = {
   reason?: AiAttemptReason;
   /** Başarısızsa ve varsa HTTP durum kodu. */
   statusCode?: number;
+  /** Başarısızsa Google'ın kısa hata mesajı (anahtar ve e-posta silinmiş, en fazla 300 karakter). */
+  message?: string;
 };
 
 export function getModelChain(raw: string | undefined = process.env.GEMINI_MODELS): string[] {
@@ -88,9 +99,48 @@ export function isNetworkError(error: unknown): boolean {
   return false;
 }
 
-/** 400/401/403/404: geçersiz anahtar, bulunamayan model, desteklenmeyen istek. Yeniden denemek düzeltmez. */
+/** 401/403/404: geçersiz anahtar, izin yok, bulunamayan model. Yeniden denemek düzeltmez. */
 function isConfigError(error: unknown): boolean {
-  return APICallError.isInstance(error) && [400, 401, 403, 404].includes(error.statusCode ?? 0);
+  return APICallError.isInstance(error) && [401, 403, 404].includes(error.statusCode ?? 0);
+}
+
+const BILLING_PATTERN = /free tier is not available|set up billing|billing (?:is )?(?:not enabled|required)|BILLING_DISABLED/i;
+
+/** 403 + "ücretsiz katman bu proje için kullanılamıyor / faturalandırma gerekli" (SPEC 7.1). */
+function isBillingError(error: unknown): boolean {
+  return APICallError.isInstance(error) && error.statusCode === 403 && BILLING_PATTERN.test(`${error.responseBody ?? ""} ${error.message}`);
+}
+
+/** 400 (kota dışı): istek ya da şema Google'a uymadı. */
+function isInvalidRequestError(error: unknown): boolean {
+  return APICallError.isInstance(error) && error.statusCode === 400;
+}
+
+export const AI_ERROR_MESSAGE_MAX = 300;
+
+/**
+ * Google'ın kısa hata mesajı (ai_usage.error_message). Cevap gövdesindeki error.message okunur; yoksa hatanın
+ * kendi mesajı. API anahtarı, anahtar biçimindeki dizgiler ve e-posta adresleri silinir.
+ */
+export function safeErrorMessage(error: unknown, apiKey: string | undefined = process.env.GOOGLE_GENERATIVE_AI_API_KEY): string | undefined {
+  let text: string | undefined;
+  if (APICallError.isInstance(error) && error.responseBody) {
+    try {
+      const body = JSON.parse(error.responseBody) as { error?: { message?: unknown } };
+      if (typeof body.error?.message === "string") text = body.error.message;
+    } catch {
+      text = error.responseBody;
+    }
+  }
+  if (!text && error instanceof Error) text = `${error.name}: ${error.message}`;
+  if (!text) return undefined;
+  if (apiKey) text = text.split(apiKey).join("[anahtar]");
+  text = text
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[anahtar]")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[e-posta]")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.slice(0, AI_ERROR_MESSAGE_MAX);
 }
 
 export function statusCodeOf(error: unknown): number | undefined {
@@ -101,16 +151,36 @@ export function classifyAiError(error: unknown): AiAttemptReason {
   if (isQuotaError(error)) return "quota";
   if (isTransientError(error)) return "busy";
   if (isTimeoutError(error)) return "timeout";
+  if (isBillingError(error)) return "billing";
   if (isConfigError(error)) return "config";
+  if (isInvalidRequestError(error)) return "invalid_request";
   if (isNetworkError(error)) return "network";
   if (error instanceof Error && INVALID_OUTPUT_ERRORS.has(error.name)) return "invalid_output";
   return "error";
 }
 
 /** Tek bir kullanıcı sebebi (SPEC 7.1): bütün denemeler kota → quota; yoksa öncelik sırası. */
-export type AiChainReason = "quota" | "network" | "config" | "timeout" | "busy" | "invalid_output" | "error";
+export type AiChainReason =
+  | "quota"
+  | "billing"
+  | "network"
+  | "config"
+  | "invalid_request"
+  | "timeout"
+  | "busy"
+  | "invalid_output"
+  | "error";
 
-const CHAIN_PRIORITY: readonly AiChainReason[] = ["network", "config", "timeout", "busy", "invalid_output", "error"];
+const CHAIN_PRIORITY: readonly AiChainReason[] = [
+  "billing",
+  "network",
+  "config",
+  "invalid_request",
+  "timeout",
+  "busy",
+  "invalid_output",
+  "error",
+];
 
 export function chainReason(reasons: readonly AiAttemptReason[]): AiChainReason {
   if (reasons.length === 0) return "error";
@@ -211,7 +281,7 @@ export async function generateStructured<S extends z.ZodType>(
         }
         const reason = classifyAiError(error);
         reasons.push(reason);
-        await options.onAttempt?.({ model, ok: false, reason, statusCode: statusCodeOf(error) });
+        await options.onAttempt?.({ model, ok: false, reason, statusCode: statusCodeOf(error), message: safeErrorMessage(error) });
         break;
       }
     }

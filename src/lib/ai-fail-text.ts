@@ -11,7 +11,9 @@ const REASONS: readonly AiFailReason[] = [
   "busy",
   "timeout",
   "network",
+  "billing",
   "config",
+  "invalid_request",
   "bad_output",
   "unavailable",
 ];

@@ -19,7 +19,7 @@ type Db = SupabaseClient<Database>;
 /**
  * Kullanıcıya gösterilen sebep (SPEC 7.1; metinler tr.ai.fail).
  * disabled: ayar kapalı · budget: uygulamanın günlük sınırı · quota: Google kotası · busy: model yoğun ·
- * timeout: zaman aşımı · network: bağlantı · config: anahtar/model ayarı · bad_output: bozuk cevap · unavailable: diğer
+ * timeout: zaman aşımı · network: bağlantı · billing: Google ücretsiz katmanı kapattı · config: anahtar/model ayarı · invalid_request: istek biçimi · bad_output: bozuk cevap · unavailable: diğer
  */
 export type AiFailReason =
   | "disabled"
@@ -28,7 +28,9 @@ export type AiFailReason =
   | "busy"
   | "timeout"
   | "network"
+  | "billing"
   | "config"
+  | "invalid_request"
   | "bad_output"
   | "unavailable";
 
@@ -105,7 +107,9 @@ const CHAIN_TO_FAIL: Record<AiChainReason, Exclude<AiFailReason, "disabled" | "b
   busy: "busy",
   timeout: "timeout",
   network: "network",
+  billing: "billing",
   config: "config",
+  invalid_request: "invalid_request",
   invalid_output: "bad_output",
   error: "unavailable",
 };

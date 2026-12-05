@@ -93,6 +93,7 @@ export async function withAiBudget<T>(
       ok: attempt.ok,
       reason: attempt.ok ? null : (attempt.reason ?? "error"),
       status_code: attempt.ok ? null : (attempt.statusCode ?? null),
+      error_message: attempt.ok ? null : (attempt.message ?? null),
       created_at: now.toISOString(),
     });
   });
