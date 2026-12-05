@@ -617,6 +617,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/library` Kitaplık, `/read/[id]` Okuyucu
   - `/videos` Videolar (Kitaplık sekmesi)
   - `/ielts` IELTS ana ekranı, `/ielts/write/task1|task2` yazma, `/ielts/speaking` (Part 1/2/3) ve `/ielts/speaking/432`, `/ielts/reading`, `/ielts/listening`, `/ielts/[id]` deneme (Çalış sekmesi)
+  - `/ap` AP sınavları, `/ap/cards`, `/ap/practice`, `/ap/mistakes`, `/ap/resources` (Çalış sekmesi; bölüm 16, `docs/AP_SPEC.md`)
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim
@@ -696,3 +697,15 @@ Aşağıdakilerin hepsi telefonda ve bilgisayarda çalışıyorsa Aşama 1 bitmi
 - [ ] Sayfa yenilendiğinde çalışma oturumu kaldığı yerden devam ediyor.
 - [ ] `npm run lint`, `npm run typecheck` ve `npm test` sorunsuz geçiyor.
 - [ ] Uygulama Vercel'de yayında ve telefonda ana ekrana eklenebiliyor.
+
+---
+
+## 16. AP sınavları
+
+AP bölümünün kuralları `docs/AP_SPEC.md` dosyasında; kaynak kaydı `docs/AP_SOURCES.md` dosyasında. Bu bölüm yalnızca özet ve bağlantıdır; çelişki olursa AP_SPEC geçerlidir.
+
+- İlk ders AP Computer Science A, sınav 12 Mayıs 2027. Yapı ders bağımsızdır; Calculus BC ve Physics C ileride eklenir.
+- Yapay zekâ olmadan tam çalışır. İçerik yalnızca resmi College Board kaynaklarına (CED, Java Quick Reference) bağlı, özgün ve kodlu olanlar gerçek Java ile doğrulanmış olarak bankaya girer.
+- Alt menüye sekme eklenmez. Çalış'ta "AP sınavları" grubu, Bugün'de isteğe bağlı "AP" görevi ve kayıt hatırlatma kartı bulunur.
+- Kavram kartları FSRS ile, İngilizce kelimelerden ayrı kuyruk ve ayrı günlük sınırla çalışır.
+
