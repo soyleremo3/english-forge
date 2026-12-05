@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { finishReviewAction, reviewAnswerAction } from "@/app/(app)/study/actions";
+import { finishReviewAction, reviewAnswerAction, tooEasyAction, undoTooEasyAction } from "@/app/(app)/study/actions";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { Flashcard } from "@/components/study/flashcard";
 import { type CheckedTyped, ReviewCheck } from "@/components/study/review-check";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useSpeech } from "@/hooks/use-speech";
+import { useUndoToast } from "@/components/ui/undo-toast";
+import { TooEasyButton } from "@/components/study/too-easy-button";
 import { tr } from "@/i18n/tr";
 import { isPassing } from "@/lib/answer-check";
 import type { ReviewGrade } from "@/lib/fsrs";
@@ -34,6 +36,8 @@ type Props = {
   todayCards: StudyWord[];
   /** Bugün ilk cevabı "Bilemedim" olan kartlar */
   relearnIds: number[];
+  /** Yazılı sorulacak kartlar (sunucu: her N kartlık blokun en ağırı) */
+  typedIds: number[];
   buttons: "two" | "four";
   typedEvery: number;
   /** Yapay zekâ açık: belirsiz yazılı cevaplar ana tur sonunda toplu kontrol edilir */
@@ -64,6 +68,7 @@ function ReviewSessionInner({
   cards,
   todayCards,
   relearnIds,
+  typedIds,
   buttons,
   typedEvery,
   aiEnabled,
@@ -79,7 +84,7 @@ function ReviewSessionInner({
 
   const stored = useStudyStore((s) => s.reviews[key]);
   const setReview = useStudyStore((s) => s.setReview);
-  const [fresh] = useState(() => createReviewSession(remaining, relearnIds));
+  const [fresh] = useState(() => createReviewSession(remaining, relearnIds, typedIds));
   const session: ReviewSessionState = stored && isReviewSessionValid(stored, remaining, known) ? stored : fresh;
 
   // Giden kutusu: kaydedilmeyi bekleyen ilk cevaplar (localStorage). Sayfa kapanıp açılsa bile gönderilir.
@@ -90,6 +95,8 @@ function ReviewSessionInner({
   const [lastAttemptFailed, setLastAttemptFailed] = useState(false);
   const [typedAnswer, setTypedAnswer] = useState<QuizAnswer | undefined>(undefined);
   const { supported: speechSupported, speak } = useSpeech(accent);
+  const toast = useUndoToast();
+  const [tooEasyError, setTooEasyError] = useState<string | null>(null);
 
   const id = currentCard(session);
   const word = id === null ? null : (byId.get(id) ?? null);
@@ -128,6 +135,38 @@ function ReviewSessionInner({
       addToOutbox(key, { wordId: id, grade, typed: typedInput });
       flush();
     }
+  };
+
+  /**
+   * "Çok kolay, bir daha sorma" (SPEC 5.2b): kart oturumdan hemen çıkar; FSRS'e bir şey gönderilmez.
+   * Sunucu kaydedemezse kart geri gelir. "Geri al" kartı şu anki konuma geri koyar.
+   */
+  const tooEasy = () => {
+    if (id === null || !word) return;
+    const wordId = id;
+    const lemma = word.lemma;
+    setTooEasyError(null);
+    setTypedAnswer(undefined);
+    setReview(key, reviewReducer(session, { type: "remove", wordId }));
+    const restore = () => {
+      const current = useStudyStore.getState().reviews[key] ?? session;
+      setReview(key, reviewReducer(current, { type: "restore", wordId }));
+    };
+    startTransition(async () => {
+      const res = await tooEasyAction(wordId).catch(() => ({ ok: false }));
+      if (!res.ok) {
+        restore();
+        setTooEasyError(tr.tooEasy.error);
+        return;
+      }
+      toast.show(tr.tooEasy.done(lemma), () => {
+        restore();
+        startTransition(async () => {
+          const undo = await undoTooEasyAction(wordId).catch(() => ({ ok: false }));
+          if (!undo.ok) setTooEasyError(tr.tooEasy.undoError);
+        });
+      });
+    });
   };
 
   /** Belirsiz yazılı cevap: FSRS'e gönderilmez, ana tur sonundaki toplu kontrolü bekler. */
@@ -173,6 +212,7 @@ function ReviewSessionInner({
       <section className="space-y-4">
         <ReviewCheck pending={pendingOf(session)} words={byId} onDone={resolve} />
         <SyncStatus waiting={outbox.length} failed={lastAttemptFailed} pending={pending} onRetry={flush} />
+        {toast.element}
       </section>
     );
   }
@@ -194,6 +234,7 @@ function ReviewSessionInner({
         <Link href="/" className="inline-block rounded-xl bg-accent px-5 py-2.5 font-semibold text-white">
           {tr.review.toToday}
         </Link>
+        {toast.element}
       </section>
     );
   }
@@ -276,10 +317,18 @@ function ReviewSessionInner({
               {tr.study.flipCard} <span className="text-muted">(Space)</span>
             </button>
           )}
+          {flipped && <TooEasyButton onClick={tooEasy} />}
           <p className="hidden text-xs text-muted md:block">{buttons === "four" ? tr.review.shortcuts4 : tr.review.shortcuts2}</p>
         </>
       )}
+      {typed && typedAnswer && <TooEasyButton onClick={tooEasy} />}
+      {tooEasyError && (
+        <p role="alert" className="text-sm text-danger">
+          {tooEasyError}
+        </p>
+      )}
       <SyncStatus waiting={outbox.length} failed={lastAttemptFailed} pending={pending} onRetry={flush} />
+      {toast.element}
     </section>
   );
 }

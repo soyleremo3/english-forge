@@ -5,7 +5,10 @@ import type { ReviewGrade } from "@/lib/fsrs";
 // - Ana tur: vadesi gelen kartlar sırayla. Her kartın İLK cevabı FSRS'e gider (firstGrades).
 // - "Bilemedim" (Again) denen kartlar ana turdan sonra bir kez daha gösterilir ve "Bildim" denene kadar
 //   döngüde kalır (relearn). Bu ek turlar FSRS'i ETKİLEMEZ: firstGrades değişmez.
-// - Ana turda her N. kart yazılı sorulur (typed_review_every; 0 = hiç). Ek turlar hep karttır.
+// - Ana turda her N kartlık blokun en ağır kartı yazılı sorulur (typedIds, sunucu hesaplar; SPEC 5.5, 5.11).
+//   typedIds olmayan eski kayıtta her N. kart. Ek turlar hep karttır.
+// - "Çok kolay" (remove): kart oturumun her yerinden çıkar; FSRS'e bir şey gönderilmez (SPEC 5.2b).
+//   "Geri al" (restore): kart ana tura, şu anki konuma geri girer.
 // - Yapay zekâ açıkken eşleşmeyen yazılı cevap "belirsiz"dir: FSRS'e hemen gönderilmez (pending).
 //   Ana tur bitince hepsi TEK istekte kontrol edilir ("checking"), sonra notları kesinleşir (resolve).
 
@@ -28,6 +31,10 @@ export type ReviewSessionState = {
   relearn: number[];
   /** Yapay zekâ kontrolünü bekleyen belirsiz yazılı cevaplar (eski kayıtlarda yok) */
   pending?: PendingTyped[];
+  /** Yazılı sorulacak kartlar (eski kayıtlarda yok: her N. kart kuralı) */
+  typedIds?: number[];
+  /** "Çok kolay" ile oturumdan çıkarılan kartlar (sayfa verisinde hâlâ olsalar da oturum geçerli kalsın) */
+  removed?: number[];
 };
 
 /** Sunucuya gönderilecek ilk cevap (giden kutusunda bekler, kaydedilince silinir). */
@@ -42,13 +49,21 @@ export type ReviewAction =
   /** `defer`: belirsiz yazılı cevap; not yapay zekâ kontrolünden sonra verilir */
   | { type: "answer"; grade: ReviewGrade; defer?: { answer: string } }
   /** Toplu kontrol bitti: bekleyen kartların kesin notları */
-  | { type: "resolve"; grades: Record<number, ReviewGrade> };
+  | { type: "resolve"; grades: Record<number, ReviewGrade> }
+  /** "Çok kolay": kart oturumdan tamamen çıkar */
+  | { type: "remove"; wordId: number }
+  /** "Geri al": çıkarılan kart ana tura, şu anki konuma döner */
+  | { type: "restore"; wordId: number };
 
 /**
  * Yeni oturum. `relearn`: bugün zaten "Bilemedim" denmiş ama henüz "Bildim" denmemiş kartlar
  * (sayfa yenilendiğinde ek tur kaybolmasın). Ana tur boşsa doğrudan ek turla başlar.
  */
-export function createReviewSession(queue: readonly number[], relearn: readonly number[] = []): ReviewSessionState {
+export function createReviewSession(
+  queue: readonly number[],
+  relearn: readonly number[] = [],
+  typedIds?: readonly number[],
+): ReviewSessionState {
   const pending = relearn.filter((id) => !queue.includes(id));
   return {
     queue: [...queue],
@@ -58,6 +73,7 @@ export function createReviewSession(queue: readonly number[], relearn: readonly 
     firstGrades: {},
     relearn: [...pending],
     pending: [],
+    ...(typedIds ? { typedIds: typedIds.filter((id) => queue.includes(id)) } : {}),
   };
 }
 
@@ -67,9 +83,22 @@ export function currentCard(state: ReviewSessionState): number | null {
   return null;
 }
 
-/** Bu kart yazılı mı sorulacak? Ana turda her N. kart (1'den sayarak N, 2N, …). */
+/**
+ * Bu kart yazılı mı sorulacak? Sunucunun seçtiği kartlar (typedIds); eski kayıtta ana turda her N. kart
+ * (1'den sayarak N, 2N, …).
+ */
 export function isTypedCard(state: ReviewSessionState, typedEvery: number): boolean {
-  return state.phase === "main" && typedEvery > 0 && (state.pos + 1) % typedEvery === 0;
+  if (state.phase !== "main" || typedEvery <= 0) return false;
+  if (state.typedIds) {
+    const id = currentCard(state);
+    return id !== null && state.typedIds.includes(id);
+  }
+  return (state.pos + 1) % typedEvery === 0;
+}
+
+/** Ana tur bitince sıradaki faz. */
+function afterMain(state: ReviewSessionState): ReviewPhase {
+  return pendingOf(state).length > 0 ? "checking" : state.relearn.length > 0 ? "relearn" : "done";
 }
 
 /** "Bilemedim" sayılan cevap: yalnızca Again. Hard/Good/Easy kartı bilinmiş sayar. */
@@ -80,6 +109,38 @@ export function pendingOf(state: ReviewSessionState): PendingTyped[] {
 }
 
 export function reviewReducer(state: ReviewSessionState, action: ReviewAction): ReviewSessionState {
+  if (action.type === "remove") {
+    const at = state.queue.indexOf(action.wordId);
+    const queue = state.queue.filter((x) => x !== action.wordId);
+    const pos = at !== -1 && at < state.pos ? state.pos - 1 : state.pos;
+    const next: ReviewSessionState = {
+      ...state,
+      queue,
+      pos,
+      flipped: false,
+      relearn: state.relearn.filter((x) => x !== action.wordId),
+      pending: pendingOf(state).filter((p) => p.wordId !== action.wordId),
+      removed: [...new Set([...(state.removed ?? []), action.wordId])],
+    };
+    if (state.phase === "main" && pos >= queue.length) return { ...next, phase: afterMain(next) };
+    if (state.phase === "relearn" && next.relearn.length === 0) return { ...next, phase: "done" };
+    if (state.phase === "checking" && pendingOf(next).length === 0) {
+      return { ...next, phase: next.relearn.length > 0 ? "relearn" : "done" };
+    }
+    return next;
+  }
+
+  if (action.type === "restore") {
+    if (state.queue.includes(action.wordId) || state.relearn.includes(action.wordId)) return state;
+    const removed = (state.removed ?? []).filter((x) => x !== action.wordId);
+    if (state.phase === "main") {
+      const queue = [...state.queue.slice(0, state.pos), action.wordId, ...state.queue.slice(state.pos)];
+      return { ...state, queue, removed, flipped: false };
+    }
+    // Ana tur bitmişse kart ana turun sonuna eklenir ve oturum o karta döner.
+    return { ...state, queue: [...state.queue, action.wordId], pos: state.queue.length, removed, flipped: false, phase: "main" };
+  }
+
   if (action.type === "resolve") {
     if (state.phase !== "checking") return state;
     let firstGrades = state.firstGrades;
@@ -135,8 +196,9 @@ export function isReviewSessionValid(
   remaining: readonly number[],
   known: ReadonlySet<number>,
 ): boolean {
+  const removed = new Set(state.removed ?? []);
   return (
-    remaining.every((id) => state.queue.includes(id)) &&
+    remaining.every((id) => removed.has(id) || state.queue.includes(id)) &&
     state.queue.every((id) => known.has(id)) &&
     state.relearn.every((id) => known.has(id)) &&
     pendingOf(state).every((p) => known.has(p.wordId))

@@ -136,3 +136,24 @@ describe("isSessionValid", () => {
     expect(isSessionValid(s, [1, 2])).toBe(false);
   });
 });
+
+describe("add: 'Çok kolay'ı geri al, yerine kelime gelmemişti (SPEC 5.2b)", () => {
+  it("kelime gruba döner ve hemen gösterilir", () => {
+    const s = run(createSession([1, 2]), { type: "next" }, { type: "add", id: 3 });
+    expect(s.wordIds).toEqual([1, 2, 3]);
+    expect(s.active).toContain(3);
+    expect(currentWordId(s)).toBe(3);
+  });
+
+  it("'Bu grubu bir daha?' sorusundayken eklenirse çalışmaya döner", () => {
+    const asking: GroupSessionState = { ...createSession([1]), active: [], phase: "ask" };
+    const s = run(asking, { type: "add", id: 2 });
+    expect(s.phase).toBe("study");
+    expect(currentWordId(s)).toBe(2);
+  });
+
+  it("zaten gruptaysa değişmez", () => {
+    const s = createSession([1, 2]);
+    expect(run(s, { type: "add", id: 2 })).toBe(s);
+  });
+});

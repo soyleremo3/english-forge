@@ -101,7 +101,9 @@ export async function savePlacementChoices(
   supabase: Db,
   userId: string,
   input: { known: readonly number[]; unknown: readonly number[] },
+  now: Date,
 ): Promise<void> {
+  const knownPatch = { status: "known" as const, known_reason: "placement" as const, known_at: now.toISOString() };
   const all = [...new Set([...input.known, ...input.unknown])];
   if (all.length === 0) return;
 
@@ -127,7 +129,7 @@ export async function savePlacementChoices(
 
   if (toInsert.length > 0) {
     const { error } = await supabase.from("user_words").upsert(
-      toInsert.map((word_id) => ({ user_id: userId, word_id, status: "known" })),
+      toInsert.map((word_id) => ({ user_id: userId, word_id, ...knownPatch, status_before_known: "new" as const })),
       { onConflict: "user_id,word_id", ignoreDuplicates: true },
     );
     if (error) fail("Bilinen kelimeler kaydedilemedi", error.message);
@@ -135,7 +137,7 @@ export async function savePlacementChoices(
   if (toUpdate.length > 0) {
     const { error } = await supabase
       .from("user_words")
-      .update({ status: "known" })
+      .update({ ...knownPatch, status_before_known: "new" })
       .eq("user_id", userId)
       .eq("status", "new")
       .is("introduced_on", null)

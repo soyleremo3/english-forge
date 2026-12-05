@@ -76,6 +76,7 @@ export function GroupQuiz({ quizKey, groupIndex, words, directionSetting, aiChec
       allowAppeal
       aiCheck={aiCheck}
       completed={completed}
+      tooEasy
       onSave={async (answers) => {
         const res = await submitGroupQuizAction({
           groupIndex,

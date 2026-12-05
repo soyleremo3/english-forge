@@ -8,6 +8,7 @@ import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
 import { loadSettings } from "@/lib/study-days";
 import { loadWordDetail } from "@/lib/word-bank-server";
+import { formatIsoDate, getStudyDate } from "@/lib/time";
 
 const dateTime = new Intl.DateTimeFormat("tr-TR", {
   timeZone: "Europe/Istanbul",
@@ -91,6 +92,11 @@ async function WordDetailLoader({ params }: { params: Promise<{ id: string }> })
         alternatives={userWord?.accepted_answers_en ?? []}
         status={status}
         hasCard={Boolean(userWord && (userWord.reps > 0 || userWord.status !== "new" || userWord.introduced_on))}
+        tooEasyOn={
+          userWord?.status === "known" && userWord.known_at && (userWord.known_reason === "too_easy" || userWord.known_reason === "already_known")
+            ? formatIsoDate(getStudyDate(new Date(userWord.known_at)))
+            : null
+        }
       />
 
       {(word.en_definition || word.example_en) && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { TappableText } from "@/components/dictionary/tappable-text";
 import { AnswerForm, AnswerResult } from "@/components/quiz/answer-parts";
 import { useHotkeys } from "@/hooks/use-hotkeys";
@@ -23,10 +23,24 @@ type Props = {
   onSubmit: (text: string) => void;
   onAppeal: () => void;
   onNext: () => void;
+  /** Cevaptan sonra sonuç panelinin altında (ör. "Çok kolay, bir daha sorma") */
+  extra?: ReactNode;
 };
 
 // Tek soru: yazılı cevap → anında geri bildirim (doğru / neredeyse / yanlış, yanlışsa doğrusu) → Enter ile sonraki.
-export function QuizRunner({ items, words, index, answer, allowAppeal, hideCounter, unsureText, onSubmit, onAppeal, onNext }: Props) {
+export function QuizRunner({
+  items,
+  words,
+  index,
+  answer,
+  allowAppeal,
+  hideCounter,
+  unsureText,
+  onSubmit,
+  onAppeal,
+  onNext,
+  extra,
+}: Props) {
   const item = items[index];
   const word = item ? words.get(item.wordId) : undefined;
   const sectionRef = useRef<HTMLElement>(null);
@@ -109,6 +123,7 @@ export function QuizRunner({ items, words, index, answer, allowAppeal, hideCount
           ) : null}
         </AnswerResult>
       )}
+      {answer !== undefined && extra}
     </section>
   );
 }

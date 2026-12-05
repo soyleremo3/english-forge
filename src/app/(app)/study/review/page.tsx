@@ -30,6 +30,7 @@ async function ReviewLoader() {
       cards={q.cards}
       todayCards={q.todayCards}
       relearnIds={q.relearnIds}
+      typedIds={q.typedIds}
       buttons={q.settings.review_buttons}
       typedEvery={q.settings.typed_review_every}
       aiEnabled={q.settings.ai_enabled}

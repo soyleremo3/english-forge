@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { AiFailReason } from "@/lib/ai-task";
+import { undoTooEasy } from "@/lib/too-easy-server";
 import { requireUser } from "@/lib/auth/current-user";
 import { loadSettings } from "@/lib/study-days";
 import { parseAlternative, parseMeaningsInput } from "@/lib/word-bank";
@@ -54,6 +55,12 @@ export async function removeAlternativeAction(id: number, text: string): Promise
 export async function setSuspendedAction(id: number, suspended: boolean): Promise<WordActionResult> {
   if (!wordId.safeParse(id).success) return { ok: false, error: "invalid" };
   return run(id, ({ supabase, userId }) => setSuspended(supabase, userId, id, Boolean(suspended)));
+}
+
+/** "Çok kolay"ı geri al (SPEC 5.2b): önceki duruma döner; önceki durum bilinmiyorsa sıfırlanır. */
+export async function undoTooEasyWordAction(id: number): Promise<WordActionResult> {
+  if (!wordId.safeParse(id).success) return { ok: false, error: "invalid" };
+  return run(id, ({ supabase, userId }) => undoTooEasy(supabase, userId, id));
 }
 
 export async function resetWordAction(id: number): Promise<WordActionResult> {

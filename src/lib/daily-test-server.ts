@@ -5,17 +5,19 @@ import { type CardFields, nextReview } from "@/lib/fsrs";
 import { loadStudyWords, type StudyWord, type SubmittedAnswer } from "@/lib/new-words";
 import type { Settings } from "@/lib/settings";
 import { dailyTestXp } from "@/lib/gamification";
-import { MISTAKE_LOOKBACK_DAYS, selectDailyTestWords } from "@/lib/study/daily-test";
+import { dailyTestFsrsEffect, selectDailyTestWords } from "@/lib/study/daily-test";
+import { isHardCandidate, wordWeight } from "@/lib/study/weighting";
+import { loadWeightInputs } from "@/lib/word-stats-server";
 import { isPlanComplete } from "@/lib/study/new-words-plan";
 import { finalResult, gradeAnswer, type QuizAnswer, scoreQuiz, withAppeal } from "@/lib/study/quiz";
 import { ensureStudyDay, loadSettings, loadToday, updateDayTasks } from "@/lib/study-days";
 import type { Database } from "@/lib/supabase/database.types";
 import type { JsonValue } from "@/lib/supabase/json";
-import { addDays, getStudyDate, type IsoDate, startOfStudyDay } from "@/lib/time";
+import { getStudyDate, type IsoDate } from "@/lib/time";
 import { parseTasks } from "@/lib/today/tasks";
 
-// Günlük test (SPEC 5.4): bütün gruplar bitince açılır. Bugünün yeni kelimeleri + son 7 günde hata
-// yapılan en fazla 8 kelime, karışık yön, yazılı. Soru listesi ilk açılışta study_days'e sabitlenir.
+// Günlük test (SPEC 5.4, 5.11): bütün gruplar bitince açılır. Bugünün yeni kelimeleri + zor kelimelerden ağırlıklı
+// seçilen en fazla 8 kelime, karışık yön, yazılı. Soru listesi ilk açılışta study_days'e sabitlenir.
 
 type Db = SupabaseClient<Database>;
 
@@ -36,18 +38,23 @@ export type DailyTestState =
       score: number | null;
     };
 
-/** Son 7 günde (bugün dahil) yanlış cevaplanan, hâlâ tekrarda olan kelimeler. */
-async function recentMistakes(supabase: Db, userId: string, date: IsoDate) {
-  const since = startOfStudyDay(addDays(date, -(MISTAKE_LOOKBACK_DAYS - 1)));
+/**
+ * Zor kelime adayları ve ağırlıkları (SPEC 5.11): öğreniliyor/tekrardaki kelimelerden son 14 günde yanlışı olan,
+ * lapses ≥ 2 ya da difficulty ≥ 7 olanlar.
+ */
+async function hardCandidates(supabase: Db, userId: string, now: Date, exclude: ReadonlySet<number>) {
   const { data, error } = await supabase
-    .from("review_logs")
-    .select("created_at, user_words!inner(word_id, status)")
+    .from("user_words")
+    .select("id, word_id, lapses, difficulty, stability")
     .eq("user_id", userId)
-    .eq("result", "wrong")
-    .gte("created_at", since.toISOString())
-    .in("user_words.status", ["learning", "review"]);
-  if (error) fail("Son hatalar okunamadı", error.message);
-  return data.map((r) => ({ wordId: r.user_words.word_id, at: r.created_at }));
+    .in("status", ["learning", "review"]);
+  if (error) fail("Kartlar okunamadı", error.message);
+  const rows = data.filter((r) => !exclude.has(r.word_id));
+  const inputs = await loadWeightInputs(supabase, userId, now, rows);
+  return rows.flatMap((r) => {
+    const input = inputs.get(r.id);
+    return input && isHardCandidate(input) ? [{ wordId: r.word_id, weight: wordWeight(input) }] : [];
+  });
 }
 
 export async function loadDailyTest(supabase: Db, userId: string, now: Date): Promise<DailyTestState> {
@@ -72,7 +79,8 @@ export async function loadDailyTest(supabase: Db, userId: string, now: Date): Pr
     if (error) fail("Bugünün kelimeleri okunamadı", error.message);
     const learned = new Set(data.map((r) => r.word_id));
     const todayIds = planIds.filter((id) => learned.has(id));
-    wordIds = selectDailyTestWords(todayIds, await recentMistakes(supabase, userId, date));
+    const candidates = await hardCandidates(supabase, userId, now, new Set(planIds));
+    wordIds = selectDailyTestWords(todayIds, candidates, `${userId}:${date}`);
     const fixed = wordIds;
     await updateDayTasks(supabase, userId, date, (t) => ({
       ...t,
@@ -102,7 +110,8 @@ export type DailyTestResult = {
 
 /**
  * Günlük testi kaydeder: puan study_days.daily_test_score'a, yanlışlar FSRS'te Again (doğrular FSRS'e
- * dokunmaz), review_logs (daily_test) + quiz_attempts (daily), XP, görev tamamlanır (puan şartı yok).
+ * dokunmaz; bugün zaten işlenmiş ya da "Çok kolay" denmiş kelime de değişmez: dailyTestFsrsEffect),
+ * review_logs (daily_test) + quiz_attempts (daily), XP, görev tamamlanır (puan şartı yok).
  */
 export async function submitDailyTest(
   supabase: Db,
@@ -130,7 +139,9 @@ export async function submitDailyTest(
 
   const { data: rows, error: rowsError } = await supabase
     .from("user_words")
-    .select("id, word_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review")
+    .select(
+      "id, word_id, status, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review",
+    )
     .eq("user_id", userId)
     .in("word_id", expected);
   if (rowsError) fail("Kartlar okunamadı", rowsError.message);
@@ -143,7 +154,8 @@ export async function submitDailyTest(
     const passed = isPassing(finalResult(a));
 
     const update: Database["public"]["Tables"]["user_words"]["Update"] = {};
-    if (!passed && row.due) {
+    const effect = dailyTestFsrsEffect({ passed, status: row.status, due: row.due, lastReview: row.last_review }, now);
+    if (effect === "again" && row.due) {
       const fields: CardFields = {
         due: row.due,
         stability: row.stability,
@@ -175,7 +187,7 @@ export async function submitDailyTest(
       created_at: now.toISOString(),
       user_word_id: row.id,
       kind: "daily_test",
-      rating: passed ? null : 1,
+      rating: effect === "again" ? 1 : null,
       direction: a.direction,
       answer: a.answer,
       result: finalResult(a),

@@ -26,7 +26,7 @@ export async function savePlacementAction(input: z.infer<typeof saveSchema>): Pr
   if (!parsed.success) return { ok: false };
   const { supabase, userId, now } = await requireUser();
   try {
-    await savePlacementChoices(supabase, userId, parsed.data);
+    await savePlacementChoices(supabase, userId, parsed.data, now);
     await recordPlacementPage(supabase, userId, parsed.data.page);
     if (parsed.data.complete) await completePlacement(supabase, userId, now);
   } catch {

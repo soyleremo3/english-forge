@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useMemo, useState, useTransition } from "react";
-import { markKnownAction } from "@/app/(app)/study/actions";
+import { markKnownAction, undoKnownAction } from "@/app/(app)/study/actions";
 import { Flashcard } from "@/components/study/flashcard";
+import { useUndoToast } from "@/components/ui/undo-toast";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useSpeech } from "@/hooks/use-speech";
 import { tr } from "@/i18n/tr";
@@ -25,8 +26,10 @@ type Props = {
   accent: string;
   /** Üstte gösterilecek başlık (Grup 1/2 gibi) */
   heading?: string;
-  /** "Bunu zaten biliyorum" bağlantısı (yalnızca ana grup çalışmasında) */
+  /** "Çok kolay, bir daha sorma" düğmesi (yalnızca ana grup çalışmasında) */
   allowKnown: boolean;
+  /** Günün planındaki grup (geri al için) */
+  groupIndex?: number;
   /** "Hayır, sınava geç" */
   onFinish: () => void;
 };
@@ -37,7 +40,7 @@ export function GroupStudy(props: Props) {
   return <GroupStudyInner {...props} />;
 }
 
-function GroupStudyInner({ sessionKey, words: initialWords, shuffle, accent, heading, allowKnown, onFinish }: Props) {
+function GroupStudyInner({ sessionKey, words: initialWords, shuffle, accent, heading, allowKnown, groupIndex, onFinish }: Props) {
   const [words, setWords] = useState(initialWords);
   const wordIds = useMemo(() => words.map((w) => w.wordId), [words]);
   const byId = useMemo(() => new Map(words.map((w) => [w.wordId, w])), [words]);
@@ -61,27 +64,52 @@ function GroupStudyInner({ sessionKey, words: initialWords, shuffle, accent, hea
   const word = currentId === null ? null : (byId.get(currentId) ?? null);
 
   const [pending, startTransition] = useTransition();
-  const [knownError, setKnownError] = useState(false);
+  const [knownError, setKnownError] = useState<string | null>(null);
+  const toast = useUndoToast();
+
+  /** Oturumu güncel kelime listesiyle değiştirir (words state'i değişmeden önce okunur). */
+  const applyToSession = (ids: readonly number[], action: SessionAction) => {
+    const current = useStudyStore.getState().sessions[sessionKey];
+    const base = current && isSessionValid(current, ids) ? current : createSession(ids);
+    setSession(sessionKey, sessionReducer(base, action, { shuffle }));
+  };
+
+  const undoKnown = (oldWord: StudyWord, replacementId: number | null) => {
+    if (groupIndex === undefined) return;
+    startTransition(async () => {
+      const res = await undoKnownAction(oldWord.wordId, replacementId, groupIndex);
+      if (!res.ok) {
+        setKnownError(tr.tooEasy.undoError);
+        return;
+      }
+      const restored = res.restored ?? oldWord;
+      if (!res.restored) return; // grup değişmedi (ör. sınavı yapıldı); kelime yine de geri alındı
+      setWords((ws) => {
+        const ids = ws.map((w) => w.wordId);
+        const has = replacementId !== null && ids.includes(replacementId);
+        applyToSession(ids, has ? { type: "replace", oldId: replacementId, newId: restored.wordId } : { type: "add", id: restored.wordId });
+        return has ? ws.map((w) => (w.wordId === replacementId ? restored : w)) : [...ws, restored];
+      });
+    });
+  };
 
   const markKnown = () => {
     if (!word || pending) return;
-    setKnownError(false);
+    setKnownError(null);
+    const oldWord = word;
     const oldId = word.wordId;
     startTransition(async () => {
       const res = await markKnownAction(oldId);
       if (!res.ok) {
-        setKnownError(true);
+        setKnownError(tr.study.alreadyKnowError);
         return;
       }
       const replacement = res.replacement;
+      applyToSession(wordIds, { type: "replace", oldId, newId: replacement?.wordId ?? null });
       setWords((ws) =>
         replacement ? ws.map((w) => (w.wordId === oldId ? replacement : w)) : ws.filter((w) => w.wordId !== oldId),
       );
-      const current = useStudyStore.getState().sessions[sessionKey] ?? createSession(wordIds);
-      setSession(
-        sessionKey,
-        sessionReducer(current, { type: "replace", oldId, newId: replacement?.wordId ?? null }, { shuffle }),
-      );
+      toast.show(tr.tooEasy.done(oldWord.lemma), () => undoKnown(oldWord, replacement?.wordId ?? null));
     });
   };
 
@@ -120,6 +148,7 @@ function GroupStudyInner({ sessionKey, words: initialWords, shuffle, accent, hea
             {tr.study.askNo}
           </button>
         </div>
+        {toast.element}
       </section>
     );
   }
@@ -194,7 +223,8 @@ function GroupStudyInner({ sessionKey, words: initialWords, shuffle, accent, hea
             type="button"
             onClick={markKnown}
             disabled={pending}
-            className="text-sm text-muted underline-offset-4 hover:text-foreground hover:underline disabled:opacity-50"
+            data-testid="too-easy"
+            className="min-h-10 rounded-lg border border-border px-3 text-sm text-muted hover:bg-surface-hover hover:text-foreground disabled:opacity-50"
           >
             {tr.study.alreadyKnow}
           </button>
@@ -205,9 +235,10 @@ function GroupStudyInner({ sessionKey, words: initialWords, shuffle, accent, hea
       </div>
       {knownError && (
         <p role="alert" className="text-sm text-danger">
-          {tr.study.alreadyKnowError}
+          {knownError}
         </p>
       )}
+      {toast.element}
     </section>
   );
 }

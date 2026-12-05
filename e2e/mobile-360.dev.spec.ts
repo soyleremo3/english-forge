@@ -45,6 +45,7 @@ test("bütün ekranlar 360 px genişlikte taşmadan çizilir", async ({ page, br
     ["words", "/words"],
     ["words-new", "/words/new"],
     ["placement", "/placement"],
+    ["quick-check", "/quick-check"],
     ["me", "/me"],
     ["settings", "/me/settings"],
     ["about", "/about"],

@@ -2,8 +2,11 @@
 
 import { type ReactNode, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { TappableText } from "@/components/dictionary/tappable-text";
-import { checkAnswersAction } from "@/app/(app)/study/actions";
+import { checkAnswersAction, tooEasyAction, undoTooEasyAction } from "@/app/(app)/study/actions";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
+import { TooEasyButton } from "@/components/study/too-easy-button";
+import { useUndoToast } from "@/components/ui/undo-toast";
+import { firstRetry, MAX_RETRY_ROUNDS, nextRetry } from "@/lib/study/quiz-retry";
 import { tr } from "@/i18n/tr";
 import { aiFailText } from "@/lib/ai-fail-text";
 import type { StudyWord } from "@/lib/new-words";
@@ -45,6 +48,8 @@ export type QuizSessionProps = {
   renderDone: (args: { saved: QuizSavedSummary | undefined; score: QuizScore; answers: QuizAnswer[] }) => ReactNode;
   /** Sunucuda kayıtlı ama bu cihazda sonuç yokken gösterilecek bölüm */
   renderAlreadyCompleted?: () => ReactNode;
+  /** Cevaptan sonra "Çok kolay, bir daha sorma" düğmesi (grup sınavı, günlük test; SPEC 5.2b) */
+  tooEasy?: boolean;
 };
 
 export function QuizSession(props: QuizSessionProps) {
@@ -80,6 +85,7 @@ function QuizSessionInner({
   onSave,
   renderDone,
   renderAlreadyCompleted,
+  tooEasy: tooEasyEnabled = false,
 }: QuizSessionProps) {
   const byId = useMemo(() => new Map(words.map((w) => [w.wordId, w])), [words]);
   const wordIds = useMemo(() => words.map((w) => w.wordId), [words]);
@@ -97,6 +103,49 @@ function QuizSessionInner({
 
   const aiCheck = aiCheckProp && onSave !== undefined;
   const [saving, startSaving] = useTransition();
+  const toast = useUndoToast();
+  const [tooEasyError, setTooEasyError] = useState<string | null>(null);
+
+  /**
+   * Ana tur (ve toplu kontrol) bittikten sonraki faz: kaydedilen sınavlarda yanlışlar varsa oturum sonu tekrar
+   * (SPEC 5.3, 5.4), yoksa sonuç ekranı. Mini sınav (onSave yok) ek tur açmaz.
+   */
+  const afterMain = (p: QuizProgress): QuizProgress => {
+    const retry = onSave ? firstRetry(p.items, p.answers, new Set(p.tooEasy ?? [])) : null;
+    return retry ? { ...p, phase: "retry", retry } : { ...p, phase: "result", retry: undefined };
+  };
+
+  /** "Çok kolay" listesini günceller (en güncel kayıt üzerine). */
+  const setTooEasyIds = (change: (ids: number[]) => number[]) => {
+    const latest = useStudyStore.getState().quizzes[storageKey] ?? progress;
+    setQuiz(storageKey, { ...latest, tooEasy: change(latest.tooEasy ?? []) });
+  };
+
+  /**
+   * "Çok kolay, bir daha sorma" (SPEC 5.2b): kelime known olur; cevap ve puan olduğu gibi kalır, kaydederken
+   * FSRS'e işlenmez ve oturum sonu tekrara girmez. "Geri al" önceki durumuna döndürür.
+   */
+  const markTooEasy = (wordId: number) => {
+    const lemma = byId.get(wordId)?.lemma ?? "";
+    setTooEasyError(null);
+    setTooEasyIds((ids) => [...new Set([...ids, wordId])]);
+    void (async () => {
+      const res = await tooEasyAction(wordId).catch(() => ({ ok: false }));
+      if (!res.ok) {
+        setTooEasyIds((ids) => ids.filter((x) => x !== wordId));
+        setTooEasyError(tr.tooEasy.error);
+        return;
+      }
+      toast.show(tr.tooEasy.done(lemma), () => {
+        setTooEasyIds((ids) => ids.filter((x) => x !== wordId));
+        void undoTooEasyAction(wordId)
+          .catch(() => ({ ok: false }))
+          .then((undo) => {
+            if (!undo.ok) setTooEasyError(tr.tooEasy.undoError);
+          });
+      });
+    })();
+  };
 
   // Toplu kontrol: "checking" fazında bir kez çalışır (sayfa yenilenirse yeniden tetiklenir).
   const checkStarted = useRef(false);
@@ -112,14 +161,18 @@ function QuizSessionInner({
               pending.map((a) => ({ wordId: a.wordId, direction: a.direction, answer: a.answer.trim().slice(0, 100) })),
             ).catch(() => ({ ok: false, reason: "unavailable" }) as const);
       const latest = useStudyStore.getState().quizzes[storageKey] ?? progress;
-      setQuiz(storageKey, {
-        ...latest,
-        answers: applyAiVerdicts(latest.answers, res.ok ? res.verdicts : null),
-        phase: "result",
-        aiError: res.ok ? undefined : res.reason === "invalid" ? "unavailable" : res.reason,
-      });
+      setQuiz(
+        storageKey,
+        afterMain({
+          ...latest,
+          answers: applyAiVerdicts(latest.answers, res.ok ? res.verdicts : null),
+          aiError: res.ok ? undefined : res.reason === "invalid" ? "unavailable" : res.reason,
+        }),
+      );
       checkStarted.current = false;
     })();
+    // afterMain yalnızca onSave'e bakar; kontrol fazı başına bir kez çalışması yeterli.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress, setQuiz, storageKey]);
   const [saveError, setSaveError] = useState(false);
   const score = scoreQuiz(progress.answers);
@@ -147,13 +200,78 @@ function QuizSessionInner({
           update(
             progress.index + 1 < progress.items.length
               ? { ...progress, index: progress.index + 1, phase: "question" }
-              : {
-                  ...progress,
-                  phase: !onSave ? "saved" : aiCheck && unsureAnswers(progress.answers).length > 0 ? "checking" : "result",
-                },
+              : !onSave
+                ? { ...progress, phase: "saved" }
+                : aiCheck && unsureAnswers(progress.answers).length > 0
+                  ? { ...progress, phase: "checking" }
+                  : afterMain(progress),
           )
         }
+        extra={
+          tooEasyEnabled && item ? (
+            <>
+              {(progress.tooEasy ?? []).includes(item.wordId) ? (
+                <p className="text-sm text-muted" role="status">
+                  {tr.tooEasy.done(byId.get(item.wordId)?.lemma ?? "")}
+                </p>
+              ) : (
+                <TooEasyButton onClick={() => markTooEasy(item.wordId)} />
+              )}
+              {tooEasyError && (
+                <p role="alert" className="text-sm text-danger">
+                  {tooEasyError}
+                </p>
+              )}
+              {toast.element}
+            </>
+          ) : undefined
+        }
       />
+    );
+  }
+
+  if (progress.phase === "retry" && progress.retry) {
+    const retry = progress.retry;
+    const item = retry.items[retry.index];
+    const setRetry = (next: typeof retry) => update({ ...progress, retry: next });
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-sm">
+          <span className="font-medium">{tr.quiz.retryRound(retry.round, MAX_RETRY_ROUNDS)}</span>
+          <button
+            type="button"
+            onClick={() => update({ ...progress, phase: "result", retry: undefined })}
+            className="min-h-10 rounded-lg border border-border px-3 font-medium hover:bg-surface-hover"
+          >
+            {tr.quiz.retrySkip}
+          </button>
+        </div>
+        <p className="text-sm text-muted">{tr.quiz.retryRoundHint}</p>
+        <QuizRunner
+          key={`retry:${retry.round}`}
+          items={retry.items}
+          words={byId}
+          index={retry.index}
+          answer={retry.answers[retry.index]}
+          allowAppeal={false}
+          onSubmit={(text) => {
+            const word = item && byId.get(item.wordId);
+            if (!item || !word) return;
+            // Ek tur cevabı yalnızca yerelde puanlanır (yapay zekâya ve sunucuya gitmez).
+            setRetry({ ...retry, answers: [...retry.answers, answerFor(item, word, text, false)] });
+          }}
+          onAppeal={() => undefined}
+          onNext={() => {
+            if (retry.answers[retry.index] === undefined) return;
+            if (retry.index + 1 < retry.items.length) {
+              setRetry({ ...retry, index: retry.index + 1 });
+              return;
+            }
+            const next = nextRetry(retry, new Set(progress.tooEasy ?? []));
+            update(next ? { ...progress, retry: next } : { ...progress, phase: "result", retry: undefined });
+          }}
+        />
+      </div>
     );
   }
 

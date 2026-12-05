@@ -13,7 +13,9 @@ import {
   type NewWordsPlan,
   planWordIds,
   replaceWordInPlan,
+  restoreWordInPlan,
 } from "@/lib/study/new-words-plan";
+import { markTooEasy, undoTooEasy } from "@/lib/too-easy-server";
 import {
   finalResult,
   gradeAnswer,
@@ -196,8 +198,8 @@ export async function loadStudyWords(
 }
 
 /**
- * "Bunu zaten biliyorum" (SPEC 5.2): kelime known olur, kuyruktaki sıradaki kelime aynı gruba eklenir.
- * Sınavı bitmiş gruptaki kelimeye uygulanmaz.
+ * "Çok kolay, bir daha sorma" (SPEC 5.2b, eski "Bunu zaten biliyorum"): kelime known olur, kuyruktaki sıradaki
+ * kelime aynı gruba eklenir. Sınavı bitmiş gruptaki kelimeye uygulanmaz.
  */
 export async function markWordKnown(
   supabase: Db,
@@ -210,12 +212,7 @@ export async function markWordKnown(
   if (groupIndex === -1) fail("Kelime bugünün planında yok", String(wordId));
   if (ctx.plan.completed.includes(groupIndex)) fail("Grubun sınavı zaten yapıldı", String(groupIndex));
 
-  const { error } = await supabase
-    .from("user_words")
-    .update({ status: "known" })
-    .eq("user_id", userId)
-    .eq("word_id", wordId);
-  if (error) fail("Kelime 'biliyorum' olarak işaretlenemedi", error.message);
+  await markTooEasy(supabase, userId, now, wordId, "too_easy");
 
   const [nextId] = await pickWords(supabase, userId, ctx.date, 1, new Set(planWordIds(ctx.plan)));
   if (nextId !== undefined) await attachToDay(supabase, userId, ctx.date, [nextId]);
@@ -225,6 +222,40 @@ export async function markWordKnown(
   if (nextId === undefined) return { replacement: null };
   const [replacement] = await loadStudyWords(supabase, userId, [nextId]);
   return { replacement: replacement ?? null };
+}
+
+/**
+ * Yeni kelime kartındaki "Çok kolay"ı geri al (SPEC 5.2b): kelime önceki durumuna (status='new') ve aynı gruba
+ * döner; yerine gelen kelime gruptan çıkar ve dokunulmamış hale gelir. Grubun sınavı yapıldıysa yalnızca durum döner.
+ */
+export async function undoMarkWordKnown(
+  supabase: Db,
+  userId: string,
+  now: Date,
+  wordId: number,
+  replacementId: number | null,
+  groupIndex: number,
+): Promise<{ restored: StudyWord | null }> {
+  const ctx = await ensureNewWordsPlan(supabase, userId, now);
+  await undoTooEasy(supabase, userId, wordId);
+  if (ctx.plan.completed.includes(groupIndex) || !ctx.plan.groups[groupIndex]) return { restored: null };
+
+  const plan = restoreWordInPlan(ctx.plan, groupIndex, wordId, replacementId);
+  if (plan === ctx.plan) return { restored: null };
+  if (replacementId !== null && ctx.plan.groups[groupIndex]?.includes(replacementId)) {
+    // Yerine gelen kelime bugünden ayrılır: hâlâ dokunulmamışsa (status='new') kuyruktaki sırasına döner.
+    const { error } = await supabase
+      .from("user_words")
+      .update({ introduced_on: null })
+      .eq("user_id", userId)
+      .eq("word_id", replacementId)
+      .eq("status", "new");
+    if (error) fail("Yerine gelen kelime ayrılamadı", error.message);
+  }
+  await attachToDay(supabase, userId, ctx.date, [wordId]);
+  await writeNewWordsTask(supabase, userId, ctx.date, ctx.tasks, plan);
+  const [restored] = await loadStudyWords(supabase, userId, [wordId]);
+  return { restored: restored ?? null };
 }
 
 export type SubmittedAnswer = Pick<QuizAnswer, "wordId" | "direction" | "answer" | "appealed"> & {
@@ -279,18 +310,27 @@ export async function submitGroupQuiz(
     return { ...a, answer: a.answer.trim().slice(0, 500), result, appealed: a.appealed && result === "wrong" };
   });
 
+  // Sınav sırasında "Çok kolay" denen kelime (known) karta dönüşmez (SPEC 5.2b).
+  const { data: statusRows, error: statusError } = await supabase
+    .from("user_words")
+    .select("word_id, status")
+    .eq("user_id", userId)
+    .in("word_id", group);
+  if (statusError) fail("Kelime durumları okunamadı", statusError.message);
+  const knownIds = new Set(statusRows.filter((r) => r.status === "known").map((r) => r.word_id));
+
   for (const a of answers) {
     const word = words.get(a.wordId);
     if (!word) continue;
     const passed = isPassing(finalResult(a));
-    const card = firstReview(now, passed ? "good" : "again", { retention: ctx.settings.desired_retention });
+    const known = knownIds.has(a.wordId);
     const updated = a.appealed ? withAppeal(word, a.direction as QuizDirection, a.answer) : word;
+    const card = known ? {} : { ...firstReview(now, passed ? "good" : "again", { retention: ctx.settings.desired_retention }), status: "learning" };
 
     const { error: uwError } = await supabase
       .from("user_words")
       .update({
         ...card,
-        status: "learning",
         accepted_answers_en: updated.accepted_answers_en,
         accepted_answers_tr: updated.accepted_answers_tr,
       })
@@ -304,7 +344,7 @@ export async function submitGroupQuiz(
       created_at: now.toISOString(),
       user_word_id: word.userWordId,
       kind: "group_quiz",
-      rating: passed ? RATING.good : RATING.again,
+      rating: known ? null : passed ? RATING.good : RATING.again,
       direction: a.direction,
       answer: a.answer,
       result: finalResult(a),

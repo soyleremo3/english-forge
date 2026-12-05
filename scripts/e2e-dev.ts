@@ -16,6 +16,7 @@
  *   "videos": video ve konu kütüphanesi (yapay zekâ ve YouTube oEmbed sahte modda).
  *   "ielts": IELTS ana ekranı ve Writing Task 1/2 (yapay zekâ sahte modda).
  *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
+ *   "too-easy": "Çok kolay" + geri al, oturum sonu tekrar, hızlı kontrol önerisi (son 10 kelime "çok kolay").
  *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
  */
@@ -25,6 +26,7 @@ import { createClient } from "@supabase/supabase-js";
 import { ensureNewWordsPlan, loadStudyWords, submitGroupQuiz } from "@/lib/new-words";
 import { DEFAULT_SETTINGS } from "@/lib/settings";
 import { buildQuizItems, expectedAnswer } from "@/lib/study/quiz";
+import { getStudyDate } from "@/lib/time";
 import type { Database } from "@/lib/supabase/database.types";
 import { assertAiMockReady } from "../e2e/support/preflight";
 import { loadLocalEnv } from "./load-env";
@@ -161,6 +163,46 @@ async function main() {
     );
   };
 
+  const prepareTooEasy = async () => {
+    // Seviye tespiti bitmiş, yapay zekâ açık (sahte mod), günün grubu sınavsız. Bugünün planından SONRA eklenen
+    // 10 "çok kolay" kelime en yeni tanıtılanlar olur: son 16'nın 10'u kolay → hızlı kontrol önerisi (SPEC 5.2a).
+    await admin.from("profiles").upsert(
+      {
+        user_id: userId,
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8, ai_enabled: true },
+        placement_completed_at: new Date().toISOString(),
+        quick_check_snooze_until: null,
+        freezes_available: 0,
+        weekly_decision_week: null,
+      },
+      { onConflict: "user_id" },
+    );
+    await signIn();
+    const now = new Date();
+    await ensureNewWordsPlan(db, userId, now);
+    const { data: easyWords, error } = await admin
+      .from("words")
+      .select("id")
+      .eq("source", "ngsl")
+      .eq("is_function_word", false)
+      .gte("rank", 2500)
+      .order("rank")
+      .limit(10);
+    if (error || !easyWords) throw new Error(`Kelimeler okunamadı: ${error?.message}`);
+    const date = getStudyDate(now);
+    for (const w of easyWords) {
+      await admin.from("user_words").insert({
+        user_id: userId,
+        word_id: w.id,
+        status: "known",
+        introduced_on: date,
+        known_reason: "too_easy",
+        known_at: now.toISOString(),
+        status_before_known: "new",
+      });
+    }
+  };
+
   // Sıra önemli: önce bugünün ekranları (seviye tespiti, cümleler, kelime bankası), sonra tarihi ileri alan testler.
   const phases = [
     // Giriş testleri otomasyon hesabının (rastgele) şifresiyle: "doğru şifreyle girer" de koşar.
@@ -189,6 +231,8 @@ async function main() {
     // Her yerde sözlük (SPEC 5.10): bugünün grubu bitmiş, yapay zekâ açık (sahte mod).
     { name: "dictionary", specs: ["e2e/dictionary.dev.spec.ts"], prepare: () => prepareStudy({ ai_enabled: true }) },
     { name: "mobile", specs: ["e2e/mobile-360.dev.spec.ts"], prepare: () => prepareStudy() },
+    // "Çok kolay, bir daha sorma", oturum sonu tekrar, hızlı kontrol (SPEC 5.2a, 5.2b, 5.3): sahte yapay zekâ.
+    { name: "too-easy", specs: ["e2e/too-easy.dev.spec.ts"], prepare: prepareTooEasy },
     // Yayındaki adrese karşı (E2E_PROD=1, E2E_BASE_URL=https://...). Aksi hâlde testler kendini atlar.
     { name: "production", specs: ["e2e/production.prod.spec.ts"], prepare: prepareGamification },
   ];

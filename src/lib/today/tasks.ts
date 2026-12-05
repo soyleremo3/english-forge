@@ -42,6 +42,8 @@ export const storedTasksSchema = z.object({
   listening: taskProgressSchema.optional(),
   /** Konuşma (SPEC 4, 9.2): count = bugün kaydedilen konuşma saniyesi; done = 120 sn */
   speaking: taskProgressSchema.optional(),
+  /** Hızlı kontrol (SPEC 5.2a): bugün kaydedilen tur sayısı. Görev değildir. */
+  quick_check: z.object({ rounds: z.number().int().min(0) }).optional(),
 });
 
 export type StoredTasks = z.infer<typeof storedTasksSchema>;

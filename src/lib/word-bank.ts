@@ -221,4 +221,7 @@ export const RESET_CARD_FIELDS = {
   lapses: 0,
   state: 0,
   last_review: null,
+  known_reason: null,
+  known_at: null,
+  status_before_known: null,
 } as const;

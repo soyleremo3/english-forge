@@ -34,6 +34,7 @@ export function DailyTest({
       allowAppeal
       aiCheck={aiCheck}
       completed={completed}
+      tooEasy
       onSave={async (answers) => {
         const res = await submitDailyTestAction({
           answers: answers.map((a) => ({

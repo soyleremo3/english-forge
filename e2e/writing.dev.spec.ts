@@ -44,7 +44,7 @@ test("günlük yazı, hata defteri, hatalarımdan çalış ve Bugün görevleri"
     expect(await page.evaluate((k) => localStorage.getItem(k), DRAFT_KEY)).toBeNull();
 
     await page.goto("/me/settings");
-    await expect(page.getByTestId("ai-usage")).toContainText("Bugünkü yapay zekâ kullanımı: 0 /");
+    await expect(page.getByTestId("ai-usage")).toContainText("Uygulamanın günlük sınırı: 0 /");
 
     // --- Sonradan gönder: TEK istek, fark görünümü, 3–5 hata, band yok (150 kelimeden kısa) ---
     await page.goto(firstEntry);
@@ -121,7 +121,7 @@ test("günlük yazı, hata defteri, hatalarımdan çalış ve Bugün görevleri"
     await page.goto("/errors/practice");
     await press(page.getByRole("button", { name: "Yeni alıştırma" }));
     await press(page.getByRole("button", { name: "Alıştırmayı başlat" }));
-    await expect(page.getByText(/kendi hatalı cümlelerinle devam ediyorsun/)).toBeVisible();
+    await expect(page.getByText(/Yapay zekâ şu an çalışmadı. Biraz sonra tekrar dene. Kendi hatalı cümlelerinle devam ediyorsun/)).toBeVisible();
     await expect(page.getByTestId("practice-prompt")).toHaveText("i ate a apple in the morning.");
     await page.locator("#quiz-answer").fill("I ate an apple in the morning.");
     await page.locator("#quiz-answer").press("Enter");

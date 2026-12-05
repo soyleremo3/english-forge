@@ -90,12 +90,17 @@ src/lib/new-words.ts      günün planı, "zaten biliyorum", grup sınavı kayd�
 src/lib/reviews.ts        tekrar kuyruğu, ilk cevap kuralı, oturum bitişi (server-only)
 src/lib/daily-test-server.ts  günlük test: sabit soru listesi, kayıt (server-only)
 src/lib/study/review-session.ts  tekrar durum makinesi: ana tur, "Bilemedim" ek turları (saf, testli)
+src/lib/study/too-easy.ts "Çok kolay" (known + önceki durum, geri al) ve hızlı kontrol kuralları (saf, testli); too-easy-server.ts, quick-check-server.ts, /quick-check
+src/lib/study/weighting.ts  zorluk ağırlığı, tohumlu ağırlıklı seçim, tekrar sınırı, yazılı soru yeri (saf, testli; SPEC 5.11); istatistikler word-stats-server.ts
+src/lib/study/quiz-retry.ts  oturum sonu tekrar turu (en fazla 2; puana/FSRS'e girmez)
+src/components/ui/undo-toast.tsx  "Geri al" bildirimi (useUndoToast)
 src/components/quiz/quiz-session.tsx  ORTAK yazılı sınav bileşeni (grup sınavı, mini sınav, günlük test)
 src/lib/placement.ts, placement-server.ts  seviye tespiti (saf + server-only); otomatik kayıt, kaldığı sayfa profiles.placement_page, bitiş placement_completed_at (placement_done_at artık okunmaz); kalıcı giriş src/components/placement/placement-entry.tsx
 src/lib/sentences.ts, sentences-server.ts  cümle kurma: kelime sırası, görev, XP
 src/lib/word-bank.ts, word-bank-server.ts  kelime bankası: URL filtreleri, durumlar, CSV/Anki TSV, sıfırlama, elle ekleme (search_words RPC)
 src/lib/ai-budget.ts      yapay zekâ günlük bütçesi (ai_usage, AI_DAILY_LIMIT)
 src/lib/ai-task.ts        BÜTÜN yapay zekâ çağrılarının giriş noktası: ai_enabled → bütçe + ai_usage → generateStructured; hata atmaz, sebep döner
+src/lib/ai-fail-text.ts   yapay zekâ hata sebebi → Türkçe metin (tr.ai.fail; SPEC 7.1); ai_usage.reason/status_code her başarısız denemede yazılır
 src/lib/dev/ai-mock.ts    sahte mod (AI_MOCK env / dev'de ef-ai-mock çerezi); testler Gemini kotası harcamaz
 src/lib/answer-check-server.ts  sınav sonu toplu cevap kontrolü (tek istek, kabul listesine yazar)
 src/lib/text/word-diff.ts kelime düzeyinde fark (cümle düzeltmesi); görünümü src/components/text/diff-view.tsx

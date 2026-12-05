@@ -15,7 +15,7 @@ export type CheckedTyped = { wordId: number; answer: string; grade: ReviewGrade;
 
 /**
  * Tekrarın ana turu bitti: bekleyen belirsiz yazılı cevaplar TEK istekte kontrol edilir (SPEC 5.6 madde 4).
- * Kabul edilen → Good, reddedilen → Again ("Aslında doğruydu" ile düzeltilebilir). Hata → "yarın tekrar dene".
+ * Kabul edilen → Good, reddedilen → Again ("Aslında doğruydu" ile düzeltilebilir). Hata → sebebi söyleyen mesaj (SPEC 7.1).
  * Not, kullanıcı "Devam" deyince yazılır; kontrol bitmeden FSRS'e bir şey gönderilmez.
  */
 export function ReviewCheck({

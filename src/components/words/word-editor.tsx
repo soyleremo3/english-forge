@@ -7,6 +7,7 @@ import {
   removeAlternativeAction,
   resetWordAction,
   setSuspendedAction,
+  undoTooEasyWordAction,
   updateMeaningsAction,
   type WordActionResult,
 } from "@/app/(app)/words/actions";
@@ -23,6 +24,8 @@ type Props = {
   alternatives: string[];
   status: BankStatus;
   hasCard: boolean;
+  /** "Çok kolay" işaretlendiği gün (biçimli), yoksa null (SPEC 5.2b) */
+  tooEasyOn: string | null;
 };
 
 const inputClass = "min-h-11 w-full rounded-xl border border-border bg-background px-3 text-base";
@@ -143,6 +146,21 @@ export function WordEditor(props: Props) {
           </button>
         </div>
       </form>
+
+      {props.status === "known" && (
+        <div className="space-y-2 rounded-2xl border border-border bg-surface p-4" data-testid="too-easy-bank">
+          {props.tooEasyOn && <p className="text-sm">{tr.tooEasy.bankNote(props.tooEasyOn)}</p>}
+          <p className="text-sm text-muted">{tr.tooEasy.bankUndoHint}</p>
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => act(() => undoTooEasyWordAction(props.wordId), tr.tooEasy.bankUndone)}
+            className={secondaryButton}
+          >
+            {tr.tooEasy.bankUndo}
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         {props.status !== "known" && (

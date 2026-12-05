@@ -8,8 +8,7 @@ import {
   markGroupCompleted,
   nextGroupIndex,
   replaceWordInPlan,
-  splitIntoGroups,
-} from "./new-words-plan";
+  splitIntoGroups, restoreWordInPlan } from "./new-words-plan";
 
 const ids = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
@@ -102,5 +101,22 @@ describe("isCarryoverCandidate (SPEC 5.1)", () => {
     expect(isCarryoverCandidate({ ...row, source: "manual" })).toBe(true);
     expect(isCarryoverCandidate({ ...row, source: "book" })).toBe(true);
     expect(isCarryoverCandidate({ ...row, prioritized_at: "2026-11-30T10:00:00Z" })).toBe(true);
+  });
+});
+
+describe("restoreWordInPlan (Çok kolay'ı geri al)", () => {
+  const plan = { groups: [[1, 9, 3], [4, 5]], completed: [] };
+
+  it("yerine gelen kelimenin yerine, aynı konuma döner", () => {
+    expect(restoreWordInPlan(plan, 0, 2, 9).groups).toEqual([[1, 2, 3], [4, 5]]);
+  });
+
+  it("yerine kelime gelmediyse grubun sonuna eklenir", () => {
+    expect(restoreWordInPlan({ groups: [[1, 3], [4]], completed: [] }, 0, 2, null).groups).toEqual([[1, 3, 2], [4]]);
+  });
+
+  it("kelime zaten plandaysa ya da grup yoksa değişmez", () => {
+    expect(restoreWordInPlan(plan, 0, 1, 9)).toBe(plan);
+    expect(restoreWordInPlan(plan, 5, 2, 9)).toBe(plan);
   });
 });

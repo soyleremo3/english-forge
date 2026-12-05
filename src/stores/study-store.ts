@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { PracticeAnswer, PracticeQuestion, PracticeSource } from "@/lib/error-practice";
 import type { GroupSessionState } from "@/lib/study/group-session";
+import type { QuizRetry } from "@/lib/study/quiz-retry";
 import type { QuizAnswer, QuizItem } from "@/lib/study/quiz";
 import type { ReviewPayload, ReviewSessionState } from "@/lib/study/review-session";
 import type { AiFailReason } from "@/lib/ai-task";
@@ -13,7 +14,7 @@ import type { AiFailReason } from "@/lib/ai-task";
 // kaldığın yerden devam edersin. Anahtarlar tarih + grup içerir; eski günlerin kayıtları budanır.
 
 /** "checking": belirsiz cevaplar yapay zekâyla kontrol ediliyor; bitmeden "Kaydet" yok (FSRS'e not yazılmaz). */
-export type QuizPhase = "question" | "feedback" | "checking" | "result" | "saved";
+export type QuizPhase = "question" | "feedback" | "checking" | "retry" | "result" | "saved";
 
 /** Kayıttan sonra gösterilen özet. */
 export type QuizSavedSummary = {
@@ -32,9 +33,12 @@ export type QuizProgress = {
   answers: QuizAnswer[];
   phase: QuizPhase;
   saved?: QuizSavedSummary;
-  /** Toplu kontrol yapılamadı (bütçe, Gemini hatası): "yarın tekrar dene" */
   /** Toplu kontrol başarısızsa sebep (SPEC 7.1; metni aiFailText). */
   aiError?: AiFailReason;
+  /** Oturum sonu tekrar turu (SPEC 5.3, 5.4); puana ve kayda girmez */
+  retry?: QuizRetry;
+  /** Bu sınavda "Çok kolay" denen kelimeler (SPEC 5.2b) */
+  tooEasy?: number[];
 };
 
 /** "Hatalarımdan çalış" alıştırması (SPEC 7.4): sorular üretildikten sonra bu cihazda saklanır (yeni istek yok). */

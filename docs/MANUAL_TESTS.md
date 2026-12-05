@@ -429,6 +429,40 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun (bankada olmayan k
 | 23.3 | Bugün bir yapay zekâ hatası olduysa Ayarlar'a bak | "Bugünkü son yapay zekâ hatası (16:33): Google kotası doldu" gibi bir satır |
 | 23.4 | Telefonda (360 px) hata mesajları | Mesaj taşmadan satır kırar, uyarı rengi (sarı) |
 
+## 24. "Çok kolay, bir daha sorma" ve Geri al (SPEC 5.2b)
+
+24.1 **gerçek hesabınla** doğal kullanım (gerçekten kolay gelen kelimede); 24.2–24.7 `+test` hesabıyla.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 24.1 | Yeni kelime kartında gerçekten bildiğin bir kelimede "Çok kolay, bir daha sorma" | Altta "“kelime” artık sorulmayacak · Geri al" bildirimi; grupta yerine yeni kelime gelir |
+| 24.2 | Bildirimde "Geri al" | Kelime aynı gruba geri gelir, yerine gelen kelime çıkar |
+| 24.3 | Grup sınavında ya da günlük testte cevaptan sonra "Çok kolay" | Puan değişmez; kelime sonda tekrar sorulmaz, ertesi gün tekrarda gelmez |
+| 24.4 | Ertesi gün tekrarda kartı çevir → "Çok kolay" → "Geri al" | Kart çıkar ("1/N-1"), geri alınca aynı yere döner |
+| 24.5 | Kelimeler → durum "Zaten biliyordum" → kelime | "Çok kolay olarak işaretledin (tarih)" ve "Geri al (önceki duruma döndür)"; basınca kelime eski durumuna döner |
+| 24.6 | Telefonda (360 px) bildirim | Ekrana sığar, alt menünün üstünde durur, "Geri al" kolay basılır |
+| 24.7 | Bildirim 6 sn sonra | Kendiliğinden kapanır; "×" ile de kapanır |
+
+## 25. Hızlı kontrol önerisi (SPEC 5.2a, `+test` hesabı)
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 25.1 | Seviye tespiti bitmemişken son yeni kelimelerin çoğuna "Çok kolay" de | Hızlı kontrol kartı çıkmaz; "Seviye tespitine devam et" kartı durur |
+| 25.2 | Seviye tespiti bitmişken son 16 kelimenin en az 10'una "Çok kolay" de, Bugün'e dön | "Son kelimelerin çoğu kolay geldi" kartı: "Başla / Şimdi değil" |
+| 25.3 | "Başla" → 20 kelime → bildiklerini işaretle → "Kaydet" | "20 kelimeden X tanesini biliyorsun"; X ≥ 16 ise "20 kelime daha?" |
+| 25.4 | Bir turda 8'den az bil | "Bir süre bu öneriyi göstermeyeceğiz"; kart 7 gün çıkmaz |
+| 25.5 | Karttaki "Şimdi değil" | Kart kaybolur, 3 gün çıkmaz |
+
+## 26. Zor kelimeler daha sık (SPEC 5.3, 5.4, 5.5, 5.11)
+
+26.1–26.2 **gerçek hesabınla** doğal kullanım; 26.3 `+test` hesabıyla.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 26.1 | Grup sınavında ya da günlük testte birkaç yanlış yap | Son sorudan sonra "Yanlışları bir daha soralım · tur 1/2"; puan yalnızca ilk cevaplardan; "Atla" ile sonuç ekranına geçilir |
+| 26.2 | Birkaç gün boyunca günlük testin ek kelimeleri | Sık yanlış yaptığın kelimeler daha sık gelir; iyi bildiklerin seyrek |
+| 26.3 | Tekrar kartlarında yazılı soru | Her 5 kartta bir; çoğunlukla en zorlandığın kart yazılı sorulur |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

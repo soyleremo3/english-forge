@@ -10,6 +10,8 @@ import type { Database } from "@/lib/supabase/database.types";
 import { endOfStudyDay, getStudyDate, type IsoDate, startOfStudyDay } from "@/lib/time";
 import { parseTasks, updateTaskProgress } from "@/lib/today/tasks";
 import { reviewXp } from "@/lib/gamification";
+import { capByWeight, typedIndexes } from "@/lib/study/weighting";
+import { loadWeights } from "@/lib/word-stats-server";
 
 // Tekrar (SPEC 5.5): vadesi gelen kartlar, review_cap sınırı, FSRS'e yalnızca kartın o günkü ilk cevabı.
 
@@ -35,30 +37,47 @@ export type ReviewQueue = {
   todayCards: StudyWord[];
   /** Bugün ilk cevabı "Bilemedim" olan kartlar (ek tur) */
   relearnIds: number[];
+  /** Yazılı sorulacak kartlar: her N kartlık blokun en ağırı (SPEC 5.5, 5.11) */
+  typedIds: number[];
   /** Görev bugün tamamlandı mı */
   done: boolean;
 };
 
-/** Bugünün tekrar kuyruğu: vadesi çalışma günü bitmeden gelen kartlar, vade sırasıyla, sınır kadar. */
+/**
+ * Bugünün tekrar kuyruğu: vadesi çalışma günü bitmeden gelen kartlar, vade sırasıyla, sınır kadar.
+ * Sınır aşılınca önce en zorlar alınır (SPEC 5.5, 5.11).
+ */
 export async function loadReviewQueue(supabase: Db, userId: string, now: Date): Promise<ReviewQueue> {
   const date = getStudyDate(now);
   const [settings, day] = await Promise.all([loadSettings(supabase, userId), ensureStudyDay(supabase, userId, date)]);
   const review = parseTasks(day.tasks).review ?? { done: false, count: 0 };
   const remaining = Math.max(0, settings.review_cap - review.count);
 
-  const { data, count, error } = await supabase
+  const { data, error } = await supabase
     .from("user_words")
-    .select("word_id", { count: "exact" })
+    .select("id, word_id, due, lapses, difficulty, stability")
     .eq("user_id", userId)
     .in("status", ["learning", "review"])
     .lt("due", endOfStudyDay(date).toISOString())
     .order("due", { ascending: true })
-    .order("id", { ascending: true })
-    .limit(Math.max(remaining, 1));
+    .order("id", { ascending: true });
   if (error) fail("Tekrar kartları okunamadı", error.message);
 
-  const ids = remaining === 0 ? [] : data.map((r) => r.word_id);
-  const totalDue = count ?? 0;
+  const totalDue = data.length;
+  const weights = remaining === 0 || data.length === 0 ? new Map<number, number>() : await loadWeights(supabase, userId, now, data);
+  const chosen =
+    remaining === 0
+      ? []
+      : capByWeight(
+          data.map((r) => ({ id: r.id, wordId: r.word_id, due: r.due ?? "", weight: weights.get(r.id) ?? 1 })),
+          remaining,
+        );
+  const ids = chosen.map((c) => c.wordId);
+  const typedAt = typedIndexes(
+    chosen.map((c) => c.weight),
+    settings.typed_review_every,
+  );
+  const typedIds = chosen.filter((_, i) => typedAt.has(i)).map((c) => c.wordId);
 
   // Bugün tekrar edilen kartlar ve ilk cevabı Again olanlar (ek tur). Görev bittiyse ek tur yok.
   const { data: logs, error: logError } = await supabase
@@ -88,6 +107,7 @@ export async function loadReviewQueue(supabase: Db, userId: string, now: Date): 
     done: review.done,
     todayCards,
     relearnIds,
+    typedIds,
   };
 }
 

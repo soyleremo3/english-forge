@@ -34,6 +34,7 @@ export function NewWordsStudy({ date, groupIndex, groupCount, words, shuffle, ac
       accent={accent}
       heading={tr.study.groupOf(groupIndex + 1, groupCount)}
       allowKnown
+      groupIndex={groupIndex}
       onFinish={() => router.push(`/study/quiz/${groupIndex + 1}`)}
     />
   );

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BadgeCheck } from "@/components/badges/badge-check";
 import { DevClockBanner } from "@/components/dev/dev-tools-panel";
+import { QuickCheckCard } from "@/components/quick-check/quick-check-card";
 import { Celebration } from "@/components/today/celebration";
 import { ProgressRing } from "@/components/today/progress-ring";
 import { TaskList } from "@/components/today/task-list";
@@ -12,6 +13,7 @@ import { decideDailyNew, isSunday } from "@/lib/gamification";
 import { loadBadges, loadDaySummary, loadWeekReport, loadWeeklySuggestion } from "@/lib/gamification-server";
 import type { PlacementStatus } from "@/lib/placement";
 import { getPlacementStatus } from "@/lib/placement-server";
+import { loadQuickCheckOffer } from "@/lib/quick-check-server";
 import { loadToday } from "@/lib/study-days";
 import { getStudyDate, weekStart } from "@/lib/time";
 
@@ -37,8 +39,9 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
   const completed = day.completed_at !== null;
   const sunday = isSunday(date);
 
-  const [placement, summary, badges, weekReport, suggestion] = await Promise.all([
+  const [placement, quickOffer, summary, badges, weekReport, suggestion] = await Promise.all([
     getPlacementStatus(supabase, userId),
+    loadQuickCheckOffer(supabase, userId, now).catch(() => "none" as const),
     completed ? loadDaySummary(supabase, userId, date, today.tasks.new_words?.count ?? 0) : null,
     completed ? loadBadges(supabase, userId) : [],
     sunday ? loadWeekReport(supabase, userId, weekStart(date), date) : null,
@@ -66,6 +69,7 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
         />
       )}
       {!placement.completed && <PlacementCard status={placement} />}
+      {placement.completed && quickOffer === "offer" && <QuickCheckCard />}
       {streak.broken && <StreakBrokenCard longest={streak.longest} restarted={streak.todayDone} />}
       {suggestion?.show && <SuggestionCard decision={suggestion.decision} />}
 

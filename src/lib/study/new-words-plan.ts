@@ -106,3 +106,27 @@ export function replaceWordInPlan(
     }),
   };
 }
+
+/**
+ * "Çok kolay"ı geri al (SPEC 5.2b): kelime aynı gruba geri döner. Yerine gelen kelime gruptaysa onun yerine
+ * (aynı konum), yoksa grubun sonuna. Kelime zaten plandaysa ya da grup yoksa plan değişmez.
+ */
+export function restoreWordInPlan(
+  plan: NewWordsPlan,
+  groupIndex: number,
+  wordId: number,
+  replacementId: number | null,
+): NewWordsPlan {
+  if (planWordIds(plan).includes(wordId) || !plan.groups[groupIndex]) return plan;
+  return {
+    ...plan,
+    groups: plan.groups.map((group, i) => {
+      if (i !== groupIndex) return group;
+      const at = replacementId === null ? -1 : group.indexOf(replacementId);
+      if (at === -1) return [...group, wordId];
+      const next = [...group];
+      next[at] = wordId;
+      return next;
+    }),
+  };
+}

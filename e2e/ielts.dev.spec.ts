@@ -164,7 +164,7 @@ test("IELTS: hedef, Task 1 grafik + taslak + geri bildirim, Task 2 konu + süre 
     await expect(page.getByText("Kaydedildi.", { exact: true })).toBeVisible(); // Günlük yazı zaten tamam: XP yok
     // Yavaş tarayıcıda bekleme sırasında süre ilerlemeye devam eder: +1 dk ya da daha fazlası.
     await expect(page.getByText(/Süre aşıldı \+\d+ dk/)).toBeVisible();
-    await expect(page.getByText("Yapay zekâ şu an cevap veremedi", { exact: false })).toBeVisible();
+    await expect(page.getByText("Yapay zekâ şu an çalışmadı. Biraz sonra tekrar dene. Yanıtın kaydedildi", { exact: false })).toBeVisible();
     await aiMock(context, page, "ok");
     await pressAfterLoad(page.getByRole("button", { name: "Geri bildirim iste" }));
     await expect(page.getByTestId("ielts-feedback")).toBeVisible({ timeout: 60_000 });

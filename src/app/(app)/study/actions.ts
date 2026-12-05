@@ -11,17 +11,73 @@ import {
   markWordKnown,
   type StudyWord,
   submitGroupQuiz,
+  undoMarkWordKnown,
 } from "@/lib/new-words";
+import { markTooEasy, undoTooEasy } from "@/lib/too-easy-server";
 
 export type KnownActionResult = { ok: true; replacement: StudyWord | null } | { ok: false };
 
-/** "Bunu zaten biliyorum": kelimeyi known yapar, sıradaki kelimeyi aynı gruba ekler. */
+/** "Çok kolay, bir daha sorma" (yeni kelime kartı): kelimeyi known yapar, sıradaki kelimeyi aynı gruba ekler. */
 export async function markKnownAction(wordId: number): Promise<KnownActionResult> {
   const id = z.number().int().positive().parse(wordId);
   const { supabase, userId, now } = await requireUser();
   try {
     const { replacement } = await markWordKnown(supabase, userId, now, id);
     return { ok: true, replacement };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export type UndoKnownActionResult = { ok: true; restored: StudyWord | null } | { ok: false };
+
+/** Yeni kelime kartındaki "Çok kolay"ı geri al: kelime aynı gruba döner, yerine gelen çıkar (SPEC 5.2b). */
+export async function undoKnownAction(wordId: number, replacementId: number | null, groupIndex: number): Promise<UndoKnownActionResult> {
+  const parsed = z
+    .object({
+      wordId: z.number().int().positive(),
+      replacementId: z.number().int().positive().nullable(),
+      groupIndex: z.number().int().min(0).max(50),
+    })
+    .safeParse({ wordId, replacementId, groupIndex });
+  if (!parsed.success) return { ok: false };
+  const { supabase, userId, now } = await requireUser();
+  try {
+    const { restored } = await undoMarkWordKnown(
+      supabase,
+      userId,
+      now,
+      parsed.data.wordId,
+      parsed.data.replacementId,
+      parsed.data.groupIndex,
+    );
+    return { ok: true, restored };
+  } catch {
+    return { ok: false };
+  }
+}
+
+/** Tekrar, grup sınavı ve günlük testte "Çok kolay, bir daha sorma": kelime known olur (SPEC 5.2b). */
+export async function tooEasyAction(wordId: number): Promise<{ ok: boolean }> {
+  const id = z.number().int().positive().safeParse(wordId);
+  if (!id.success) return { ok: false };
+  const { supabase, userId, now } = await requireUser();
+  try {
+    await markTooEasy(supabase, userId, now, id.data, "too_easy");
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
+/** "Çok kolay"ı geri al: kelime önceki durumuna döner (SPEC 5.2b). */
+export async function undoTooEasyAction(wordId: number): Promise<{ ok: boolean }> {
+  const id = z.number().int().positive().safeParse(wordId);
+  if (!id.success) return { ok: false };
+  const { supabase, userId } = await requireUser();
+  try {
+    await undoTooEasy(supabase, userId, id.data);
+    return { ok: true };
   } catch {
     return { ok: false };
   }

@@ -8,13 +8,22 @@ import { advanceOneDay, aiMock, assertMockActive, expect, login, press, resetClo
 
 test.skip(process.env.E2E_DEV !== "1", "Yalnızca npm run test:e2e:dev ile çalışır (geliştirici araçları gerekir)");
 
-/** Sınavın bütün sorularını cevaplar; i. soruya answerFor(i) yazılır. */
+/**
+ * Sınavın bütün sorularını cevaplar; i. soruya answerFor(i) yazılır. Kontrolden sonra açılan oturum sonu tekrar
+ * turu (SPEC 5.3) "Atla" ile geçilir.
+ */
 async function answerAll(page: Page, answerFor: (i: number) => string, stopAt: Locator) {
   const input = page.locator("#quiz-answer");
+  const skipRetry = page.getByRole("button", { name: "Atla", exact: true });
   for (let i = 0; i < 40; i++) {
-    // Son sorudan sonra önce "kontrol ediyor" görünür; kontrol bitince Kaydet çıkar.
-    await expect(input.or(stopAt)).toBeVisible({ timeout: 30_000 });
+    // Son sorudan sonra önce "kontrol ediyor" görünür; kontrol bitince (varsa) ek tur, sonra Kaydet çıkar.
+    await expect(skipRetry.or(stopAt).or(input).first()).toBeVisible({ timeout: 30_000 });
     if (await stopAt.isVisible()) return;
+    if (await skipRetry.isVisible()) {
+      await expect(page.getByText(/Yanlışları bir daha soralım · tur 1\/2/)).toBeVisible();
+      await press(skipRetry);
+      continue;
+    }
     await input.fill(answerFor(i));
     await input.press("Enter");
     await expect(page.getByText(/Emin değilim/)).toBeVisible();
@@ -40,13 +49,14 @@ test("yapay zekâ: sınav sonu toplu kontrol, hata modu, cümle kontrolü, tekra
     await press(save);
     await expect(page.getByText(/Kaydedildi\. \+\d+ XP/)).toBeVisible({ timeout: 30_000 });
 
-    // --- Günlük test, Gemini hatası: "yarın tekrar dene", belirsizler yanlış, itiraz çalışır ---
+    // --- Günlük test, Gemini hatası: sebebi söyleyen mesaj, belirsizler yanlış, itiraz çalışır ---
     await aiMock(context, page, "fail");
     await page.goto("/study/daily-test");
     await expect(page.getByRole("heading", { name: "Günlük test" })).toBeVisible();
     await answerAll(page, (i) => `yanlis ${i}`, save);
     await expect(save).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText(/yarın tekrar dene/).first()).toBeVisible();
+    // Sebep ayırt edilir (SPEC 7.1): sahte hata modu "bilinmeyen" sebeptir.
+    await expect(page.getByText(/Yapay zekâ şu an çalışmadı\. Biraz sonra tekrar dene\. Emin olmadığın cevaplar yanlış sayıldı/)).toBeVisible();
     await press(page.getByRole("button", { name: "Aslında doğruydu" }).first());
     await expect(page.getByText("İtiraz edildi — doğru sayıldı").first()).toBeVisible();
     await press(save);
@@ -77,9 +87,11 @@ test("yapay zekâ: sınav sonu toplu kontrol, hata modu, cümle kontrolü, tekra
     await page.reload();
     await expect(page.getByTestId("sentence-feedback")).toHaveCount(2);
 
-    // --- Ayarlar: bugünkü kullanım sayacı (3 istek: sınav, günlük test hatası, cümleler) ---
+    // --- Ayarlar: bugünkü kullanım sayacı (3 deneme: sınav, günlük test hatası, cümleler) + son hata ---
     await page.goto("/me/settings");
-    await expect(page.getByTestId("ai-usage")).toContainText("Bugünkü yapay zekâ kullanımı: 3 /");
+    await expect(page.getByTestId("ai-usage")).toContainText("Uygulamanın günlük sınırı: 3 /");
+    await expect(page.getByTestId("ai-usage")).toContainText("Google'ın ücretsiz kotası ayrıdır");
+    await expect(page.getByTestId("ai-last-failure")).toContainText(/Bugünkü son yapay zekâ hatası \(\d\d:\d\d\): bilinmeyen hata/);
     await expect(page.getByLabel("Yapay zekâ özellikleri açık")).toBeChecked();
 
     // --- Ertesi gün tekrar: her kart yazılı; belirsizler ana tur sonunda TEK istekte ---

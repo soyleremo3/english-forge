@@ -29,7 +29,9 @@ export type SessionAction =
   | { type: "prev" }
   | { type: "rate"; knew: boolean }
   | { type: "repeat" }
-  | { type: "replace"; oldId: number; newId: number | null };
+  | { type: "replace"; oldId: number; newId: number | null }
+  /** "Çok kolay"ı geri al, yerine kelime gelmemişti: kelime gruba döner ve hemen gösterilir */
+  | { type: "add"; id: number };
 
 export type SessionOptions = {
   /** Her yeni turda sırayı karıştır (ayar: shuffle_rounds) */
@@ -122,6 +124,21 @@ export function sessionReducer(
     case "repeat":
       // "Evet": gruptaki bütün kelimeler yeniden aktif, yeni tur.
       return startRound(state, [...state.wordIds], opts);
+
+    case "add": {
+      if (state.wordIds.includes(action.id)) return state;
+      const pos = state.phase === "ask" ? 0 : state.pos;
+      const order = state.phase === "ask" ? [action.id] : [...state.order.slice(0, pos), action.id, ...state.order.slice(pos)];
+      return {
+        ...state,
+        wordIds: [...state.wordIds, action.id],
+        active: [...state.active, action.id],
+        order,
+        pos,
+        flipped: false,
+        phase: "study",
+      };
+    }
 
     case "replace": {
       const { oldId, newId } = action;

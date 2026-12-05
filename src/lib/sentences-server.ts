@@ -77,14 +77,26 @@ export type SentencesState = {
 const RECENT_DAYS = 7;
 
 /**
- * Bugünün kelimeleri: günün planındaki kelimeler ("zaten biliyorum" denenler plandan çıkmıştır).
+ * Bugünün kelimeleri: günün planındaki kelimeler ("çok kolay" denenler hariç).
  * Bugün plan yoksa son 7 günde tanıtılıp çalışılan kelimeler.
  */
 async function todaysWordIds(supabase: Db, userId: string, date: IsoDate): Promise<{ ids: number[]; fromRecent: boolean }> {
   const day = await ensureStudyDay(supabase, userId, date);
   const plan = parseTasks(day.tasks).new_words?.plan;
-  const ids = plan ? planWordIds(plan) : [];
-  if (ids.length > 0) return { ids, fromRecent: false };
+  const planIds = plan ? planWordIds(plan) : [];
+  if (planIds.length > 0) {
+    // Sınavda ya da günlük testte "Çok kolay" denen kelime (known) plandan çıkmaz; burada ayıklanır (SPEC 5.2b).
+    const { data: knownRows, error: knownError } = await supabase
+      .from("user_words")
+      .select("word_id")
+      .eq("user_id", userId)
+      .eq("status", "known")
+      .in("word_id", planIds);
+    if (knownError) fail("Kelime durumları okunamadı", knownError.message);
+    const known = new Set(knownRows.map((r) => r.word_id));
+    const ids = planIds.filter((id) => !known.has(id));
+    if (ids.length > 0) return { ids, fromRecent: false };
+  }
 
   const { data, error } = await supabase
     .from("user_words")

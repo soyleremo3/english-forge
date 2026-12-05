@@ -174,3 +174,77 @@ describe("belirsiz yazılı cevaplar: ana tur sonunda toplu kontrol", () => {
     expect(pendingOf(legacy)).toEqual([]);
   });
 });
+
+describe("Çok kolay: remove / restore (SPEC 5.2b)", () => {
+  it("ana turdaki şu anki kart çıkar, sıradaki gösterilir; FSRS'e bir şey yazılmaz", () => {
+    let s = createReviewSession([1, 2, 3]);
+    s = reviewReducer(s, { type: "flip" });
+    s = reviewReducer(s, { type: "remove", wordId: 1 });
+    expect(s.queue).toEqual([2, 3]);
+    expect(currentCard(s)).toBe(2);
+    expect(s.flipped).toBe(false);
+    expect(s.firstGrades).toEqual({});
+  });
+
+  it("önceki kart çıkarılırsa konum kayar; son kart çıkarılırsa ana tur biter", () => {
+    let s = answer(createReviewSession([1, 2, 3]), "good");
+    s = reviewReducer(s, { type: "remove", wordId: 1 });
+    expect(currentCard(s)).toBe(2);
+    s = answer(s, "again");
+    s = reviewReducer(s, { type: "remove", wordId: 3 });
+    expect(s.phase).toBe("relearn");
+    expect(currentCard(s)).toBe(2);
+  });
+
+  it("ek turdaki kart çıkarılırsa döngüden de çıkar; başka kart kalmazsa biter", () => {
+    let s = answer(createReviewSession([1]), "again");
+    expect(s.phase).toBe("relearn");
+    s = reviewReducer(s, { type: "remove", wordId: 1 });
+    expect(s.relearn).toEqual([]);
+    expect(s.phase).toBe("done");
+  });
+
+  it("geri al: kart şu anki konuma döner; ana tur bittiyse sona eklenip oturum o karta döner", () => {
+    let s = createReviewSession([1, 2, 3]);
+    s = reviewReducer(s, { type: "remove", wordId: 1 });
+    s = reviewReducer(s, { type: "restore", wordId: 1 });
+    expect(s.queue).toEqual([1, 2, 3]);
+    expect(currentCard(s)).toBe(1);
+
+    let d = answer(createReviewSession([5]), "good");
+    expect(d.phase).toBe("done");
+    d = reviewReducer(d, { type: "restore", wordId: 6 });
+    expect(d.phase).toBe("main");
+    expect(currentCard(d)).toBe(6);
+    expect(shouldSubmit(d)).toBe(true);
+  });
+
+  it("çıkarılan kart sayfa verisinde hâlâ olsa da oturum geçerli kalır", () => {
+    const s = reviewReducer(createReviewSession([1, 2, 3]), { type: "remove", wordId: 2 });
+    expect(isReviewSessionValid(s, [1, 2, 3], new Set([1, 2, 3]))).toBe(true);
+    const back = reviewReducer(s, { type: "restore", wordId: 2 });
+    expect(back.removed).toEqual([]);
+  });
+
+  it("geri al iki kez kartı çoğaltmaz", () => {
+    const s = reviewReducer(createReviewSession([1, 2]), { type: "restore", wordId: 2 });
+    expect(s.queue).toEqual([1, 2]);
+  });
+});
+
+describe("typedIds: yazılı soru sunucunun seçtiği kartta (SPEC 5.5, 5.11)", () => {
+  it("typedIds verilince yalnız o kartlar yazılı; ek turda hiç", () => {
+    let s = createReviewSession([1, 2, 3, 4, 5], [], [2]);
+    expect(isTypedCard(s, 5)).toBe(false);
+    s = answer(s, "good");
+    expect(isTypedCard(s, 5)).toBe(true);
+    expect(isTypedCard(s, 0)).toBe(false);
+  });
+
+  it("kuyrukta olmayan typedIds atılır; eski kayıtta (typedIds yok) her N. kart kuralı sürer", () => {
+    expect(createReviewSession([1, 2], [], [2, 9]).typedIds).toEqual([2]);
+    const legacy = createReviewSession([1, 2, 3]);
+    expect(legacy.typedIds).toBeUndefined();
+    expect(isTypedCard(answer(answer(legacy, "good"), "good"), 3)).toBe(true);
+  });
+});
