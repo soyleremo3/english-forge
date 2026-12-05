@@ -41,9 +41,17 @@ describe("AP içerik kuralları", () => {
     expect(trace / content.mcqs.length).toBeGreaterThanOrEqual(0.5);
   });
 
-  it("doğru şıklar dengeli dağılmış (hiçbir harf %40'ı geçmiyor)", () => {
-    for (let i = 0; i < 4; i++) {
-      expect(content.mcqs.filter((q) => q.answer === i).length / content.mcqs.length).toBeLessThanOrEqual(0.4);
+  it("doğru şıklar dengeli: her harf hem bütün bankada hem her ünitede %20–30 arasında", () => {
+    const groups: [string, typeof content.mcqs][] = [
+      ["banka", content.mcqs],
+      ...[1, 2, 3, 4].map((u) => [`ünite ${u}`, content.mcqs.filter((q) => q.unit === u)] as [string, typeof content.mcqs]),
+    ];
+    for (const [name, qs] of groups) {
+      for (let i = 0; i < 4; i++) {
+        const share = qs.filter((q) => q.answer === i).length / qs.length;
+        expect(share, `${name}, şık ${"ABCD"[i]}`).toBeGreaterThanOrEqual(0.2);
+        expect(share, `${name}, şık ${"ABCD"[i]}`).toBeLessThanOrEqual(0.3);
+      }
     }
   });
 });

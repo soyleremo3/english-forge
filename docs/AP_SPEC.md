@@ -239,6 +239,7 @@ Dört şık bilgisi CED'de açık bir cümle olarak geçmiyor. CED'deki örnek s
   - Yasak ad listesi: resmi FRQ sınıf adları ve kapsam dışı belirteçler (`char`, `long`, `float`, `++x`, `charAt` …) hiçbir soruda ve kodda geçmez.
   - Her topic ve objective `course.json` içinde bulunur.
   - Her soruda tam olarak 4 farklı şık vardır.
+  - Doğru şıklar dengelidir: her harf (A–D) hem bütün bankada hem her ünitede %20–30 arasındadır. Açıklamalar şıkları harf ya da sıra ile değil içerikleriyle anar.
   - Ünite başına soru sayısı bölüm 5'teki dağılıma uyar.
   - Java Quick Reference'taki 34 öğenin her biri en az bir kartta geçer.
 
