@@ -10,7 +10,7 @@ vi.mock("ai", async (importOriginal) => {
 });
 vi.mock("@ai-sdk/google", () => ({ google: (name: string) => ({ modelId: name }) }));
 
-const { AiQuotaError, AiUnavailableError, generateStructured, getModelChain } = await import("./ai");
+const { AiQuotaError, AiUnavailableError, chainReason, classifyAiError, generateStructured, getModelChain } = await import("./ai");
 
 const schema = z.object({ word: z.string() });
 
@@ -62,7 +62,7 @@ describe("generateStructured", () => {
     });
     expect(res.model).toBe("flash");
     expect(attempts).toEqual([
-      { model: "lite", ok: false, reason: "quota" },
+      { model: "lite", ok: false, reason: "quota", statusCode: 429 },
       { model: "flash", ok: true },
     ]);
   });
@@ -111,14 +111,33 @@ describe("generateStructured", () => {
       },
     });
     expect(res.model).toBe("flash");
-    expect(attempts[0]).toEqual({ model: "lite", ok: false, reason: "busy" });
+    expect(attempts[0]).toEqual({ model: "lite", ok: false, reason: "busy", statusCode: 503 });
   });
 
-  it("şemaya uymayan çıktıyı kabul etmez", async () => {
+  it("şemaya uymayan çıktıyı kabul etmez (sebep: bozuk cevap)", async () => {
     generateText.mockResolvedValue({ output: { word: 42 } });
-    await expect(
-      generateStructured({ schema, system: "s", prompt: "p", models: ["lite"] }),
-    ).rejects.toBeInstanceOf(AiUnavailableError);
+    const error = await generateStructured({ schema, system: "s", prompt: "p", models: ["lite"] }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(AiUnavailableError);
+    expect((error as InstanceType<typeof AiUnavailableError>).reason).toBe("invalid_output");
+  });
+
+  it("geçersiz anahtar / bulunamayan model: sebep 'config', HTTP kodu bildirilir", async () => {
+    const attempts: unknown[] = [];
+    generateText.mockImplementation(async () => {
+      throw new APICallError({ message: "API key not valid", url: "u", requestBodyValues: {}, statusCode: 400 });
+    });
+    const error = await generateStructured({
+      schema,
+      system: "s",
+      prompt: "p",
+      models: ["lite", "flash"],
+      onAttempt: (a) => void attempts.push(a),
+    }).catch((e: unknown) => e);
+    expect((error as InstanceType<typeof AiUnavailableError>).reason).toBe("config");
+    expect(attempts).toEqual([
+      { model: "lite", ok: false, reason: "config", statusCode: 400 },
+      { model: "flash", ok: false, reason: "config", statusCode: 400 },
+    ]);
   });
 
   it("bütün modellerin kotası dolunca AiQuotaError fırlatır", async () => {
@@ -190,5 +209,51 @@ describe("generateStructured: sahte mod (testler Gemini kotası harcamaz)", () =
       { model: "mock", ok: false, reason: "quota" },
     ]);
     expect(generateText).not.toHaveBeenCalled();
+  });
+});
+
+describe("classifyAiError (SPEC 7.1 sebepleri)", () => {
+  const api = (statusCode: number, responseBody?: string) =>
+    new APICallError({ message: "x", url: "u", requestBodyValues: {}, statusCode, responseBody });
+
+  it("HTTP kodlarını sebebe çevirir", () => {
+    expect(classifyAiError(api(429))).toBe("quota");
+    expect(classifyAiError(api(400, '{"error":{"status":"RESOURCE_EXHAUSTED"}}'))).toBe("quota");
+    expect(classifyAiError(api(503))).toBe("busy");
+    expect(classifyAiError(api(500))).toBe("busy");
+    expect(classifyAiError(api(400))).toBe("config");
+    expect(classifyAiError(api(403))).toBe("config");
+    expect(classifyAiError(api(404))).toBe("config");
+  });
+
+  it("zaman aşımı, bağlantı ve bozuk çıktı", () => {
+    const timeout = new Error("The operation was aborted due to timeout");
+    timeout.name = "TimeoutError";
+    expect(classifyAiError(timeout)).toBe("timeout");
+    expect(classifyAiError(new TypeError("fetch failed", { cause: Object.assign(new Error("x"), { code: "ECONNRESET" }) }))).toBe(
+      "network",
+    );
+    expect(classifyAiError(Object.assign(new Error("getaddrinfo ENOTFOUND generativelanguage.googleapis.com")))).toBe("network");
+    const noObject = new Error("No object generated");
+    noObject.name = "AI_NoObjectGeneratedError";
+    expect(classifyAiError(noObject)).toBe("invalid_output");
+    expect(classifyAiError(new Error("boom"))).toBe("error");
+  });
+});
+
+describe("chainReason: zincirden tek kullanıcı sebebi", () => {
+  it("bütün denemeler kota ise kota", () => {
+    expect(chainReason(["quota", "quota"])).toBe("quota");
+  });
+
+  it("karışıksa öncelik: bağlantı > ayar > zaman aşımı > yoğun > bozuk cevap > diğer", () => {
+    expect(chainReason(["quota", "busy"])).toBe("busy");
+    expect(chainReason(["timeout", "network"])).toBe("network");
+    expect(chainReason(["busy", "config"])).toBe("config");
+    expect(chainReason(["busy", "timeout"])).toBe("timeout");
+    expect(chainReason(["invalid_output", "busy"])).toBe("busy");
+    expect(chainReason(["error", "invalid_output"])).toBe("invalid_output");
+    expect(chainReason(["quota", "error"])).toBe("error");
+    expect(chainReason([])).toBe("error");
   });
 });

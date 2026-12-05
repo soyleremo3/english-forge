@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import type { AiFailReason } from "@/lib/ai-task";
 import { requireUser } from "@/lib/auth/current-user";
 import { loadSettings } from "@/lib/study-days";
 import { parseAlternative, parseMeaningsInput } from "@/lib/word-bank";
@@ -140,7 +141,8 @@ export type SuggestResult =
         cefr: string;
       };
     }
-  | { ok: false; error: "disabled" | "budget" | "quota" | "invalid" | "failed" };
+  | { ok: false; error: "invalid" }
+  | { ok: false; error: "ai"; reason: AiFailReason };
 
 /** Yapay zekâ açıksa kart alanlarını önerir (günlük bütçe kontrolüyle). */
 export async function suggestWordAction(lemma: string): Promise<SuggestResult> {
@@ -150,9 +152,9 @@ export async function suggestWordAction(lemma: string): Promise<SuggestResult> {
   const settings = await loadSettings(supabase, userId);
   try {
     const res = await suggestWordFields(supabase, userId, now, settings.ai_enabled, parsedLemma.data);
-    if (!res.ok) return { ok: false, error: res.reason === "unavailable" ? "failed" : res.reason };
+    if (!res.ok) return { ok: false, error: "ai", reason: res.reason };
     const w = res.word;
-    if (!w) return { ok: false, error: "failed" };
+    if (!w) return { ok: false, error: "ai", reason: "bad_output" };
     return {
       ok: true,
       fields: {
@@ -166,6 +168,6 @@ export async function suggestWordAction(lemma: string): Promise<SuggestResult> {
       },
     };
   } catch {
-    return { ok: false, error: "failed" };
+    return { ok: false, error: "ai", reason: "unavailable" };
   }
 }

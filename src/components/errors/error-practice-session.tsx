@@ -9,6 +9,7 @@ import { DiffView } from "@/components/text/diff-view";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import { checkPracticeAnswer, isPracticePassing, type PracticeAnswer, scorePractice } from "@/lib/error-practice";
 import { type PracticeProgress, useStudyStore, useStudyStoreHydrated } from "@/stores/study-store";
 
@@ -136,7 +137,7 @@ function Running({
       <p className="text-sm font-medium text-muted">{progress.source === "ai" ? t.sourceAi : t.sourceOwn}</p>
       {progress.aiFailed && (
         <p role="note" className="rounded-xl bg-warning/10 px-3 py-2 text-sm">
-          {progress.aiFailed === "budget" ? tr.ai.budgetFull : t.aiFallback}
+          {aiFailText(progress.aiFailed, t.aiFallback)}
         </p>
       )}
     </div>

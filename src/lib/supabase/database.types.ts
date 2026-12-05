@@ -22,6 +22,8 @@ export type Database = {
           id: number
           model: string | null
           ok: boolean
+          reason: string | null
+          status_code: number | null
           user_id: string
         }
         ComputedFields: never
@@ -32,6 +34,8 @@ export type Database = {
           id?: never
           model?: string | null
           ok: boolean
+          reason?: string | null
+          status_code?: number | null
           user_id?: string
         }
         Update: {
@@ -41,6 +45,8 @@ export type Database = {
           id?: never
           model?: string | null
           ok?: boolean
+          reason?: string | null
+          status_code?: number | null
           user_id?: string
         }
         Relationships: []
@@ -282,6 +288,7 @@ export type Database = {
           placement_completed_at: string | null
           placement_done_at: string | null
           placement_page: number | null
+          quick_check_snooze_until: string | null
           settings: NonNullable<Json>
           user_id: string
           weekly_decision_week: string | null
@@ -293,6 +300,7 @@ export type Database = {
           placement_completed_at?: string | null
           placement_done_at?: string | null
           placement_page?: number | null
+          quick_check_snooze_until?: string | null
           settings?: NonNullable<Json>
           user_id: string
           weekly_decision_week?: string | null
@@ -303,6 +311,7 @@ export type Database = {
           placement_completed_at?: string | null
           placement_done_at?: string | null
           placement_page?: number | null
+          quick_check_snooze_until?: string | null
           settings?: NonNullable<Json>
           user_id?: string
           weekly_decision_week?: string | null
@@ -511,6 +520,8 @@ export type Database = {
           elapsed_days: number
           id: number
           introduced_on: string | null
+          known_at: string | null
+          known_reason: string | null
           lapses: number
           last_review: string | null
           learning_steps: number
@@ -521,6 +532,7 @@ export type Database = {
           stability: number
           state: number
           status: string
+          status_before_known: string | null
           user_id: string
           word_id: number
         }
@@ -535,6 +547,8 @@ export type Database = {
           elapsed_days?: number
           id?: never
           introduced_on?: string | null
+          known_at?: string | null
+          known_reason?: string | null
           lapses?: number
           last_review?: string | null
           learning_steps?: number
@@ -545,6 +559,7 @@ export type Database = {
           stability?: number
           state?: number
           status?: string
+          status_before_known?: string | null
           user_id?: string
           word_id: number
         }
@@ -558,6 +573,8 @@ export type Database = {
           elapsed_days?: number
           id?: never
           introduced_on?: string | null
+          known_at?: string | null
+          known_reason?: string | null
           lapses?: number
           last_review?: string | null
           learning_steps?: number
@@ -568,6 +585,7 @@ export type Database = {
           stability?: number
           state?: number
           status?: string
+          status_before_known?: string | null
           user_id?: string
           word_id?: number
         }

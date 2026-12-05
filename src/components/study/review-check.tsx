@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { TappableText } from "@/components/dictionary/tappable-text";
 import { checkAnswersAction } from "@/app/(app)/study/actions";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import type { ReviewGrade } from "@/lib/fsrs";
 import type { StudyWord } from "@/lib/new-words";
 import type { AiVerdict } from "@/lib/study/quiz";
@@ -68,8 +69,7 @@ export function ReviewCheck({
       <h2 className="text-lg font-semibold">{tr.ai.reviewCheckTitle}</h2>
       {verdicts === null && (
         <p role="alert" className="rounded-xl border border-warning/50 bg-warning/10 p-3 text-sm">
-          {failReason === "budget" ? `${tr.ai.budgetFull} ` : ""}
-          {tr.ai.tryTomorrow}
+          {aiFailText(failReason, tr.ai.unsureWrong)}
         </p>
       )}
       <ul className="space-y-2">

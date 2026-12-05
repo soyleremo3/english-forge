@@ -112,3 +112,10 @@ const SHORT_DATE = new Intl.DateTimeFormat("tr-TR", { timeZone: "UTC", day: "num
 export function formatIsoDate(date: IsoDate, style: "long" | "short" = "long"): string {
   return (style === "long" ? LONG_DATE : SHORT_DATE).format(new Date(toUtcMs(date)));
 }
+
+/** Bir anın uygulama saat dilimindeki saati: "16:33". */
+export function formatClock(instant: Date, config: TimeConfig = getTimeConfig()): string {
+  return new Intl.DateTimeFormat("tr-TR", { timeZone: config.timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(
+    instant,
+  );
+}

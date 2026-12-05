@@ -1,3 +1,4 @@
+import { APICallError } from "ai";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { fakeSupabase } from "@/test/fake-supabase";
@@ -72,6 +73,40 @@ describe("runAiTask", () => {
     expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "unavailable" });
     expect(generateText).not.toHaveBeenCalled();
     expect(db.inserts).toEqual([]);
+  });
+
+  it("sahte kota modu: 'quota' + ai_usage'a sebep 'quota' yazılır", async () => {
+    const db = fakeSupabase();
+    expect(await runAiTask({ ...base(db), mockMode: "quota" })).toEqual({ ok: false, reason: "quota" });
+    expect(db.inserts).toEqual([{ table: "ai_usage", row: expect.objectContaining({ ok: false, reason: "quota", status_code: null }) }]);
+  });
+
+  it("gerçek modda sebep ve HTTP kodu ai_usage'a yazılır, kullanıcıya doğru sebep döner", async () => {
+    process.env.GEMINI_MODELS = "lite,flash";
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const api = (statusCode: number) => new APICallError({ message: "x", url: "u", requestBodyValues: {}, statusCode });
+    generateText.mockReset();
+    generateText.mockRejectedValueOnce(api(429)).mockRejectedValueOnce(api(429));
+    let db = fakeSupabase();
+    expect(await runAiTask({ ...base(db), mockMode: null, prompt: "GIZLI_ISTEM" })).toEqual({ ok: false, reason: "quota" });
+    expect(db.inserts.map((i) => i.row)).toEqual([
+      expect.objectContaining({ model: "lite", ok: false, reason: "quota", status_code: 429 }),
+      expect.objectContaining({ model: "flash", ok: false, reason: "quota", status_code: 429 }),
+    ]);
+    // Sunucu logu tek satır; istem metni ve anahtar yazılmaz.
+    expect(warn).toHaveBeenCalledWith("[ai] test lite quota 429");
+    expect(JSON.stringify(warn.mock.calls)).not.toContain("GIZLI_ISTEM");
+
+    generateText.mockReset();
+    generateText.mockRejectedValueOnce(api(429)).mockRejectedValueOnce(api(404));
+    db = fakeSupabase();
+    expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "config" });
+
+    generateText.mockReset();
+    generateText.mockRejectedValueOnce(new TypeError("fetch failed")).mockRejectedValueOnce(new TypeError("fetch failed"));
+    db = fakeSupabase();
+    expect(await runAiTask({ ...base(db), mockMode: null })).toEqual({ ok: false, reason: "network" });
+    warn.mockRestore();
   });
 
   it("otomasyon hesabı sahte modda çalışır", async () => {

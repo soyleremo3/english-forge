@@ -418,6 +418,17 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun (bankada olmayan k
 | 22.6 | Sayfanın ortasında "Bugün'e dön" | Onay sorulmaz, işaretler kayıtlı |
 | 22.7 | Son sayfada "Bitir" | Bugün kartı kaybolur; Kelimeler/Ben'de "Seviye tespiti tamamlandı · Yeniden yap"; yeniden yapınca 1. sayfa, işaretler seçili |
 
+## 23. Yapay zekâ hata sebepleri (SPEC 3, 7.1)
+
+23.1 **gerçek hesabınla** (yayındaki doğrulama, tek istek); 23.2–23.4 `+test` hesabıyla.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 23.1 | Yayında bir yapay zekâ işlemi: Cümleler → "Cümlelerimi kontrol et" (ya da sınav sonunda belirsiz cevap) | Ya geri bildirim gelir ya da sebebi söyleyen Türkçe mesaj ("Google'ın günlük ücretsiz kotası doldu…", "model şu an çok yoğun…", "bağlantı koptu…", "ayarlarında sorun var…"). Sonucu Claude'a söyle; Claude kaydı okuyup kesin sebebi bulur |
+| 23.2 | Ayarlar → Yapay zekâ bölümü | "Uygulamanın günlük sınırı: X / 150 deneme" ve Google kotasının ayrı olduğunu anlatan not |
+| 23.3 | Bugün bir yapay zekâ hatası olduysa Ayarlar'a bak | "Bugünkü son yapay zekâ hatası (16:33): Google kotası doldu" gibi bir satır |
+| 23.4 | Telefonda (360 px) hata mesajları | Mesaj taşmadan satır kırar, uyarı rengi (sarı) |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

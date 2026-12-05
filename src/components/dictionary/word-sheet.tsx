@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSpeech } from "@/hooks/use-speech";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import type { AddToDeckResult, LookupResult } from "@/lib/reading/dictionary-server";
 
 const t = tr.reader.word;
@@ -21,12 +22,10 @@ function failText(reason: Exclude<LookupResult, { ok: true }>["reason"]): string
       return t.disabled;
     case "dictionary_limit":
       return t.limit;
-    case "budget":
-      return tr.ai.budgetFull;
     case "not_found":
       return t.notFound;
     default:
-      return t.unavailable;
+      return aiFailText(reason);
   }
 }
 

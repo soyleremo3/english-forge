@@ -18,7 +18,13 @@ const F = tr.settings.fields;
 const inputClass =
   "w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-base aria-[invalid=true]:border-danger";
 
-export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage: { used: number; limit: number } }) {
+export function SettingsForm({
+  initial,
+  aiUsage,
+}: {
+  initial: Settings;
+  aiUsage: { used: number; limit: number; lastFailure: string | null };
+}) {
   const [state, formAction, pending] = useActionState<SettingsFormState, FormData>(
     saveSettingsAction,
     { status: "idle" },
@@ -241,6 +247,11 @@ export function SettingsForm({ initial, aiUsage }: { initial: Settings; aiUsage:
           {checkbox("journal_ai")}
           <div className="rounded-xl bg-surface-hover p-3 text-sm" data-testid="ai-usage">
             <p className="font-medium tabular-nums">{tr.ai.usage(aiUsage.used, aiUsage.limit)}</p>
+            {aiUsage.lastFailure && (
+              <p className="mt-1 font-medium" data-testid="ai-last-failure">
+                {aiUsage.lastFailure}
+              </p>
+            )}
             <p className="mt-1 text-muted">{tr.ai.usageHint}</p>
           </div>
           <p className="rounded-xl bg-warning/10 p-3 text-sm" data-testid="speaking-ai-note">

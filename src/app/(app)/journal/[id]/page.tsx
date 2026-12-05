@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth/current-user";
 import { getJournalEntry } from "@/lib/journal-server";
 import { loadSettings } from "@/lib/study-days";
 import { formatIsoDate } from "@/lib/time";
+import { isAiFailReason } from "@/lib/ai-fail-text";
 
 const t = tr.journal;
 
@@ -40,7 +41,7 @@ async function EntryLoader({ params, searchParams }: Props) {
   if (!entry) notFound();
 
   const xp = Number(query.xp);
-  const aiError = query.ai === "budget" ? "budget" : query.ai ? "other" : undefined;
+  const aiError = query.ai ? (isAiFailReason(query.ai) ? query.ai : "unavailable") : undefined;
 
   return (
     <div className="space-y-5">

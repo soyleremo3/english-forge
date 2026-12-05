@@ -35,10 +35,13 @@ export function shiftDays(now: Date, days: number): Date {
   return new Date(now.getTime() + days * DAY_MS);
 }
 
-/** Yapay zekâ sahte modu çerezi (e2e): "ok" = sahte cevap, "fail" = Gemini hatası gibi davran. */
+/**
+ * Yapay zekâ sahte modu çerezi (e2e): "ok" = sahte cevap, "fail" = Gemini hatası gibi davran,
+ * "quota" = Google kotası dolmuş gibi davran (hata mesajlarını denemek için).
+ */
 export const AI_MOCK_COOKIE = "ef-ai-mock";
 
-export type AiMockMode = "ok" | "fail" | null;
+export type AiMockMode = "ok" | "fail" | "quota" | null;
 
 /**
  * Sahte yapay zekâ modu (Gemini kotası harcanmasın). Production'da her zaman kapalı.
@@ -49,7 +52,7 @@ export function resolveAiMockMode(
   env: Record<string, string | undefined> = process.env,
 ): AiMockMode {
   if (env.NODE_ENV === "production") return null;
-  const parse = (v: string | undefined): AiMockMode => (v === "ok" || v === "fail" ? v : null);
+  const parse = (v: string | undefined): AiMockMode => (v === "ok" || v === "fail" || v === "quota" ? v : null);
   return parse(env.AI_MOCK) ?? (isDevToolsEnabled(env) ? parse(cookieValue) : null);
 }
 

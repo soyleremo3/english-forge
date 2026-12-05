@@ -5,6 +5,7 @@ import { checkSummaryAction } from "@/app/(app)/read/[id]/actions";
 import { DiffView, ErrorList } from "@/components/text/diff-view";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import { SUMMARY_TEXT_MAX, SUMMARY_TEXT_MIN, type ReadingSummaryFeedback } from "@/lib/prompts/reading-summary";
 
 const t = tr.reader.summary;
@@ -34,8 +35,7 @@ export function SummaryPanel({ chapter, onClose }: { chapter: string; onClose: (
     if (res.ok) setResult({ summary, feedback: res.feedback });
     else if (res.reason === "invalid") setError(t.invalid);
     else if (res.reason === "disabled") setError(t.disabled);
-    else if (res.reason === "budget") setError(tr.ai.budgetFull);
-    else setError(t.tryTomorrow);
+    else setError(aiFailText(res.reason));
   };
 
   return (

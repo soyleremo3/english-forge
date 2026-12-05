@@ -19,19 +19,26 @@ export class AiQuotaError extends Error {
   }
 }
 
-/** Hiçbir model geçerli bir cevap üretemedi (kota dışı sebepler). */
+/** Hiçbir model geçerli bir cevap üretemedi (kota dışı sebepler). `reason` zincirin tek sebebidir (SPEC 7.1). */
 export class AiUnavailableError extends Error {
-  constructor(message: string, options?: { cause?: unknown }) {
+  readonly reason: AiChainReason;
+  constructor(message: string, options?: { cause?: unknown; reason?: AiChainReason }) {
     super(message, options);
     this.name = "AiUnavailableError";
+    this.reason = options?.reason ?? "error";
   }
 }
+
+/** Başarısız denemenin sebebi (SPEC 7.1; ai_usage.reason). */
+export type AiAttemptReason = "quota" | "busy" | "timeout" | "network" | "config" | "invalid_output" | "error";
 
 export type AiAttempt = {
   model: string;
   ok: boolean;
-  /** Başarısızsa kısa sebep: quota | timeout | invalid_output | error */
-  reason?: "quota" | "busy" | "timeout" | "invalid_output" | "error";
+  /** Başarısızsa kısa sebep. */
+  reason?: AiAttemptReason;
+  /** Başarısızsa ve varsa HTTP durum kodu. */
+  statusCode?: number;
 };
 
 export function getModelChain(raw: string | undefined = process.env.GEMINI_MODELS): string[] {
@@ -60,12 +67,55 @@ function isTimeoutError(error: unknown): boolean {
   );
 }
 
-function classify(error: unknown): NonNullable<AiAttempt["reason"]> {
+/** Model cevap verdi ama çıktı şemaya uymadı ya da boş geldi. */
+const INVALID_OUTPUT_ERRORS = new Set([
+  "AI_NoObjectGeneratedError",
+  "AI_NoOutputGeneratedError",
+  "AI_TypeValidationError",
+  "AI_JSONParseError",
+  "ZodError",
+]);
+
+const NETWORK_PATTERN = /fetch failed|ECONNRESET|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|socket hang up|network/i;
+
+/** Bağlantı hatası: istek Google'a ulaşamadı ya da yolda koptu (HTTP cevabı yok). */
+export function isNetworkError(error: unknown): boolean {
+  if (APICallError.isInstance(error) && error.statusCode !== undefined) return false;
+  for (let e: unknown = error, depth = 0; e instanceof Error && depth < 4; e = e.cause, depth++) {
+    const code = (e as { code?: unknown }).code;
+    if (NETWORK_PATTERN.test(e.message) || (typeof code === "string" && NETWORK_PATTERN.test(code))) return true;
+  }
+  return false;
+}
+
+/** 400/401/403/404: geçersiz anahtar, bulunamayan model, desteklenmeyen istek. Yeniden denemek düzeltmez. */
+function isConfigError(error: unknown): boolean {
+  return APICallError.isInstance(error) && [400, 401, 403, 404].includes(error.statusCode ?? 0);
+}
+
+export function statusCodeOf(error: unknown): number | undefined {
+  return APICallError.isInstance(error) ? error.statusCode : undefined;
+}
+
+export function classifyAiError(error: unknown): AiAttemptReason {
   if (isQuotaError(error)) return "quota";
   if (isTransientError(error)) return "busy";
   if (isTimeoutError(error)) return "timeout";
-  if (error instanceof Error && error.name === "AI_NoObjectGeneratedError") return "invalid_output";
+  if (isConfigError(error)) return "config";
+  if (isNetworkError(error)) return "network";
+  if (error instanceof Error && INVALID_OUTPUT_ERRORS.has(error.name)) return "invalid_output";
   return "error";
+}
+
+/** Tek bir kullanıcı sebebi (SPEC 7.1): bütün denemeler kota → quota; yoksa öncelik sırası. */
+export type AiChainReason = "quota" | "network" | "config" | "timeout" | "busy" | "invalid_output" | "error";
+
+const CHAIN_PRIORITY: readonly AiChainReason[] = ["network", "config", "timeout", "busy", "invalid_output", "error"];
+
+export function chainReason(reasons: readonly AiAttemptReason[]): AiChainReason {
+  if (reasons.length === 0) return "error";
+  if (reasons.every((r) => r === "quota")) return "quota";
+  return CHAIN_PRIORITY.find((p) => reasons.includes(p)) ?? "error";
 }
 
 export type GenerateStructuredOptions<S extends z.ZodType> = {
@@ -118,7 +168,7 @@ export async function generateStructured<S extends z.ZodType>(
   const timeout = options.timeoutMs ?? AI_TIMEOUT_MS;
   const retryDelays = options.retryDelaysMs ?? DEFAULT_RETRY_DELAYS_MS;
   let lastError: unknown;
-  let allQuota = true;
+  const reasons: AiAttemptReason[] = [];
 
   for (const model of models) {
     for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
@@ -159,16 +209,17 @@ export async function generateStructured<S extends z.ZodType>(
           await sleep(retryDelays[attempt]);
           continue;
         }
-        const reason = classify(error);
-        if (reason !== "quota") allQuota = false;
-        await options.onAttempt?.({ model, ok: false, reason });
+        const reason = classifyAiError(error);
+        reasons.push(reason);
+        await options.onAttempt?.({ model, ok: false, reason, statusCode: statusCodeOf(error) });
         break;
       }
     }
   }
 
-  if (allQuota) throw new AiQuotaError();
-  throw new AiUnavailableError("Hiçbir Gemini modeli cevap veremedi.", { cause: lastError });
+  const reason = chainReason(reasons);
+  if (reason === "quota") throw new AiQuotaError();
+  throw new AiUnavailableError("Hiçbir Gemini modeli cevap veremedi.", { cause: lastError, reason });
 }
 
 async function runMock<S extends z.ZodType>(
@@ -180,7 +231,9 @@ async function runMock<S extends z.ZodType>(
     await options.onAttempt?.({ model: MOCK_MODEL, ok: true });
     return { data, model: MOCK_MODEL };
   } catch (error) {
-    await options.onAttempt?.({ model: MOCK_MODEL, ok: false, reason: error instanceof AiQuotaError ? "quota" : "error" });
+    const reason: AiAttemptReason =
+      error instanceof AiQuotaError ? "quota" : error instanceof AiUnavailableError ? error.reason : "error";
+    await options.onAttempt?.({ model: MOCK_MODEL, ok: false, reason });
     if (error instanceof AiQuotaError || error instanceof AiUnavailableError) throw error;
     throw new AiUnavailableError("Sahte yapay zekâ cevabı geçersiz.", { cause: error });
   }

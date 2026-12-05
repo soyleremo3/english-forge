@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
-import { aiCallsToday, aiDailyLimit } from "@/lib/ai-budget";
+import { aiCallsToday, aiDailyLimit, lastAiFailureToday } from "@/lib/ai-budget";
 import { loadSettings } from "@/lib/study-days";
+import { formatClock } from "@/lib/time";
 import { SettingsForm } from "./settings-form";
 
 export default function SettingsPage() {
@@ -22,10 +23,17 @@ export default function SettingsPage() {
 
 async function SettingsLoader() {
   const { supabase, userId, now } = await requireUser();
-  const [settings, used] = await Promise.all([loadSettings(supabase, userId), aiCallsToday(supabase, userId, now)]);
+  const [settings, used, lastFailure] = await Promise.all([
+    loadSettings(supabase, userId),
+    aiCallsToday(supabase, userId, now),
+    lastAiFailureToday(supabase, userId, now),
+  ]);
+  const lastFailureText = lastFailure
+    ? tr.ai.lastFailure(tr.ai.attemptReason[lastFailure.reason] ?? lastFailure.reason, formatClock(new Date(lastFailure.at)))
+    : null;
   return (
     <div className="space-y-6">
-      <SettingsForm initial={settings} aiUsage={{ used, limit: aiDailyLimit() }} />
+      <SettingsForm initial={settings} aiUsage={{ used, limit: aiDailyLimit(), lastFailure: lastFailureText }} />
       <section aria-labelledby="settings-more" className="space-y-2">
         <h2 id="settings-more" className="text-lg font-semibold">
           {tr.settings.more}

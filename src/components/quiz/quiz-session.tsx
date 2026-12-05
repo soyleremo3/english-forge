@@ -5,6 +5,7 @@ import { TappableText } from "@/components/dictionary/tappable-text";
 import { checkAnswersAction } from "@/app/(app)/study/actions";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import type { StudyWord } from "@/lib/new-words";
 import {
   applyAiVerdicts,
@@ -115,7 +116,7 @@ function QuizSessionInner({
         ...latest,
         answers: applyAiVerdicts(latest.answers, res.ok ? res.verdicts : null),
         phase: "result",
-        aiError: res.ok ? undefined : res.reason === "budget" ? "budget" : "unavailable",
+        aiError: res.ok ? undefined : res.reason === "invalid" ? "unavailable" : res.reason,
       });
       checkStarted.current = false;
     })();
@@ -191,8 +192,7 @@ function QuizSessionInner({
 
       {progress.aiError && (
         <p role="alert" className="rounded-xl border border-warning/50 bg-warning/10 p-3 text-sm">
-          {progress.aiError === "budget" ? `${tr.ai.budgetFull} ` : ""}
-          {tr.ai.tryTomorrow}
+          {aiFailText(progress.aiError, tr.ai.unsureWrong)}
         </p>
       )}
 

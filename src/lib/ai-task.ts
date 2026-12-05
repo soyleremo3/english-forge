@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { z } from "zod";
-import { type AiFile, AiQuotaError, AiUnavailableError, generateStructured } from "@/lib/ai";
+import { type AiChainReason, type AiFile, AiQuotaError, AiUnavailableError, generateStructured } from "@/lib/ai";
 import { AiBudgetError, withAiBudget } from "@/lib/ai-budget";
 import { getAiMockMode } from "@/lib/dev/ai-mock";
 import { type AiMockMode, isAutomationEmail } from "@/lib/dev/dev-tools";
@@ -16,7 +16,21 @@ import type { Database } from "@/lib/supabase/database.types";
 
 type Db = SupabaseClient<Database>;
 
-export type AiFailReason = "disabled" | "budget" | "quota" | "unavailable";
+/**
+ * Kullanıcıya gösterilen sebep (SPEC 7.1; metinler tr.ai.fail).
+ * disabled: ayar kapalı · budget: uygulamanın günlük sınırı · quota: Google kotası · busy: model yoğun ·
+ * timeout: zaman aşımı · network: bağlantı · config: anahtar/model ayarı · bad_output: bozuk cevap · unavailable: diğer
+ */
+export type AiFailReason =
+  | "disabled"
+  | "budget"
+  | "quota"
+  | "busy"
+  | "timeout"
+  | "network"
+  | "config"
+  | "bad_output"
+  | "unavailable";
 
 export type AiTaskResult<T> = { ok: true; data: T; model: string } | { ok: false; reason: AiFailReason };
 
@@ -51,7 +65,11 @@ export async function runAiTask<S extends z.ZodType>(options: AiTaskOptions<S>):
         ? () => {
             throw new AiUnavailableError("Sahte mod: yapay zekâ hatası.");
           }
-        : undefined;
+        : mode === "quota"
+          ? () => {
+              throw new AiQuotaError("Sahte mod: kota doldu.");
+            }
+          : undefined;
   if (!mock && (await isAutomationSession(options.supabase))) return { ok: false, reason: "unavailable" };
   try {
     const { data, model } = await withAiBudget(options.supabase, options.userId, options.now, options.feature, (onAttempt) =>
@@ -82,8 +100,19 @@ async function isAutomationSession(supabase: Db): Promise<boolean> {
   }
 }
 
+const CHAIN_TO_FAIL: Record<AiChainReason, Exclude<AiFailReason, "disabled" | "budget">> = {
+  quota: "quota",
+  busy: "busy",
+  timeout: "timeout",
+  network: "network",
+  config: "config",
+  invalid_output: "bad_output",
+  error: "unavailable",
+};
+
 export function failReason(error: unknown): Exclude<AiFailReason, "disabled"> {
   if (error instanceof AiBudgetError) return "budget";
   if (error instanceof AiQuotaError) return "quota";
+  if (error instanceof AiUnavailableError) return CHAIN_TO_FAIL[error.reason];
   return "unavailable";
 }

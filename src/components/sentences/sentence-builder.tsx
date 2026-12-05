@@ -8,6 +8,7 @@ import { SentenceFeedback } from "@/components/sentences/sentence-feedback";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import { SENTENCE_MAX_LENGTH } from "@/lib/sentences";
 import type { SavedSentence, SentencesState, SentenceWord } from "@/lib/sentences-server";
 
@@ -27,7 +28,7 @@ export function SentenceBuilder({ aiEnabled, min, count: initialCount, words, se
     startChecking(async () => {
       const res = await checkSentencesAction().catch(() => ({ ok: false, reason: "unavailable" }) as const);
       if (!res.ok) {
-        setCheckMessage({ ok: false, text: res.reason === "budget" ? tr.ai.budgetFull : tr.ai.tryTomorrowShort });
+        setCheckMessage({ ok: false, text: aiFailText(res.reason, tr.ai.sentencesSaved) });
         return;
       }
       setSentences(res.sentences);

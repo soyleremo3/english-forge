@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { addManualWordAction, suggestWordAction } from "@/app/(app)/words/actions";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { CEFR_LEVELS, POS_VALUES } from "@/lib/words/enriched-word";
 
@@ -45,7 +46,10 @@ export function AddWordForm({ aiEnabled }: { aiEnabled: boolean }) {
         writeFields(form, res.fields);
         setMessage({ ok: true, text: tr.words.form.aiFilled });
       } else {
-        setMessage({ ok: false, text: tr.words.form.aiErrors[res.error] });
+        setMessage({
+          ok: false,
+          text: res.error === "invalid" ? tr.words.form.aiInvalid : aiFailText(res.reason, tr.words.form.aiFillManually),
+        });
       }
     });
   };

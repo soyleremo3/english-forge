@@ -25,7 +25,17 @@ type Props = {
 };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const REASONS: readonly AiFailReason[] = ["disabled", "budget", "quota", "unavailable"];
+const REASONS: readonly AiFailReason[] = [
+  "disabled",
+  "budget",
+  "quota",
+  "busy",
+  "timeout",
+  "network",
+  "config",
+  "bad_output",
+  "unavailable",
+];
 const SPEAKING_REASONS = [...REASONS, "notice", "audio"] as const;
 
 // Tek IELTS denemesi ve sonucu (SPEC 9.1–9.4): türe göre Writing, Speaking, 4/3/2 ya da Reading/Listening görünümü.

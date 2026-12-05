@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { acceptSpeakingNoticeAction, requestSpeakingEvalAction } from "@/app/(app)/ielts/speaking/actions";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import type { EvalStatus } from "@/lib/ielts/speaking-server";
 import { getAttemptAudio } from "@/lib/speaking/local-audio";
 import { SpeakingNotice } from "./speaking-notice";
@@ -59,10 +60,9 @@ export function DeviceAudioList({ attemptId, labels }: { attemptId: string; labe
 function message(reason: Exclude<EvalStatus, { ok: true }>["reason"]): string {
   const a = tr.ielts.attempt;
   if (reason === "disabled") return a.aiOff;
-  if (reason === "budget") return a.budget;
   if (reason === "notice") return t.notice;
   if (reason === "audio") return t.audioInvalid;
-  return a.unavailable;
+  return aiFailText(reason, a.saved);
 }
 
 /** Sonradan değerlendirme: ses bu cihazdaysa gönderilir (bilgi notu gerekirse önce gösterilir). */

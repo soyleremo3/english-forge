@@ -4,10 +4,10 @@ import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { PracticeAnswer, PracticeQuestion, PracticeSource } from "@/lib/error-practice";
-import type { AiFailReason } from "@/lib/ai-task";
 import type { GroupSessionState } from "@/lib/study/group-session";
 import type { QuizAnswer, QuizItem } from "@/lib/study/quiz";
 import type { ReviewPayload, ReviewSessionState } from "@/lib/study/review-session";
+import type { AiFailReason } from "@/lib/ai-task";
 
 // Çalışma oturumları localStorage'da tutulur (SPEC 5.3): sayfa yenilense ya da telefon kapansa
 // kaldığın yerden devam edersin. Anahtarlar tarih + grup içerir; eski günlerin kayıtları budanır.
@@ -33,7 +33,8 @@ export type QuizProgress = {
   phase: QuizPhase;
   saved?: QuizSavedSummary;
   /** Toplu kontrol yapılamadı (bütçe, Gemini hatası): "yarın tekrar dene" */
-  aiError?: "budget" | "unavailable";
+  /** Toplu kontrol başarısızsa sebep (SPEC 7.1; metni aiFailText). */
+  aiError?: AiFailReason;
 };
 
 /** "Hatalarımdan çalış" alıştırması (SPEC 7.4): sorular üretildikten sonra bu cihazda saklanır (yeni istek yok). */

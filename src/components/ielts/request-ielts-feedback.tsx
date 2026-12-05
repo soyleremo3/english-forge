@@ -5,14 +5,14 @@ import { useState, useTransition } from "react";
 import { requestIeltsFeedbackAction } from "@/app/(app)/ielts/actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import type { AiFailReason } from "@/lib/ai-task";
 
 const t = tr.ielts.attempt;
 
 function message(reason: AiFailReason): string {
   if (reason === "disabled") return t.aiOff;
-  if (reason === "budget") return t.budget;
-  return t.unavailable;
+  return aiFailText(reason, t.saved);
 }
 
 /** Kaydedilmiş (geri bildirimi alınamamış) deneme için sonradan geri bildirim isteği (SPEC 9.1). */

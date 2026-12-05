@@ -7,6 +7,7 @@ import { saveLearnedAction } from "@/app/(app)/videos/actions";
 import { DiffView } from "@/components/text/diff-view";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
 import type { VideoSummaryFeedback } from "@/lib/prompts/video-summary";
 import { LEARNED_LIMITS } from "@/lib/videos/video";
 import type { SaveLearnedResult } from "@/lib/videos/videos-server";
@@ -44,9 +45,7 @@ export function LearnedForm({ videoId, previous }: { videoId: string; previous: 
     result && !result.feedback.ok
       ? result.feedback.reason === "disabled"
         ? t.disabled
-        : result.feedback.reason === "budget"
-          ? tr.ai.budgetFull
-          : t.tryTomorrow
+        : aiFailText(result.feedback.reason, t.savedNoFeedback)
       : null;
 
   return (

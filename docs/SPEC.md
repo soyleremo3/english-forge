@@ -66,6 +66,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Cümleler tek istekte kontrol edilir.
   - Kelime çevirileri bir kez üretilir ve veritabanında saklanır.
   - Günlük bütçe `AI_DAILY_LIMIT` (varsayılan 150). Her çağrı `ai_usage` tablosuna yazılır. Bütçe dolunca yapay zekâ özellikleri "yarın tekrar dene" moduna geçer.
+  - **Uygulama bütçesi ≠ Google kotası (2026-12-05):** `AI_DAILY_LIMIT` uygulamanın kendi deneme sayacıdır (her model denemesi, başarısızlar dahil). Google'ın ücretsiz kotası ayrıdır: model ve Google projesi başına işler, aynı anahtarı kullanan her yer (yerel geliştirme, betikler, başka uygulamalar) aynı kotayı harcar ve gece yarısı Pasifik saatinde (TR 11:00, yaz saatinde 10:00) yenilenir. Uygulama Google kotasını önceden bilemez; ancak 429 cevabından anlar. Ayarlar'daki sayaç bu yüzden "Uygulamanın günlük sınırı: X/150 deneme (Google'ın kendi kotası ayrıdır)" der ve altında bugünkü son hatanın sebebini ve saatini gösterir.
 - **Gizlilik:** Ücretsiz katmanda gönderilen içerik Google ürünlerini geliştirmek için kullanılabiliyor. Günlük ve yazı ekranlarında "Kişisel bilgi yazma" uyarısı ve bir "Yapay zekâya gönderme" anahtarı olur. Ses kaydı ilk kez değerlendirmeye gönderilmeden önce bir kerelik bilgi notu gösterilir ve onaylanması istenir (9.2); Ayarlar'ın yapay zekâ bölümünde notun kısa hali durur.
 - **Kullanım şartları:** Gemini API şartlarında yaş şartı var. Anahtarın kimin hesabından alınacağına aileyle birlikte karar verilir. Uygulama yapay zekâ olmadan da kullanılabilir şekilde tasarlanır.
 
@@ -138,11 +139,32 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - **Bugün kartı:** Hiç başlanmadıysa "Seviye tespiti → Başla" daveti, başlandıysa küçük "Seviye tespitine devam et (X/Y)" kartı (X = bitirilen sayfa = kaldığı sayfa − 1, Y = toplam sayfa). Tamamlanana kadar durur, gizlenemez. Devam kaldığı sayfadan açılır.
 - **Kalıcı giriş:** Kelimeler sayfasında ve Ben sayfasında "Seviye tespiti (X/Y)"; tamamlandıysa "Yeniden yap". Yeniden yapınca 1. sayfadan başlar, önceki işaretler seçili gelir (silinmez); istenen kelime "Bilmiyorum"a çevrilince kuyruğa döner. Ayarlar'daki giriş de kalır.
 - **Çakışma kuralı (devam ederken çalışılan kelimeler):** Seviye tespiti yalnızca hiç dokunulmamış kelimeyi değiştirir (`user_words` satırı yok ya da `status='new'` + `introduced_on` boş). Bugünün planındaki, öğrenilen, tekrardaki, askıdaki ve devreden kelimeler "Çalışılıyor" görünür, değiştirilemez; sunucu da yalnızca dokunulmamış satırı günceller. Devam etmek günün planını, FSRS alanlarını ve `review_logs`'u değiştirmez. "Bilmiyorum"a çevrilen `known` kelime yalnızca kuyruktaki sırasına döner, o günün (sabit) planına girmez. Okuyucudan öne alınmış (`prioritized_at`) dokunulmamış kelime "Biliyorum" denirse `known` olur ve öne alma etkisizleşir.
-- Yeni kelime tanıtılırken her kartta küçük bir "Bunu zaten biliyorum" bağlantısı da olur.
+- Yeni kelime tanıtılırken her kartta "Çok kolay, bir daha sorma" düğmesi olur (eski adı "Bunu zaten biliyorum"; 5.2b).
+
+### 5.2a Hızlı kontrol ("Bunları biliyor musun?", 2026-12-05)
+Amaç: Son yeni kelimelerin çoğu "çok kolay" geliyorsa, sıradaki kelimeleri tek tek öğrenmek yerine bir listede hızlıca işaretlemek.
+- **Pencere:** En son tanıtılan 16 kelime (`introduced_on` dolu, NGSL ya da elle; en yeniden eskiye, eşitlikte büyük `id` önce).
+- **Tetik:** Pencerede en az 8 kelime varsa ve bunların en az %60'ı (16 kelimede 10) "kolay" işaretliyse (`known_reason` `too_easy` ya da `already_known`) Bugün ekranında öneri kartı çıkar: "Son kelimelerin çoğu kolay geldi. Sıradaki 20 kelimeye hızlıca bakalım mı?" → "Başla / Şimdi değil".
+- **Önce seviye tespiti:** Seviye tespiti bitmemişse (`placement_completed_at` boş) hızlı kontrol önerilmez; tetik olsa bile mevcut "Seviye tespitine devam et" kartı durur.
+- **Liste:** Kuyruğun başındaki 20 dokunulmamış NGSL kelimesi (`next_fresh_words` sırası; bugünün planındaki ve devreden kelimeler hariç).
+- **Ekran:** Seviye tespiti satırlarıyla aynı: her satırda "Biliyorum / Bilmiyorum", varsayılan "Bilmiyorum", "Hepsini biliyorum / bilmiyorum" kısayolları. Seçimler "Kaydet" ile tek seferde yazılır (20 kelime küçük; otomatik kayıt gerekmez). "Biliyorum" → `known` (`known_reason='quick_check'`), "Bilmiyorum" → dokunulmaz, kuyruktaki sırasında kalır. Seviye tespitindeki çakışma kuralı geçerlidir (yalnızca dokunulmamış kelime değişir).
+- **Zincir:** Bir turda 20 kelimenin en az 16'sı (%80) biliniyorsa sonuçta "20 kelime daha?" sorulur. Günde en fazla 5 tur (100 kelime).
+- **Durma:** Bir turda 8'den az kelime biliniyorsa öneri 7 gün çıkmaz. "Şimdi değil" öneriyi 3 gün erteler. İkisi de `profiles.quick_check_snooze_until`'e yazılır (bu tarihe kadar, o tarih dahil, öneri yok).
+- Günün turları `study_days.tasks.quick_check.rounds` ile sayılır. Hızlı kontrol bir görev değildir, XP vermez.
+- Kurallar `src/lib/study/too-easy.ts`'te saf ve testlidir.
+
+### 5.2b "Çok kolay, bir daha sorma" (2026-12-05)
+- **Nerede:** Yeni kelime kartında (grup çalışması), tekrar kartında (çevrildikten sonra ve yazılı soru sonucunda), grup sınavında ve günlük testte (cevaptan sonraki sonuç panelinde). Mini sınavda yoktur.
+- **Ne yapar:** Kelime `known` olur: `known_reason='too_easy'`, `known_at=şimdi`, önceki durum `status_before_known`'a yazılır. FSRS alanlarına ve geçmişe (`review_logs`) dokunulmaz. Kelime tekrarlardan, günlük testten, sınavlardan ve cümle önerilerinden çıkar.
+- **Geri al bildirimi:** Basınca ekranın altında 6 sn "“word” artık sorulmayacak · Geri al" bildirimi çıkar. "Geri al" kelimeyi önceki durumuna aynen döndürür (FSRS değişmediği için kart kaldığı yerden devam eder). Bildirim klavyeyle erişilebilir, `prefers-reduced-motion`'da kayarak gelmez.
+- **Yeni kelimede:** Bugünün planındaki kelimenin yerine kuyruktaki sıradaki kelime aynı gruba girer (5.3). Grubun sınavı yapılmışsa yerine kelime gelmez. Geri alınan yeni kelime planın sonuna değil, kuyruktaki sırasına döner (`status='new'`).
+- **Tekrarda:** Kart oturumdan (ana tur ve "Bilemedim" ek turu) çıkar. O gün ilk cevabı verilmediyse FSRS'e hiçbir şey yazılmaz.
+- **Sınavda:** Cevap ve puan olduğu gibi kalır. Kaydederken `known` kelime FSRS'e işlenmez (grup sınavında kart oluşmaz; kelime `known` kalır ve `introduced_on` korunur).
+- **Kelime bankasında** "Zaten biliyordum" filtresinde görünür. Detayda "Çok kolay olarak işaretledin (tarih)" ve "Geri al" düğmesi olur; "Geri al" önceki duruma döndürür (sıfırlamadan farklı: FSRS ve geçmiş korunur). Önceki durum bilinmiyorsa (eski kayıt, seviye tespiti) "Geri al" sıfırlama gibi davranır (5.8).
 
 ### 5.3 Grup çalışması (kullanıcının tarif ettiği akış)
 - Günün yeni kelimeleri kuyruktaki sıradaki N kelimedir. 8'lik gruplara bölünür, son grup daha küçük olabilir.
-- Günün kelimeleri ve grupları gün ilk açıldığında belirlenir ve gün içinde değişmez (`study_days.tasks.new_words.plan`). Yalnızca "Bunu zaten biliyorum" denen kelimenin yerine kuyruktaki sıradaki kelime aynı gruba girer.
+- Günün kelimeleri ve grupları gün ilk açıldığında belirlenir ve gün içinde değişmez (`study_days.tasks.new_words.plan`). Yalnızca "Çok kolay, bir daha sorma" (eski "Bunu zaten biliyorum") denen kelimenin yerine kuyruktaki sıradaki kelime aynı gruba girer (5.2b).
 - Bir gün bitirilmeyen kelimeler (`status='new'`) ertesi gün önce gelir ve o günün N kelimesinin içinde sayılır.
 - İşlev kelimeleri ve Türkçe anlamı boş kelimeler kuyruğa girmez.
 - **Kart:**
@@ -164,6 +186,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Gruptaki her kelime bir kez sorulur.
   - Yön ayarı: Varsayılan **Karışık** (yarısı Türkçe → İngilizce yazılır, yarısı İngilizce → Türkçe). Ayarlardan yalnızca TR→EN ya da yalnızca EN→TR seçilebilir.
   - Cevaplar bölüm 5.6'ya göre kontrol edilir. Her cevaptan hemen sonra geri bildirim gösterilir (doğru / neredeyse / yanlış, yanlışsa doğrusu). Enter ile sonraki soruya geçilir.
+  - **Oturum sonu tekrar (2026-12-05):** Son sorudan (ve toplu yapay zekâ kontrolünden) sonra yanlış cevaplanan kelimeler bir kez daha sorulur ("Yanlışları bir daha soralım"); yine yanlışsa bir tur daha (en fazla 2 ek tur). Ek tur cevapları puana, kayda ve FSRS'e girmez, sunucuya gönderilmez; yalnızca hatırlamayı pekiştirir. Ek turdan "Atla" ile çıkılabilir. Sonra sonuç ekranı açılır.
   - Sonuç ekranında puan ve yanlışlar listesi olur. İsteğe bağlı "Yanlışları tekrar çalış" seçeneği yalnızca yanlış kelimelerle kısa bir kart döngüsü ve mini sınav açar.
   - Sınav bitince grubun her kelimesi FSRS kartına dönüşür. İlk sınavda doğru bilinen kelime `Good`, yanlış bilinen `Again` olarak işlenir.
   - Yeni kartın **ilk tekrarı her zaman ertesi çalışma günüdür** (Good ya da Again fark etmez). İkinci tekrardan itibaren FSRS'in hesapladığı aralık geçerlidir. FSRS kısa süreli öğrenme adımları kapalıdır (`enable_short_term: false`).
@@ -175,10 +198,12 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - Bütün gruplar bitince açılır.
 - **İçerik:**
   - Bugünün bütün yeni kelimeleri
-  - Son 7 günde hata yapılan kelimelerden en fazla 8 tanesi
+  - Zor kelimelerden en fazla 8 tanesi, ağırlıklı seçimle (5.11)
   - Sıra karışık, cevaplar yazılı, yön karışık.
-- Soru listesi testin ilk açılışında `study_days.tasks.daily_test.wordIds`'e sabitlenir; gün içinde değişmez. Bugünün kelimelerinden "zaten biliyorum" denenler sorulmaz.
+- Soru listesi testin ilk açılışında `study_days.tasks.daily_test.wordIds`'e sabitlenir; gün içinde değişmez. Bugünün kelimelerinden "çok kolay / zaten biliyorum" denenler sorulmaz.
+- Yanlışlar oturum sonunda bir kez daha sorulur (5.3'teki oturum sonu tekrar kuralı).
 - Sonuç yüzde olarak kaydedilir (`study_days.daily_test_score`). Yanlış yapılan kelimeler FSRS'te `Again` olarak işlenir; doğrular FSRS'i değiştirmez. Kaydetmeden önce itiraz edilebilir.
+- **Günün ilk cevabı kuralı (2026-12-05):** Kelime o gün zaten FSRS'e işlendiyse (bugün grup sınavında kart oldu ya da bugün tekrar edildi; `last_review` bu çalışma gününde) günlük testteki yanlış FSRS'i değiştirmez. Yanlış yine `review_logs`'a yazılır ve 5.11'deki ağırlığı artırır. Bugün işlenmemiş kelimedeki yanlış `Again` olur. Kaydederken `known` olan kelime FSRS'e işlenmez.
 - XP: doğru cevap başına 3, tam puana +50.
 - Görevin tamamlanması için testi bitirmek yeter, puan şartı yoktur. Puan, haftalık ayarlamada kullanılır (5.9).
 
@@ -192,6 +217,9 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - Hedef hatırlama oranı (desired retention) 0,90. Ayarlardan değiştirilebilir.
 - "Bugünün tekrarları": vadesi bu çalışma günü bitmeden (ertesi gün 04:00'ten önce) gelen kartlar.
 - Günlük tekrar üst sınırı 150 (ayarlanabilir; o gün yapılan tekrarlar dahil). Fazlası ertesi güne kayar ve uyarı gösterilir.
+  - **Sınır aşılınca (2026-12-05):** Vadesi gelen kartlar sınırdan fazlaysa önce en zorlar alınır (5.11 ağırlığı büyükten küçüğe, eşitlikte eski vade önce); seçilen kartlar yine vade sırasıyla gösterilir. Sınır aşılmıyorsa sıra değişmez (vade sırası).
+- Yazılı soru (`typed_review_every` = N) her N kartlık blokta bir kez sorulur ve o blokun en ağır kartına düşer (eşitlikte blokun son kartı). Bloktaki kart sayısı N'den azsa (son blok) yazılı soru yoktur.
+- Kart çevrilince ve yazılı soru sonucunda "Çok kolay, bir daha sorma" düğmesi olur (5.2b).
 
 ### 5.6 Cevap kontrol kuralları
 1. **Normalizasyon:**
@@ -208,7 +236,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
    - Yapay zekâ açıkken eşleşmeyen cevabın anında geri bildirimi "Emin değilim — sınav sonunda yapay zekâ kontrol edecek" olur; itiraz butonu yine vardır.
    - Toplu kontrol grup sınavında ve günlük testte son sorudan sonra, tekrarda ana tur bitince (ek turlardan önce) yapılır. Kontrol bitmeden "Kaydet" çıkmaz; FSRS'e not kontrolden sonra yazılır.
    - Kabul edilen cevap kontrol anında sunucuda o yönün kabul listesine yazılır; sınav kaydı sunucuda yeniden puanlandığında "doğru" çıkar. `review_logs.ai_checked` işaretlenir.
-   - Bütçe dolarsa ya da Gemini hata verirse "yarın tekrar dene" gösterilir, belirsiz cevaplar yanlış sayılır ve itiraz edilebilir.
+   - Bütçe dolarsa ya da Gemini hata verirse sebebe göre Türkçe mesaj gösterilir (kota / yoğun / bağlantı …, 7.1); belirsiz cevaplar yanlış sayılır ve itiraz edilebilir.
    - Mini sınav (kaydedilmez) yapay zekâya gitmez.
 
 ### 5.7 Cümle kurma
@@ -229,7 +257,7 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
   - Senin kurduğun cümleler
   - Geçmiş: her tekrar ve sınav cevabı
   - Sonraki tekrar tarihi ve tahmini hatırlama olasılığı
-- **Eylemler:** Anlamı düzenle, alternatif ekle, askıya al, sıfırla, elle kelime ekle. Yapay zekâ açıksa anlamlar otomatik doldurulur (günlük bütçe kontrolüyle, `ai_usage`).
+- **Eylemler:** Anlamı düzenle, alternatif ekle, askıya al, sıfırla, "Çok kolay"ı geri al (5.2b), elle kelime ekle. Yapay zekâ açıksa anlamlar otomatik doldurulur (günlük bütçe kontrolüyle, `ai_usage`).
   - "Oturmuş" = tekrarda ve aralığı en az 21 gün.
   - Anlam düzenleme liste kelimesinde kullanıcının özel anlamlarına (`user_words.custom_tr`), elle eklenen kelimede kelimenin kendisine yazılır. Alternatif `accepted_answers_en`'e eklenir.
   - Hiç görülmemiş kelimede düzenleme "dokunulmamış" bir kayıt açar (`status='new'`, `introduced_on` boş); kelime kuyruktaki sırasını korur.
@@ -256,6 +284,19 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - **Açık yerler:** Kelime kartının arka yüzü (çevrildikten sonra: kelime ve örnek cümle), kelime bankası (örnek cümle, tanım, kendi cümlelerin), cümle kurma (hedef kelime, örnek cümle, kayıtlı cümleler, düzeltme ve hatalar), günlük yazı (konu, yazı, düzeltme, hatalar, daha iyi kelimeler), hata defteri, sınavların cevaptan sonraki doğru cevapları ve sonuç listeleri, hata alıştırmasının cevaptan sonraki doğru cevabı, video başlıkları ve "Ne öğrendin" geri bildirimi, IELTS Writing sorusu, yanıtı ve geri bildirimi, IELTS Reading metni (gönderimden önce de), Reading/Listening sonuç ekranı (sorular, cevaplar, metin, Listening metni), Speaking konu, kart, sorular, transkriptler ve geri bildirim, okuyucu özet geri bildirimi, haftalık "en zor kelimeler".
 - **Kapalı yerler (cevabı ele vermesin):** Sınav/test sorusundaki kelime (grup sınavı, mini sınav, günlük test, yazılı tekrar), hata alıştırması sorusu (cevaptan önce), Reading/Listening soruları ve şıkları ile Listening yedek metni (gönderimden önce), kartın arka yüzü (çevrilmeden önce), seviye tespiti listesi, bütün yazı kutuları, canlı konuşma transkripti.
 - **"Desteme ekle":** 8.1'deki kurallarla. Kelime listede yoksa kaynak kitapta `book`, videoda `video`, diğer her yerde `manual` olur; örnek cümlesi dokunulan cümle. Listede varsa öne alınır ve cümle `user_words.notes`'a ekranın adıyla (ör. "Günlük: …") yazılır.
+
+
+### 5.11 Zorluk ağırlığı (2026-12-05)
+Zor kelimeler daha sık, kolaylar daha seyrek gelsin diye her öğreniliyor/tekrardaki kelimeye bir ağırlık hesaplanır (`src/lib/study/weighting.ts`, saf ve testli):
+
+`ağırlık = 1 + 2·min(son 14 gündeki yanlış, 3) + 1,5·min(lapses, 4) + max(0, (difficulty − 5) / 2) + (stability < 7 gün ise 1) − (son 3 cevap doğruysa 1)`, en az 0,5.
+
+- "Yanlış" ve "son 3 cevap" `review_logs`'tan okunur (bütün türler: tekrar, yazılı tekrar, grup sınavı, günlük test). Oturum içi ek tur cevapları kaydedilmediği için sayılmaz.
+- **Günlük testin ek kelimeleri:** Aday havuzu = öğreniliyor/tekrardaki kelimelerden son 14 günde yanlışı olan, `lapses ≥ 2` ya da `difficulty ≥ 7` olanlar (bugünün kelimeleri hariç). En fazla 8 kelime, ağırlıkla orantılı olasılıkla, tekrarsız seçilir. Rastgelelik tarih + kullanıcıdan türetilen tohumla deterministiktir (liste zaten günlük sabitlenir).
+- **Tekrar:** Sınır aşılınca seçim ve yazılı sorunun yeri (5.5).
+- **Grup sınavı:** Gruptaki her kelime zaten bir kez sorulur; ağırlık seçim yapmaz. Zorlar oturum sonu tekrarda yeniden gelir.
+- **Hata defteri** kelime değil dilbilgisi hatası tutar (`error_log.norm_key`); kelimeyle güvenilir eşleşmediği için ağırlığa girmez.
+- FSRS'e yalnızca günün ilk cevabı işlenir; ağırlık ve oturum içi tekrarlar FSRS'i değiştirmez.
 
 ---
 
@@ -309,6 +350,24 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
 - `GEMINI_MODELS` listesindeki modeller sırayla denenir. Hata, zaman aşımı (20 sn) ya da kota dolması durumunda sıradakine geçilir.
 - Çıktılar zod şemalarıyla doğrulanır (`generateObject` / `Output.object`).
 - Her çağrı `ai_usage` tablosuna yazılır (tarih, özellik, model, başarılı mı) ve günlük bütçe kontrol edilir.
+- **Hata sebebi (2026-12-05):** Başarısız her denemede sebep (`ai_usage.reason`) ve HTTP kodu (`ai_usage.status_code`, varsa) yazılır; sunucu loguna anahtar ve istem metni içermeyen tek satır (`[ai] özellik model sebep kod`) basılır. Sebepler:
+  - `quota`: 429 / RESOURCE_EXHAUSTED (Google kotası)
+  - `busy`: 500/503 (model yoğun; aynı model 2 ve 5 sn sonra yeniden denenir)
+  - `timeout`: zaman aşımı
+  - `network`: bağlantı hatası (fetch failed, ECONNRESET, ENOTFOUND …)
+  - `config`: 400/401/403/404 (geçersiz anahtar, bulunamayan model, desteklenmeyen istek)
+  - `invalid_output`: model şemaya uymayan cevap verdi
+  - `error`: diğer
+- **Kullanıcıya gösterilen sebep:** Zincirin bütün denemelerinden tek sebep çıkarılır: bütün modeller kota → "kota"; yoksa öncelik sırası bağlantı → ayar → zaman aşımı → yoğun → bozuk cevap → bilinmeyen. Uygulama bütçesi doluysa "bütçe", ayar kapalıysa "kapalı". Bütün yapay zekâ ekranları aynı Türkçe metinleri kullanır (`tr.ai.fail`):
+  - kota: "Google'ın günlük ücretsiz yapay zekâ kotası doldu. Her gün 11:00 civarı yenilenir."
+  - bütçe: "Uygulamanın bugünkü yapay zekâ sınırı doldu, yarın tekrar dene."
+  - yoğun: "Yapay zekâ modeli şu an çok yoğun. Birkaç dakika sonra tekrar dene."
+  - zaman aşımı: "Yapay zekâ zamanında cevap vermedi. Biraz sonra tekrar dene."
+  - bağlantı: "Yapay zekâya bağlanılamadı (bağlantı koptu). İnternetini kontrol edip tekrar dene."
+  - ayar: "Yapay zekâ ayarlarında sorun var (anahtar ya da model adı). Bu senin hatan değil; ayarların düzeltilmesi gerekiyor."
+  - bozuk cevap: "Yapay zekâ anlaşılmayan bir cevap verdi. Tekrar dene."
+  - bilinmeyen: "Yapay zekâ şu an çalışmadı. Biraz sonra tekrar dene."
+  - Ekranın kendi ek cümlesi (ör. "belirsiz cevaplar yanlış sayıldı, itiraz edebilirsin", "yazın kaydedildi") bu metnin ardına eklenir.
 - Bütün sistem talimatları `src/lib/prompts/` altında durur. Geri bildirim dili Türkçe, düzeltmeler İngilizcedir. Seviye ayarlardaki CEFR'e göre ayarlanır.
 - Kullanıcı 18 yaşından küçük olabilir. İçerik yaşa uygun olur, uygunsuz istekler reddedilir.
 
@@ -511,15 +570,15 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `speaking_ai_notice_at` (ses bilgi notu onayı, boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (eski: bitti/geçildi; artık okunmaz), `placement_page` (seviye tespitinde kaldığı sayfa), `placement_completed_at` (son sayfada bitirildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `created_at` |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `speaking_ai_notice_at` (ses bilgi notu onayı, boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (eski: bitti/geçildi; artık okunmaz), `placement_page` (seviye tespitinde kaldığı sayfa), `placement_completed_at` (son sayfada bitirildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `quick_check_snooze_until` (hızlı kontrol önerisinin ertelendiği son gün, 5.2a), `created_at` |
 | `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/video/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual/book/video ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual`, `book` ve `video` kelimesini ekleyip düzenleyebilir |
-| `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1) |
+| `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1), `known_reason` (too_easy/already_known/placement/quick_check, boş olabilir), `known_at`, `status_before_known` ("Çok kolay" geri alınınca dönülecek durum, 5.2b) |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
 | `study_days` | `user_id`, `study_date` (PK birlikte), `tasks jsonb` (her görevin durumu ve sayıları), `daily_test_score`, `xp`, `completed_at`, `frozen bool`, `minutes` |
 | `quiz_attempts` | `id`, `user_id`, `kind` (group/daily/error_review), `study_date`, `items jsonb`, `score`, `created_at` |
 | `sentences` | `id`, `user_id`, `word_id`, `text`, `ai_feedback jsonb`, `corrected`, `ok bool`, `created_at` |
 | `badges` | `user_id`, `badge_key`, `earned_at` |
-| `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `created_at` |
+| `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `reason` (başarısızsa: quota/busy/timeout/network/config/invalid_output/error), `status_code` (HTTP kodu, varsa), `created_at` |
 | `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/video/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
 | `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `books` (A3) | `id`, `user_id`, `title`, `author`, `format` (epub/pdf), `storage_path` (yerel kitapta boş), `local_only bool`, `source` (upload/gutenberg), `gutenberg_id` (`(user_id, gutenberg_id)` tekil), `size_bytes`, `progress jsonb` (konum, yüzde), `minutes_read`, `coverage` (0–1), `coverage_at`, `finished_at` (%98), `created_at`, `updated_at` |

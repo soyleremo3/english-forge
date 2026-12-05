@@ -5,12 +5,14 @@ import { useState, useTransition } from "react";
 import { requestJournalFeedbackAction } from "@/app/(app)/journal/actions";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { tr } from "@/i18n/tr";
+import { aiFailText } from "@/lib/ai-fail-text";
+import type { AiFailReason } from "@/lib/ai-task";
 
 /** Gönderilmemiş (ya da yapay zekâ hata vermiş) yazı için sonradan geri bildirim isteği. */
-export function RequestFeedbackButton({ id, initialError }: { id: number; initialError?: "budget" | "other" }) {
+export function RequestFeedbackButton({ id, initialError }: { id: number; initialError?: AiFailReason }) {
   const router = useRouter();
   const hydrated = useHydrated();
-  const [error, setError] = useState<"budget" | "other" | undefined>(initialError);
+  const [error, setError] = useState<AiFailReason | undefined>(initialError);
   const [pending, startTransition] = useTransition();
 
   const send = () => {
@@ -18,7 +20,7 @@ export function RequestFeedbackButton({ id, initialError }: { id: number; initia
     startTransition(async () => {
       const res = await requestJournalFeedbackAction(id);
       if (res && !res.ok) {
-        setError(res.reason === "budget" ? "budget" : "other");
+        setError(res.reason);
         return;
       }
       router.refresh();
@@ -29,7 +31,7 @@ export function RequestFeedbackButton({ id, initialError }: { id: number; initia
     <div className="space-y-2">
       {error && (
         <p role="alert" className="rounded-xl bg-warning/10 px-4 py-3 text-sm">
-          {error === "budget" ? tr.ai.budgetFull : tr.ai.tryTomorrowShort}
+          {aiFailText(error, tr.journal.savedNoFeedback)}
         </p>
       )}
       <p className="text-xs text-muted">{tr.journal.privacy}</p>
