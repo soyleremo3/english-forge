@@ -27,6 +27,13 @@ export const dailyTestProgressSchema = taskProgressSchema.extend({
 
 export type DailyTestProgress = z.infer<typeof dailyTestProgressSchema>;
 
+/** AP görevi: en az 10 soruluk pratik oturumu bitti mi (AP_SPEC 8). */
+export const apProgressSchema = taskProgressSchema.extend({
+  practiced: z.boolean().default(false),
+});
+
+export type ApProgress = z.infer<typeof apProgressSchema>;
+
 export const storedTasksSchema = z.object({
   review: taskProgressSchema.optional(),
   new_words: newWordsProgressSchema.optional(),
@@ -42,6 +49,11 @@ export const storedTasksSchema = z.object({
   listening: taskProgressSchema.optional(),
   /** Konuşma (SPEC 4, 9.2): count = bugün kaydedilen konuşma saniyesi; done = 120 sn */
   speaking: taskProgressSchema.optional(),
+  /**
+   * AP (docs/AP_SPEC.md 8): count = bugün ilk kez cevaplanan AP sorusu; practiced = en az 10 soruluk bir pratik
+   * oturumu bitti; done = practiced ve vadesi gelen AP kartı kalmadı (görev bitişi XP'si bir kez verilir).
+   */
+  ap: apProgressSchema.optional(),
   /** Hızlı kontrol (SPEC 5.2a): bugün kaydedilen tur sayısı. Görev değildir. */
   quick_check: z.object({ rounds: z.number().int().min(0) }).optional(),
 });
@@ -87,6 +99,7 @@ export const TASK_HREFS: Record<TaskKey, string> = {
   reading: "/library",
   listening: "/videos",
   speaking: "/ielts/speaking",
+  ap: "/ap",
 };
 
 /** Hata tekrarı görevinin göründüğü günler (ISO: 3 = Çarşamba, 6 = Cumartesi). SPEC 7.4. */
@@ -109,7 +122,14 @@ export type TaskContext = {
   errorReviewDay?: boolean;
   /** Hata defterinde en az bir kayıt var mı */
   hasErrors?: boolean;
+  /** Şu an vadesi gelmiş AP kavram kartı sayısı (AP_SPEC 8) */
+  apDueCount?: number;
 };
+
+/** AP görevinin tamamlanma kuralı (AP_SPEC 8): pratik bitti ve vadesi gelen AP kartı kalmadı. */
+export function apTaskDone(progress: Pick<ApProgress, "done" | "practiced">, apDueCount: number): boolean {
+  return progress.done || (progress.practiced && apDueCount === 0);
+}
 
 function statusOf(done: boolean, count: number): TaskStatus {
   if (done) return "done";
@@ -128,6 +148,8 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
   const listening = tasks.listening ?? { done: false, count: 0 };
   const speaking = tasks.speaking ?? { done: false, count: 0 };
   const speakingDone = speaking.done || speaking.count >= SPEAKING_TASK_SECONDS;
+  const ap = tasks.ap ?? { done: false, count: 0, practiced: false };
+  const apDone = apTaskDone(ap, ctx.apDueCount ?? 0);
 
   // Tekrar: kart yoksa kendiliğinden tamam. Hedef, kalan kartlar + bugün yapılanlar (üst sınırlı).
   const reviewTotal = Math.min(ctx.dueCount + review.count, ctx.settings.review_cap);
@@ -206,6 +228,14 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
       total: SPEAKING_TASK_SECONDS / 60,
       auto: false,
       href: TASK_HREFS.speaking,
+    },
+    {
+      key: "ap",
+      status: statusOf(apDone, ap.count + (ap.practiced ? 1 : 0)),
+      count: ap.count,
+      total: null,
+      auto: false,
+      href: TASK_HREFS.ap,
     },
   ];
   // Hata tekrarı yalnızca haftanın iki gününde ve hata defteri boş değilse görünür.

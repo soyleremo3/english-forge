@@ -63,7 +63,16 @@ export function SettingsForm({
     undefined;
 
   const numberInput = (
-    key: "daily_new" | "group_size" | "min_sentences" | "review_cap" | "desired_retention" | "typed_review_every",
+    key:
+      | "daily_new"
+      | "group_size"
+      | "min_sentences"
+      | "review_cap"
+      | "desired_retention"
+      | "typed_review_every"
+      | "ap_daily_new"
+      | "ap_review_cap"
+      | "ap_daily_minutes",
     step = 1,
   ) =>
     field(
@@ -237,6 +246,15 @@ export function SettingsForm({
               className={inputClass}
             />,
           )}
+        </div>,
+      )}
+
+      {section(
+        tr.settings.sections.ap,
+        <div className="grid gap-4 sm:grid-cols-2">
+          {numberInput("ap_daily_new")}
+          {numberInput("ap_review_cap")}
+          {numberInput("ap_daily_minutes")}
         </div>,
       )}
 

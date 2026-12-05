@@ -81,6 +81,9 @@ async function main() {
       "videos",
       "video_topics",
       "ielts_attempts",
+      "ap_answers",
+      "ap_attempts",
+      "ap_card_states",
     ] as const) {
       await admin.from(t).delete().eq("user_id", userId);
     }

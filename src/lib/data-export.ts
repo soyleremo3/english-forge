@@ -26,6 +26,9 @@ export const USER_TABLES = [
   "videos",
   "video_topics",
   "ielts_attempts",
+  "ap_card_states",
+  "ap_attempts",
+  "ap_answers",
 ] as const;
 
 type UserTable = (typeof USER_TABLES)[number];

@@ -11,10 +11,11 @@ export const taskKeys = [
   "reading",
   "listening",
   "speaking",
+  "ap",
 ] as const;
 export type TaskKey = (typeof taskKeys)[number];
 
-/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı, Okuma, Dinleme ve Konuşma varsayılan isteğe bağlı. */
+/** Varsayılan zorunlu görevler (SPEC 4): 1–4. Günlük yazı, Hata tekrarı, Okuma, Dinleme, Konuşma ve AP varsayılan isteğe bağlı. */
 export const DEFAULT_REQUIRED_TASKS: TaskKey[] = ["review", "new_words", "daily_test", "sentences"];
 
 export const QUIZ_DIRECTIONS = ["mixed", "tr_en", "en_tr"] as const;
@@ -32,6 +33,10 @@ export const SETTINGS_LIMITS = {
   typed_review_every: { min: 0, max: 20 },
   /** Okuyucu yazı boyutu, yüzde (SPEC 8.1) */
   reader_font_size: { min: 80, max: 200 },
+  /** AP kavram kartları (docs/AP_SPEC.md 4, 6) */
+  ap_daily_new: { min: 0, max: 20 },
+  ap_review_cap: { min: 10, max: 200 },
+  ap_daily_minutes: { min: 15, max: 90 },
 } as const;
 
 export const REVIEW_BUTTON_MODES = ["two", "four"] as const;
@@ -72,6 +77,12 @@ export const settingsSchema = z.object({
   /** Okuyucu yazı boyutu (%), bütün kitaplar için ortak (SPEC 8.1) */
   reader_font_size: z.number().int().min(L.reader_font_size.min).max(L.reader_font_size.max),
   reader_theme: z.enum(READER_THEMES),
+  /** AP: günlük yeni kavram kartı, günlük tekrar üst sınırı, günlük çalışma süresi (docs/AP_SPEC.md 4, 6) */
+  ap_daily_new: z.number().int().min(L.ap_daily_new.min).max(L.ap_daily_new.max),
+  ap_review_cap: z.number().int().min(L.ap_review_cap.min).max(L.ap_review_cap.max),
+  ap_daily_minutes: z.number().int().min(L.ap_daily_minutes.min).max(L.ap_daily_minutes.max),
+  /** AP kaydı yapıldığı an (AP_SPEC 8); doluysa kayıt hatırlatma kartı görünmez */
+  ap_registered_at: z.iso.datetime({ offset: true }).nullable(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -97,6 +108,10 @@ export const DEFAULT_SETTINGS: Settings = {
   cefr: "A2",
   reader_font_size: 100,
   reader_theme: "light",
+  ap_daily_new: 5,
+  ap_review_cap: 50,
+  ap_daily_minutes: 45,
+  ap_registered_at: null,
 };
 
 /**
@@ -122,6 +137,7 @@ export const formSettingsSchema = settingsSchema.omit({
   reader_theme: true,
   ielts_target_band: true,
   speaking_ai_notice_at: true,
+  ap_registered_at: true,
 });
 export type FormSettings = z.infer<typeof formSettingsSchema>;
 export type FormSettingsKey = keyof FormSettings;
@@ -143,6 +159,9 @@ export const settingsFormSchema = z.object({
   journal_ai: z.boolean(),
   ielts_target_date: z.string().transform((v) => (v === "" ? null : v)),
   cefr: z.string(),
+  ap_daily_new: z.coerce.number(),
+  ap_review_cap: z.coerce.number(),
+  ap_daily_minutes: z.coerce.number(),
 }).pipe(formSettingsSchema);
 
 export type SettingsFieldErrors = Partial<Record<FormSettingsKey, string[]>>;
@@ -167,6 +186,9 @@ export function parseSettingsForm(
     journal_ai: formData.get("journal_ai") === "on",
     ielts_target_date: text("ielts_target_date"),
     cefr: text("cefr"),
+    ap_daily_new: text("ap_daily_new"),
+    ap_review_cap: text("ap_review_cap"),
+    ap_daily_minutes: text("ap_daily_minutes"),
   });
   if (parsed.success) return { ok: true, settings: parsed.data };
   return { ok: false, errors: z.flattenError(parsed.error).fieldErrors as SettingsFieldErrors };

@@ -25,6 +25,15 @@ const IELTS_ITEMS = [
   { href: "/ielts/listening", ...t.items.ieltsListening },
 ] as const;
 
+// AP sınavları (docs/AP_SPEC.md 3): alt menüde ayrı sekme yok; buradan ve Bugün'deki AP görevinden açılır.
+const AP_ITEMS = [
+  { href: "/ap", ...t.items.apHome },
+  { href: "/ap/cards", ...t.items.apCards },
+  { href: "/ap/practice", ...t.items.apPractice },
+  { href: "/ap/mistakes", ...t.items.apMistakes },
+  { href: "/ap/resources", ...t.items.apResources },
+] as const;
+
 // Yöntemler (SPEC 10): nasıl çalışılacağı; Çalış sayfasının sonunda.
 const GUIDE_ITEMS = [{ href: "/methods", ...t.items.methods }] as const;
 
@@ -57,6 +66,7 @@ export default function StudyPage() {
       <Group title={t.words} items={WORD_ITEMS} />
       <Group title={t.writing} items={WRITING_ITEMS} />
       <Group title={t.ielts} items={IELTS_ITEMS} />
+      <Group title={t.ap} items={AP_ITEMS} />
       <Group title={t.guide} items={GUIDE_ITEMS} />
     </section>
   );

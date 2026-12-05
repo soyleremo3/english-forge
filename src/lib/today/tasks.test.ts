@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_REQUIRED_TASKS } from "@/lib/settings";
 import {
+  apTaskDone,
   buildTaskViews,
   dayProgress,
   ERROR_REVIEW_WEEKDAYS,
@@ -17,6 +18,25 @@ const ctx = (dueCount: number): TaskContext => ({
 
 const statusOf = (views: ReturnType<typeof buildTaskViews>) =>
   Object.fromEntries(views.map((v) => [v.key, v.status]));
+
+describe("AP görevi (docs/AP_SPEC.md 8)", () => {
+  const apView = (ap: { done: boolean; count: number; practiced: boolean }, apDueCount: number) =>
+    buildTaskViews({ ap }, { ...ctx(0), apDueCount }).find((v) => v.key === "ap");
+
+  it("pratik bitti ve vadesi gelen AP kartı yoksa tamam", () => {
+    expect(apView({ done: false, count: 10, practiced: true }, 0)?.status).toBe("done");
+    expect(apTaskDone({ done: false, practiced: true }, 0)).toBe(true);
+  });
+  it("vadesi gelen AP kartı varsa ya da pratik bitmediyse tamam değil", () => {
+    expect(apView({ done: false, count: 10, practiced: true }, 3)?.status).toBe("in_progress");
+    expect(apView({ done: false, count: 4, practiced: false }, 0)?.status).toBe("in_progress");
+    expect(apView({ done: false, count: 0, practiced: false }, 0)?.status).toBe("pending");
+  });
+  it("bir kez tamamlanan görev tamam kalır; varsayılan isteğe bağlı", () => {
+    expect(apView({ done: true, count: 10, practiced: true }, 5)?.status).toBe("done");
+    expect(apView({ done: false, count: 0, practiced: false }, 0)?.href).toBe("/ap");
+  });
+});
 
 describe("parseTasks", () => {
   it("bozuk ya da boş jsonb'yi boş görev listesine çevirir", () => {
@@ -38,6 +58,7 @@ describe("buildTaskViews", () => {
       reading: "pending",
       listening: "pending",
       speaking: "pending",
+      ap: "pending",
     });
     expect(views.find((v) => v.key === "review")?.total).toBe(12);
     expect(views.find((v) => v.key === "new_words")?.total).toBe(8);

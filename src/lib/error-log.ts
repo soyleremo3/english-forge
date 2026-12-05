@@ -5,7 +5,7 @@ import { ERROR_CATEGORIES } from "@/lib/prompts/sentence-check";
 export { ERROR_CATEGORIES };
 export type ErrorCategory = (typeof ERROR_CATEGORIES)[number];
 
-export const ERROR_SOURCES = ["sentence", "journal", "reading", "video", "ielts_writing", "speaking"] as const;
+export const ERROR_SOURCES = ["sentence", "journal", "reading", "video", "ielts_writing", "speaking", "ap_csa"] as const;
 export type ErrorSource = (typeof ERROR_SOURCES)[number];
 
 /** Yapay zekânın döndürdüğü tek hata (cümle, günlük yazı ...). */

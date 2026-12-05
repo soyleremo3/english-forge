@@ -30,6 +30,10 @@ export const XP = {
   video: 20,
   /** Konuşma: günde toplam 2 dk, günde bir kez (SPEC 6, 9.2) */
   speaking: 30,
+  /** AP (docs/AP_SPEC.md 8): ilk cevabı doğru soru, cevaplanan kart (günde ilk kez), görev bitişi (bir kez) */
+  apCorrect: 3,
+  apCard: 2,
+  apTaskFinish: 20,
 } as const;
 
 /** Bugünün n'inci okuma dakikası XP verir mi: ilk 60 dakika 1'er XP, sonrası 0. */

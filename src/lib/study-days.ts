@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { countApDue } from "@/lib/ap/due-server";
 import { resolveSettings, type Settings, type TaskKey } from "@/lib/settings";
 import { type LevelInfo, levelFromXp, replayStreak, type StreakState, XP } from "@/lib/gamification";
 import { estimateDayMinutes, syncBadges } from "@/lib/gamification-server";
@@ -130,7 +131,7 @@ async function hasErrorLog(supabase: Db, userId: string): Promise<boolean> {
 export async function loadToday(supabase: Db, userId: string, now: Date = new Date()): Promise<TodayState> {
   const date = getStudyDate(now);
   const errorReviewDay = ERROR_REVIEW_WEEKDAYS.includes(isoWeekday(date));
-  const [profile, initialDay, dueCount, history, minutes, hasErrors] = await Promise.all([
+  const [profile, initialDay, dueCount, history, minutes, hasErrors, apDueCount] = await Promise.all([
     loadProfile(supabase, userId),
     ensureStudyDay(supabase, userId, date),
     countDueReviews(supabase, userId, now),
@@ -138,11 +139,12 @@ export async function loadToday(supabase: Db, userId: string, now: Date = new Da
     estimateDayMinutes(supabase, userId, date),
     // Hata tekrarı yalnızca haftanın iki gününde görünür; diğer günlerde sorgu yapılmaz.
     errorReviewDay ? hasErrorLog(supabase, userId) : Promise.resolve(false),
+    countApDue(supabase, userId, now),
   ]);
   const { settings } = profile;
 
   const tasks = parseTasks(initialDay.tasks);
-  const views = buildTaskViews(tasks, { dueCount, settings, errorReviewDay, hasErrors });
+  const views = buildTaskViews(tasks, { dueCount, settings, errorReviewDay, hasErrors, apDueCount });
   const progress = dayProgress(views, settings.required_tasks);
 
   // Zorunlu görevler bir görev güncellemesi olmadan da tamamlanmış olabilir
@@ -240,15 +242,17 @@ export async function updateDayTasks(
   userId: string,
   date: IsoDate,
   mutate: (tasks: StoredTasks) => StoredTasks,
-  options: { xpDelta?: number; extra?: { daily_test_score?: number } } = {},
+  options: { xpDelta?: number | (() => number); extra?: { daily_test_score?: number } } = {},
 ): Promise<void> {
   const day = await ensureStudyDay(supabase, userId, date);
   const tasks = mutate(parseTasks(day.tasks));
+  // İşlev verilirse mutate'ten sonra hesaplanır (ör. görev bu güncellemeyle bittiyse bitiş XP'si).
+  const xpDelta = typeof options.xpDelta === "function" ? options.xpDelta() : options.xpDelta;
   const { error } = await supabase
     .from("study_days")
     .update({
       tasks: tasks as unknown as JsonValue,
-      ...(options.xpDelta ? { xp: day.xp + options.xpDelta } : {}),
+      ...(xpDelta ? { xp: day.xp + xpDelta } : {}),
       ...(options.extra ?? {}),
     })
     .eq("user_id", userId)

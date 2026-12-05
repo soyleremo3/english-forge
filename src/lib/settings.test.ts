@@ -66,6 +66,9 @@ describe("parseSettingsForm", () => {
       journal_ai: null,
       ielts_target_date: "2028-05-01",
       cefr: "B1",
+      ap_daily_new: "5",
+      ap_review_cap: "50",
+      ap_daily_minutes: "45",
       ...overrides,
     };
     const fd = new FormData();
@@ -96,6 +99,9 @@ describe("parseSettingsForm", () => {
         journal_ai: false,
         ielts_target_date: "2028-05-01",
         cefr: "B1",
+        ap_daily_new: 5,
+        ap_review_cap: 50,
+        ap_daily_minutes: 45,
       },
     });
   });
@@ -106,6 +112,13 @@ describe("parseSettingsForm", () => {
     if (!res.ok) {
       expect(Object.keys(res.errors).sort()).toEqual(["daily_new", "group_size", "required_tasks"]);
     }
+  });
+
+  it("AP sınırları (docs/AP_SPEC.md 8): yeni kart 0–20, tekrar 10–200, süre 15–90", () => {
+    const res = parseSettingsForm(form({ ap_daily_new: "21", ap_review_cap: "5", ap_daily_minutes: "100" }));
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(Object.keys(res.errors).sort()).toEqual(["ap_daily_minutes", "ap_daily_new", "ap_review_cap"]);
+    expect(parseSettingsForm(form({ ap_daily_new: "0" })).ok).toBe(true);
   });
 
   it("boş IELTS tarihi null olur", () => {

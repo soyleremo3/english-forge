@@ -17,6 +17,7 @@ export const DICTIONARY_CONTEXTS = [
   "ielts",
   "speaking",
   "weekly",
+  "ap",
 ] as const;
 export type DictionaryContext = (typeof DICTIONARY_CONTEXTS)[number];
 

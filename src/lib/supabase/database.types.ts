@@ -54,6 +54,152 @@ export type Database = {
         }
         Relationships: []
       }
+      ap_answers: {
+        Row: {
+          attempt_id: number
+          chosen: number
+          correct: boolean
+          created_at: string
+          id: number
+          question_id: string
+          subject: string
+          unit: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_id: number
+          chosen: number
+          correct: boolean
+          created_at?: string
+          id?: never
+          question_id: string
+          subject: string
+          unit: number
+          user_id?: string
+        }
+        Update: {
+          attempt_id?: number
+          chosen?: number
+          correct?: boolean
+          created_at?: string
+          id?: never
+          question_id?: string
+          subject?: string
+          unit?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ap_answers_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "ap_attempts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ap_attempts: {
+        Row: {
+          correct: number
+          finished_at: string | null
+          id: number
+          mode: string
+          question_ids: string[]
+          started_at: string
+          subject: string
+          topic: string | null
+          total: number
+          unit: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct?: number
+          finished_at?: string | null
+          id?: never
+          mode: string
+          question_ids: string[]
+          started_at?: string
+          subject: string
+          topic?: string | null
+          total: number
+          unit?: number | null
+          user_id?: string
+        }
+        Update: {
+          correct?: number
+          finished_at?: string | null
+          id?: never
+          mode?: string
+          question_ids?: string[]
+          started_at?: string
+          subject?: string
+          topic?: string | null
+          total?: number
+          unit?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ap_card_states: {
+        Row: {
+          card_id: string
+          created_at: string
+          difficulty: number
+          due: string
+          elapsed_days: number
+          id: number
+          introduced_on: string
+          lapses: number
+          last_review: string | null
+          learning_steps: number
+          reps: number
+          scheduled_days: number
+          stability: number
+          state: number
+          subject: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          card_id: string
+          created_at?: string
+          difficulty?: number
+          due: string
+          elapsed_days?: number
+          id?: never
+          introduced_on: string
+          lapses?: number
+          last_review?: string | null
+          learning_steps?: number
+          reps?: number
+          scheduled_days?: number
+          stability?: number
+          state?: number
+          subject: string
+          user_id?: string
+        }
+        Update: {
+          card_id?: string
+          created_at?: string
+          difficulty?: number
+          due?: string
+          elapsed_days?: number
+          id?: never
+          introduced_on?: string
+          lapses?: number
+          last_review?: string | null
+          learning_steps?: number
+          reps?: number
+          scheduled_days?: number
+          stability?: number
+          state?: number
+          subject?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       badges: {
         Row: {
           badge_key: string

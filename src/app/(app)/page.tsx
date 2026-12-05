@@ -2,12 +2,15 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BadgeCheck } from "@/components/badges/badge-check";
 import { DevClockBanner } from "@/components/dev/dev-tools-panel";
+import { RegistrationCard } from "@/components/ap/registration-card";
 import { QuickCheckCard } from "@/components/quick-check/quick-check-card";
 import { Celebration } from "@/components/today/celebration";
 import { ProgressRing } from "@/components/today/progress-ring";
 import { TaskList } from "@/components/today/task-list";
 import { SuggestionCard, WeeklyReportCard } from "@/components/today/weekly-cards";
 import { tr } from "@/i18n/tr";
+import { loadApContent } from "@/lib/ap/content";
+import { showRegistration } from "@/lib/ap/plan";
 import { requireUser } from "@/lib/auth/current-user";
 import { decideDailyNew, isSunday } from "@/lib/gamification";
 import { loadBadges, loadDaySummary, loadWeekReport, loadWeeklySuggestion } from "@/lib/gamification-server";
@@ -72,6 +75,9 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
       {placement.completed && quickOffer === "offer" && <QuickCheckCard />}
       {streak.broken && <StreakBrokenCard longest={streak.longest} restarted={streak.todayDone} />}
       {suggestion?.show && <SuggestionCard decision={suggestion.decision} />}
+      {showRegistration(date, loadApContent().course.registration.display_last_day, today.settings.ap_registered_at) && (
+        <RegistrationCard />
+      )}
 
       <section className="flex items-center gap-5 rounded-2xl border border-border bg-surface p-5">
         <ProgressRing done={progress.done} total={progress.total} />
