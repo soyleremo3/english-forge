@@ -17,6 +17,7 @@
  *   "ielts": IELTS ana ekranı ve Writing Task 1/2 (yapay zekâ sahte modda).
  *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
  *   "too-easy": "Çok kolay" + geri al, oturum sonu tekrar, hızlı kontrol önerisi (son 10 kelime "çok kolay").
+ *   "ap": AP CSA ana ekranı, kavram kartları, pratik, Yanlışlarım, Bugün'deki AP görevi (yapay zekâ yok).
  *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
  */
@@ -230,6 +231,8 @@ async function main() {
     { name: "speaking", specs: ["e2e/speaking.dev.spec.ts"], prepare: prepareAi },
     // IELTS Reading ve Listening alıştırmaları (SPEC 9.4): sahte yapay zekâ.
     { name: "ielts-practice", specs: ["e2e/ielts-practice.dev.spec.ts"], prepare: prepareAi },
+    // AP sınavları, AP-1 (docs/AP_SPEC.md): yapay zekâ yok; seviye tespiti bitmiş, AP kaydı yapılmamış.
+    { name: "ap", specs: ["e2e/ap.dev.spec.ts"], prepare: prepareGamification },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     // Her yerde sözlük (SPEC 5.10): bugünün grubu bitmiş, yapay zekâ açık (sahte mod).
     { name: "dictionary", specs: ["e2e/dictionary.dev.spec.ts"], prepare: () => prepareStudy({ ai_enabled: true }) },

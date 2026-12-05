@@ -95,7 +95,8 @@ Hedef kullanıcı: Emrullah. Seviyesi B1'in biraz altı. Hedefi Nisan–Mayıs 2
     7. **Okuma (15 dk)** (Aşama 3): O gün okuyucuda 15 dakika okununca tamamlanır (8.1).
     8. **Dinleme** (Aşama 3): Bir videodan sonra "Ne öğrendin?" (en az 2 cümle, en az 15 kelime) kaydedilince tamamlanır (8.2).
     9. **Konuşma** (Aşama 4): Speaking Part 1/2/3 ya da 4/3/2 kayıtlarından o gün toplam en az 2 dakika konuşulunca tamamlanır (değerlendirme başarısız olsa da sayılır, 9.2).
-  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı, Okuma, Dinleme ve Konuşma varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
+    10. **AP** (bölüm 16, `docs/AP_SPEC.md` 8): En az 10 soruluk bir AP pratik oturumu bitince ve o günün vadesi gelen AP kart tekrarları kalmayınca tamamlanır.
+  - Ayarlar → "Zorunlu görevler": Günü tamamlamak için hangi görevlerin gerektiğini seçersin. Varsayılan 1–4; Günlük yazı, Hata tekrarı, Okuma, Dinleme, Konuşma ve AP varsayılan isteğe bağlıdır. O gün görünmeyen bir görev (ör. Pazartesi Hata tekrarı) zorunlu olsa da günü engellemez.
 - **Gün tamamlanınca:** Kutlama ekranı (konfeti, kapatılabilir), "Gün tamamlandı", seri +1, günün özeti (kelime, doğruluk, süre, XP).
 
 ---
@@ -264,7 +265,7 @@ Amaç: Son yeni kelimelerin çoğu "çok kolay" geliyorsa, sıradaki kelimeleri 
   - **Sıfırla:** Kelime hiç görülmemiş gibi olur (`status='new'`, `introduced_on` boş, FSRS alanları varsayılan). Özel anlamlar, alternatifler ve geçmiş korunur. NGSL kelimesi kuyruktaki sırasına, elle eklenen kelime ertesi günün başına döner.
   - **Askıya al:** Kelime ne yeni kelimelerde ne tekrarda görünür. Askıdan çıkınca kartı varsa FSRS durumuna döner.
 - **Dışa aktarma:** CSV ve Anki uyumlu TSV (mevcut filtrelerle).
-- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları (kitap kayıtları, okuma oturumları, sözlük önbelleği, videolar ve konu önerileri dahil; kitap dosyaları hariç) ve elle/kitaptan/videodan eklediği kelimeler tek JSON dosyası olarak iner.
+- **Verilerimi indir** (Ayarlar): Kullanıcının bütün tabloları (kitap kayıtları, okuma oturumları, sözlük önbelleği, videolar ve konu önerileri, AP kart durumları, pratik oturumları ve cevapları dahil; kitap dosyaları hariç) ve elle/kitaptan/videodan eklediği kelimeler tek JSON dosyası olarak iner.
 
 ### 5.9 Uyarlamalı günlük kelime sayısı
 - Başlangıç: Günde 8 kelime (1 grup).
@@ -322,6 +323,7 @@ Zor kelimeler daha sık, kolaylar daha seyrek gelsin diye her öğreniliyor/tekr
   | Okuma: dakika başına (günde en fazla 60) | 1 |
   | Video: "Ne öğrendin?" kaydı (günde bir kez) | 20 |
   | Konuşma: günde toplam ≥ 2 dk (günde bir kez) | 30 |
+  | AP: ilk cevabı doğru soru / cevaplanan kart (günde ilk kez) / AP görevi bitişi (bir kez), `docs/AP_SPEC.md` 8 | 3 / 2 / 20 |
 
 - **Seviye:** XP eşikleri, seviye n için yaklaşık `100 · n^1.5` toplam XP.
 - **Aktivite takvimi:** GitHub tarzı ısı haritası, son 12 ay. Renk koyuluğu o günün XP'sini gösterir. Donmuş günler farklı renkte.
@@ -409,7 +411,7 @@ Zor kelimeler daha sık, kolaylar daha seyrek gelsin diye her öğreniliyor/tekr
 
 ### 7.4 Hata defteri
 - **Rota:** `/errors` (liste), `/errors/practice` (alıştırma).
-- **Kaynaklar:** Cümleler, günlük, okuma özeti, video ("Ne öğrendin?"), IELTS yazma, konuşma.
+- **Kaynaklar:** Cümleler, günlük, okuma özeti, video ("Ne öğrendin?"), IELTS yazma, konuşma, AP CSA (`ap_csa`; yalnızca kaynak olarak tanımlı, kullanımı AP-2, `docs/AP_SPEC.md` 7).
 - **Alanlar:** Orijinal, düzeltilmiş, kategori, Türkçe kural, görülme sayısı, örnek cümle (hatanın geçtiği cümle ve düzeltilmişi). Kategoriler: article, tense, preposition, word choice, word order, spelling, agreement, other.
 - **Aynı hata:** Kategori + orijinal + düzeltilmiş (küçük harf, baş/son boşluksuz) aynıysa yeni kayıt açılmaz, görülme sayısı artar ve son görülme güncellenir.
 - **Liste:** Kategori filtresi (sayılarıyla), en sık görülen hatalar üstte.
@@ -575,7 +577,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 
 | Tablo | Önemli kolonlar |
 |---|---|
-| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `speaking_ai_notice_at` (ses bilgi notu onayı, boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark); `freezes_available`, `placement_done_at` (eski: bitti/geçildi; artık okunmaz), `placement_page` (seviye tespitinde kaldığı sayfa), `placement_completed_at` (son sayfada bitirildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `quick_check_snooze_until` (hızlı kontrol önerisinin ertelendiği son gün, 5.2a), `created_at` |
+| `profiles` | `user_id` (PK), `settings jsonb`: `daily_new` (8), `group_size` (8), `shuffle_rounds` (true), `quiz_direction` (mixed), `required_tasks`, `min_sentences` (3), `desired_retention` (0.9), `review_cap` (150), `review_buttons` (two/four, two), `typed_review_every` (5; 0 = kapalı), `tts_accent`, `ai_enabled`, `journal_ai`, `ielts_target_date` (boş olabilir), `ielts_target_band` (boş olabilir), `speaking_ai_notice_at` (ses bilgi notu onayı, boş olabilir), `cefr`, `reader_font_size` (100, %), `reader_theme` (light/dark), `ap_daily_new` (5), `ap_review_cap` (50), `ap_daily_minutes` (45), `ap_registered_at` (AP kaydı yapıldı, boş olabilir); `freezes_available`, `placement_done_at` (eski: bitti/geçildi; artık okunmaz), `placement_page` (seviye tespitinde kaldığı sayfa), `placement_completed_at` (son sayfada bitirildi), `weekly_decision_week` (uyarlamalı öneriye karar verilen haftanın Pazartesi'si), `quick_check_snooze_until` (hızlı kontrol önerisinin ertelendiği son gün, 5.2a), `created_at` |
 | `words` | `id`, `lemma`, `pos`, `tr_meanings text[]`, `en_alternatives text[]`, `en_definition`, `example_en`, `example_tr`, `source` (ngsl/nawl/book/video/manual), `rank`, `cefr`, `is_function_word bool`, `created_by` (manual/book/video ise kullanıcı); `(source, lemma, created_by)` tekil (nulls not distinct). Kullanıcı yalnızca kendi `manual`, `book` ve `video` kelimesini ekleyip düzenleyebilir |
 | `user_words` | `id`, `user_id`, `word_id`, `status` (new/learning/review/known/suspended), FSRS alanları (`due`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `reps`, `lapses`, `state`, `last_review`), `introduced_on date`, `custom_tr text[]`, `accepted_answers_en text[]` (TR→EN itirazları), `accepted_answers_tr text[]` (EN→TR itirazları), `notes`, `prioritized_at` (okuyucudan öne alındı, 5.1), `known_reason` (too_easy/already_known/placement/quick_check, boş olabilir), `known_at`, `status_before_known` ("Çok kolay" geri alınınca dönülecek durum, 5.2b) |
 | `review_logs` | `id`, `user_id`, `user_word_id`, `kind` (learn/review/group_quiz/daily_test/typed_review), `rating`, `direction`, `answer`, `result` (correct/almost/wrong), `ai_checked bool`, `created_at` |
@@ -584,7 +586,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `sentences` | `id`, `user_id`, `word_id`, `text`, `ai_feedback jsonb`, `corrected`, `ok bool`, `created_at` |
 | `badges` | `user_id`, `badge_key`, `earned_at` |
 | `ai_usage` | `id`, `user_id`, `day`, `feature`, `model`, `ok bool`, `reason` (başarısızsa: quota/busy/timeout/network/billing/config/invalid_request/invalid_output/error), `status_code` (HTTP kodu, varsa), `error_message` (Google'ın kısa mesajı, anahtarsız), `created_at` |
-| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/video/ielts_writing/speaking), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
+| `error_log` (A2) | `id`, `user_id`, `source` (sentence/journal/reading/video/ielts_writing/speaking/ap_csa), `original`, `corrected`, `category`, `rule_tr`, `example`, `example_corrected`, `times_seen`, `first_seen`, `last_seen`, `norm_key` (üretilmiş; `(user_id, norm_key)` tekil). Yazma `log_errors` RPC'siyle |
 | `journal_entries` (A2) | `id`, `user_id`, `entry_date`, `title`, `body`, `word_count`, `sent_to_ai`, `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `books` (A3) | `id`, `user_id`, `title`, `author`, `format` (epub/pdf), `storage_path` (yerel kitapta boş), `local_only bool`, `source` (upload/gutenberg), `gutenberg_id` (`(user_id, gutenberg_id)` tekil), `size_bytes`, `progress jsonb` (konum, yüzde), `minutes_read`, `coverage` (0–1), `coverage_at`, `finished_at` (%98), `created_at`, `updated_at` |
 | `reading_sessions` (A3) | `id`, `user_id`, `book_id`, `study_date`, `minutes`, `updated_at`; `(user_id, book_id, study_date)` tekil |
@@ -592,6 +594,10 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `videos` (A3) | `id`, `user_id`, `source` (catalog/user), `catalog_key` (`(user_id, catalog_key)` tekil), `kind` (video/playlist), `youtube_id`, `list_id`, `title`, `url` (`(user_id, url)` tekil), `level` (CEFR), `tags text[]`, `watched_at`, `summary` ("Ne öğrendin?"), `ai_feedback jsonb`, `created_at`, `updated_at` |
 | `video_topics` (A3) | `user_id`, `study_date` (PK birlikte), `topics jsonb` (konu, arama ifadesi, gerekçe), `origin` (ai/fallback), `created_at` |
 | `ielts_attempts` (A4) | `id`, `user_id`, `kind` (writing_task1/writing_task2/speaking_part1/speaking_part2/speaking_part3/speaking_432/reading/listening), `study_date`, `prompt jsonb` (konu metni, Task 2 türü, Task 1 grafik verisi, köken ai/bank), `response`, `word_count`, `duration_seconds`, `time_limit_seconds`, `overtime_seconds`, `band_estimate` (tahmini görev bandı), `bands jsonb` (dört kriter), `feedback jsonb`, `sent_to_ai`, `audio_path` (kullanılmaz; ses sunucuya kaydedilmez, 9.2), `created_at`, `updated_at` |
+
+| `ap_card_states` (AP) | `id`, `user_id`, `subject` (ap_csa), `card_id`, FSRS alanları, `introduced_on`; `(user_id, subject, card_id)` tekil (`docs/AP_SPEC.md` 10) |
+| `ap_attempts` (AP) | `id`, `user_id`, `subject`, `mode` (practice/mistakes), `unit`, `topic`, `question_ids text[]`, `total`, `correct`, `started_at`, `finished_at` |
+| `ap_answers` (AP) | `id`, `user_id`, `attempt_id`, `subject`, `question_id`, `unit`, `chosen`, `correct`, `created_at`; `(attempt_id, question_id)` tekil (yalnızca ilk cevap) |
 
 Şema değişiklikleri `supabase/migrations/` altında SQL migration olarak tutulur.
 

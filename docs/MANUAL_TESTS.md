@@ -464,6 +464,24 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun (bankada olmayan k
 | 26.2 | Birkaç gün boyunca günlük testin ek kelimeleri | Sık yanlış yaptığın kelimeler daha sık gelir; iyi bildiklerin seyrek |
 | 26.3 | Tekrar kartlarında yazılı soru | Her 5 kartta bir; çoğunlukla en zorlandığın kart yazılı sorulur |
 
+## 27. AP-1 — AP Computer Science A (`+test` hesabı, docs/AP_SPEC.md)
+
+Otomatik test (`e2e/ap.dev.spec.ts`, masaüstü + iPhone) bunların hepsini `+e2e` hesabıyla yapıyor; burada gerçek telefonda görünüm ve his için. 27.8 yalnızca senin yapabileceğin bir doğrulama.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 27.1 | Bugün ekranı | "AP kaydını tamamla" kartı (son gün 4 Mart 2027, 279 dolar, Prometric bağlantısı); görev listesinde "AP · isteğe bağlı" |
+| 27.2 | Çalış → AP sınavları → AP ana ekranı | "Sınava N gün", 12 Mayıs 2027 · Session 2, bu haftanın ünitesi, haftalık plan (son 4 hafta deneme), ünite ilerlemesi, en altta "Son doğrulama: 5 Aralık 2026" |
+| 27.3 | AP kavram kartları: çevir, Bilemedim / Bildim | Günde 5 yeni kart (Ayarlar → AP sınavları'ndan değişir); kod bloğu eşaralıklı ve renkli, telefonda kendi içinde yana kayar, sayfa kaymaz; koda dokununca sözlük açılmaz, açıklamaya dokununca açılır |
+| 27.4 | AP pratik: Ünite 1, 10 soru; bir soruyu bilerek yanlış yap | Cevaptan önce soru metnine dokununca sözlük açılmaz; "Kontrol et" sonrası doğru şık yeşil, yanlış seçim kırmızı, Türkçe açıklama (dokununca sözlük açılır); sonda yalnızca yanlış soru "Tekrar turu 1 · puana girmez" olarak gelir; sonuç "10 sorudan 9 doğru" |
+| 27.5 | Pratiğin ortasında sayfayı yenile | Aynı sorudan devam eder |
+| 27.6 | Bugün ekranı (pratikten sonra) | AP görevi "Tamamlandı" (vadesi gelen AP kartı yoksa) |
+| 27.7 | Yanlışlarım: ünite sekmeleri, "Yanlışlardan pratik başlat" | Yanlış soru listede; başka ünite sekmesinde "yanlış soru yok"; yalnızca yanlışlardan oturum açılır, doğru cevaplayınca listeden düşer |
+| 27.8 | **Bluebook editörü:** Bluebook'u indir, AP Computer Science A test preview'ını aç, açık uçlu soru (FRQ) editörünü incele | Sözdizimi renklendirmesi var mı, otomatik girinti var mı, başka yardım (otomatik tamamlama, parantez kapatma) var mı? Sonucu bana bildir; AP_SPEC'teki "DOĞRULANMADI" notu kaynağı "Bluebook test preview, kullanıcı gözlemi, <tarih>" olarak güncellenecek |
+| 27.9 | AP kaynakları | Her bağlantıda "Resmi" ya da "Yardımcı" etiketi; 2023–2025 FRQ'ları için "yeni biçimle tam uyumlu değil" notu; bağlantılar yeni sekmede açılır |
+| 27.10 | AP ana ekranında "Kaydoldum" | Kart AP ekranından ve Bugün'den kalkar |
+| 27.11 | Ayarlar → Verilerimi indir | JSON'da `ap_card_states`, `ap_attempts`, `ap_answers` var |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

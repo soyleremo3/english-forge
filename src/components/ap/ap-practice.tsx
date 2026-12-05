@@ -38,6 +38,12 @@ export function ApPractice({
   const current = useApPracticeStore((s) => s.current);
   const setCurrent = useApPracticeStore((s) => s.set);
 
+  // Sayfa açılırken bitmiş bir oturum kaldıysa (sonuç ekranından ayrılınmış) yeni kurulum gösterilir.
+  // Yarım kalan oturum ise kaldığı yerden devam eder.
+  useEffect(() => {
+    if (useApPracticeStore.getState().current?.session.done) setCurrent(null);
+  }, [setCurrent]);
+
   if (!hydrated) return <p className="text-muted">{tr.today.loading}</p>;
   if (current) return <Session state={current} setState={setCurrent} />;
   return (

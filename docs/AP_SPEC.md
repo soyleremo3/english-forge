@@ -69,7 +69,7 @@ Bu belge EnglishForge'un AP bölümünü tarif eder. Ana şartname `docs/SPEC.md
 data/ap/subjects.json            dersler: id, ad, durum (active | planned), sınav tarihi kaynağı
 data/ap/csa/course.json          AP CSA: üniteler, konular, hedefler, ağırlıklar, pratikler, sınav biçimi, tarihler, last_verified, forbidden_names
 data/ap/csa/cards.json           kavram kartları
-data/ap/csa/mcq.json             çoktan seçmeli sorular
+data/ap/csa/mcq-u1..u4.json      çoktan seçmeli sorular (ünite başına bir dosya)
 data/ap/csa/verification.json    Java doğrulama sonuçları (betik üretir, elle düzenlenmez)
 ```
 
@@ -156,7 +156,7 @@ Dört şık bilgisi CED'de açık bir cümle olarak geçmiyor. CED'deki örnek s
   - Bir şık seçilir, "Kontrol et" ile cevap gösterilir.
   - Doğru şık yeşil, seçilen yanlış şık kırmızı görünür; Türkçe açıklama açılır.
   - İlk cevap kaydedilir (`ap_answers`).
-- **Oturum sonu tekrar:** yanlış sorular en fazla 2 tur yeniden sorulur. Tekrar turları puana ve ağırlığa girmez. Mantık genelleştirilmiş `quiz-retry` (öğe kimliği `itemId`) ile kurulur; kelime sınavının davranışı değişmez.
+- **Oturum sonu tekrar:** yanlış sorular en fazla 2 tur yeniden sorulur (`MAX_RETRY_ROUNDS`, `src/lib/study/quiz-retry.ts`). Tekrar turları puana ve ağırlığa girmez. Mantık AP'ye özel saf durum makinesinde (`src/lib/ap/session.ts`); kelime sınavının koduna dokunulmaz.
 - **Oturum durumu:** Zustand + persist ile tutulur; sayfa yenilenince kaldığı yerden devam eder.
 - **Kod blokları:**
   - Eşaralıklı yazı tipi, sözdizimi renklendirme (bağımlılıksız küçük Java tokenizer'ı, `src/lib/ap/java-highlight.ts`).
@@ -224,11 +224,13 @@ Dört şık bilgisi CED'de açık bir cümle olarak geçmiyor. CED'deki örnek s
 
 - **JDK:** Eclipse Temurin 21 (`JDK-TEMURIN`).
 - **`npm run ap:verify`** (`scripts/ap-verify.ts`):
-  1. Kod içeren her soru ve kart için bir `verify` alanı vardır:
-     - `harness`: çalıştırılacak tam Java kaynağı. Soru kodu bir sınıfın içine konur ve `main` çıktıyı yazdırır.
-     - `expect`: `{ "stdout": "…" }` ya da `{ "compile_error": true }`.
-  2. Betik her öğeyi geçici bir klasörde `javac` ve `java` ile çalıştırır. Çıktı beklenenle karşılaştırılır.
-  3. Ayrıca beklenen çıktının, doğru şıkkın değerine karşılık geldiği denetlenir. Eşlemeyi açık bir `choice_outputs` alanı verir ve şıklar birbirinden farklı olmalıdır.
+  1. Kod içeren her soru ve kartın `verification` alanı `kind: "java"` taşır:
+     - `place`: gösterilen kodun yeri (`main` gövdesi, `Main` sınıfının gövdesi ya da üst düzey sınıflar); `segment` (çağıran kod) ve gizli `before`/`after` satırları `main`'e konur.
+     - `mode: "output"`: kod çalıştırılır. `expect: "answer"` ise çıktı doğru şıkkın metniyle birebir aynı olmalı ve başka hiçbir şıkla aynı olmamalı; ya da açık `{ "stdout": … }`, `{ "exception": "Ad" }` (doğru şık istisnanın adını içermeli), `"compile_error"`.
+     - `mode: "choices"`: her şık `template` içindeki `__CHOICE__` yerine konup ayrı çalıştırılır; beklenen sonucu (çıktı ya da derleme hatası) YALNIZCA doğru şık üretmelidir.
+     - `files`: metin dosyası soruları için çalışma klasörüne yazılan dosyalar.
+  2. Betik bütün işleri tek JVM'de (`scripts/ap-verify/Verifier.java`, `javax.tools` ile) ayrı ayrı derleyip ayrı sınıf yükleyicide, 5 sn zaman aşımıyla çalıştırır.
+  3. Kartlarda `expect: "answer"` kullanılamaz; beklenen sonuç açıkça yazılır.
   4. Sonuçlar `data/ap/csa/verification.json` dosyasına yazılır: öğe kimliği, içerik özeti (SHA-256; soru, kod, şıklar, cevap ve harness), çıktı, sonuç, JDK sürümü ve tarih.
 - **`npm test`** (JDK gerektirmez, `src/lib/ap/content.test.ts`):
   - Kod içeren her öğenin güncel içerik özeti `verification.json` dosyasında `pass` sonucuyla bulunmalıdır. İçerik değişip yeniden doğrulanmadıysa test kırılır.

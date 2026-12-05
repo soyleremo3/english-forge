@@ -30,7 +30,7 @@ test("bütün ekranlar 360 px genişlikte taşmadan çizilir", async ({ page, br
   // Windows'ta ekran ölçeği %100 değilse WebKit öykünmesi genişliği yanlış ölçer (360 yerine 288);
   // genişlik kontrolü Chromium'da yapılır, gerçek iPhone görünümü docs/MANUAL_TESTS.md'de.
   test.skip(browserName === "webkit", "WebKit öykünmesi Windows'ta genişliği yanlış ölçer");
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   await page.goto("/login");
   await expectNoHorizontalOverflow(page, "login", info.project.name);
   await login(page);
@@ -62,6 +62,11 @@ test("bütün ekranlar 360 px genişlikte taşmadan çizilir", async ({ page, br
     ["ielts-432", "/ielts/speaking/432"],
     ["ielts-reading", "/ielts/reading"],
     ["ielts-listening", "/ielts/listening"],
+    ["ap", "/ap"],
+    ["ap-cards", "/ap/cards"],
+    ["ap-practice", "/ap/practice"],
+    ["ap-mistakes", "/ap/mistakes"],
+    ["ap-resources", "/ap/resources"],
   ];
   for (const [name, path] of routes) {
     await page.goto(path);
