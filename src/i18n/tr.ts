@@ -475,7 +475,7 @@ export const tr = {
       timeout: "Yapay zekâ zamanında cevap vermedi. Biraz sonra tekrar dene.",
       network: "Yapay zekâya bağlanılamadı (bağlantı koptu). İnternetini kontrol edip tekrar dene.",
       billing:
-        "Google bu yapay zekâ anahtarının projesinde ücretsiz kullanımı kapattı. Yapay zekâ, anahtar değişene ya da faturalandırma açılana kadar çalışmaz; uygulamanın geri kalanı çalışır.",
+        "Google bu yapay zekâ API projesini kısıtladı (ücretsiz kullanım kapalı). Yeni bir anahtar gelene kadar yapay zekâ çalışmaz; uygulamanın geri kalanı çalışır.",
       config: "Yapay zekâ ayarlarında sorun var (anahtar ya da model adı). Bu senin hatan değil; ayarların düzeltilmesi gerekiyor.",
       invalid_request: "Yapay zekâ bu isteği kabul etmedi (istek biçimi). Bu senin hatan değil; düzeltilmesi gerekiyor.",
       bad_output: "Yapay zekâ anlaşılmayan bir cevap verdi. Tekrar dene.",
@@ -487,7 +487,7 @@ export const tr = {
       busy: "model yoğun",
       timeout: "zaman aşımı",
       network: "bağlantı koptu",
-      billing: "Google ücretsiz katmanı kapattı",
+      billing: "Google API projesini kısıtladı",
       config: "anahtar/model ayarı",
       invalid_request: "geçersiz istek",
       invalid_output: "bozuk cevap",

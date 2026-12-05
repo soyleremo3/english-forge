@@ -367,7 +367,7 @@ Zor kelimeler daha sık, kolaylar daha seyrek gelsin diye her öğreniliyor/tekr
   - yoğun: "Yapay zekâ modeli şu an çok yoğun. Birkaç dakika sonra tekrar dene."
   - zaman aşımı: "Yapay zekâ zamanında cevap vermedi. Biraz sonra tekrar dene."
   - bağlantı: "Yapay zekâya bağlanılamadı (bağlantı koptu). İnternetini kontrol edip tekrar dene."
-  - faturalandırma: "Google bu yapay zekâ anahtarının projesinde ücretsiz kullanımı kapattı. Yapay zekâ, anahtar değişene ya da faturalandırma açılana kadar çalışmaz; uygulamanın geri kalanı çalışır."
+  - faturalandırma (403 PERMISSION_DENIED, AI Studio'da proje "Restricted"): "Google bu yapay zekâ API projesini kısıtladı (ücretsiz kullanım kapalı). Yeni bir anahtar gelene kadar yapay zekâ çalışmaz; uygulamanın geri kalanı çalışır."
   - ayar: "Yapay zekâ ayarlarında sorun var (anahtar ya da model adı). Bu senin hatan değil; ayarların düzeltilmesi gerekiyor."
   - geçersiz istek: "Yapay zekâ bu isteği kabul etmedi (istek biçimi). Bu senin hatan değil; düzeltilmesi gerekiyor."
   - bozuk cevap: "Yapay zekâ anlaşılmayan bir cevap verdi. Tekrar dene."

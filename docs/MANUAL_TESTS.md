@@ -428,7 +428,7 @@ Ayarlar → "Yapay zekâ özellikleri açık" işaretli olsun (bankada olmayan k
 | 23.2 | Ayarlar → Yapay zekâ bölümü | "Uygulamanın günlük sınırı: X / 150 deneme" ve Google kotasının ayrı olduğunu anlatan not |
 | 23.3 | Bugün bir yapay zekâ hatası olduysa Ayarlar'a bak | "Bugünkü son yapay zekâ hatası (16:33): Google kotası doldu" gibi bir satır |
 | 23.4 | Telefonda (360 px) hata mesajları | Mesaj taşmadan satır kırar, uyarı rengi (sarı) |
-| 23.5 | Google faturalandırmayı kapattıysa (2026-12-05 durumu) bir yapay zekâ işlemi yap | "Google bu yapay zekâ anahtarının projesinde ücretsiz kullanımı kapattı…" mesajı; Ayarlar'da "Google ücretsiz katmanı kapattı" |
+| 23.5 | Google faturalandırmayı kapattıysa (2026-12-05 durumu) bir yapay zekâ işlemi yap | "Google bu yapay zekâ API projesini kısıtladı…" mesajı; Ayarlar'da "Google API projesini kısıtladı" |
 
 ## 24. "Çok kolay, bir daha sorma" ve Geri al (SPEC 5.2b)
 

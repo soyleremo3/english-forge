@@ -22,7 +22,7 @@ describe("aiFailText (SPEC 7.1)", () => {
     expect(aiFailText("quota")).toContain("Google");
     expect(aiFailText("budget")).toContain("Uygulamanın");
     expect(aiFailText("network")).toContain("bağlantı");
-    expect(aiFailText("billing")).toContain("ücretsiz kullanımı kapattı");
+    expect(aiFailText("billing")).toContain("API projesini kısıtladı");
   });
 
   it("ekranın ek cümlesini sona ekler, bilinmeyen sebebi 'unavailable' sayar", () => {
