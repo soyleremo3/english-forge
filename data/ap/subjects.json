@@ -1,0 +1,7 @@
+{
+  "subjects": [
+    { "id": "ap_csa", "title": "AP Computer Science A", "status": "active", "data_dir": "csa", "exam_date_source_id": "CB-DATES" },
+    { "id": "ap_calc_bc", "title": "AP Calculus BC", "status": "planned", "note_tr": "Mayıs 2028; formül gösterimi (KaTeX vb.) gerekecek." },
+    { "id": "ap_physics_c_mech", "title": "AP Physics C: Mechanics", "status": "planned", "note_tr": "Mayıs 2028; formül gösterimi (KaTeX vb.) gerekecek." }
+  ]
+}

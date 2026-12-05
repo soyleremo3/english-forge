@@ -1,0 +1,1445 @@
+{
+  "jdk": "OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)",
+  "source_id": "JDK-TEMURIN",
+  "items": {
+    "c-1-001": {
+      "hash": "b384a9eed537400b29b05e41ad1867ca",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "ok"
+    },
+    "c-1-002": {
+      "hash": "27d788cf6cd45a5291cd477e895488c8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "6"
+    },
+    "c-1-003": {
+      "hash": "e77fd6ffff50d89ce2dca77a7215c7c7",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "lan"
+    },
+    "c-1-004": {
+      "hash": "bf2331b9312119d8722eaf3b779f50f2",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "net"
+    },
+    "c-1-005": {
+      "hash": "6251afecb4862777685257c6eb560bac",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1 -1"
+    },
+    "c-1-006": {
+      "hash": "8159dad453c5b67b581cf8ad9749d81d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false true"
+    },
+    "c-1-007": {
+      "hash": "e92648a5c13391928f3bdd4601b62d2f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true\n0"
+    },
+    "c-1-008": {
+      "hash": "4e53a469fd77ead5ca1888cad8f19fec",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2147483647"
+    },
+    "c-1-009": {
+      "hash": "53fe0e3ea2b97f9158126c7024711a8a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "-2147483648"
+    },
+    "c-1-010": {
+      "hash": "5dcc38af806551ab75f6d36a86b69594",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true"
+    },
+    "c-1-011": {
+      "hash": "3e80c20ce2d8f33cef7c0ea5a156eb8d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "7"
+    },
+    "c-1-012": {
+      "hash": "010bd55917065d89e58c97963753a9c2",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2.5"
+    },
+    "c-1-013": {
+      "hash": "2511f8fde1f691c0c717828c047bfc01",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1024.0"
+    },
+    "c-1-014": {
+      "hash": "67108dfb68ac0f6e834bafd2d4ef60c2",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "7.0"
+    },
+    "c-1-015": {
+      "hash": "8cb64fdfc137579e2148c865aee9aff9",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true"
+    },
+    "c-1-016": {
+      "hash": "4ab06e2a61291e578cdec08d850370a9",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-017": {
+      "hash": "de6215f524b9f9fc3d62a1b130f97965",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 2.25"
+    },
+    "c-1-018": {
+      "hash": "77a877180d87047fcaef5e48226380ee",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 7"
+    },
+    "c-1-019": {
+      "hash": "d609e5bac6e0a0a3fa277286252b49ac",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3x12"
+    },
+    "c-1-020": {
+      "hash": "1ab51a157415554842d57809b137ad18",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "7 -7"
+    },
+    "c-1-021": {
+      "hash": "69ba5f287d747a6f6c49d97e8cc0afc9",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "4"
+    },
+    "c-1-022": {
+      "hash": "322ae09078b8b89d345a8ea23c8ca5a6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3.5 3.0"
+    },
+    "c-1-023": {
+      "hash": "a1889c5b2a2819dd8d769a03228cff8a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false"
+    },
+    "c-1-024": {
+      "hash": "2518e1a160e5852ea73535f9e6064e4c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "4"
+    },
+    "c-1-025": {
+      "hash": "c4713eaaffb398bebce4c0779a018b39",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "6"
+    },
+    "c-1-026": {
+      "hash": "29752795356b042e666bd4ede0c18e1c",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-027": {
+      "hash": "82e3e0a06f87958ce2094be5859b1357",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-028": {
+      "hash": "3cbe81452824c64af77ed5fdad0e80d6",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-029": {
+      "hash": "63407620740e459cf161ba48104f2e61",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-030": {
+      "hash": "bd96a5629d869fd93669741055bff9af",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8 abab"
+    },
+    "c-1-031": {
+      "hash": "3a612946d4b70ce209365bc6db95bfa5",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "c-1-032": {
+      "hash": "cfb803d5ee8e7b3cb8b5cb0763515711",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "c-1-033": {
+      "hash": "9a200556cb0df18fa3116559e8fb7bb6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "go goal"
+    },
+    "c-1-034": {
+      "hash": "7d4072ef1902e1252a6f17e02106b9c6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "c-1-035": {
+      "hash": "9837ce75a8a60028e9bb81ab715d8bd0",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "v"
+    },
+    "c-1-036": {
+      "hash": "82742112bcc6f5dbd29331a5daf26e93",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "a\"b\\c\nx\ny"
+    },
+    "c-1-037": {
+      "hash": "3ba6d4293a23538019b969f34ded8dec",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "ab\nc"
+    },
+    "c-1-038": {
+      "hash": "610d26794d4f4e6d1c0072c05e599ace",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-039": {
+      "hash": "e65017e3c30045024ba0da7ccc37f1af",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-1-040": {
+      "hash": "2700016f9d8037b065100765e6fbce7f",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-2-001": {
+      "hash": "6ebc48e263fe86472718d146120a2a84",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false true"
+    },
+    "c-2-002": {
+      "hash": "2765a8576b06a6a74ac41fd116a534d9",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false"
+    },
+    "c-2-003": {
+      "hash": "9d4828b8164883e15da2a8ba8812a7ec",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true true"
+    },
+    "c-2-004": {
+      "hash": "2cb9a00b32c1257baaf088bf91216848",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false true"
+    },
+    "c-2-005": {
+      "hash": "e23481ee7131720f7aed2d691c909cfb",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "B"
+    },
+    "c-2-006": {
+      "hash": "cf7eae86737c7dae5931f59da962991b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "27"
+    },
+    "c-2-007": {
+      "hash": "3a25859ce4fbfd2cb4f65b0882d00e1e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "4"
+    },
+    "c-2-008": {
+      "hash": "4e59f1c50b66d87ca9a444a43239dd11",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "c-2-009": {
+      "hash": "e692c0bbf58fe1bb53616783a688c966",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "13"
+    },
+    "c-2-010": {
+      "hash": "66dc654393afc90346ebb381205cf534",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "pots"
+    },
+    "c-2-011": {
+      "hash": "46c03be9cd5576fca45dd5e9b7316f95",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "c-2-012": {
+      "hash": "492b32e8f89803625521af49201bbfc1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "36"
+    },
+    "c-2-013": {
+      "hash": "5c5c7d61b939de9d3d19dfa91e2bcf32",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true false"
+    },
+    "c-2-014": {
+      "hash": "732de363374ed8a3ea2c92698d77a535",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-2-015": {
+      "hash": "309cfad8fb526be747bd47270891f0df",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "warm hot"
+    },
+    "c-3-001": {
+      "hash": "1d03948aa92396a42e7e6fde99530c78",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "0 null"
+    },
+    "c-3-002": {
+      "hash": "d8e00c04bfc3a7182b8771a1f9fd4b0f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5"
+    },
+    "c-3-003": {
+      "hash": "eac0f4157c2521c4b5db9f50deb673c3",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "0"
+    },
+    "c-3-004": {
+      "hash": "6be829980f8af66eb355677e0fdc5580",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2"
+    },
+    "c-3-005": {
+      "hash": "59f743d738c1261dde740741b402eced",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-3-006": {
+      "hash": "f61467efa67ea2e230fae4c150936faa",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2"
+    },
+    "c-3-007": {
+      "hash": "d6e1d139c561c492f15b278e3ce95820",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "C:\\Users\\EMRULL~1\\AppData\\Local\\Temp\\ap-verify-XQkiYP\\jobs\\c-3-007\\Main.java:13: error: pin has private access in Vault\n    System.out.println(v.pin);\n                        ^\n1 error"
+    },
+    "c-3-008": {
+      "hash": "fe04ced71a6f5289b6148b709010b60b",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-3-009": {
+      "hash": "fe68c523fad8b0f125d8e6c13f1bfd6a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "C:\\Users\\EMRULL~1\\AppData\\Local\\Temp\\ap-verify-XQkiYP\\jobs\\c-3-009\\Main.java:10: error: cannot find symbol\n    System.out.println(i);\n                       ^\n  symbol:   variable i\n  location: class Main\n1 error"
+    },
+    "c-3-010": {
+      "hash": "d1aa746f7c93a74d1e6a786491eee1f6",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-3-011": {
+      "hash": "fc412cac5346bb228bb03e0073d80f8d",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-3-012": {
+      "hash": "0399f87c22807868f00fc9698564b879",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-001": {
+      "hash": "3e64f2fe7d6b291bbd566b85873b955b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3 green"
+    },
+    "c-4-002": {
+      "hash": "5b4e05e34d666dd53cabaada4a008650",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "43"
+    },
+    "c-4-003": {
+      "hash": "6a541719e20f98ec2888df6ee926b303",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5.0"
+    },
+    "c-4-004": {
+      "hash": "8429f2ffc8261d3a6ef86efe50a4db66",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2"
+    },
+    "c-4-005": {
+      "hash": "7f01f1caeaf1cf709ff1408793f809b0",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true [4, 9]"
+    },
+    "c-4-006": {
+      "hash": "5be639246ed71f9192405f7d992330c7",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[x, y, z]"
+    },
+    "c-4-007": {
+      "hash": "70d66f5a7cbee8efe69c32a4a0404063",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "moon"
+    },
+    "c-4-008": {
+      "hash": "eba56c5fd97686311fc7c8f6f71e864c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "old new"
+    },
+    "c-4-009": {
+      "hash": "6ba340f66debe6947d81a17ec161d0f1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "a b 2"
+    },
+    "c-4-010": {
+      "hash": "a691d70d8ba0296452ba66d59d70f4f8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "88"
+    },
+    "c-4-011": {
+      "hash": "0721b310396393b25f8cec595392894d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "hello"
+    },
+    "c-4-012": {
+      "hash": "52cfe3f8107c83717d44e8e9d7a2eaa6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "11"
+    },
+    "c-4-013": {
+      "hash": "0007564eda0349630142d3c504caf7b3",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3.75"
+    },
+    "c-4-014": {
+      "hash": "cfb56e3a82617728fe07d981a18d2719",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true false"
+    },
+    "c-4-015": {
+      "hash": "0a003de1a1373445c84f359a72c1906b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "first line"
+    },
+    "c-4-016": {
+      "hash": "fcebf7976f8fc7ee11d37fa733567766",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "Lin Ada"
+    },
+    "c-4-017": {
+      "hash": "acafc3abbd70e1a20977adb5c88cdf62",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "c-4-018": {
+      "hash": "3ae25b28163fc8a0d0e39727d1fbae22",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-019": {
+      "hash": "e454e11732d82f841d28d62ec47f0212",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-020": {
+      "hash": "2012ea82bc527b465dfdea68aa6a770c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "0 null false"
+    },
+    "c-4-021": {
+      "hash": "b9296bca9958667a1f088b22c650566d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3 15"
+    },
+    "c-4-022": {
+      "hash": "01af14b071197b0b292ea1854b763b0d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "c-4-023": {
+      "hash": "2909f44b9751aca35113a663ed2aa84d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1"
+    },
+    "c-4-024": {
+      "hash": "df4a82870ff8cc2d59eb34334cc7b469",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "-2"
+    },
+    "c-4-025": {
+      "hash": "c01c5918907c17af0bfcf9ac7424556d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "6"
+    },
+    "c-4-026": {
+      "hash": "1d466c12a78615a900379b00537f3e77",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-027": {
+      "hash": "afdb127f647bbabba47cfc6b476dc122",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[4, 5]"
+    },
+    "c-4-028": {
+      "hash": "8e51398cad9bb5b1bb6b1cd341193e1b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[5]"
+    },
+    "c-4-029": {
+      "hash": "c3925c8f331228284ff001aca0f41e8d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "c-4-030": {
+      "hash": "8626ad09382964edf1779625c66de240",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "c-4-031": {
+      "hash": "2ca2bdf6ea5c6fbec6d41f96f8ac80b1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3 4"
+    },
+    "c-4-032": {
+      "hash": "6f5ed36f2c2dd45934c05d868d4e6f95",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1234"
+    },
+    "c-4-033": {
+      "hash": "103b4c4e8bd4c4dd78bef66603ffef09",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1324"
+    },
+    "c-4-034": {
+      "hash": "569716e531399661f359d3321326360e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "c-4-035": {
+      "hash": "1ac2e59c4afda7514018cc8c73b3d3c3",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 -1"
+    },
+    "c-4-036": {
+      "hash": "f6c7c6803c6b795f1dc01eaa51b24d53",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-037": {
+      "hash": "677d3ad4ec5e49c227fe196873304d3e",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-038": {
+      "hash": "ed6a412b3729bbaeb9042f8c59392a22",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "120"
+    },
+    "c-4-039": {
+      "hash": "40c23a497f09aac01661a60c6e814f24",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "123"
+    },
+    "c-4-040": {
+      "hash": "873845eed1cf398cedc8e000897878a2",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-041": {
+      "hash": "b4a831de5632f6c41036e1c4aea064b5",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-042": {
+      "hash": "1956f206ea800150fbcfe0421bf37580",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-043": {
+      "hash": "660fff5f577fcd6f7e7bf574bfabfb8b",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "c-4-044": {
+      "hash": "867ce6a97166ba747b97545de5a1756f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[10, 30]"
+    },
+    "q-1-001": {
+      "hash": "87fe1fb89c03c7547b286835a118735b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3 2"
+    },
+    "q-1-002": {
+      "hash": "eb4562895fa79a8db4ce3fa5c8ccd30b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "eas"
+    },
+    "q-1-003": {
+      "hash": "7cb6468181b35ef9160b25b92c6d96f4",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3.0"
+    },
+    "q-1-004": {
+      "hash": "2b854ff0772422a6e1cb096d0826effa",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "18"
+    },
+    "q-1-005": {
+      "hash": "3d15a7b38a237863e78c09ef1fa86401",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "4"
+    },
+    "q-1-006": {
+      "hash": "3c787793522fa198ba42432aa102f3c1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "510"
+    },
+    "q-1-007": {
+      "hash": "be0f231924897dbe783a8117f0fe68f7",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "11"
+    },
+    "q-1-008": {
+      "hash": "5909b5710ec3e9e48936ceee871473bc",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "nta4"
+    },
+    "q-1-009": {
+      "hash": "f48cce17fc65f7171747cc5e111384f7",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true true"
+    },
+    "q-1-010": {
+      "hash": "efc5977735ac44ac4c4eacc3980ef27f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "12.0"
+    },
+    "q-1-011": {
+      "hash": "df682d0643eb4e9c499b4c2cdbb27e6b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5 12"
+    },
+    "q-1-012": {
+      "hash": "0a64fccca9714f8d9e26da1573346af3",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "-2147483647"
+    },
+    "q-1-013": {
+      "hash": "0b6ea3b53148b23beba4c0a01c0ebe97",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-1-014": {
+      "hash": "531d794247d495630288dd91666deb6b",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-1-015": {
+      "hash": "4c07bfcb58326b198ecd4392845fb98f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "4 41"
+    },
+    "q-1-016": {
+      "hash": "e66d3ef3e5de75891031e8bd4c91649b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8"
+    },
+    "q-1-017": {
+      "hash": "0250f8589a3f6093fadfdd7b538aae7f",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-1-018": {
+      "hash": "e033e829d7bd52d2a208cbc70bf2df11",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "red60 white75"
+    },
+    "q-1-019": {
+      "hash": "2f215e2418b7460d416b39f7da6fa183",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "C:\\Users\\EMRULL~1\\AppData\\Local\\Temp\\ap-verify-XQkiYP\\jobs\\q-1-019~2\\Main.java:15: error: incompatible types: int cannot be converted to String\n    Fan c = new Fan(2, \"den\");\n                    ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error"
+    },
+    "q-1-020": {
+      "hash": "cc41e0aec76de1e9b25413fa31085166",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "16"
+    },
+    "q-1-021": {
+      "hash": "596518bf14a41191864fb3da6618f25a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 2"
+    },
+    "q-1-022": {
+      "hash": "b7f59aab87273a5f8c2f7f09c9e16d2b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "ab21"
+    },
+    "q-1-023": {
+      "hash": "dcdbe40a087fcf5246f6c46ef7c91da5",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-1-024": {
+      "hash": "a88065d11b926c85a694aa19c32feda7",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-1-025": {
+      "hash": "e7ab4865c22bcaf8b32b03df09a2a71e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8 11"
+    },
+    "q-1-026": {
+      "hash": "bce7ce3517b5a89a4df9e6b1567f14da",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "9"
+    },
+    "q-2-001": {
+      "hash": "31b6d5ea78ff3968fff2c37602d9fb34",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false true"
+    },
+    "q-2-002": {
+      "hash": "6b008974936d7db87e25e175791405ab",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "9"
+    },
+    "q-2-003": {
+      "hash": "d8baa859401c038022ad39d7a41acda4",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "hot"
+    },
+    "q-2-004": {
+      "hash": "0415188a7a9d08ffe2e3b21dd7388ae6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "Q"
+    },
+    "q-2-005": {
+      "hash": "6fd59cc121d07761537fbc309ab00f7e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "A"
+    },
+    "q-2-006": {
+      "hash": "2727bf14a579387d6bffc724b0da5ee1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true false"
+    },
+    "q-2-007": {
+      "hash": "1b567bf4bd9b87325b9fbb644ccfe0a0",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true"
+    },
+    "q-2-008": {
+      "hash": "0f69523ead0ac412dca77d221e7db072",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "false true true"
+    },
+    "q-2-009": {
+      "hash": "b0d8c77e63d3d96b6dbc26adbf852a70",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5 1"
+    },
+    "q-2-010": {
+      "hash": "e7d8b4953da15da1a7050820ecff642b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "q-2-012": {
+      "hash": "7be28ba3131264eaae9dd54169ae11b2",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "25"
+    },
+    "q-2-013": {
+      "hash": "6f9a55e664b844f15e8449e2233dab08",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "7"
+    },
+    "q-2-014": {
+      "hash": "a49656217fdba6d4b16efd4142df7f00",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5 3 1"
+    },
+    "q-2-015": {
+      "hash": "5ebf194639a4ad52fc76c73bdfd097be",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1 2 3 4 5 6 7 8 9 10"
+    },
+    "q-2-016": {
+      "hash": "8c7e2587873f8229aaa9bc9f49645828",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "q-2-017": {
+      "hash": "0bd205b92bcdb88df07f439a680e7c69",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "12"
+    },
+    "q-2-018": {
+      "hash": "6ae6d963a8be58f979da2349d7a319b2",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8"
+    },
+    "q-2-019": {
+      "hash": "a36a120d9e0104a87902d72616e50ef1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "pgmn"
+    },
+    "q-2-020": {
+      "hash": "85e642a0f632ecf5079f4e1c459fd723",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "abc3"
+    },
+    "q-2-021": {
+      "hash": "03f1e86160413cdb853d960d1047afde",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "q-2-022": {
+      "hash": "3cd748f830ba6017c3cbf312e4e9cfa9",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true false true"
+    },
+    "q-2-023": {
+      "hash": "e9dd21a6874d23b8eb69e3edd93f56e5",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1\n12\n123"
+    },
+    "q-2-024": {
+      "hash": "04098c2b16f9a8cdcc7a35e8eae7da5f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "12"
+    },
+    "q-2-025": {
+      "hash": "cba56f26514d881fa4f0dd0612747117",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "q-2-026": {
+      "hash": "de7fffeb18f12ad5eda1128b278752c3",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "30"
+    },
+    "q-2-027": {
+      "hash": "f86714e3e130274c18bde2ee8793bae4",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-2-028": {
+      "hash": "1ef486866e3cfe107185619eaa1f1fb0",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "9"
+    },
+    "q-2-029": {
+      "hash": "6e8c7dc9d12a1e6f9dbb69e8c530d4b6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "B"
+    },
+    "q-2-031": {
+      "hash": "cc5fa9002e4cb498e0cc25abcc8377b9",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true"
+    },
+    "q-2-032": {
+      "hash": "40343ec913759b037b482bc2ee0e31f1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "l"
+    },
+    "q-2-033": {
+      "hash": "bca0bb6259ac55cf671f74a3e7fb4a06",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "9"
+    },
+    "q-2-034": {
+      "hash": "419416c702fbf40a37f1c4cac0ae7fa8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8"
+    },
+    "q-2-035": {
+      "hash": "17305ba2fe3f8463be955b18c47b069e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "edoC"
+    },
+    "q-2-036": {
+      "hash": "2b3678028eac99d5a5751882ac1a701b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "small"
+    },
+    "q-2-037": {
+      "hash": "8901c239fc65f1590d6bbcbcbb708234",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "ab ac bc"
+    },
+    "q-2-038": {
+      "hash": "392d13f29e9f5c37d2977cd8794d9c87",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "ok"
+    },
+    "q-2-039": {
+      "hash": "79ff6b6b9d51a1bb65d59815d215f43c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "maybe"
+    },
+    "q-3-001": {
+      "hash": "0f187a7e269f0f3401c3a447cef233d3",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-3-002": {
+      "hash": "608520773e8ed38d32f42c3eb065b856",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "6"
+    },
+    "q-3-003": {
+      "hash": "62a6e2631227f60f65decd980474b19e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "20"
+    },
+    "q-3-004": {
+      "hash": "7da4c0b366015319d48e1515372a06f8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "C:\\Users\\EMRULL~1\\AppData\\Local\\Temp\\ap-verify-XQkiYP\\jobs\\q-3-004~2\\Main.java:15: error: incompatible types: void cannot be converted to boolean\n    boolean c = lb.toggle();\n                         ^\n1 error"
+    },
+    "q-3-005": {
+      "hash": "c0068fd5a450f9f15e6bafcdbe84fac8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "13"
+    },
+    "q-3-006": {
+      "hash": "2b9edcae85a8ce364a63431287c023d5",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true 9"
+    },
+    "q-3-007": {
+      "hash": "ecd541ae88d84e74e688202cf27dfad6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 3"
+    },
+    "q-3-008": {
+      "hash": "d6728333881336e07cf3f2aa3634647b",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-3-009": {
+      "hash": "9a0294d6245404f772787295a272a57f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "11 5"
+    },
+    "q-3-010": {
+      "hash": "1a25edbcdd48295b8e96d65d2d10c88e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "AnaBen"
+    },
+    "q-3-011": {
+      "hash": "966ba5da57c2e8a31abad589534536a6",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "C:\\Users\\EMRULL~1\\AppData\\Local\\Temp\\ap-verify-XQkiYP\\jobs\\q-3-011~1\\Main.java:13: error: constructor Gem in class Gem cannot be applied to given types;\n    Gem b = new Gem();\n            ^\n  required: int\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n1 error"
+    },
+    "q-3-012": {
+      "hash": "05a08798f0045170d13f372a6c66af6c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "30"
+    },
+    "q-3-013": {
+      "hash": "b256cbcc6c1beb009fb1f5ebb81ef4f0",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "done"
+    },
+    "q-3-014": {
+      "hash": "05c2ce43338544695b73bc1d24364b9c",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-3-015": {
+      "hash": "a64c60040ed846d7abee146759ee9b9a",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-3-016": {
+      "hash": "e0d8ffc415131030dfd890c2d9664a4a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "14.0"
+    },
+    "q-3-017": {
+      "hash": "4a743af02d8065235ab27b7f882d5559",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "hi"
+    },
+    "q-3-018": {
+      "hash": "ca0a13019e2fc1db9b296057e9469062",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "true false false"
+    },
+    "q-4-001": {
+      "hash": "9ee119231ee1ecb7b5d62c4165a77f1d",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-4-002": {
+      "hash": "449752c952e2abed48a670827a41bfb2",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-4-003": {
+      "hash": "d6f7b871aa3db2872216afabe18154ca",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "q-4-004": {
+      "hash": "fd00efeb53b9568aebdbfdda8cc1425a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "15"
+    },
+    "q-4-005": {
+      "hash": "e73fc38c618896e45b5db912da371572",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "q-4-006": {
+      "hash": "ef6eef21444742f62fe8d3fbfc4269cc",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "9 3"
+    },
+    "q-4-007": {
+      "hash": "8e96db7ca6a98a61f4b1500e4ff55c80",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8"
+    },
+    "q-4-008": {
+      "hash": "cc29370a791bf9d24950b5449f839a4f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "6"
+    },
+    "q-4-009": {
+      "hash": "05839896268dcbd875774f0e91a1ece8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "15"
+    },
+    "q-4-010": {
+      "hash": "a24663e3234be6ad9a5650d000e4de06",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 7 4"
+    },
+    "q-4-011": {
+      "hash": "50c55ba7dfcf51f0c339b3a9308ea34b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2"
+    },
+    "q-4-012": {
+      "hash": "233d362b525af6c0d1ce8e78192b1ae8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 3 4 1"
+    },
+    "q-4-013": {
+      "hash": "b05d6e217d56ff311ac7465433faf46a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5 4 3 2 1"
+    },
+    "q-4-014": {
+      "hash": "afec7506086dea402979004dae516494",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "q-4-015": {
+      "hash": "1031ce0e49482d49192704557fa2afbf",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1"
+    },
+    "q-4-016": {
+      "hash": "06368ce0edcf9002c494dceeabde31cc",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "56"
+    },
+    "q-4-017": {
+      "hash": "6b7d42c11e88589d4d64776432e017b8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "23"
+    },
+    "q-4-018": {
+      "hash": "afa455850eed1f864b0b1f4d44170c6b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2"
+    },
+    "q-4-019": {
+      "hash": "b4a6a9cc18b62c14b7a13d2ab6014f79",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3.5"
+    },
+    "q-4-020": {
+      "hash": "d0ab2221d1edda4910345766b73667bd",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "123 15"
+    },
+    "q-4-021": {
+      "hash": "a5c96bd7ecbe74a8c55b7cd35eef426c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[e, d, c]"
+    },
+    "q-4-022": {
+      "hash": "32d87dc4051038ec15b58d6a2351dafd",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "4 4"
+    },
+    "q-4-023": {
+      "hash": "56b03c9064a9894f05c3952fb850ce72",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "yz"
+    },
+    "q-4-024": {
+      "hash": "56f0c42d2d996a6d0c9efbd4043fdc52",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[5, 1]"
+    },
+    "q-4-025": {
+      "hash": "4540ad0bc521336969628b04d4053718",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "q-4-026": {
+      "hash": "f6a9bcc8eb682a6bfeadb0e00369c1d5",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[3, 6, 7]"
+    },
+    "q-4-027": {
+      "hash": "a8620f829eb5a7aa92debdea74f97995",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[not]"
+    },
+    "q-4-028": {
+      "hash": "92f22ba9fdfa7ab977b1ecff03f98c8a",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "9"
+    },
+    "q-4-029": {
+      "hash": "7f7a945e5a2a97ecd2a2aac0e504559c",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[dog, bee]"
+    },
+    "q-4-030": {
+      "hash": "e86d72b3fb765a55c6dc0c38938ae5a1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[2, 5, 6, 9]"
+    },
+    "q-4-031": {
+      "hash": "fdf79620f102ceedda442ba4589ef251",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "[red, blue, green]"
+    },
+    "q-4-032": {
+      "hash": "c907c786bba71e65e4ca32c2d367870d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "81"
+    },
+    "q-4-033": {
+      "hash": "a873012480df7732634402f57d58bebb",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "q-4-034": {
+      "hash": "2f6a5d4901b49f88dc9ca293134c0ca8",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "12"
+    },
+    "q-4-035": {
+      "hash": "bad390b11a227fc2fd8ce87312e81aeb",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "7"
+    },
+    "q-4-036": {
+      "hash": "597e2f9066fb3d5afd747224d029721f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": ""
+    },
+    "q-4-037": {
+      "hash": "65142125da49236b9eba551056545f8e",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5 7 9"
+    },
+    "q-4-038": {
+      "hash": "0eccc8ccd98648d296e830f0457840ff",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "acebdf"
+    },
+    "q-4-039": {
+      "hash": "8a8091956b0fe961f57be29b114620e5",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3"
+    },
+    "q-4-040": {
+      "hash": "446c1f37e4eb96215f32a9919442e8e4",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "15"
+    },
+    "q-4-041": {
+      "hash": "7ba7f6548421fb4c006e7b23703de09f",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "0"
+    },
+    "q-4-042": {
+      "hash": "2588cf16332f19cbae44c81b66911e35",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "q-4-043": {
+      "hash": "99300a08f9a1b249306577a437eaa00d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 3"
+    },
+    "q-4-044": {
+      "hash": "dabfb19790b12a3a920d9fbd1e8a81f7",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "2 -1"
+    },
+    "q-4-045": {
+      "hash": "329bf2d4daa3a206ac731fd18aefacf1",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "1 2 8 6 5"
+    },
+    "q-4-046": {
+      "hash": "afa2d875b59383e2daeea33c4636acb0",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "3 4 5 1"
+    },
+    "q-4-048": {
+      "hash": "e381ec13b0399af711cdb02eac8f6adf",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "10"
+    },
+    "q-4-049": {
+      "hash": "5d3fcf09edd7fd403b66d1d2ef40c552",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "5 3 1 1 3 5"
+    },
+    "q-4-050": {
+      "hash": "52f10c690c8c77bbb10048b74b285bda",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8"
+    },
+    "q-4-051": {
+      "hash": "98ad4bf396a61e0efd4c571500dd691d",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "dcba"
+    },
+    "q-4-052": {
+      "hash": "a3697078a9c3e7a882e03061a7566f3b",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "16 56 23"
+    },
+    "q-4-053": {
+      "hash": "0f363b468db1b3f26873ef3259e64a25",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-4-054": {
+      "hash": "564f943cc57c45dca4b6d4b22b5cfcfc",
+      "result": "pass",
+      "kind": "doc"
+    },
+    "q-4-055": {
+      "hash": "c45f72a24c620eb6ecf4aa15dc733d16",
+      "result": "pass",
+      "kind": "java",
+      "stdout": "8"
+    }
+  }
+}
