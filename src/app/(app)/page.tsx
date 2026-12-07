@@ -138,7 +138,7 @@ async function TodayContent({ searchParams }: { searchParams: Promise<{ celebrat
         <h2 id="tasks-title" className="mb-3 text-lg font-semibold">
           {tr.today.tasksTitle}
         </h2>
-        <TaskList views={today.views} required={today.settings.required_tasks} />
+        <TaskList views={today.views} required={today.required} />
       </section>
     </div>
   );

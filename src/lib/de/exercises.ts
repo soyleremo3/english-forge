@@ -19,7 +19,17 @@ export type ArticleItem = Base & { type: "article"; lemma: string; answers: stri
 export type PluralItem = Base & { type: "plural"; lemma: string; article: string; answers: string[] };
 export type PresentItem = Base & { type: "present"; infinitive: string; person: DePerson; answers: string[] };
 export type PerfectItem = Base & { type: "perfect"; infinitive: string; aux: DeAux[]; answers: string[] };
-export type DeExerciseItem = ArticleItem | PluralItem | PresentItem | PerfectItem;
+/** "Biraz daha çalış" ek tekrarı (DE_SPEC 9): Türkçe anlam → Almanca kelime; FSRS'e yazılmaz. */
+export type ReviewItem = Base & {
+  type: "review";
+  meaning: string;
+  lemma: string;
+  noun: boolean;
+  articles: string[];
+  requireArticle: boolean;
+  answers: string[];
+};
+export type DeExerciseItem = ArticleItem | PluralItem | PresentItem | PerfectItem | ReviewItem;
 
 /** de_answers.kind */
 export type DeAnswerKind = DeExerciseItem["type"];
@@ -78,9 +88,67 @@ function makeItem(kind: DeExerciseKind, w: DeStudyWord, index: number, rng: () =
   // Çekim: sırayla Präsens ve Perfekt (yarı yarıya).
   if (index % 2 === 0) {
     const person = DE_PERSONS[Math.floor(rng() * DE_PERSONS.length)] ?? "ich";
-    return { id: id("present"), type: "present", wordId: w.wordId, infinitive: w.lemma, person, answers: w.present?.[person] ?? [] };
+    return presentItem(w, index, person);
   }
   return { id: id("perfect"), type: "perfect", wordId: w.wordId, infinitive: w.lemma, aux: w.aux ?? [], answers: w.participle ?? [] };
+}
+
+function presentItem(w: DeStudyWord, index: number, person: DePerson): PresentItem {
+  return {
+    id: `present:${w.wordId}:${index}:${person}`,
+    type: "present",
+    wordId: w.wordId,
+    infinitive: w.lemma,
+    person,
+    answers: w.present?.[person] ?? [],
+  };
+}
+
+function reviewItem(w: DeStudyWord, index: number, requireArticle: boolean): ReviewItem {
+  return {
+    id: `review:${w.wordId}:${index}`,
+    type: "review",
+    wordId: w.wordId,
+    meaning: w.meanings.map((m) => m.text).join(", "),
+    lemma: w.lemma,
+    noun: w.pos === "noun",
+    articles: articlesOf(w),
+    requireArticle,
+    answers: [w.lemma, ...w.acceptedDe],
+  };
+}
+
+/** Ek tekrar soruları: ağır (zayıf) kelimeler daha olası, tekrarsız. */
+export function buildReview(words: readonly WeightedWord[], rng: () => number, requireArticle: boolean, count = DE_EXERCISE_QUESTIONS): ReviewItem[] {
+  const pool = words.filter((w) => w.word.meanings.length > 0);
+  const picked = weightedSample(
+    pool.map((w) => ({ item: w.word, weight: w.weight })),
+    Math.min(count, pool.length),
+    rng,
+  );
+  return picked.map((w, i) => reviewItem(w, i, requireArticle));
+}
+
+/**
+ * Sunucuda kayıt için soruyu kimliğinden yeniden kurar ("tür:kelime:sıra[:kişi]"). İstemciden gelen cevap
+ * listesine güvenilmez; doğru cevaplar kelime verisinden alınır. Geçersiz kimlikte null.
+ */
+export function rebuildItem(id: string, word: DeStudyWord, requireArticle: boolean): DeExerciseItem | null {
+  const [type, wordIdText, indexText, person] = id.split(":");
+  const index = Number(indexText);
+  if (Number(wordIdText) !== word.wordId || !Number.isInteger(index) || index < 0) return null;
+  if (type === "article") return eligible("article", word) ? makeItem("article", word, index, () => 0) : null;
+  if (type === "plural") return eligible("plural", word) ? makeItem("plural", word, index, () => 0) : null;
+  if (type === "present") {
+    if (!eligible("conjugation", word) || !(DE_PERSONS as readonly string[]).includes(person ?? "")) return null;
+    return presentItem(word, index, person as DePerson);
+  }
+  if (type === "perfect") {
+    if (!eligible("conjugation", word)) return null;
+    return { id: `perfect:${word.wordId}:${index}`, type: "perfect", wordId: word.wordId, infinitive: word.lemma, aux: word.aux ?? [], answers: word.participle ?? [] };
+  }
+  if (type === "review") return word.meanings.length > 0 ? reviewItem(word, index, requireArticle) : null;
+  return null;
 }
 
 export type DeExerciseGrade = {
@@ -110,6 +178,7 @@ export function expectedOf(item: DeExerciseItem): string {
   if (item.type === "article") return item.answers.join(" / ");
   if (item.type === "plural") return `die ${item.answers[0] ?? ""}`;
   if (item.type === "present") return item.answers[0] ?? "";
+  if (item.type === "review") return item.articles[0] ? `${item.articles[0]} ${item.lemma}` : item.lemma;
   return item.aux.map((a) => `${AUX_3SG[a]} ${item.answers[0] ?? ""}`).join(" / ");
 }
 
@@ -126,6 +195,13 @@ export function gradeExercise(item: DeExerciseItem, answer: string): DeExerciseG
     const r = checkGermanAnswer(stripPronoun(answer), item.answers, { noun: false, tolerance: false });
     return { result: r.result, ...(r.warning ? { warning: r.warning } : {}), expected };
   }
+  if (item.type === "review") {
+    const r = checkGermanAnswer(answer, item.answers, {
+      noun: item.noun,
+      ...(item.articles.length > 0 ? { articles: item.articles, requireArticle: item.requireArticle } : {}),
+    });
+    return { result: r.result, ...(r.warning ? { warning: r.warning } : {}), expected };
+  }
   const [aux = "", participle = ""] = answer.split("|");
   if (!(item.aux as string[]).includes(aux)) return { result: "wrong", warning: "aux_wrong", expected };
   const r = checkGermanAnswer(participle, item.answers, { noun: false, tolerance: false });
@@ -134,7 +210,7 @@ export function gradeExercise(item: DeExerciseItem, answer: string): DeExerciseG
 
 /** Hata defteri kategorisi (DE_SPEC 10): artikel → article, çoğul/çekim → agreement, yazım → spelling. */
 export function errorCategory(item: DeExerciseItem, grade: DeExerciseGrade): "article" | "agreement" | "spelling" {
-  if (item.type === "article") return "article";
+  if (item.type === "article" || grade.warning === "article_wrong" || grade.warning === "article_missing") return "article";
   if (grade.warning === "spelling") return "spelling";
   return "agreement";
 }
@@ -144,5 +220,6 @@ export function promptOf(item: DeExerciseItem): string {
   if (item.type === "article") return `___ ${item.lemma}`;
   if (item.type === "plural") return `${item.article} ${item.lemma} → die ___`;
   if (item.type === "present") return `${item.person} ___ (${item.infinitive})`;
+  if (item.type === "review") return item.meaning;
   return `er/sie/es ___ ___ (${item.infinitive}, Perfekt)`;
 }

@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { type AiFailReason, runAiTask } from "@/lib/ai-task";
 import { type CardFields, recallProbability } from "@/lib/fsrs";
 import { ENRICH_WORDS_SYSTEM, enrichWordsPrompt, enrichWordsSchema } from "@/lib/prompts/enrich-words";
+import type { StudyLang } from "@/lib/lang";
 import type { Settings } from "@/lib/settings";
 import type { Database } from "@/lib/supabase/database.types";
 import { getStudyDate } from "@/lib/time";
@@ -66,9 +67,10 @@ function toBankRow(r: SearchRow): BankRow {
   };
 }
 
-function searchArgs(query: BankQuery, now: Date, limit: number, offset: number) {
+function searchArgs(query: BankQuery, now: Date, limit: number, offset: number, lang: StudyLang = "en") {
   const since = addedSince(query.added, getStudyDate(now));
   return {
+    p_lang: lang,
     p_q: toSearchPattern(query.q) ?? undefined,
     p_status: query.status,
     p_source: query.source,
@@ -84,10 +86,12 @@ export async function searchBank(
   supabase: Db,
   query: BankQuery,
   now: Date,
+  /** Kelimeler sayfasındaki EN | DE seçici (DE_SPEC 14); varsayılan İngilizce */
+  lang: StudyLang = "en",
 ): Promise<{ rows: BankRow[]; total: number; pages: number }> {
   const { data, error } = await supabase.rpc(
     "search_words",
-    searchArgs(query, now, BANK_PAGE_SIZE, (query.page - 1) * BANK_PAGE_SIZE),
+    searchArgs(query, now, BANK_PAGE_SIZE, (query.page - 1) * BANK_PAGE_SIZE, lang),
   );
   if (error) fail("Kelimeler aranamadı", error.message);
   const total = data[0]?.total_count ?? 0;

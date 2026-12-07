@@ -156,7 +156,9 @@ export function gradeDe(w: DeStudyWord, direction: DeQuizDirection, answer: stri
 
 /** İtiraz edilen cevabı ilgili yönün kabul listesine ekler (yalnızca kelime kısmı). */
 export function withDeAppeal(w: DeStudyWord, direction: DeQuizDirection, answer: string): DeStudyWord {
-  const value = answer.trim();
+  const trimmed = answer.trim();
+  // TR→DE: baştaki artikel kabul listesine yazılmaz (cevap kontrolü artikeli ayrıca denetler).
+  const value = direction === "tr_de" ? trimmed.replace(/^(der|die|das)\s+/i, "").trim() : trimmed;
   if (!value) return w;
   if (direction === "de_tr") return w.acceptedTr.includes(value) ? w : { ...w, acceptedTr: [...w.acceptedTr, value] };
   return w.acceptedDe.includes(value) ? w : { ...w, acceptedDe: [...w.acceptedDe, value] };

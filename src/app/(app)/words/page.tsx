@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
+import { ArticleWord } from "@/components/de/article-word";
 import { PlacementEntry } from "@/components/placement/placement-entry";
 import { StatusBadge } from "@/components/words/status-badge";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
+import { loadDeGrammarByIds } from "@/lib/de/de-server";
+import { parseStudyLang, type StudyLang } from "@/lib/lang";
 import {
   BANK_ADDED,
   BANK_CEFR,
@@ -44,17 +47,22 @@ export default function WordsPage({ searchParams }: { searchParams: SearchParams
 async function WordsLoader({ searchParams }: { searchParams: SearchParams }) {
   const [params, { supabase, now }] = await Promise.all([searchParams, requireUser()]);
   const query = parseBankQuery(params);
-  const { rows, total, pages } = await searchBank(supabase, query, now);
+  // EN | DE seçici (DE_SPEC 14): dil filtre sorgusunun dışında, ayrı parametre; varsayılan İngilizce.
+  const lang = parseStudyLang(Array.isArray(params.lang) ? params.lang[0] : params.lang);
+  const { rows, total, pages } = await searchBank(supabase, query, now, lang);
+  const deGrammar = lang === "de" ? await loadDeGrammarByIds(supabase, rows.map((r) => r.id)) : new Map();
   const exportParams = bankQueryToParams(query, { page: 1, view: "list" });
 
   return (
     <div className="space-y-4">
-      <Filters query={query} />
+      <LangTabs lang={lang} />
+      {lang === "de" && <p className="text-sm text-muted">{tr.words.deNote}</p>}
+      <Filters query={query} lang={lang} />
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p className="text-muted tabular-nums" aria-live="polite">
           {tr.words.total(total)}
         </p>
-        <div className="flex gap-2">
+        <div className={lang === "de" ? "hidden" : "flex gap-2"}>
           <a
             href={`/words/export?${withFormat(exportParams, "csv")}`}
             className="rounded-lg border border-border bg-surface px-3 py-1.5 hover:bg-surface-hover"
@@ -74,6 +82,35 @@ async function WordsLoader({ searchParams }: { searchParams: SearchParams }) {
 
       {rows.length === 0 ? (
         <p className="rounded-xl bg-surface-hover p-4">{tr.words.empty}</p>
+      ) : lang === "de" ? (
+        <ul className="divide-y divide-border rounded-2xl border border-border bg-surface" data-testid="words-de-list">
+          {rows.map((r) => {
+            const g = deGrammar.get(r.id);
+            const plural = g?.pos === "noun" && g.plural?.length ? `die ${g.plural[0]}` : null;
+            return (
+              <li key={r.id} className="flex items-center gap-3 p-3">
+                <span className="min-w-0 flex-1">
+                  {g ? (
+                    <ArticleWord word={g} className="font-semibold" />
+                  ) : (
+                    <span className="font-semibold" lang="de">
+                      {r.lemma}
+                    </span>
+                  )}
+                  {plural && (
+                    <span className="ml-2 text-xs text-muted" lang="de">
+                      {plural}
+                    </span>
+                  )}
+                  {r.pos && <span className="ml-2 text-xs text-muted">{tr.pos[r.pos] ?? r.pos}</span>}
+                  <span className="block truncate text-sm text-muted">{r.meanings.join(", ")}</span>
+                </span>
+                {r.cefr && <span className="hidden text-xs text-muted sm:inline">{tr.german.card.estimated(r.cefr)}</span>}
+                <StatusBadge status={r.status} />
+              </li>
+            );
+          })}
+        </ul>
       ) : query.view === "cards" ? (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((r) => (
@@ -108,8 +145,29 @@ async function WordsLoader({ searchParams }: { searchParams: SearchParams }) {
         </ul>
       )}
 
-      <Pagination query={query} pages={pages} />
+      <Pagination query={query} pages={pages} lang={lang} />
     </div>
+  );
+}
+
+function LangTabs({ lang }: { lang: StudyLang }) {
+  const tab = (value: StudyLang, href: string, label: string) => (
+    <Link
+      href={href}
+      aria-current={lang === value ? "page" : undefined}
+      className={`min-h-11 flex-1 rounded-xl px-4 py-2.5 text-center text-sm font-medium ${
+        lang === value ? "bg-accent text-white" : "border border-border bg-surface hover:bg-surface-hover"
+      }`}
+      data-testid={`words-lang-${value}`}
+    >
+      {label}
+    </Link>
+  );
+  return (
+    <nav aria-label={tr.words.langLabel} className="flex gap-2">
+      {tab("en", "/words", tr.words.langEn)}
+      {tab("de", "/words?lang=de", tr.words.langDe)}
+    </nav>
   );
 }
 
@@ -137,9 +195,10 @@ function WordRowLink({ row }: { row: BankRow }) {
 
 const selectClass = "min-h-11 w-full rounded-xl border border-border bg-surface px-3 text-sm";
 
-function Filters({ query }: { query: BankQuery }) {
+function Filters({ query, lang }: { query: BankQuery; lang: StudyLang }) {
   return (
     <form method="get" action="/words" className="space-y-3 rounded-2xl border border-border bg-surface p-4" role="search">
+      {lang === "de" && <input type="hidden" name="lang" value="de" />}
       <div className="flex gap-2">
         <label htmlFor="words-q" className="sr-only">
           {tr.words.search}
@@ -149,7 +208,7 @@ function Filters({ query }: { query: BankQuery }) {
           name="q"
           type="search"
           defaultValue={query.q}
-          placeholder={tr.words.searchPlaceholder}
+          placeholder={lang === "de" ? tr.words.searchPlaceholderDe : tr.words.searchPlaceholder}
           maxLength={100}
           className="min-h-11 flex-1 rounded-xl border border-border bg-background px-3 text-base"
         />
@@ -166,14 +225,16 @@ function Filters({ query }: { query: BankQuery }) {
             </option>
           ))}
         </FilterSelect>
-        <FilterSelect name="source" label={tr.words.filters.source} value={query.source}>
-          <option value="">{tr.words.filters.all}</option>
-          {BANK_SOURCES.map((s) => (
-            <option key={s} value={s}>
-              {tr.words.sources[s]}
-            </option>
-          ))}
-        </FilterSelect>
+        {lang === "en" && (
+          <FilterSelect name="source" label={tr.words.filters.source} value={query.source}>
+            <option value="">{tr.words.filters.all}</option>
+            {BANK_SOURCES.map((s) => (
+              <option key={s} value={s}>
+                {tr.words.sources[s]}
+              </option>
+            ))}
+          </FilterSelect>
+        )}
         <FilterSelect name="cefr" label={tr.words.filters.cefr} value={query.cefr}>
           <option value="">{tr.words.filters.all}</option>
           {BANK_CEFR.map((c) => (
@@ -208,7 +269,7 @@ function Filters({ query }: { query: BankQuery }) {
         >
           {tr.words.apply}
         </button>
-        <Link href="/words" className="min-h-11 rounded-xl px-4 py-2.5 text-sm text-accent hover:underline">
+        <Link href={lang === "de" ? "/words?lang=de" : "/words"} className="min-h-11 rounded-xl px-4 py-2.5 text-sm text-accent hover:underline">
           {tr.words.clear}
         </Link>
       </div>
@@ -240,9 +301,13 @@ function FilterSelect({
   );
 }
 
-function Pagination({ query, pages }: { query: BankQuery; pages: number }) {
+function Pagination({ query, pages, lang }: { query: BankQuery; pages: number; lang: StudyLang }) {
   if (pages <= 1) return null;
-  const link = (page: number) => `/words?${bankQueryToParams(query, { page }).toString()}`;
+  const link = (page: number) => {
+    const params = bankQueryToParams(query, { page });
+    if (lang === "de") params.set("lang", "de");
+    return `/words?${params.toString()}`;
+  };
   return (
     <nav aria-label={tr.words.pagination} className="flex items-center justify-between gap-2">
       {query.page > 1 ? (

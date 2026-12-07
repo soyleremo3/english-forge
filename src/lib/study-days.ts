@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { countApDue } from "@/lib/ap/due-server";
+import { countDeDue } from "@/lib/de/due-server";
 import { resolveSettings, type Settings, type TaskKey } from "@/lib/settings";
 import { type LevelInfo, levelFromXp, replayStreak, type StreakState, XP } from "@/lib/gamification";
 import { estimateDayMinutes, syncBadges } from "@/lib/gamification-server";
@@ -13,9 +14,11 @@ import {
   dayProgress,
   ERROR_REVIEW_WEEKDAYS,
   parseTasks,
+  requiredTodayTasks,
   type StoredTasks,
   type TaskProgress,
   type TaskView,
+  type TodayTaskKey,
   updateTaskProgress,
 } from "@/lib/today/tasks";
 
@@ -106,6 +109,8 @@ export type TodayState = {
   day: StudyDayRow;
   tasks: StoredTasks;
   views: TaskView[];
+  /** Zorunlu görevler (ayar listesi + de_required ise Almanca) */
+  required: TodayTaskKey[];
   progress: DayProgress;
   streak: StreakState;
   totalXp: number;
@@ -133,7 +138,7 @@ async function hasErrorLog(supabase: Db, userId: string): Promise<boolean> {
 export async function loadToday(supabase: Db, userId: string, now: Date = new Date()): Promise<TodayState> {
   const date = getStudyDate(now);
   const errorReviewDay = ERROR_REVIEW_WEEKDAYS.includes(isoWeekday(date));
-  const [profile, initialDay, dueCount, history, minutes, hasErrors, apDueCount] = await Promise.all([
+  const [profile, initialDay, dueCount, history, minutes, hasErrors, apDueCount, deDueCount] = await Promise.all([
     loadProfile(supabase, userId),
     ensureStudyDay(supabase, userId, date),
     countDueReviews(supabase, userId, now),
@@ -142,12 +147,16 @@ export async function loadToday(supabase: Db, userId: string, now: Date = new Da
     // Hata tekrarı yalnızca haftanın iki gününde görünür; diğer günlerde sorgu yapılmaz.
     errorReviewDay ? hasErrorLog(supabase, userId) : Promise.resolve(false),
     countApDue(supabase, userId, now),
+    countDeDue(supabase, userId, now),
   ]);
   const { settings } = profile;
 
   const tasks = parseTasks(initialDay.tasks);
-  const views = buildTaskViews(tasks, { dueCount, settings, errorReviewDay, hasErrors, apDueCount });
-  const progress = dayProgress(views, settings.required_tasks);
+  // Almanca görevi (DE_SPEC 9): her gün görünür; zorunluluğu de_required ayarından.
+  const german = { dueCount: deDueCount, reviewCap: settings.de_review_cap, dailyNew: settings.de_daily_new };
+  const views = buildTaskViews(tasks, { dueCount, settings, errorReviewDay, hasErrors, apDueCount, german });
+  const required = requiredTodayTasks(settings);
+  const progress = dayProgress(views, required);
 
   // Zorunlu görevler bir görev güncellemesi olmadan da tamamlanmış olabilir
   // (ör. ayarlardan zorunlu görev çıkarıldı ya da vadesi gelen kart kalmadı). Günü kapat.
@@ -183,6 +192,7 @@ export async function loadToday(supabase: Db, userId: string, now: Date = new Da
     day,
     tasks,
     views,
+    required,
     progress,
     streak,
     totalXp,

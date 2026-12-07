@@ -234,3 +234,98 @@ export async function addToDeck(
   );
   return created.status === "created" ? { status: "created", wordId: created.id } : { status: "already", wordId: created.id };
 }
+
+// ---------------------------------------------------------------------------
+// Almanca (docs/DE_SPEC.md 10): yalnızca Almanca bankada; yapay zekâ adımı yok.
+// ---------------------------------------------------------------------------
+
+/** Almanca kelime: harfler (ä ö ü ß dahil) korunur, küçük harfe çevrilir. */
+export function cleanGermanWord(raw: string): string {
+  return raw
+    .trim()
+    .toLocaleLowerCase("de")
+    .replace(/[^a-zäöüß-]/g, "")
+    .slice(0, 60);
+}
+
+async function germanBankHit(supabase: Db, word: string) {
+  const { data, error } = await supabase
+    .from("words")
+    .select("id, lemma, pos, tr_meanings, rank")
+    .eq("lang", "de")
+    .contains("de", { forms: [word] })
+    .order("rank", { ascending: true })
+    .limit(5);
+  if (error) fail("Almanca kelime aranamadı", error.message);
+  // Önce lemması tam eşleşen (ör. "sein" fiili), sonra sıklıkça önde gelen.
+  return data.find((r) => r.lemma.toLocaleLowerCase("de") === word) ?? data[0] ?? null;
+}
+
+async function germanUserWord(supabase: Db, userId: string, wordId: number) {
+  const { data, error } = await supabase
+    .from("user_words")
+    .select("id, status, introduced_on, custom_tr, notes")
+    .eq("lang", "de")
+    .eq("user_id", userId)
+    .eq("word_id", wordId)
+    .maybeSingle();
+  if (error) fail("Almanca kelime durumu okunamadı", error.message);
+  return data;
+}
+
+/** Dokunulan Almanca kelime: lemma ya da çekimli biçim (words.de.forms) ile bankada aranır. */
+export async function lookupGermanWord(supabase: Db, userId: string, input: { word: string }): Promise<LookupResult> {
+  const word = cleanGermanWord(input.word);
+  if (!word) return { ok: false, reason: "not_found" };
+  const hit = await germanBankHit(supabase, word);
+  if (!hit) return { ok: false, reason: "not_found" };
+  const uw = await germanUserWord(supabase, userId, hit.id);
+  return {
+    ok: true,
+    info: {
+      from: "bank",
+      lemma: hit.lemma,
+      pos: hit.pos,
+      meanings: meaningsOf({ tr_meanings: hit.tr_meanings, custom_tr: uw?.custom_tr }),
+      definition: null,
+      sentenceTr: null,
+      wordId: hit.id,
+      inDeck: isInDeck(uw),
+    },
+  };
+}
+
+/**
+ * Almanca "Desteme ekle": yalnızca bankadaki kelime öne alınır (elle Almanca kelime ekleme ilk sürümde yok).
+ * Öne alınan kelime ertesi günün Almanca planında ilk sırada gelir.
+ */
+export async function addGermanToDeck(
+  supabase: Db,
+  userId: string,
+  now: Date,
+  input: { word: string; sentence: string },
+  contextLabel?: string,
+): Promise<AddToDeckResult> {
+  const word = cleanGermanWord(input.word);
+  const hit = word ? await germanBankHit(supabase, word) : null;
+  if (!hit) return { status: "no_meaning" };
+  const uw = await germanUserWord(supabase, userId, hit.id);
+  if (isInDeck(uw)) return { status: "already", wordId: hit.id };
+  const sentence = input.sentence.trim().slice(0, DICTIONARY_SENTENCE_MAX);
+  const note = sentence ? appendNote(uw?.notes ?? null, sentence, "manual", contextLabel) : (uw?.notes ?? null);
+  if (!uw) {
+    const { error } = await supabase
+      .from("user_words")
+      .insert({ user_id: userId, word_id: hit.id, status: "new", prioritized_at: now.toISOString(), notes: note });
+    if (error) fail("Almanca kelime öne alınamadı", error.message);
+  } else {
+    const patch = uw.status === "known" ? { ...RESET_CARD_FIELDS } : { status: "new" as const, introduced_on: null };
+    const { error } = await supabase
+      .from("user_words")
+      .update({ ...patch, prioritized_at: now.toISOString(), notes: note })
+      .eq("id", uw.id)
+      .eq("user_id", userId);
+    if (error) fail("Almanca kelime öne alınamadı", error.message);
+  }
+  return { status: "prioritized", wordId: hit.id };
+}

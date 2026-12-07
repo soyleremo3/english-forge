@@ -34,6 +34,14 @@ const AP_ITEMS = [
   { href: "/ap/resources", ...t.items.apResources },
 ] as const;
 
+// Almanca (docs/DE_SPEC.md 14): alt menüde ayrı sekme yok; buradan ve Bugün'deki Almanca görevinden açılır.
+const GERMAN_ITEMS = [
+  { href: "/german", ...t.items.deHome },
+  { href: "/german/learn", ...t.items.deLearn },
+  { href: "/german/review", ...t.items.deReview },
+  { href: "/german/practice?kind=article", ...t.items.dePractice },
+] as const;
+
 // Yöntemler (SPEC 10): nasıl çalışılacağı; Çalış sayfasının sonunda.
 const GUIDE_ITEMS = [{ href: "/methods", ...t.items.methods }] as const;
 
@@ -67,6 +75,7 @@ export default function StudyPage() {
       <Group title={t.writing} items={WRITING_ITEMS} />
       <Group title={t.ielts} items={IELTS_ITEMS} />
       <Group title={t.ap} items={AP_ITEMS} />
+      <Group title={t.german} items={GERMAN_ITEMS} />
       <Group title={t.guide} items={GUIDE_ITEMS} />
     </section>
   );

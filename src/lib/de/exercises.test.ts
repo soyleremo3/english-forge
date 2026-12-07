@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { seededRng } from "@/lib/study/weighting";
 import type { DeStudyWord } from "./word";
-import { buildExercise, canPractice, DE_EXERCISE_QUESTIONS, encodePerfect, errorCategory, gradeExercise } from "./exercises";
+import { buildExercise, buildReview, canPractice, DE_EXERCISE_QUESTIONS, encodePerfect, errorCategory, gradeExercise, rebuildItem } from "./exercises";
 
 // Almanca alıştırmaları (docs/DE_SPEC.md 6).
 
@@ -110,5 +110,30 @@ describe("gradeExercise", () => {
     expect(errorCategory(art, gradeExercise(art, "der"))).toBe("article");
     const pl = { id: "p", wordId: 1, type: "plural" as const, lemma: "Haus", article: "das", answers: ["Häuser"] };
     expect(errorCategory(pl, gradeExercise(pl, "Hause"))).toBe("agreement");
+  });
+});
+
+describe("rebuildItem ve ek tekrar", () => {
+  it("kimlikten aynı soru kurulur; cevaplar kelime verisinden", () => {
+    const items = buildExercise("conjugation", [gehen, { ...gehen, wordId: 902 }, { ...gehen, wordId: 903 }].map((w) => ({ word: w, weight: 1 })), seededRng("r"));
+    for (const item of items) {
+      const w = [gehen, { ...gehen, wordId: 902 }, { ...gehen, wordId: 903 }].find((x) => x.wordId === item.wordId);
+      expect(w && rebuildItem(item.id, w, true)).toEqual(item);
+    }
+  });
+
+  it("yanlış kelime ya da bozuk kimlik reddedilir", () => {
+    expect(rebuildItem(`article:999:0`, nouns[0], true)).toBeNull();
+    expect(rebuildItem(`present:${gehen.wordId}:0:xyz`, gehen, true)).toBeNull();
+    expect(rebuildItem(`hack:${gehen.wordId}:0`, gehen, true)).toBeNull();
+  });
+
+  it("ek tekrar: Türkçe anlam → artikelli Almanca", () => {
+    const [item] = buildReview([{ word: nouns[0], weight: 1 }], seededRng("x"), true);
+    expect(item).toMatchObject({ type: "review", meaning: "ev" });
+    expect(gradeExercise(item, "das Haus").result).toBe("correct");
+    const missing = gradeExercise(item, "Haus");
+    expect(missing).toMatchObject({ result: "wrong", warning: "article_missing", expected: "das Haus" });
+    expect(errorCategory(item, missing)).toBe("article");
   });
 });

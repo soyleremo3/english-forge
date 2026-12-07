@@ -140,11 +140,11 @@ async function main() {
   };
 
   const prepareGamification = async () => {
-    // Kart yok ve zorunlu görev yalnızca Tekrar: açılan her gün kendiliğinden tamamlanır.
+    // Kart yok ve zorunlu görev yalnızca Tekrar (Almanca görevi de isteğe bağlı): açılan her gün kendiliğinden tamamlanır.
     await admin.from("profiles").upsert(
       {
         user_id: userId,
-        settings: { ...DEFAULT_SETTINGS, daily_new: 8, required_tasks: ["review"] },
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8, required_tasks: ["review"], de_required: false },
         placement_completed_at: new Date().toISOString(),
         freezes_available: 0,
         weekly_decision_week: null,

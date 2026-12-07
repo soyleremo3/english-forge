@@ -38,12 +38,13 @@ export function wordAtPoint(
   y: number,
   blockSelector = BLOCK,
   root: Element | null = null,
+  lang: "en" | "de" = "en",
 ): TapResult | null {
   const caret = caretAt(doc, x, y);
   if (!caret || caret.node.nodeType !== Node.TEXT_NODE) return null;
   if (root && !root.contains(caret.node)) return null;
   const textNode = caret.node as Text;
-  const hit = wordAt(textNode.data, caret.offset);
+  const hit = wordAt(textNode.data, caret.offset, lang);
   if (!hit) return null;
   const closest = textNode.parentElement?.closest(blockSelector) ?? textNode.parentElement;
   const block = root && closest && !root.contains(closest) ? root : closest;

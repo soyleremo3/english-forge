@@ -1,11 +1,14 @@
 // Okuyucuda dokunulan kelimeyi ve içinde geçtiği cümleyi metinden çıkarır (SPEC 8.1). Saf; DOM'a dokunmaz.
 
-const WORD_CHAR = /[A-Za-z'’-]/;
+const WORD_CHAR_EN = /[A-Za-z'’-]/;
+/** Almanca metin (DE_SPEC 10): ä ö ü ß de kelime harfidir. */
+const WORD_CHAR_DE = /[A-Za-zÄÖÜäöüß'’-]/;
 
 export type WordHit = { word: string; start: number; end: number };
 
 /** Metindeki `offset` konumundaki İngilizce kelime (baştaki/sondaki kesme işareti ve tire atılır). */
-export function wordAt(text: string, offset: number): WordHit | null {
+export function wordAt(text: string, offset: number, lang: "en" | "de" = "en"): WordHit | null {
+  const WORD_CHAR = lang === "de" ? WORD_CHAR_DE : WORD_CHAR_EN;
   if (offset < 0 || offset > text.length) return null;
   let i = Math.min(offset, text.length - 1);
   // Kelimenin hemen sonrasına dokunulduysa bir geri bak.
@@ -19,7 +22,7 @@ export function wordAt(text: string, offset: number): WordHit | null {
   const lead = word.match(/^['’-]+/)?.[0].length ?? 0;
   const trail = word.match(/['’-]+$/)?.[0].length ?? 0;
   word = word.slice(lead, word.length - trail);
-  if (!/[A-Za-z]/.test(word)) return null;
+  if (!(lang === "de" ? /[A-Za-zÄÖÜäöüß]/ : /[A-Za-z]/).test(word)) return null;
   return { word, start: start + lead, end: end - trail };
 }
 

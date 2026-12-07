@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { type Settings, type TaskKey, taskKeys } from "@/lib/settings";
 import { newWordsPlanSchema } from "@/lib/study/new-words-plan";
+import { germanCount, germanProgressSchema, type GermanTaskContext, germanTaskDone, parseGermanProgress } from "@/lib/de/task";
 
 // Bugün ekranının görev modeli (SPEC 4). study_days.tasks jsonb'sinin biçimi ve
 // görev durumlarının hesaplanması burada; veritabanına dokunmaz (saf fonksiyonlar).
@@ -54,6 +55,8 @@ export const storedTasksSchema = z.object({
    * oturumu bitti; done = practiced ve vadesi gelen AP kartı kalmadı (görev bitişi XP'si bir kez verilir).
    */
   ap: apProgressSchema.optional(),
+  /** Almanca (docs/DE_SPEC.md 9): plan, tekrar, alıştırma, dakika, ek XP */
+  german: germanProgressSchema.optional(),
   /** Hızlı kontrol (SPEC 5.2a): bugün kaydedilen tur sayısı. Görev değildir. */
   quick_check: z.object({ rounds: z.number().int().min(0) }).optional(),
 });
@@ -77,8 +80,17 @@ export function updateTaskProgress(
 
 export type TaskStatus = "done" | "in_progress" | "pending" | "locked";
 
+/**
+ * Bugün ekranındaki görev anahtarı. Almanca görevi (DE_SPEC 9) ayarların `required_tasks` listesinde değildir;
+ * zorunluluğu ayrı `de_required` ayarından gelir.
+ */
+export type TodayTaskKey = TaskKey | "german";
+
+/** Almanca görevinin bağlantısı. */
+export const GERMAN_TASK_HREF = "/german";
+
 export type TaskView = {
-  key: TaskKey;
+  key: TodayTaskKey;
   status: TaskStatus;
   /** Yapılan miktar (tekrar edilen kart, öğrenilen kelime, yazılan cümle) */
   count: number;
@@ -124,6 +136,8 @@ export type TaskContext = {
   hasErrors?: boolean;
   /** Şu an vadesi gelmiş AP kavram kartı sayısı (AP_SPEC 8) */
   apDueCount?: number;
+  /** Almanca görevi (DE_SPEC 9): verilirse görev listesine eklenir */
+  german?: GermanTaskContext;
 };
 
 /** AP görevinin tamamlanma kuralı (AP_SPEC 8): pratik bitti ve vadesi gelen AP kartı kalmadı. */
@@ -238,6 +252,17 @@ export function buildTaskViews(tasks: StoredTasks, ctx: TaskContext): TaskView[]
       href: TASK_HREFS.ap,
     },
   ];
+  if (ctx.german) {
+    const german = parseGermanProgress(tasks.german);
+    views.push({
+      key: "german",
+      status: statusOf(germanTaskDone(german, ctx.german), germanCount(german) + (german.practiced ? 1 : 0)),
+      count: germanCount(german),
+      total: null,
+      auto: false,
+      href: GERMAN_TASK_HREF,
+    });
+  }
   // Hata tekrarı yalnızca haftanın iki gününde ve hata defteri boş değilse görünür.
   // Bugün yapıldıysa (ör. tarih değişse de) tamamlanmış hâliyle görünmeye devam eder.
   if (errorReview.done || (ctx.errorReviewDay && ctx.hasErrors)) {
@@ -259,9 +284,15 @@ export type DayProgress = { done: number; total: number; complete: boolean };
  * Zorunlu görevlerin kaçı bitti; hepsi bittiyse gün tamamdır.
  * O gün görünmeyen görev (ör. Hata tekrarı Pazartesi) zorunlu olsa da sayılmaz, günü engellemez.
  */
-export function dayProgress(views: readonly TaskView[], required: readonly TaskKey[]): DayProgress {
-  const visible = new Set(views.map((v) => v.key));
+export function dayProgress(views: readonly TaskView[], required: readonly TodayTaskKey[]): DayProgress {
+  const visible = new Set<TodayTaskKey>(views.map((v) => v.key));
   const req = (required.length > 0 ? required : taskKeys).filter((k) => visible.has(k));
   const done = views.filter((v) => req.includes(v.key) && v.status === "done").length;
   return { done, total: req.length, complete: done === req.length };
+}
+
+/** Zorunlu görevler: ayardaki liste + (de_required açıksa) Almanca görevi (DE_SPEC 4, 9). */
+export function requiredTodayTasks(settings: Pick<Settings, "required_tasks" | "de_required">): TodayTaskKey[] {
+  const base: TodayTaskKey[] = settings.required_tasks.length > 0 ? [...settings.required_tasks] : [...taskKeys];
+  return settings.de_required ? [...base, "german"] : base;
 }

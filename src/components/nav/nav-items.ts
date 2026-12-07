@@ -23,7 +23,7 @@ export const navItems: readonly NavItem[] = [
  */
 const SECTION_ALIASES: Record<string, readonly string[]> = {
   "/library": ["/videos"],
-  "/study": ["/ielts", "/methods", "/ap"],
+  "/study": ["/ielts", "/methods", "/ap", "/german"],
 };
 
 export function isActive(pathname: string, href: string): boolean {

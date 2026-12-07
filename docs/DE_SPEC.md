@@ -102,7 +102,7 @@ Bu belge EnglishForge'un Almanca bölümünü tarif eder. Ana şartname `docs/SP
 ## 5. Çalışma akışı
 
 - **Günün planı:** carryover (dünden kalan) + `next_fresh_words(n, 'de')`. Plan gün içinde sabittir, `study_days.tasks.german.plan` alanında tutulur.
-- **Grup çalışması:** İngilizce grup çalışması bileşenleri `lang='de'` ile kullanılır.
+- **Grup çalışması:** Almancanın kendi bileşenleri (`src/components/de`) İngilizcenin saf durum makinelerini (`group-session.ts`, `review-session.ts`, `new-words-plan.ts`) yeniden kullanır. İngilizce bileşenler İngilizce türlere ve eylemlere bağlı olduğu için ortak kullanılmaz; İngilizce akış değişmeden kalır. Grup 5 kelime.
   - Kart ön yüzü: artikel renkli lemma (isim), çoğul, fiil biçimleri; telaffuz düğmesi.
   - Grup sınavı: TR→DE ve DE→TR karışık; cevap kontrolü bölüm 7.
 - **Tekrar:** FSRS (`src/lib/fsrs.ts`), ilk tekrar her zaman ertesi gün. Kuyruk `lang='de'`, sınır `de_review_cap`.
@@ -176,8 +176,8 @@ Her oturum 10 soru. Sorular kullanıcının tanıştığı kelimelerden (learnin
 - **Sözlük (SPEC 5.10):**
   - Almanca bölümdeki öğrenme metinleri `<TappableText lang="de">` ile sarılır; Almanca `cleanWord` ä/ö/ü/ß ve büyük harfi korur.
   - Arama sırası: Almanca bankada lemma, sonra çekimli biçim (`words.de->'forms'`). Yapay zekâ adımı Almanca için kapalı. Bankada yoksa "Bu kelime Almanca bankada yok".
-  - "Desteme ekle" yalnızca banka kelimesini öne alır; elle Almanca kelime ekleme ilk sürümde yok.
-- **Kelimeler sayfası:** `EN | DE` seçici (`?lang=de`). Almanca listede artikel renkli, çoğul ve seviye ("tahmini") görünür.
+  - "Desteme ekle" yalnızca banka kelimesini öne alır (`prioritized_at`); öne alınan kelime ertesi günün Almanca planında devreden kelimelerden sonra ilk sırada gelir. Elle Almanca kelime ekleme ilk sürümde yok.
+- **Kelimeler sayfası:** `EN | DE` seçici (`?lang=de`). Almanca listede artikel renkli, çoğul ve seviye ("tahmini") görünür. Almanca kelimenin ayrı detay sayfası, dışa aktarma ve kaynak filtresi ilk sürümde yok.
 - **Verilerimi indir:** `de_attempts`, `de_answers`, `de_lesson_progress` eklenir; `user_words` satırları `lang` taşır.
 
 ---
@@ -232,7 +232,7 @@ Her oturum 10 soru. Sorular kullanıcının tanıştığı kelimelerden (learnin
 ## 14. Rotalar ve menü
 
 - Alt menüye sekme eklenmez. Çalış'ta "Almanca" grubu; `/german` sayfaları Çalış sekmesini vurgular.
-- `/german` ana ekran (bugün, plan, süre tahmini) · `/german/learn` grup çalışması · `/german/review` tekrar · `/german/practice/[kind]` (article/plural/conjugation) · `/german/more` "Biraz daha çalış" · `/german/grammar`, `/german/grammar/[id]` dersler · `/german/placement` seviye tespiti · `/german/resources` kaynaklar.
+- `/german` ana ekran (bugün, alıştırmalar, görev bitince "Biraz daha çalış" bölümü, plan, süre tahmini) · `/german/learn?g=N` grup çalışması (`&extra=1` ek grup) · `/german/review` tekrar · `/german/practice?kind=article|plural|conjugation|review` alıştırma (`review` = ek tekrar) · `/german/grammar`, `/german/grammar/[id]` dersler · `/german/placement` seviye tespiti · `/german/resources` kaynaklar.
 - **Sızıntı testi:** `+e2e` hesabında Almanca kelime ve ilerleme varken İngilizce akışlarda (yeni kelimeler, tekrar, günlük test, kelime bankası, seviye tespiti, hızlı kontrol, "çok kolay", sözlük, kitap kapsaması, istatistikler) hiçbir Almanca kelime görünmez ve İngilizce sayılar değişmez. Birim testi + e2e.
 
 ---

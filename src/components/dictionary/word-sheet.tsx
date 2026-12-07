@@ -8,7 +8,7 @@ import type { AddToDeckResult, LookupResult } from "@/lib/reading/dictionary-ser
 
 const t = tr.reader.word;
 
-export type SheetState = { word: string; sentence: string; result: LookupResult | null };
+export type SheetState = { word: string; sentence: string; result: LookupResult | null; lang?: "en" | "de" };
 
 export type AddInput = {
   word: string;
@@ -16,14 +16,14 @@ export type AddInput = {
   lookup: { lemma: string; pos: string | null; meanings: string[]; definition: string | null; sentenceTr: string | null } | null;
 };
 
-function failText(reason: Exclude<LookupResult, { ok: true }>["reason"]): string {
+function failText(reason: Exclude<LookupResult, { ok: true }>["reason"], lang: "en" | "de"): string {
   switch (reason) {
     case "disabled":
       return t.disabled;
     case "dictionary_limit":
       return t.limit;
     case "not_found":
-      return t.notFound;
+      return lang === "de" ? t.notFoundDe : t.notFound;
     default:
       return aiFailText(reason);
   }
@@ -58,6 +58,7 @@ export function WordSheet({
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState<{ ok: boolean; text: string } | null>(null);
   const info = state.result?.ok ? state.result.info : null;
+  const lang = state.lang ?? "en";
 
   useEffect(() => {
     heading.current?.focus();
@@ -94,9 +95,9 @@ export function WordSheet({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 ref={heading} id="word-sheet-title" tabIndex={-1} lang="en" className="text-xl font-semibold outline-none">
+          <h2 ref={heading} id="word-sheet-title" tabIndex={-1} lang={lang} className="text-xl font-semibold outline-none">
             {state.word}
-            {info && info.lemma !== state.word.toLowerCase() && <span className="ml-2 text-base text-muted">({info.lemma})</span>}
+            {info && info.lemma.toLowerCase() !== state.word.toLowerCase() && <span className="ml-2 text-base text-muted">({info.lemma})</span>}
           </h2>
           {info && <p className="text-xs text-muted">{t.from[info.from]}</p>}
         </div>
@@ -111,7 +112,7 @@ export function WordSheet({
 
       <div className="mt-3 space-y-2" aria-live="polite">
         {state.result === null && <p className="text-muted">{t.loading}</p>}
-        {state.result && !state.result.ok && <p className="text-sm text-danger">{failText(state.result.reason)}</p>}
+        {state.result && !state.result.ok && <p className="text-sm text-danger">{failText(state.result.reason, lang)}</p>}
         {info && (
           <>
             <ul className="list-disc pl-5" data-testid="word-meanings">
@@ -128,7 +129,7 @@ export function WordSheet({
           </>
         )}
         {state.sentence && (
-          <p lang="en" className="rounded-xl bg-surface-hover p-2 text-sm italic">
+          <p lang={lang} className="rounded-xl bg-surface-hover p-2 text-sm italic">
             {state.sentence}
           </p>
         )}
@@ -152,7 +153,7 @@ export function WordSheet({
         )}
         {info?.inDeck ? (
           <span className="inline-flex min-h-11 items-center rounded-xl bg-success/15 px-4 text-sm text-success">{t.inDeck}</span>
-        ) : (
+        ) : lang === "de" && !info ? null : (
           <button
             type="button"
             onClick={add}

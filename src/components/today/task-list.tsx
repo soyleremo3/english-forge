@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { tr } from "@/i18n/tr";
-import type { TaskKey } from "@/lib/settings";
-import type { TaskStatus, TaskView } from "@/lib/today/tasks";
+import type { TaskStatus, TaskView, TodayTaskKey } from "@/lib/today/tasks";
 
 const STATUS_STYLES: Record<TaskStatus, string> = {
   done: "bg-success/15 text-success",
@@ -23,7 +22,7 @@ export function TaskList({
   required,
 }: {
   views: readonly TaskView[];
-  required: readonly TaskKey[];
+  required: readonly TodayTaskKey[];
 }) {
   return (
     <ol className="space-y-2">

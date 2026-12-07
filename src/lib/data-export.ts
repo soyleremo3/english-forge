@@ -6,6 +6,7 @@ import { USER_WORD_SOURCES } from "@/lib/word-bank";
 // "Verilerimi indir": kullanıcıya ait bütün tablolar + elle ya da kitaptan eklediği kelimeler, tek JSON.
 // Paylaşılan katalog (NGSL kelimeleri) dosyaya girmez; user_words.word_id ile bağlanır.
 // Kitap kayıtları, okuma oturumları, sözlük önbelleği, videolar ve konu önerileri dahil; kitap dosyalarının kendisi dahil değil (SPEC 5.8).
+// Almanca: user_words.lang ile ayrılır; alıştırma ve ders tabloları (de_*) dahil (DE_SPEC 10).
 
 type Db = SupabaseClient<Database>;
 
@@ -29,6 +30,9 @@ export const USER_TABLES = [
   "ap_card_states",
   "ap_attempts",
   "ap_answers",
+  "de_attempts",
+  "de_answers",
+  "de_lesson_progress",
 ] as const;
 
 type UserTable = (typeof USER_TABLES)[number];

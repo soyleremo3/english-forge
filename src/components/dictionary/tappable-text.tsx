@@ -16,13 +16,15 @@ export type TappableTextProps = Omit<HTMLAttributes<HTMLElement>, "children"> & 
   source?: DeckSource;
   /** Kapalı yer (sınav sorusu, cevaptan önce): dokunma hiçbir şey yapmaz (SPEC 5.10). */
   disabled?: boolean;
+  /** Metnin dili: "de" Almanca bölümde (DE_SPEC 10). Varsayılan İngilizce. */
+  lang?: "en" | "de";
   children: ReactNode;
 };
 
-/** En yakın `lang` İngilizce mi? Türkçe etiketlere dokununca sözlük açılmaz. */
-function isEnglish(el: Element | null): boolean {
+/** En yakın `lang` metnin diliyle aynı mı? Türkçe etiketlere dokununca sözlük açılmaz. */
+function isLang(el: Element | null, want: "en" | "de"): boolean {
   const lang = el?.closest("[lang]")?.getAttribute("lang") ?? "";
-  return lang.toLowerCase().startsWith("en");
+  return lang.toLowerCase().startsWith(want);
 }
 
 /**
@@ -36,6 +38,7 @@ export function TappableText({
   context,
   source = "manual",
   disabled = false,
+  lang = "en",
   children,
   ...rest
 }: TappableTextProps) {
@@ -46,19 +49,20 @@ export function TappableText({
     const root = ref.current;
     if (!root || disabled) return;
     return attachTap(root, (x, y, target) => {
-      if (isTapBlocked(target, root) || !isEnglish(target)) return false;
-      const hit = wordAtPoint(document, x, y, SENTENCE_BLOCK, root);
+      if (isTapBlocked(target, root) || !isLang(target, lang)) return false;
+      const hit = wordAtPoint(document, x, y, SENTENCE_BLOCK, root, lang);
       if (!hit) return false;
-      openWord({ word: hit.word, sentence: hit.sentence, context, source });
+      // İngilizcede çağrı eskisiyle aynı kalır; dil yalnızca Almancada eklenir.
+      openWord({ word: hit.word, sentence: hit.sentence, context, source, ...(lang === "de" ? { lang } : {}) });
       return true;
     });
-  }, [context, source, disabled, openWord]);
+  }, [context, source, disabled, lang, openWord]);
 
   // Etiket türü yalnızca görünüm için; tip denetimi için span olarak ele alınır.
   const Tag = as as "span";
   return (
     <Tag
-      lang="en"
+      lang={lang}
       {...rest}
       ref={ref}
       data-tappable={disabled ? undefined : context}

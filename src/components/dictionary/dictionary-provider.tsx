@@ -14,6 +14,8 @@ export type OpenWordInput = {
   source?: DeckSource;
   /** Not önekindeki ekran adı. */
   context: DictionaryContext;
+  /** Metnin dili; Almanca yalnızca Almanca bankada aranır (DE_SPEC 10). Varsayılan İngilizce. */
+  lang?: "en" | "de";
 };
 
 type DictionaryApi = { openWord: (input: OpenWordInput) => void; close: () => void };
@@ -21,14 +23,16 @@ type DictionaryApi = { openWord: (input: OpenWordInput) => void; close: () => vo
 const DictionaryContextValue = createContext<DictionaryApi | null>(null);
 
 export function DictionaryProvider({ children }: { children: ReactNode }) {
-  const [sheet, setSheet] = useState<(SheetState & { source: DeckSource; context: DictionaryContext }) | null>(null);
+  const [sheet, setSheet] = useState<
+    (SheetState & { source: DeckSource; context: DictionaryContext; lang: "en" | "de" }) | null
+  >(null);
   const [accent, setAccent] = useState("en-US");
   const seq = useRef(0);
 
-  const openWord = useCallback(({ word, sentence, source = "manual", context }: OpenWordInput) => {
+  const openWord = useCallback(({ word, sentence, source = "manual", context, lang = "en" }: OpenWordInput) => {
     const id = ++seq.current;
-    setSheet({ word, sentence, result: null, source, context });
-    void dictionaryLookupAction({ word, sentence }).then(({ result, accent: a }) => {
+    setSheet({ word, sentence, result: null, source, context, lang });
+    void dictionaryLookupAction({ word, sentence, lang }).then(({ result, accent: a }) => {
       if (id !== seq.current) return;
       setAccent(a);
       setSheet((s) => (s && s.word === word && s.sentence === sentence ? { ...s, result } : s));
@@ -44,7 +48,9 @@ export function DictionaryProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback(
     (input: AddInput) =>
-      sheet ? dictionaryAddAction({ ...input, source: sheet.source, context: sheet.context }) : Promise.resolve(null),
+      sheet
+        ? dictionaryAddAction({ ...input, source: sheet.source, context: sheet.context, lang: sheet.lang })
+        : Promise.resolve(null),
     [sheet],
   );
 
