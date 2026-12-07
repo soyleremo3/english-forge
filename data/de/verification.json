@@ -1,0 +1,5154 @@
+{
+ "note": "npm run de:verify çıktısı (elle düzenlenmez).",
+ "sources": {
+  "KAIKKI-EN-DE": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+  "KAIKKI-DE": "b6b30cf2710b82b16bc3d2677158934c86688d6c587cf8a4c297d4cf12cb0ed7",
+  "FREQ-OS2018": "d9e50546fd7e8b6fe6542a2b33c51d1331092b2a3916ec09f80d97856068705b"
+ },
+ "items": {
+  "wir": {
+   "hash": "709e329d0761eb069b8646f4d400a204",
+   "result": "pass"
+  },
+  "sie": {
+   "hash": "02aa73d540ce042f57be4bc0e7a5b468",
+   "result": "pass"
+  },
+  "Sie": {
+   "hash": "6947b846f78d73b79a7473db6a0882dc",
+   "result": "pass"
+  },
+  "ihr": {
+   "hash": "9b02abea7d6c87bdfd90eba537e47204",
+   "result": "pass"
+  },
+  "du": {
+   "hash": "63f2465f5f7479c578a7d3489760e069",
+   "result": "pass"
+  },
+  "er": {
+   "hash": "9dc4c222c7296172e6fd0ee310f64886",
+   "result": "pass"
+  },
+  "es": {
+   "hash": "9e31ad3555f3236e1dfb067e0b6ea745",
+   "result": "pass"
+  },
+  "ich": {
+   "hash": "b7ec76db7e6f64f6fb33f08a8e42d47b",
+   "result": "pass"
+  },
+  "das": {
+   "hash": "5fda720be87e6ffcf7627152c6df170b",
+   "result": "pass"
+  },
+  "der": {
+   "hash": "26992149adae185afd94a3ec0831969e",
+   "result": "pass"
+  },
+  "sein": {
+   "hash": "2a89706c183b6d057138ef7ff1710610",
+   "result": "pass"
+  },
+  "dass": {
+   "hash": "2ef475afc75b1bc0af80c75b55794e75",
+   "result": "pass"
+  },
+  "haben": {
+   "hash": "f201c8ea267e37a813dc462aee9bc7aa",
+   "result": "pass"
+  },
+  "ein": {
+   "hash": "7185b66c5f12018c3f6fc5a4c6c1a42d",
+   "result": "pass"
+  },
+  "nicht": {
+   "hash": "e73c814eaaaa7731594ed34cd0ccecc5",
+   "result": "pass"
+  },
+  "und": {
+   "hash": "72b5bb6d9b3715a725723ea92e996d8e",
+   "result": "pass"
+  },
+  "etwas": {
+   "hash": "b9643a69c1851768a90305161f95295f",
+   "result": "pass"
+  },
+  "was": {
+   "hash": "41fb2495107f1d215b509b1c96fff43f",
+   "result": "pass"
+  },
+  "zu": {
+   "hash": "4fb65286aef9d0d4014df42be315f974",
+   "result": "pass"
+  },
+  "werden": {
+   "hash": "15f420dcabd204266d71e1b7b1c8bb7c",
+   "result": "pass"
+  },
+  "in": {
+   "hash": "28d574f030e09b13a754ad1bba046360",
+   "result": "pass"
+  },
+  "mit": {
+   "hash": "fd223001ff5cdcdc90a8c45ed889fb8e",
+   "result": "pass"
+  },
+  "können": {
+   "hash": "8f64d5fb1e00b24fe8436f582732b2d5",
+   "result": "pass"
+  },
+  "mein": {
+   "hash": "3618c453a1d371cec5a1d9df644ee8d0",
+   "result": "pass"
+  },
+  "für": {
+   "hash": "4cdec60b1e5c6169c49565e2cea23038",
+   "result": "pass"
+  },
+  "ja": {
+   "hash": "73fb965ef8985a74c33b49fca7d14350",
+   "result": "pass"
+  },
+  "meinen": {
+   "hash": "a69a578efd6a72f177589cf9ba4b617b",
+   "result": "pass"
+  },
+  "auf": {
+   "hash": "e5370482e28fb05ff28f1b5d9a0df5cf",
+   "result": "pass"
+  },
+  "wie": {
+   "hash": "82a24ea1f0ae314e92d5f0e171ef36b3",
+   "result": "pass"
+  },
+  "aber": {
+   "hash": "613e174049e11e5bf8ee125f3620e577",
+   "result": "pass"
+  },
+  "nein": {
+   "hash": "da9027c9fd471b4cfc3e3857a2f8c04e",
+   "result": "pass"
+  },
+  "wollen": {
+   "hash": "70748661e816f4865b84ba74a299429f",
+   "result": "pass"
+  },
+  "gut": {
+   "hash": "8650af4caa979727bfe09c775cfd7847",
+   "result": "pass"
+  },
+  "so": {
+   "hash": "b80eb4d4ef34dc92b2fc00a9f7329a9a",
+   "result": "pass"
+  },
+  "wissen": {
+   "hash": "2691dfabd3c8d14024978a0677e17d88",
+   "result": "pass"
+  },
+  "von": {
+   "hash": "572f4ffc2f004166c1bebff12c7b3107",
+   "result": "pass"
+  },
+  "hier": {
+   "hash": "7ecab3c4645da2308cea9b15064ceb5a",
+   "result": "pass"
+  },
+  "sagen": {
+   "hash": "98c041830a756aed4b0b503cc9f83a64",
+   "result": "pass"
+  },
+  "gehen": {
+   "hash": "a7711105a7fd33362772f16fe6b61ca4",
+   "result": "pass"
+  },
+  "all": {
+   "hash": "604501bbc8a25da853e24932af8dad9c",
+   "result": "pass"
+  },
+  "kommen": {
+   "hash": "126141ce29d4d2d7609251660af4b816",
+   "result": "pass"
+  },
+  "wenn": {
+   "hash": "a5b3a8b74dc9d38b885083fb30cea309",
+   "result": "pass"
+  },
+  "machen": {
+   "hash": "2a00cde18c4339a4e4d698dc6e849cfa",
+   "result": "pass"
+  },
+  "an": {
+   "hash": "1612054cd415e4f5cb8a8f0803ae9dde",
+   "result": "pass"
+  },
+  "kein": {
+   "hash": "c5520a2bcbb5423d7160cff80c186873",
+   "result": "pass"
+  },
+  "müssen": {
+   "hash": "4202ef2880e7077b95f52e21fd33a153",
+   "result": "pass"
+  },
+  "sehen": {
+   "hash": "74440a467342acef731c57bf3f7f887d",
+   "result": "pass"
+  },
+  "dieser": {
+   "hash": "b3017cbaf3b941bd4ca308d9b1ee7ddd",
+   "result": "pass"
+  },
+  "Mann": {
+   "hash": "0135284d3ee9c74481c4d6a20667d695",
+   "result": "pass"
+  },
+  "noch": {
+   "hash": "bfe082065cdb93d0a2f7571c800a570a",
+   "result": "pass"
+  },
+  "tun": {
+   "hash": "6dea2cd79c823710ec8f09b36461c332",
+   "result": "pass"
+  },
+  "nur": {
+   "hash": "8ff9762ccebd640682e13ca3e2c6ed1e",
+   "result": "pass"
+  },
+  "da": {
+   "hash": "c40237e3357c8d4752afe40b7f0c9339",
+   "result": "pass"
+  },
+  "sich": {
+   "hash": "38bc558c3449f8b3090da5f8640e7f1e",
+   "result": "pass"
+  },
+  "dein": {
+   "hash": "3f845c35656a752ddcf2ac87cd20aa16",
+   "result": "pass"
+  },
+  "sehr": {
+   "hash": "b3597e03cfe970122579320fdc360a70",
+   "result": "pass"
+  },
+  "sollen": {
+   "hash": "5383eb8a28c0293a067dad2f79cce5a8",
+   "result": "pass"
+  },
+  "um": {
+   "hash": "3968f79770e42b02f4723710105a2f5f",
+   "result": "pass"
+  },
+  "viel": {
+   "hash": "72dbb23d70c5dcde3ae1ab4588f3423f",
+   "result": "pass"
+  },
+  "auch": {
+   "hash": "b9d60878a04aeadea5f85793c76df7b0",
+   "result": "pass"
+  },
+  "geben": {
+   "hash": "d836741ccc82693e89f68e1ad13e0ed7",
+   "result": "pass"
+  },
+  "schon": {
+   "hash": "4111ff0aae5e4dc90a1e8599fd25d9d1",
+   "result": "pass"
+  },
+  "als": {
+   "hash": "36be0eebe7602ec0fdc65bcbc16acdc4",
+   "result": "pass"
+  },
+  "mal": {
+   "hash": "a7d0e0dbab5088d546bd5675f2aa42d4",
+   "result": "pass"
+  },
+  "jetzt": {
+   "hash": "e9749e116a83388a724ea1cfb929837f",
+   "result": "pass"
+  },
+  "aus": {
+   "hash": "68a89e5e48815dbddd1a5b6873db1955",
+   "result": "pass"
+  },
+  "dann": {
+   "hash": "c92f09a8be6a760eaa4fb385f57088e8",
+   "result": "pass"
+  },
+  "weiß": {
+   "hash": "4e6a2073b885f05551dc01884c320ba0",
+   "result": "pass"
+  },
+  "doch": {
+   "hash": "8b8a094fdc226977d721822bc2c6812c",
+   "result": "pass"
+  },
+  "alles": {
+   "hash": "971d164597025ce0cea56498c76fa93e",
+   "result": "pass"
+  },
+  "lassen": {
+   "hash": "6fde1acd0a1c91889bfe2bac96f446d6",
+   "result": "pass"
+  },
+  "nach": {
+   "hash": "64ef53a9179e2982aba66286ae3e4446",
+   "result": "pass"
+  },
+  "okay": {
+   "hash": "2e750337f9b7e8f3265c96afb17fbd61",
+   "result": "pass"
+  },
+  "oder": {
+   "hash": "a2a187148719cd6eecba3d63f3cefaa2",
+   "result": "pass"
+  },
+  "hören": {
+   "hash": "3d6e9188903012b4802578bbed993e84",
+   "result": "pass"
+  },
+  "bei": {
+   "hash": "9c09f9a5fc63377bc2898679a15aaa0f",
+   "result": "pass"
+  },
+  "denken": {
+   "hash": "e8b423db97613b762fd2dfc3f015d85a",
+   "result": "pass"
+  },
+  "nichts": {
+   "hash": "9d85b673c36e63f0ceb18d528cbdf721",
+   "result": "pass"
+  },
+  "man": {
+   "hash": "5c914d681f811b926e125f35a020da41",
+   "result": "pass"
+  },
+  "bitten": {
+   "hash": "a23cfd46d236c8b090ace4bb2619ba63",
+   "result": "pass"
+  },
+  "wo": {
+   "hash": "bee93d176e72a98cf3ba9a2dbadaa616",
+   "result": "pass"
+  },
+  "danken": {
+   "hash": "fd3396bd2d8778c570788a70abea19f3",
+   "result": "pass"
+  },
+  "mehr": {
+   "hash": "10431599fbe8b1df8cb409423d1d786c",
+   "result": "pass"
+  },
+  "Dank": {
+   "hash": "37401ea2ca7bbc5949c1a635059e2401",
+   "result": "pass"
+  },
+  "also": {
+   "hash": "c51b705e2cc852a1a4b9cbe9b0b6194f",
+   "result": "pass"
+  },
+  "wer": {
+   "hash": "90e4b70317f909ca1af6609239b01cbe",
+   "result": "pass"
+  },
+  "bitte": {
+   "hash": "389d31379f0456731fc07c60978a61b3",
+   "result": "pass"
+  },
+  "immer": {
+   "hash": "0779b41fb43c0ed2c90f2965e1aeaf59",
+   "result": "pass"
+  },
+  "vor": {
+   "hash": "ae8afe8c73f00bac5fee6dc22eb57b85",
+   "result": "pass"
+  },
+  "ganz": {
+   "hash": "d9c9f0667644bed5803a2337c57c62ad",
+   "result": "pass"
+  },
+  "über": {
+   "hash": "60db10b52198a5f7d622a21ad36b6c17",
+   "result": "pass"
+  },
+  "Weg": {
+   "hash": "52ceae222ebba1b079841633711f7f13",
+   "result": "pass"
+  },
+  "unser": {
+   "hash": "9a8ac94951851bdd6e450b79059770cc",
+   "result": "pass"
+  },
+  "warum": {
+   "hash": "b3f27da70859bf6bbbc704716ec4bf23",
+   "result": "pass"
+  },
+  "glauben": {
+   "hash": "9e7a0bd25e9bdacaa903caa708b2fc84",
+   "result": "pass"
+  },
+  "wieder": {
+   "hash": "85562f88d02cd310f71d2813ed012b18",
+   "result": "pass"
+  },
+  "finden": {
+   "hash": "584aded024b343b97bb417aeb4f94a17",
+   "result": "pass"
+  },
+  "danke": {
+   "hash": "53c019fe52ff6147546acaa9ecb70386",
+   "result": "pass"
+  },
+  "denn": {
+   "hash": "567b6bdc6a88a6805012e2c613e519c4",
+   "result": "pass"
+  },
+  "leben": {
+   "hash": "9a4d9a84765171d03160c0856a0e9447",
+   "result": "pass"
+  },
+  "vielleicht": {
+   "hash": "a6a3c1429ff05fad991f0b1fda3ef1b7",
+   "result": "pass"
+  },
+  "mögen": {
+   "hash": "b734a0862813556ef08dc9aa13b51d41",
+   "result": "pass"
+  },
+  "brauchen": {
+   "hash": "e53ce24167f34e5f594011b9d75ee79c",
+   "result": "pass"
+  },
+  "anderer": {
+   "hash": "8396ca5ede22d8a2fb52639caf93b9f4",
+   "result": "pass"
+  },
+  "lieb": {
+   "hash": "af284d489327bb14a698242b8483d8a4",
+   "result": "pass"
+  },
+  "nehmen": {
+   "hash": "ef37be2ee3cdd4f8a381df30bbb48ff4",
+   "result": "pass"
+  },
+  "wirklich": {
+   "hash": "cb12eac6a9ce95c80d22bc6d9aa894cf",
+   "result": "pass"
+  },
+  "Frau": {
+   "hash": "b74ee89c66d2ef276dce5a5d54969449",
+   "result": "pass"
+  },
+  "nie": {
+   "hash": "329972f42e5337f3484bb9109279196c",
+   "result": "pass"
+  },
+  "einfach": {
+   "hash": "051811d6bb8214d0cea54f2ea5a704b0",
+   "result": "pass"
+  },
+  "halten": {
+   "hash": "12dc7de099a4e33c755c021b51d29f23",
+   "result": "pass"
+  },
+  "bringen": {
+   "hash": "5ebe815c3c8e85eb97cb66c00846d0af",
+   "result": "pass"
+  },
+  "lieben": {
+   "hash": "a8ce8da39eca64714d1f4441a003bb0d",
+   "result": "pass"
+  },
+  "reden": {
+   "hash": "bfcbdc59164b2f0e1656b17a4e24952f",
+   "result": "pass"
+  },
+  "Zeit": {
+   "hash": "1e0e03a3405bd9ea3e546d2928028223",
+   "result": "pass"
+  },
+  "Glaube": {
+   "hash": "d52a6253cccbe604aee0e657af356e58",
+   "result": "pass"
+  },
+  "warten": {
+   "hash": "912d87f6af0b568f29f3074725df2fff",
+   "result": "pass"
+  },
+  "Tag": {
+   "hash": "166d71c75ba96223001df6621bdfe27c",
+   "result": "pass"
+  },
+  "verstehen": {
+   "hash": "a879755d5fb69f3ea49eca999c086b3d",
+   "result": "pass"
+  },
+  "weil": {
+   "hash": "100dab3e4cae734a93b72b1995828cb1",
+   "result": "pass"
+  },
+  "schön": {
+   "hash": "66acf182f976528890b9f1daae0ba8f7",
+   "result": "pass"
+  },
+  "heute": {
+   "hash": "744793262ca0e970f674957475ae8bf6",
+   "result": "pass"
+  },
+  "jeder": {
+   "hash": "c350732378c00e1ada64a829a6fa5d8f",
+   "result": "pass"
+  },
+  "bleiben": {
+   "hash": "3e08f080de655d3bc410ffe9850fa985",
+   "result": "pass"
+  },
+  "leiden": {
+   "hash": "c404964bf612bc8e748deda0f3b03b65",
+   "result": "pass"
+  },
+  "Freund": {
+   "hash": "dd9c2f348bb0951acdbf7b2684ada41d",
+   "result": "pass"
+  },
+  "sicher": {
+   "hash": "df14c8f344c792fae160f92afec636ff",
+   "result": "pass"
+  },
+  "fragen": {
+   "hash": "2abac6c6e4eaad103862af95188cbec8",
+   "result": "pass"
+  },
+  "Haus": {
+   "hash": "70fd3d70cdfdff1cc2d491544c5a12fd",
+   "result": "pass"
+  },
+  "damit": {
+   "hash": "84c9c8cea89a783b9a94a9d40b02d6b7",
+   "result": "pass"
+  },
+  "stehen": {
+   "hash": "48674eef836bf0ba4ef5d01defd1116b",
+   "result": "pass"
+  },
+  "jemand": {
+   "hash": "47e123343e717e38b9612bd0d254d9b2",
+   "result": "pass"
+  },
+  "arbeiten": {
+   "hash": "ea6099ddbbbd51a5523e2cd54c642675",
+   "result": "pass"
+  },
+  "lang": {
+   "hash": "b006e1a120e55d4da00031c51a27c0ed",
+   "result": "pass"
+  },
+  "kennen": {
+   "hash": "5f4d710e2aa91febf362419fa1fc864c",
+   "result": "pass"
+  },
+  "weit": {
+   "hash": "18d3cc9388227964cc2625eba3e73e0b",
+   "result": "pass"
+  },
+  "Jahr": {
+   "hash": "11af31dec89ae232f9bf9f16c83b7eb5",
+   "result": "pass"
+  },
+  "nun": {
+   "hash": "da24a459c709acb1d36fa08b87ba62ab",
+   "result": "pass"
+  },
+  "gern": {
+   "hash": "9becdbaf31261f0fc7bd1b2a9da271ec",
+   "result": "pass"
+  },
+  "helfen": {
+   "hash": "6b5a92fe2ac0414d6781bb011903c472",
+   "result": "pass"
+  },
+  "bis": {
+   "hash": "e795ed265723617b98241d83a66c6bbb",
+   "result": "pass"
+  },
+  "fahren": {
+   "hash": "1be8986ca6afd10235339c992612fbea",
+   "result": "pass"
+  },
+  "groß": {
+   "hash": "895d78a47602dd7a07ef28d2a462c351",
+   "result": "pass"
+  },
+  "Junge": {
+   "hash": "1290398e4c546c198c3ceb80569f9368",
+   "result": "pass"
+  },
+  "klein": {
+   "hash": "c87c1bbcdd9a432341a24c2869bb97da",
+   "result": "pass"
+  },
+  "Macht": {
+   "hash": "9f353ad387047144c607323963d3bb1f",
+   "result": "pass"
+  },
+  "zurück": {
+   "hash": "a930fb7ae3af80baa511ca307aae702a",
+   "result": "pass"
+  },
+  "neu": {
+   "hash": "ea47ecef60740de872956400f0b81bb0",
+   "result": "pass"
+  },
+  "hallo": {
+   "hash": "a583bbe6f93e725c90cbed81496c8e0f",
+   "result": "pass"
+  },
+  "fallen": {
+   "hash": "fd2d2d1769a4d6f44e0453e0019230fd",
+   "result": "pass"
+  },
+  "Kind": {
+   "hash": "966c810e58603f5cd64e9479f4cb43a2",
+   "result": "pass"
+  },
+  "Rede": {
+   "hash": "a1c9a1dfee7f3c940dda845cf7826212",
+   "result": "pass"
+  },
+  "Leute": {
+   "hash": "77ffc3637bbf02d26e89955bdd33d876",
+   "result": "pass"
+  },
+  "sprechen": {
+   "hash": "ebdac1d11341f1d85a51faaf47aaaaba",
+   "result": "pass"
+  },
+  "zwei": {
+   "hash": "4a21125194df876777a9cd90e0e894e9",
+   "result": "pass"
+  },
+  "alt": {
+   "hash": "cb160e66848cf19b8974e9acba30986c",
+   "result": "pass"
+  },
+  "genau": {
+   "hash": "7b4f8674d9be86dfda1fbcb89339be48",
+   "result": "pass"
+  },
+  "Liebe": {
+   "hash": "3d1c791ace1332ceaa9749d9c635c3f5",
+   "result": "pass"
+  },
+  "Vater": {
+   "hash": "9a76863e8d5aeddf27edf64ada269736",
+   "result": "pass"
+  },
+  "Ware": {
+   "hash": "523ccb64fb78c44be3932c91a1160ad3",
+   "result": "pass"
+  },
+  "tot": {
+   "hash": "0e505755bd317e675c30de362fee53d5",
+   "result": "pass"
+  },
+  "lange": {
+   "hash": "ec582cc353582bfedd8af6510005cb89",
+   "result": "pass"
+  },
+  "Morgen": {
+   "hash": "56d058c21d8e2c081921ebca84c6495c",
+   "result": "pass"
+  },
+  "klar": {
+   "hash": "bd89e6bc80b99317a0dcca428d6c3737",
+   "result": "pass"
+  },
+  "passieren": {
+   "hash": "29acbe3bf5c772eef65216cd684e8f68",
+   "result": "pass"
+  },
+  "versuchen": {
+   "hash": "74f5cca3ec2dea2b6a311063c6760db6",
+   "result": "pass"
+  },
+  "gerade": {
+   "hash": "b293e8b4de844b37648e175ab79b4b46",
+   "result": "pass"
+  },
+  "dürfen": {
+   "hash": "693c40d69f9959757065d9eaed68a52c",
+   "result": "pass"
+  },
+  "morgen": {
+   "hash": "992e57ae9219d03919360543456337f4",
+   "result": "pass"
+  },
+  "richtig": {
+   "hash": "31b55aa90281cd1ac5e64b7941e5ce22",
+   "result": "pass"
+  },
+  "gehören": {
+   "hash": "896495a9aef9b8921c431824792563d0",
+   "result": "pass"
+  },
+  "jung": {
+   "hash": "e3ad7e354a7a95425778192e4eaa8f75",
+   "result": "pass"
+  },
+  "spielen": {
+   "hash": "4fd2cac2f66e78af426cc109f312dff3",
+   "result": "pass"
+  },
+  "Frage": {
+   "hash": "c4ee7caa451c819e1e6a36088a7248ed",
+   "result": "pass"
+  },
+  "ab": {
+   "hash": "4f1462d70c10abb4f9c34b0c7e9ebda8",
+   "result": "pass"
+  },
+  "heißen": {
+   "hash": "6210c17cf864e3a2f2d674a570e76e0d",
+   "result": "pass"
+  },
+  "durch": {
+   "hash": "17ccba81dc674436a101755f7f530734",
+   "result": "pass"
+  },
+  "Freundin": {
+   "hash": "bbd74444b2762c3b292d014855316f95",
+   "result": "pass"
+  },
+  "wohl": {
+   "hash": "e9a6f694ca629d878d694db7374e2adb",
+   "result": "pass"
+  },
+  "Geld": {
+   "hash": "5b2f4b67ab6f4780df22ab75f36f62f4",
+   "result": "pass"
+  },
+  "letzte": {
+   "hash": "e86de3a761f73d7de1da86651a3aa17e",
+   "result": "pass"
+  },
+  "gleich": {
+   "hash": "8e3a0ed185115316e8b7483f06e3d853",
+   "result": "pass"
+  },
+  "Mutter": {
+   "hash": "38e27d67da002c3f830cae9c281884e0",
+   "result": "pass"
+  },
+  "Arbeit": {
+   "hash": "f47b4cbb26552792a7b8a42d09ec752b",
+   "result": "pass"
+  },
+  "ob": {
+   "hash": "f6e0668bec058552b46d0472782695cc",
+   "result": "pass"
+  },
+  "Paar": {
+   "hash": "d651701d74849e8ec5e75b9a6f82f185",
+   "result": "pass"
+  },
+  "paar": {
+   "hash": "fb4a78574e52ee28f83cf123d0886b1b",
+   "result": "pass"
+  },
+  "essen": {
+   "hash": "269d3c9867cf6a55dffcb11271c16bc6",
+   "result": "pass"
+  },
+  "raus": {
+   "hash": "6620c87bb1a9fc2783b9fa86d187c266",
+   "result": "pass"
+  },
+  "Mensch": {
+   "hash": "a652e402d8fcabaab76b082a0cd789ae",
+   "result": "pass"
+  },
+  "Name": {
+   "hash": "7504f269560acfb39dc33f12e4ca787d",
+   "result": "pass"
+  },
+  "euer": {
+   "hash": "842a1b55962d16b3d3998bdeabd23d94",
+   "result": "pass"
+  },
+  "suchen": {
+   "hash": "145f24bd6f176cd2a46aa617cd98b461",
+   "result": "pass"
+  },
+  "ohne": {
+   "hash": "4aeedaabd792b4f684acbff82cca11cc",
+   "result": "pass"
+  },
+  "kriegen": {
+   "hash": "49de4b7dd26cffb4f7cccd462a3283de",
+   "result": "pass"
+  },
+  "sterben": {
+   "hash": "c6ae9dac85e31a723609439d0a1b6e3a",
+   "result": "pass"
+  },
+  "wieso": {
+   "hash": "c91f75866fd2b3e43a328ecb907b3780",
+   "result": "pass"
+  },
+  "erzählen": {
+   "hash": "be9a29f6f48019ed4b955f4f26797096",
+   "result": "pass"
+  },
+  "stimmen": {
+   "hash": "90dc4f48b4456a89add9b1dbaddcedd2",
+   "result": "pass"
+  },
+  "selbst": {
+   "hash": "92b47a85f6074dc9b47f3b74874910ee",
+   "result": "pass"
+  },
+  "bekommen": {
+   "hash": "b69bf0c55ca2235e82c8b39f2a7a80fa",
+   "result": "pass"
+  },
+  "daran": {
+   "hash": "62726b0d8b27127cc006171680ce8b49",
+   "result": "pass"
+  },
+  "recht": {
+   "hash": "926adce351f901d11bfd69ff7d631464",
+   "result": "pass"
+  },
+  "Nacht": {
+   "hash": "4008d5301430cf2215915a31c77e24c5",
+   "result": "pass"
+  },
+  "her": {
+   "hash": "3c9bc22be9005ae337ec886aeacf228f",
+   "result": "pass"
+  },
+  "nah": {
+   "hash": "32db76556e61906cba379fc24bce50b2",
+   "result": "pass"
+  },
+  "holen": {
+   "hash": "d0fad481f027b35de468b7820da21cbc",
+   "result": "pass"
+  },
+  "Herr": {
+   "hash": "630d2e4cd35e6fdd99244d652a8d4fac",
+   "result": "pass"
+  },
+  "schnell": {
+   "hash": "b8dd809e34af604a1452707bce89ce51",
+   "result": "pass"
+  },
+  "beide": {
+   "hash": "ec883c72fe78b2960428eb9cea4b85d1",
+   "result": "pass"
+  },
+  "natürlich": {
+   "hash": "8e7dbfc5fba315ecbe97fac31749c73c",
+   "result": "pass"
+  },
+  "Alter": {
+   "hash": "15c964c036d701956bd915b998478e25",
+   "result": "pass"
+  },
+  "treffen": {
+   "hash": "121d526b29dfb19415d89f804802f5cc",
+   "result": "pass"
+  },
+  "stellen": {
+   "hash": "46554577acd7d6fc0185c60124448886",
+   "result": "pass"
+  },
+  "spät": {
+   "hash": "a2fee2c98a26c5464c0edfa71fed54db",
+   "result": "pass"
+  },
+  "rufen": {
+   "hash": "32f7be1508a2ed5a44230aa8ab9c5c87",
+   "result": "pass"
+  },
+  "Sache": {
+   "hash": "d40fdf5a4a3777d13b62a2fac3bdc4b8",
+   "result": "pass"
+  },
+  "dort": {
+   "hash": "6886103f1a92fb32f7a5b577bb207a14",
+   "result": "pass"
+  },
+  "weiter": {
+   "hash": "ab69ca2e6724decddc150036927a7ec0",
+   "result": "pass"
+  },
+  "niemand": {
+   "hash": "9b38e80e24bb01d57882bbe7068dcd97",
+   "result": "pass"
+  },
+  "seit": {
+   "hash": "d48c27855f8539d0fadb6aa1b791f707",
+   "result": "pass"
+  },
+  "erste": {
+   "hash": "c9827acc3ee8077c9ff7a7482f5ef8e7",
+   "result": "pass"
+  },
+  "Ding": {
+   "hash": "203da53a39a9295e6320cb39d9c29f39",
+   "result": "pass"
+  },
+  "Problem": {
+   "hash": "9776219754b3791221d2c7f7528605f0",
+   "result": "pass"
+  },
+  "vergessen": {
+   "hash": "e36ed98470b4dda98ae53b159dbb3ad1",
+   "result": "pass"
+  },
+  "Abend": {
+   "hash": "ef7eca5e43e18ca85f6f07f1e5a4f262",
+   "result": "pass"
+  },
+  "Ordnung": {
+   "hash": "02b6ed80a0c6b64cb5f3ba3d52305478",
+   "result": "pass"
+  },
+  "Spiel": {
+   "hash": "206b2d67a0dddf079c23fa0698458c06",
+   "result": "pass"
+  },
+  "davon": {
+   "hash": "616bc05b2a65680a64b315696d9ce023",
+   "result": "pass"
+  },
+  "gegen": {
+   "hash": "4cb8442d87c0890cd88f72e562b21a63",
+   "result": "pass"
+  },
+  "dafür": {
+   "hash": "cc0cc8d8544b107815992b56be61c7da",
+   "result": "pass"
+  },
+  "zeigen": {
+   "hash": "b9fe3ce86dacdd3b5fef79af5916335f",
+   "result": "pass"
+  },
+  "Mädchen": {
+   "hash": "6f29363f63b29a33fd995d0b9a08fdbd",
+   "result": "pass"
+  },
+  "allein": {
+   "hash": "7ab6491990a794d938bc7f2614f4f7f3",
+   "result": "pass"
+  },
+  "wegen": {
+   "hash": "99fc59ca7903a6b875018edc8b117560",
+   "result": "pass"
+  },
+  "sorgen": {
+   "hash": "1b625a88162b7a4f2750d6739667fdc3",
+   "result": "pass"
+  },
+  "drei": {
+   "hash": "751892ebd94992319e78ad843eca3f30",
+   "result": "pass"
+  },
+  "früh": {
+   "hash": "bb94f42eb04c9bc4cdb30c55ea38abb2",
+   "result": "pass"
+  },
+  "verlieren": {
+   "hash": "c8838d129c5a868e45dfa4779d1e4535",
+   "result": "pass"
+  },
+  "Versuch": {
+   "hash": "63df103ffe46de84650b08923b4d100f",
+   "result": "pass"
+  },
+  "welcher": {
+   "hash": "c5ee596cb3308ae73dd465dc1ccf2ffc",
+   "result": "pass"
+  },
+  "fühlen": {
+   "hash": "80d2cc204fc7999cb0e05de6ea9b6785",
+   "result": "pass"
+  },
+  "unter": {
+   "hash": "9c77d89514f624b2b3355469cd22ce33",
+   "result": "pass"
+  },
+  "Welt": {
+   "hash": "5f326a55bf792c35db228f463c1a6ee8",
+   "result": "pass"
+  },
+  "Angst": {
+   "hash": "fe390dac85246a428c498c147c814e69",
+   "result": "pass"
+  },
+  "Krieg": {
+   "hash": "3fa2cad8a8594bb2daf1f5680bfc68b8",
+   "result": "pass"
+  },
+  "toll": {
+   "hash": "0f0c7a0bb9faf22621cb538be98d7da8",
+   "result": "pass"
+  },
+  "liegen": {
+   "hash": "8b7635c9e27d85c4378362f27789587c",
+   "result": "pass"
+  },
+  "zusammen": {
+   "hash": "7ae2432ac1b61af40f9aabc9a77fdf9e",
+   "result": "pass"
+  },
+  "Hand": {
+   "hash": "9f4f2ac07573b91335bf3b49b5d7b9c8",
+   "result": "pass"
+  },
+  "echt": {
+   "hash": "27f6e615478bd0a584ec666b7180b94f",
+   "result": "pass"
+  },
+  "schlafen": {
+   "hash": "a841ceaaa95af58044479444f025ff73",
+   "result": "pass"
+  },
+  "gefallen": {
+   "hash": "451f72d60d7d89e94c682d19c1d9efca",
+   "result": "pass"
+  },
+  "Sorge": {
+   "hash": "acb895bb9dbe6d8d188d2b5514025d32",
+   "result": "pass"
+  },
+  "wahr": {
+   "hash": "7451568adad521d095319e9eb7c52c9e",
+   "result": "pass"
+  },
+  "erst": {
+   "hash": "3f57e3a845e8eafc063e024b6d17da46",
+   "result": "pass"
+  },
+  "Moment": {
+   "hash": "5e2b91d5112dee40267d8287f0890c84",
+   "result": "pass"
+  },
+  "ziehen": {
+   "hash": "6316b34e2dfbb1626cc72d4dc17cb4cf",
+   "result": "pass"
+  },
+  "schauen": {
+   "hash": "4b88d0ac4145fc1da3a523225dc0fad1",
+   "result": "pass"
+  },
+  "genug": {
+   "hash": "18db41409489b6de26c4c9398ea1454f",
+   "result": "pass"
+  },
+  "Familie": {
+   "hash": "249175173a48bef932c94bcab6580710",
+   "result": "pass"
+  },
+  "Sohn": {
+   "hash": "075d40bc8aa1d3fa235367f3ea321abb",
+   "result": "pass"
+  },
+  "Bruder": {
+   "hash": "623d04b11467730c4ed6f68b0578e7a7",
+   "result": "pass"
+  },
+  "sonst": {
+   "hash": "509a0556459d68f3a253dd89f02e2f39",
+   "result": "pass"
+  },
+  "bald": {
+   "hash": "fb788863af3d3289c7dbf3c835e810d0",
+   "result": "pass"
+  },
+  "Musik": {
+   "hash": "bd5784595973f9fbe21d3bb8e4891fd5",
+   "result": "pass"
+  },
+  "nächster": {
+   "hash": "90a8b178014b0e5e8032b3c08f538f87",
+   "result": "pass"
+  },
+  "wenig": {
+   "hash": "1d1088356432234cb882fd96a74b3fdf",
+   "result": "pass"
+  },
+  "dabei": {
+   "hash": "f6e74b28d02d3bce011f040c0097ebbd",
+   "result": "pass"
+  },
+  "erinnern": {
+   "hash": "3aac567e87ca5a3758de018520fdde8c",
+   "result": "pass"
+  },
+  "darüber": {
+   "hash": "267b37261922e806f8c3f64e1effe3c2",
+   "result": "pass"
+  },
+  "Stunde": {
+   "hash": "0e4709ddbe88d67baf5099e6dcc67385",
+   "result": "pass"
+  },
+  "nennen": {
+   "hash": "50ab907b80d2f20c5740dd5ca536b3d1",
+   "result": "pass"
+  },
+  "sofort": {
+   "hash": "6217fcda252e53ba188f9de0ca0122dd",
+   "result": "pass"
+  },
+  "bevor": {
+   "hash": "3925da502fd8a5055af2f804e3881a39",
+   "result": "pass"
+  },
+  "entschuldigen": {
+   "hash": "4955c17fa423b274246ad4571627ba9d",
+   "result": "pass"
+  },
+  "enden": {
+   "hash": "d73ea1705b2f9eb21c6de13109f87fbd",
+   "result": "pass"
+  },
+  "Suche": {
+   "hash": "992ab556c4aa869c41d349cb37c640f5",
+   "result": "pass"
+  },
+  "einmal": {
+   "hash": "95c36abaae5f1bcddbacb8838f1ce754",
+   "result": "pass"
+  },
+  "Woche": {
+   "hash": "e8c53500531786e703130df5dc55d961",
+   "result": "pass"
+  },
+  "Auge": {
+   "hash": "c135b114aaf10f3a1213a4651064b256",
+   "result": "pass"
+  },
+  "wann": {
+   "hash": "ba9cc4dca067dc58473f14bd9d89ed06",
+   "result": "pass"
+  },
+  "passen": {
+   "hash": "e0044aea3241c62080ee5d557cab34e0",
+   "result": "pass"
+  },
+  "fertig": {
+   "hash": "14f3221a1047339c97c600ef3f21c5be",
+   "result": "pass"
+  },
+  "schlecht": {
+   "hash": "9cc52b71f72813dc617814a983d88ee9",
+   "result": "pass"
+  },
+  "Minute": {
+   "hash": "180a1a9119bb884c19a8751e7fcd9ef8",
+   "result": "pass"
+  },
+  "einzig": {
+   "hash": "d1d77d47c8c8b8ad2325057e98bd3f83",
+   "result": "pass"
+  },
+  "wichtig": {
+   "hash": "3137c05561e551f7327c2004b1c88f1d",
+   "result": "pass"
+  },
+  "Hilfe": {
+   "hash": "b1379183b643a59de8781a6d02f6a3ad",
+   "result": "pass"
+  },
+  "hoch": {
+   "hash": "f5f4c3cda15be9b3bc088b2599d735cf",
+   "result": "pass"
+  },
+  "schicken": {
+   "hash": "8547e80d5644bf26e94552e816a961c3",
+   "result": "pass"
+  },
+  "trinken": {
+   "hash": "15e6b2933249f149858be68e749d86c5",
+   "result": "pass"
+  },
+  "verrückt": {
+   "hash": "d94f07d9af23c48669c303f06237babb",
+   "result": "pass"
+  },
+  "nett": {
+   "hash": "02b5df25039dd1395f473a0f7391d7a2",
+   "result": "pass"
+  },
+  "Baby": {
+   "hash": "8e3f9c0d5179066e4a425793aa6d3442",
+   "result": "pass"
+  },
+  "dazu": {
+   "hash": "846d826a410f02a8f2b45f25382fe93b",
+   "result": "pass"
+  },
+  "schreiben": {
+   "hash": "e4cc3e1ab70ec921893ef5500e7fc891",
+   "result": "pass"
+  },
+  "hoffen": {
+   "hash": "0e43bdeff77d5d002f24359ae18b05bf",
+   "result": "pass"
+  },
+  "Uhr": {
+   "hash": "9738afd884ad17d738e22c8f988314e0",
+   "result": "pass"
+  },
+  "Ende": {
+   "hash": "2049dbd60ed8a410e6625c20dc615a91",
+   "result": "pass"
+  },
+  "Kopf": {
+   "hash": "de0c6df496f5e2b084eca81d88476a5b",
+   "result": "pass"
+  },
+  "kurz": {
+   "hash": "8ad789ec0cb42b5e02f6b45343dabbf3",
+   "result": "pass"
+  },
+  "egal": {
+   "hash": "9b5af8929af8fd72dd5b33613e8c986a",
+   "result": "pass"
+  },
+  "Stadt": {
+   "hash": "ce70aeaa5eb04937099f50db3790e1c6",
+   "result": "pass"
+  },
+  "eigentlich": {
+   "hash": "322d85bfc2ec4d3a715b58fb34b19a71",
+   "result": "pass"
+  },
+  "Auto": {
+   "hash": "a6f93ed07d2401d9e064609fd0bcd5ac",
+   "result": "pass"
+  },
+  "fangen": {
+   "hash": "e69a41161683622bcfda891b0ae1a429",
+   "result": "pass"
+  },
+  "reichen": {
+   "hash": "abbd2b8a52b70d051ed963bf1726c3c3",
+   "result": "pass"
+  },
+  "Stelle": {
+   "hash": "1329d559b2a70e91c25daa884baeb443",
+   "result": "pass"
+  },
+  "sitzen": {
+   "hash": "d54179ea4cf717993ba2c6dc0126d419",
+   "result": "pass"
+  },
+  "Wort": {
+   "hash": "89d3a4323f692134f3acb63816eab832",
+   "result": "pass"
+  },
+  "bereit": {
+   "hash": "19b7fc0c665b2fdb33e305ab0ff907af",
+   "result": "pass"
+  },
+  "verlassen": {
+   "hash": "c3dec5a510db581a3ce673ec377e9333",
+   "result": "pass"
+  },
+  "Grund": {
+   "hash": "981057765b8680b3509c1e5731df36d8",
+   "result": "pass"
+  },
+  "Tür": {
+   "hash": "345f2877e09473318fb8ee752fc4c0ff",
+   "result": "pass"
+  },
+  "Typ": {
+   "hash": "751b0415cd868f9f9d1d4074e59c94ec",
+   "result": "pass"
+  },
+  "schlagen": {
+   "hash": "0cc1e38d6446c78189bde0e96949e896",
+   "result": "pass"
+  },
+  "falsch": {
+   "hash": "dac1efb6ef52404dfe3e10df4ebb77b1",
+   "result": "pass"
+  },
+  "drinnen": {
+   "hash": "230773b60efc2e4c04d84374a0c4256c",
+   "result": "pass"
+  },
+  "lesen": {
+   "hash": "e46f857316bafb54c83532ea7878451d",
+   "result": "pass"
+  },
+  "schlimm": {
+   "hash": "ce413a7089130d0634ae818ab9d81656",
+   "result": "pass"
+  },
+  "schwer": {
+   "hash": "23b68af7019393ee817f8002ea9e300d",
+   "result": "pass"
+  },
+  "teilen": {
+   "hash": "f8a69c96fdf4de9eff99d92a8386d172",
+   "result": "pass"
+  },
+  "Glück": {
+   "hash": "3509d19d2c69a3d90893edb3ea0c7803",
+   "result": "pass"
+  },
+  "später": {
+   "hash": "fcca4bff247fd67e3a2c8b28b5b35085",
+   "result": "pass"
+  },
+  "lernen": {
+   "hash": "2e05fc23d33ea2f2d3df63824347a7c1",
+   "result": "pass"
+  },
+  "retten": {
+   "hash": "7f581ed90688e7907f31873ab782fd81",
+   "result": "pass"
+  },
+  "anrufen": {
+   "hash": "a5454397d5d6a93dc0285782a3197056",
+   "result": "pass"
+  },
+  "heiß": {
+   "hash": "c333d4d5e61ec55723d8c73f8098e166",
+   "result": "pass"
+  },
+  "entlang": {
+   "hash": "9077df83405f3fedb43d3a0083dedcda",
+   "result": "pass"
+  },
+  "bedeuten": {
+   "hash": "d7d9ed173ebd2379466a90c4e3f37004",
+   "result": "pass"
+  },
+  "tragen": {
+   "hash": "671bcf68b98842d26b986ee203a70b81",
+   "result": "pass"
+  },
+  "bisschen": {
+   "hash": "5019f6e191066e783703f73edbc4b04c",
+   "result": "pass"
+  },
+  "kaufen": {
+   "hash": "7eade2fb4c75001130315f65ad14d508",
+   "result": "pass"
+  },
+  "Land": {
+   "hash": "df19b7bfc5626c91e9e3abca76258417",
+   "result": "pass"
+  },
+  "Schwester": {
+   "hash": "3858dcff41904b77005867d2b5f08a52",
+   "result": "pass"
+  },
+  "scheinen": {
+   "hash": "108d41298112f22c780f23ab334c20e5",
+   "result": "pass"
+  },
+  "eins": {
+   "hash": "82fccf06e4978144763516f609f72689",
+   "result": "pass"
+  },
+  "Idee": {
+   "hash": "245bfd272d9c9062db678251e04eee11",
+   "result": "pass"
+  },
+  "Tod": {
+   "hash": "224173641ebc9bc799cc3cb2b3b26b7d",
+   "result": "pass"
+  },
+  "Monat": {
+   "hash": "6271c37d3736fc19f7db20b29e698640",
+   "result": "pass"
+  },
+  "führen": {
+   "hash": "4bffe1cc0579e4018a075db14810f4b7",
+   "result": "pass"
+  },
+  "Ahnung": {
+   "hash": "d5b9112fb275602106a89e71c88315d2",
+   "result": "pass"
+  },
+  "draußen": {
+   "hash": "66e6b83db92ca481c26ecdcbd875c467",
+   "result": "pass"
+  },
+  "voll": {
+   "hash": "da5ac23d56c2a1edd0626be1ef476c89",
+   "result": "pass"
+  },
+  "legen": {
+   "hash": "fa3a8e4aab3c971c63523f190abe3cb1",
+   "result": "pass"
+  },
+  "Teil": {
+   "hash": "c6ce8cc30f5069bc867a1fe58a720678",
+   "result": "pass"
+  },
+  "ruhen": {
+   "hash": "744634672a05267931ee6335d0c02242",
+   "result": "pass"
+  },
+  "ruhig": {
+   "hash": "37904f007f8a10ceab8d6e9c2cbb448c",
+   "result": "pass"
+  },
+  "darum": {
+   "hash": "b2fa1b4a5cfed586332ec749bb2d8b02",
+   "result": "pass"
+  },
+  "Polizei": {
+   "hash": "b8e216ea289ceb5a83c07e5d5d66c647",
+   "result": "pass"
+  },
+  "Tochter": {
+   "hash": "44ab43b0ff36404f86c1c3a4aeab1c20",
+   "result": "pass"
+  },
+  "eigen": {
+   "hash": "b2b1d8f4159a3ef4b71468a1bd462d8d",
+   "result": "pass"
+  },
+  "fast": {
+   "hash": "873d15f421906457b5665e0822e54e73",
+   "result": "pass"
+  },
+  "versprechen": {
+   "hash": "1714f552a7d480cef1330ebffc4bada9",
+   "result": "pass"
+  },
+  "planen": {
+   "hash": "c03ad461f90a84e58cc5fd378bf7d6e5",
+   "result": "pass"
+  },
+  "arm": {
+   "hash": "a50bac76293b9b8dabba5e30cec7833b",
+   "result": "pass"
+  },
+  "Geschichte": {
+   "hash": "c0c1d5287cd22da45ced429d8efb3737",
+   "result": "pass"
+  },
+  "vorbei": {
+   "hash": "d5f427ef773f2b707a0db7e814fb199b",
+   "result": "pass"
+  },
+  "Job": {
+   "hash": "e8432b7d7296a4cdbca1c3c6697b62dd",
+   "result": "pass"
+  },
+  "ziemlich": {
+   "hash": "0ff5bd86d875cb7252decd4492631208",
+   "result": "pass"
+  },
+  "lachen": {
+   "hash": "9b9091c567c0e7cce0d1b11d99f3b498",
+   "result": "pass"
+  },
+  "bestimmt": {
+   "hash": "679790f09dcea52ab4301b09dc3fff10",
+   "result": "pass"
+  },
+  "gewinnen": {
+   "hash": "8d8a21fb9ee18d209e2bf16f8f7a2908",
+   "result": "pass"
+  },
+  "verloren": {
+   "hash": "65b40e24df3a34cec049928e432fd79a",
+   "result": "pass"
+  },
+  "messen": {
+   "hash": "f49516e7cb63d15dec57e0456b571404",
+   "result": "pass"
+  },
+  "klingen": {
+   "hash": "ed4b098c5c00592aafad17562236964d",
+   "result": "pass"
+  },
+  "sogar": {
+   "hash": "e78f9f90dc17e2366857ca7e501840aa",
+   "result": "pass"
+  },
+  "Ruhe": {
+   "hash": "668f72121dbca2cbe70e0538029e1a7d",
+   "result": "pass"
+  },
+  "Schuld": {
+   "hash": "7271dfe30e6f24af89eaa935e457b165",
+   "result": "pass"
+  },
+  "je": {
+   "hash": "df0142ebe5730999b4bdf6a66d03e5d6",
+   "result": "pass"
+  },
+  "Mama": {
+   "hash": "4c7b3329e59ba7ce1d4c0ce6423fa9fc",
+   "result": "pass"
+  },
+  "woher": {
+   "hash": "2cfcad9e6864d11149a275f30b89e229",
+   "result": "pass"
+  },
+  "vertrauen": {
+   "hash": "e68dcd8ca812ebe450cd391bc06cabd9",
+   "result": "pass"
+  },
+  "Art": {
+   "hash": "f2b9eaa863ea558f7343477b96d9ee30",
+   "result": "pass"
+  },
+  "wünschen": {
+   "hash": "59effe239192df7765deb81389126d29",
+   "result": "pass"
+  },
+  "überhaupt": {
+   "hash": "84462bcab9a82009ded180532a8de0b8",
+   "result": "pass"
+  },
+  "Seite": {
+   "hash": "4f970870af075d917239f45adf7d46e0",
+   "result": "pass"
+  },
+  "Ort": {
+   "hash": "ee9578f00f2255d01e56740a9b8fb0b7",
+   "result": "pass"
+  },
+  "stecken": {
+   "hash": "25649f222c651f6ac2f0f2f8a471b5c3",
+   "result": "pass"
+  },
+  "frei": {
+   "hash": "30052a2cfa9c0acb071abfb4e81d88a4",
+   "result": "pass"
+  },
+  "ernst": {
+   "hash": "6d29a8dd6ba9a7dcdae0693e6c037073",
+   "result": "pass"
+  },
+  "Plan": {
+   "hash": "ce16085fbd20e7223982b7b27510b850",
+   "result": "pass"
+  },
+  "heiraten": {
+   "hash": "82d72c92291bdd92e51f9fe9032ec1fa",
+   "result": "pass"
+  },
+  "freuen": {
+   "hash": "be1813ef77af704059b1807d9dcff1c8",
+   "result": "pass"
+  },
+  "Arm": {
+   "hash": "8170435bbb7c42fbe4eb2a609edc3a2f",
+   "result": "pass"
+  },
+  "erwarten": {
+   "hash": "e15209434e9f7c5d64722fb9c2cb7973",
+   "result": "pass"
+  },
+  "hassen": {
+   "hash": "59d12b8672e07514294ff6255915a1f3",
+   "result": "pass"
+  },
+  "beweisen": {
+   "hash": "78e7a124ccf3982dda6217d55026b0c5",
+   "result": "pass"
+  },
+  "oben": {
+   "hash": "e18105580b597b32020bf25a4d0a9601",
+   "result": "pass"
+  },
+  "gestern": {
+   "hash": "954d69bde755bc9310081dbae48f1bc5",
+   "result": "pass"
+  },
+  "endlich": {
+   "hash": "603816d791d5d1e795ebd9f4da9a6b7b",
+   "result": "pass"
+  },
+  "etwa": {
+   "hash": "358340629cd258a70317c1b69b041143",
+   "result": "pass"
+  },
+  "Wasser": {
+   "hash": "5fb83513695b18fb83684f553da61446",
+   "result": "pass"
+  },
+  "anders": {
+   "hash": "e26a58f128e9b0cc1a50642827a1c280",
+   "result": "pass"
+  },
+  "Chance": {
+   "hash": "332063fe9a74bd2f14fabfd0017fa202",
+   "result": "pass"
+  },
+  "lügen": {
+   "hash": "ff96a63f4a0afe5c77f6a6ea4a093843",
+   "result": "pass"
+  },
+  "fünf": {
+   "hash": "d304502fccf606491b34ce7bfb275d95",
+   "result": "pass"
+  },
+  "bezahlen": {
+   "hash": "09b7c21f45719bbcf5c5fe7f327e16f5",
+   "result": "pass"
+  },
+  "glücklich": {
+   "hash": "576e59da7870fccb9d557835bda85910",
+   "result": "pass"
+  },
+  "eben": {
+   "hash": "4542c61ea9695ae0e08b4bdad7c8e58e",
+   "result": "pass"
+  },
+  "Wahrheit": {
+   "hash": "f8f6ed0255c2b05ea2a0098b49248065",
+   "result": "pass"
+  },
+  "süß": {
+   "hash": "bcfadd675208ecbbca490b58955ce062",
+   "result": "pass"
+  },
+  "Spaß": {
+   "hash": "7e56d3f4068edaf758daf923ab20c545",
+   "result": "pass"
+  },
+  "verkaufen": {
+   "hash": "e89439d1da842707e3aae5700335b4a0",
+   "result": "pass"
+  },
+  "deshalb": {
+   "hash": "a03dc157a5fa71c302e6a5def9f0ae58",
+   "result": "pass"
+  },
+  "erklären": {
+   "hash": "8dd713e4dd4e8e3a82c6bc73b3e6179e",
+   "result": "pass"
+  },
+  "Zimmer": {
+   "hash": "e660631d7eb0c6be9491c52301c04361",
+   "result": "pass"
+  },
+  "zwischen": {
+   "hash": "c6c846727e2c50ae0b8135e67e0a7f68",
+   "result": "pass"
+  },
+  "Wagen": {
+   "hash": "ea39e9087392732d1cd6e482121d82c6",
+   "result": "pass"
+  },
+  "ändern": {
+   "hash": "c49f302364ea3f61458694ab13726ebc",
+   "result": "pass"
+  },
+  "Bett": {
+   "hash": "7cc78c2f64cfc63a84f26f63a7bc69bb",
+   "result": "pass"
+  },
+  "fliegen": {
+   "hash": "8047c5efd489353e4a5ac89be06cebd2",
+   "result": "pass"
+  },
+  "vier": {
+   "hash": "e0bdef2487800b9c01ed2d86add9dd82",
+   "result": "pass"
+  },
+  "niemals": {
+   "hash": "655fbc7d1e3e1148cea2115528f18946",
+   "result": "pass"
+  },
+  "stark": {
+   "hash": "12eca53100f943f5848ceb9101cd31d9",
+   "result": "pass"
+  },
+  "meist": {
+   "hash": "3f61862c2e9d6a19bf56cf8474d46411",
+   "result": "pass"
+  },
+  "möglich": {
+   "hash": "c61879f2d9a64cbb6adedef90390c7f1",
+   "result": "pass"
+  },
+  "oft": {
+   "hash": "8cbc4afb89688e8a10634589dcc63451",
+   "result": "pass"
+  },
+  "Anruf": {
+   "hash": "eb582e6e580c0667b6d0d866336dedde",
+   "result": "pass"
+  },
+  "antworten": {
+   "hash": "ab7d3917b76c64b8d246f1a602468129",
+   "result": "pass"
+  },
+  "Tat": {
+   "hash": "087644040d96a66bf9779c26d914da27",
+   "result": "pass"
+  },
+  "Gesicht": {
+   "hash": "c6211db89220a029a7ca067f40d6e7d0",
+   "result": "pass"
+  },
+  "benutzen": {
+   "hash": "21531bdcc7de3553856447c73a54bc9f",
+   "result": "pass"
+  },
+  "manchmal": {
+   "hash": "70b5db104d4dfdb4fe1945d28ad7d60f",
+   "result": "pass"
+  },
+  "schreien": {
+   "hash": "a48cc534013168d861df21a3d40b2a2b",
+   "result": "pass"
+  },
+  "Hund": {
+   "hash": "c100864ada3855e70546054a9afa570f",
+   "result": "pass"
+  },
+  "während": {
+   "hash": "2c2951b1c963f071857f8894e5218c60",
+   "result": "pass"
+  },
+  "schließen": {
+   "hash": "fe31953fb559a0b848687a427e458b61",
+   "result": "pass"
+  },
+  "wohnen": {
+   "hash": "5c1ce2c4b9a69c23f98d056084598ab2",
+   "result": "pass"
+  },
+  "Schule": {
+   "hash": "be3875ab90cddaf5d1c0692771549709",
+   "result": "pass"
+  },
+  "Film": {
+   "hash": "d55b5f73db945fb0a7d3647ff523ed3e",
+   "result": "pass"
+  },
+  "Gefühl": {
+   "hash": "7a28132e40e7ef5552aecbfa3e9fc0da",
+   "result": "pass"
+  },
+  "Beweis": {
+   "hash": "924b390ed359291d7d260ad6c2bd7d5d",
+   "result": "pass"
+  },
+  "fest": {
+   "hash": "8f7c2b307bdeb3626e4775f48f0cd484",
+   "result": "pass"
+  },
+  "verdienen": {
+   "hash": "7e09a35caff5a6b23550521971a349c6",
+   "result": "pass"
+  },
+  "kämpfen": {
+   "hash": "31640e47c68cf52f070c64bb460e53c1",
+   "result": "pass"
+  },
+  "anfangen": {
+   "hash": "28c859f5dd6a6941105eded72e9d290f",
+   "result": "pass"
+  },
+  "beginnen": {
+   "hash": "f728f706135a338df090d3c650fc620b",
+   "result": "pass"
+  },
+  "Entschuldigung": {
+   "hash": "00f48050ccfdadfc75b960ceed340cb9",
+   "result": "pass"
+  },
+  "wiedersehen": {
+   "hash": "55d2b02bf8ac3269ac2eff24ebcb59ae",
+   "result": "pass"
+  },
+  "Buch": {
+   "hash": "a19fb2e2804ad948f4d087be52c78208",
+   "result": "pass"
+  },
+  "ehrlich": {
+   "hash": "a61ecf115b25fdae2d7f9ac6a5b8b772",
+   "result": "pass"
+  },
+  "Platz": {
+   "hash": "ddce0def91e21e18af1ff07d7b0ab012",
+   "result": "pass"
+  },
+  "Blut": {
+   "hash": "d6f0c1bed319a013741ae3ffa91688b0",
+   "result": "pass"
+  },
+  "dauern": {
+   "hash": "57c019b081ce5632b92a6015bdb315ad",
+   "result": "pass"
+  },
+  "verstecken": {
+   "hash": "ae72a6379ee1c8e2afdf8ef67ae273d9",
+   "result": "pass"
+  },
+  "aufhören": {
+   "hash": "8b6867a8cc153ec833caa5f0c287d394",
+   "result": "pass"
+  },
+  "laut": {
+   "hash": "9f142b68fb44340c8100b766aebe0d46",
+   "result": "pass"
+  },
+  "funktionieren": {
+   "hash": "e90b4bb0284e361c1657388a0c5971b0",
+   "result": "pass"
+  },
+  "Nachricht": {
+   "hash": "77b4b45603e2bed08476069fb64d49ba",
+   "result": "pass"
+  },
+  "Fest": {
+   "hash": "65affb74b0215556c5a08d04b71cc25f",
+   "result": "pass"
+  },
+  "reisen": {
+   "hash": "6629c344ef94b04a3db1c7d1b49b9f64",
+   "result": "pass"
+  },
+  "böse": {
+   "hash": "7d18ebd6f936aae71cb72ec61dad6c1a",
+   "result": "pass"
+  },
+  "weinen": {
+   "hash": "3a28b0a045c3e78bccb79acbd536c4da",
+   "result": "pass"
+  },
+  "hart": {
+   "hash": "f245b46423625b5f200bba758e9f9c37",
+   "result": "pass"
+  },
+  "falls": {
+   "hash": "d845dc44b5dad104c6ceb35bb315410b",
+   "result": "pass"
+  },
+  "unten": {
+   "hash": "a51054df831320086db0d5f98b625faa",
+   "result": "pass"
+  },
+  "schick": {
+   "hash": "add6776055bdd377c72c963b1ed31450",
+   "result": "pass"
+  },
+  "früher": {
+   "hash": "8f27eb3d895fffc70bb32c35a91283aa",
+   "result": "pass"
+  },
+  "Schiff": {
+   "hash": "eee5cfccd3ef934615c5b5e49be9dec0",
+   "result": "pass"
+  },
+  "derselbe": {
+   "hash": "e90e82c5597e5078dd10169cb45610bb",
+   "result": "pass"
+  },
+  "Arzt": {
+   "hash": "2c900e5fc5645341358a38a1cc73a6f9",
+   "result": "pass"
+  },
+  "leicht": {
+   "hash": "3e374dd8a1ab02b94fdc552957873c71",
+   "result": "pass"
+  },
+  "langsam": {
+   "hash": "4fd9ce2134806732f600ec17c08c1082",
+   "result": "pass"
+  },
+  "Pass": {
+   "hash": "0598da323647b32ee69ccd8a4d41b435",
+   "result": "pass"
+  },
+  "dumm": {
+   "hash": "74b7ecdb411a38b09bc3e40633efb428",
+   "result": "pass"
+  },
+  "besuchen": {
+   "hash": "6ac84f1f767c5afffe78fa9cfbac0a26",
+   "result": "pass"
+  },
+  "Eltern": {
+   "hash": "088c640dc87e103ad4e81a462037ab58",
+   "result": "pass"
+  },
+  "Nummer": {
+   "hash": "a829d5501dace1ddf2511de1edde0850",
+   "result": "pass"
+  },
+  "zahlen": {
+   "hash": "01a2f0bc99cc7409cb45bd7573e5562a",
+   "result": "pass"
+  },
+  "werfen": {
+   "hash": "d46b9d717c89659e110750db05a21a93",
+   "result": "pass"
+  },
+  "Zeug": {
+   "hash": "9e6ada136a13632178aff25fa29b8d77",
+   "result": "pass"
+  },
+  "Papa": {
+   "hash": "a48fd8de9111ae2cce2a82d3b974d530",
+   "result": "pass"
+  },
+  "schätzen": {
+   "hash": "16170fba0e991ad814488158a3564398",
+   "result": "pass"
+  },
+  "Traum": {
+   "hash": "d40b8a080d1080e2767581727ec6dbff",
+   "result": "pass"
+  },
+  "irgendwie": {
+   "hash": "fcd39b34ed29e3ab212e3b8efd6c2d8c",
+   "result": "pass"
+  },
+  "aussehen": {
+   "hash": "905304e97205260ca2077b0e5e9ac99a",
+   "result": "pass"
+  },
+  "König": {
+   "hash": "ad1918dc0911f36f3b7c6331bd88f7e0",
+   "result": "pass"
+  },
+  "Sitz": {
+   "hash": "ba85460814e6c79e6fdffe57a25c036a",
+   "result": "pass"
+  },
+  "außer": {
+   "hash": "50640dc9d0c0fe88e1dad0112a4148cd",
+   "result": "pass"
+  },
+  "kaum": {
+   "hash": "cb91276ef1352bfef40f662e7cc5d72a",
+   "result": "pass"
+  },
+  "entscheiden": {
+   "hash": "cd69006b6bfdec624b9bb011a52dc237",
+   "result": "pass"
+  },
+  "singen": {
+   "hash": "7937d7d720750d59bddde15cc24043dd",
+   "result": "pass"
+  },
+  "Feuer": {
+   "hash": "f082d99d232a5bad33e26ef8618b0677",
+   "result": "pass"
+  },
+  "Doktor": {
+   "hash": "95ba93bcfbf818a6e1a03343efcc2eed",
+   "result": "pass"
+  },
+  "Telefon": {
+   "hash": "2b8c6c20d45912a9d7f5bf2db37b2b1b",
+   "result": "pass"
+  },
+  "öffnen": {
+   "hash": "e60394b989c0e29d4e07266e9fade1ca",
+   "result": "pass"
+  },
+  "erledigen": {
+   "hash": "739f0837076e5d8ee069cefe3b80f33c",
+   "result": "pass"
+  },
+  "hübsch": {
+   "hash": "1ffa45e608507d599ff63e2a6345331e",
+   "result": "pass"
+  },
+  "wahrscheinlich": {
+   "hash": "fa960fa1de69fb4abd081c2e8b98f9ac",
+   "result": "pass"
+  },
+  "interessieren": {
+   "hash": "034b49e4889d563764833b5e7731c88e",
+   "result": "pass"
+  },
+  "drehen": {
+   "hash": "f9cd2baf148b8483a6d5c15ce959f1da",
+   "result": "pass"
+  },
+  "wohin": {
+   "hash": "5714948f731c5aeb65c45c720446c55f",
+   "result": "pass"
+  },
+  "verletzen": {
+   "hash": "9f000708db3fc3d71c8489d1bc6989f6",
+   "result": "pass"
+  },
+  "erfahren": {
+   "hash": "b19cdf4cb6057cf328eab6380c8727fb",
+   "result": "pass"
+  },
+  "zuerst": {
+   "hash": "d51c50bd8276b5b5208ab5a4430c1d3c",
+   "result": "pass"
+  },
+  "Stimme": {
+   "hash": "7d0001781119c4f559878d1f569e03db",
+   "result": "pass"
+  },
+  "raten": {
+   "hash": "f525226009835b716758bdbdd5735ac6",
+   "result": "pass"
+  },
+  "krank": {
+   "hash": "7a7d604b3f2a805098da98c50340e143",
+   "result": "pass"
+  },
+  "froh": {
+   "hash": "754d62c1a46ecc6d896ddf13fa7ef356",
+   "result": "pass"
+  },
+  "Fehler": {
+   "hash": "ba0e20d091b7373db52c6089afdcb669",
+   "result": "pass"
+  },
+  "willkommen": {
+   "hash": "a69c010a2755c04d005242971241363a",
+   "result": "pass"
+  },
+  "Antwort": {
+   "hash": "a25ea3f381e52d08a3de174d9c3066b3",
+   "result": "pass"
+  },
+  "Straße": {
+   "hash": "37a3ca603fb4724c82ccea598451375a",
+   "result": "pass"
+  },
+  "Dame": {
+   "hash": "a5742a2b15a8ccbcb444add78631ecd9",
+   "result": "pass"
+  },
+  "Büro": {
+   "hash": "0abd2ef70d5ba0a45932cc6bcc504887",
+   "result": "pass"
+  },
+  "Menge": {
+   "hash": "8f38a4da2c4378f3cad2cb9849253455",
+   "result": "pass"
+  },
+  "hängen": {
+   "hash": "006284f33b1431579bbb65232cadb21a",
+   "result": "pass"
+  },
+  "bewegen": {
+   "hash": "7d14cca8191f5da11e4a8aa5c23280c5",
+   "result": "pass"
+  },
+  "hierher": {
+   "hash": "2a148793d2830cc89b0ff5e8ab45b2df",
+   "result": "pass"
+  },
+  "herausfinden": {
+   "hash": "5f2680801538245a3e9fae92a9ac5204",
+   "result": "pass"
+  },
+  "klappen": {
+   "hash": "ab9eda7cbccf360ee8c5d71eedb4a0fa",
+   "result": "pass"
+  },
+  "vorstellen": {
+   "hash": "a277f203fdd213e51ec725dbb693a072",
+   "result": "pass"
+  },
+  "direkt": {
+   "hash": "d534a312c8f3469a788df494f3af7d56",
+   "result": "pass"
+  },
+  "wach": {
+   "hash": "0749a2fb443f4a8e4ade907043f5e708",
+   "result": "pass"
+  },
+  "zehn": {
+   "hash": "3862f24ba450650bcccedf31df20b537",
+   "result": "pass"
+  },
+  "laden": {
+   "hash": "111e1539879bb83e405e14fecfa866e9",
+   "result": "pass"
+  },
+  "reich": {
+   "hash": "46b728cb96d29ed5956fded9fde48a42",
+   "result": "pass"
+  },
+  "Bild": {
+   "hash": "11cddd53e4b69f4e66c21d55bb43a901",
+   "result": "pass"
+  },
+  "perfekt": {
+   "hash": "80b471275b2dd72321931580f2ee6352",
+   "result": "pass"
+  },
+  "bereits": {
+   "hash": "5818009347fd39b4ae27667b797690f4",
+   "result": "pass"
+  },
+  "bellen": {
+   "hash": "ada401fbb9b7595e9a61a3fe2f0869b2",
+   "result": "pass"
+  },
+  "Falle": {
+   "hash": "53e949668d866d03acb8b128e6f00759",
+   "result": "pass"
+  },
+  "sechs": {
+   "hash": "b5304d886a8c4cd66ac28f0d43a61b4c",
+   "result": "pass"
+  },
+  "steigen": {
+   "hash": "242740b8c2ee0f50c953adde976606b3",
+   "result": "pass"
+  },
+  "Stück": {
+   "hash": "6634437876c4b3bb4b57606b821a6817",
+   "result": "pass"
+  },
+  "behalten": {
+   "hash": "973e89f30d1b73f28339fab0907902f6",
+   "result": "pass"
+  },
+  "großartig": {
+   "hash": "9fe1b60ec70dd68a7f7d2ddeeef387d0",
+   "result": "pass"
+  },
+  "erkennen": {
+   "hash": "f4501eca7c18ff3c5a98ea28457d8103",
+   "result": "pass"
+  },
+  "schwarz": {
+   "hash": "838d8f2f70581859b8ac657897570940",
+   "result": "pass"
+  },
+  "vermissen": {
+   "hash": "83f96e575353129f67984012dbc85098",
+   "result": "pass"
+  },
+  "buchen": {
+   "hash": "5f0a823b6601eac2d27365ba6de28259",
+   "result": "pass"
+  },
+  "bauen": {
+   "hash": "c2294b76a979b68e2e021ec67b633c35",
+   "result": "pass"
+  },
+  "Wunsch": {
+   "hash": "5f4c6023b4c236ae57e3846cae8470c4",
+   "result": "pass"
+  },
+  "Sekunde": {
+   "hash": "a9dee2e7942d4fa3299f6fc2fe1fa950",
+   "result": "pass"
+  },
+  "stehlen": {
+   "hash": "4d731c26bcc1ae137dc81676d0d661bb",
+   "result": "pass"
+  },
+  "Geschäft": {
+   "hash": "9857c0ecc8a571d2472a29f57971c8d2",
+   "result": "pass"
+  },
+  "wert": {
+   "hash": "03838e48251ccfd8d02b03a9b5bbbfee",
+   "result": "pass"
+  },
+  "Opfer": {
+   "hash": "a0b63f9d1b211a1686c43f9d84423297",
+   "result": "pass"
+  },
+  "Gefahr": {
+   "hash": "f484a369912a2de2e15e44655ec44df6",
+   "result": "pass"
+  },
+  "cool": {
+   "hash": "01f171bc9710959bc1ece05b8982e58f",
+   "result": "pass"
+  },
+  "leider": {
+   "hash": "81c5d83625f5d3cecc7fd41e3870a8b8",
+   "result": "pass"
+  },
+  "Wert": {
+   "hash": "e534fee49556befa011dbc73b2b0b12d",
+   "result": "pass"
+  },
+  "fehlen": {
+   "hash": "173b39793bcddeb1a69b94339fbbaee9",
+   "result": "pass"
+  },
+  "Million": {
+   "hash": "73099cb8492c33c5ccd53449edbf39b4",
+   "result": "pass"
+  },
+  "ansehen": {
+   "hash": "5501bf288705391ecdf402f3750e8e25",
+   "result": "pass"
+  },
+  "trotzdem": {
+   "hash": "51acb4a03b8bd06bf0753ec48dc65230",
+   "result": "pass"
+  },
+  "achten": {
+   "hash": "1fdead55fd237c4dd48a9a2462be2c84",
+   "result": "pass"
+  },
+  "total": {
+   "hash": "b12e942f44e080afee51cae72318187b",
+   "result": "pass"
+  },
+  "Ärztin": {
+   "hash": "7aa6bb06178ce7e5740e37ae70220a61",
+   "result": "pass"
+  },
+  "völlig": {
+   "hash": "938f4f2709948f581c645a9569b15b34",
+   "result": "pass"
+  },
+  "halb": {
+   "hash": "3543819dd200befe4edf1f10c6f85dbf",
+   "result": "pass"
+  },
+  "Folge": {
+   "hash": "94ef7a24d2590dcbc3266b7c00b8a4ec",
+   "result": "pass"
+  },
+  "überall": {
+   "hash": "cb410777837b39d62138496431733c07",
+   "result": "pass"
+  },
+  "Himmel": {
+   "hash": "56a2b9e08937763273a864d39e9bd2a5",
+   "result": "pass"
+  },
+  "normal": {
+   "hash": "958282b5ca6ec563b6a27fe49cd9c813",
+   "result": "pass"
+  },
+  "Licht": {
+   "hash": "fb403515f40635893c3377f6eee7df50",
+   "result": "pass"
+  },
+  "Besuch": {
+   "hash": "9d01d09e07c08b1c93505a154e50a0fb",
+   "result": "pass"
+  },
+  "danach": {
+   "hash": "9d44626c79601077a300c52bfc864954",
+   "result": "pass"
+  },
+  "Ei": {
+   "hash": "9e0ad4cb2def6040085e537717d9b57a",
+   "result": "pass"
+  },
+  "zweite": {
+   "hash": "ccf44b6a55dc5edcbe017249e66838e6",
+   "result": "pass"
+  },
+  "Luft": {
+   "hash": "ececb94e1cdfa1bde095cf9c3d0e327e",
+   "result": "pass"
+  },
+  "Kaffee": {
+   "hash": "eb42ac52ad97b0a656625c01d4353629",
+   "result": "pass"
+  },
+  "Party": {
+   "hash": "18bd5c82396d2f854f03c555dfdee19a",
+   "result": "pass"
+  },
+  "regeln": {
+   "hash": "50890d81fed3b4f7585fe03f1aeede33",
+   "result": "pass"
+  },
+  "tief": {
+   "hash": "7c865baabca0df10238ee260180378a8",
+   "result": "pass"
+  },
+  "Person": {
+   "hash": "f0630c156dc97bd6e4a3da965a0fb6db",
+   "result": "pass"
+  },
+  "still": {
+   "hash": "7692bd099d1c4b7e9f75ffd6f7012ca9",
+   "result": "pass"
+  },
+  "Zahl": {
+   "hash": "b541f17ad553edcbdca0836af7e233a9",
+   "result": "pass"
+  },
+  "schaden": {
+   "hash": "50401f25377628d17b13953fd83b116e",
+   "result": "pass"
+  },
+  "Fuß": {
+   "hash": "10ccf321080dc0c420476c5f24c79648",
+   "result": "pass"
+  },
+  "Sinn": {
+   "hash": "31633e44f8b8c99c22bff96157f00a79",
+   "result": "pass"
+  },
+  "Erde": {
+   "hash": "acde36499c6be2281e06a4c4f0e81dda",
+   "result": "pass"
+  },
+  "Reis": {
+   "hash": "312dafb65bba796c440ac9f7bf147088",
+   "result": "pass"
+  },
+  "schrecklich": {
+   "hash": "eab54ce644719903251d856c2a3d7260",
+   "result": "pass"
+  },
+  "träumen": {
+   "hash": "edcdc45f9f8af5018cc57c056eda8c7b",
+   "result": "pass"
+  },
+  "zwar": {
+   "hash": "51e28947255418fd432e91de74f46bc0",
+   "result": "pass"
+  },
+  "Pferd": {
+   "hash": "273e264043775ff21ba547a277731afb",
+   "result": "pass"
+  },
+  "Wahl": {
+   "hash": "cc8538a6e1d8546e9737543a49fcd7cf",
+   "result": "pass"
+  },
+  "Onkel": {
+   "hash": "8989c0eb7081c6f3e0192d75a131dfbf",
+   "result": "pass"
+  },
+  "gefährlich": {
+   "hash": "27f68aab7404cb1814e56ca6026b2029",
+   "result": "pass"
+  },
+  "Witz": {
+   "hash": "cc842e3be7207d4a4bcb9637d6c57eb1",
+   "result": "pass"
+  },
+  "komisch": {
+   "hash": "1a3d61b83b05d2608f86060fe05d9437",
+   "result": "pass"
+  },
+  "bilden": {
+   "hash": "9e0bc22f3adeda53f107d9384003c3ed",
+   "result": "pass"
+  },
+  "lustig": {
+   "hash": "071fb23c31c08f86d3461ec7ecf13fe8",
+   "result": "pass"
+  },
+  "übernehmen": {
+   "hash": "2d7e3fba8c247b651ab77fa4944a1bd9",
+   "result": "pass"
+  },
+  "Schaden": {
+   "hash": "bbc1078aff4ec16460742ecc87003f49",
+   "result": "pass"
+  },
+  "Wein": {
+   "hash": "aca70465266066fbf66eedff77807415",
+   "result": "pass"
+  },
+  "blöd": {
+   "hash": "2d13b3fd6eb01013377071aaf5ccf3cf",
+   "result": "pass"
+  },
+  "interessiert": {
+   "hash": "229f894bd2dd7cf9ea4acb101f4b01fa",
+   "result": "pass"
+  },
+  "Befehl": {
+   "hash": "ba40264bae28a8f1bcdea81b8f5ecf6a",
+   "result": "pass"
+  },
+  "kosten": {
+   "hash": "46ee02e80786dbde9e47ee0852c21de6",
+   "result": "pass"
+  },
+  "stören": {
+   "hash": "cdf8879531dc906092bec202f34c4316",
+   "result": "pass"
+  },
+  "super": {
+   "hash": "f41b4a8e340f89117e8c231c95cbe16a",
+   "result": "pass"
+  },
+  "erreichen": {
+   "hash": "e0b44fd685aae00aca8c14a7992cc392",
+   "result": "pass"
+  },
+  "Ehre": {
+   "hash": "6d7a8afa048ef28b8531d9139daff6b7",
+   "result": "pass"
+  },
+  "Vertrauen": {
+   "hash": "62cee99edb2a97d2f8bf8d0023e99c0f",
+   "result": "pass"
+  },
+  "treten": {
+   "hash": "b50f5a38522bdd6e8399d7b0b230f5cf",
+   "result": "pass"
+  },
+  "Körper": {
+   "hash": "cf781449770f1eefd773923655034aa3",
+   "result": "pass"
+  },
+  "wunderbar": {
+   "hash": "3f3c76d5cf53cd9980e8dc85ecdb21c4",
+   "result": "pass"
+  },
+  "damals": {
+   "hash": "769fa5b3589bf9f089c06468bbe0fd73",
+   "result": "pass"
+  },
+  "Gewinn": {
+   "hash": "5cedf243a5bfb5fa309db3fdabb1afb5",
+   "result": "pass"
+  },
+  "beruhigen": {
+   "hash": "dcb67d6a30b30efa3a2b22e799533c84",
+   "result": "pass"
+  },
+  "Haar": {
+   "hash": "c866161de01afd12ee5f0a1e788398bb",
+   "result": "pass"
+  },
+  "persönlich": {
+   "hash": "45cc36dc67f8e9ca4616e5cef90c90bd",
+   "result": "pass"
+  },
+  "nachdem": {
+   "hash": "9e89cd658a9db0081eaceb86be2fe7e2",
+   "result": "pass"
+  },
+  "unglaublich": {
+   "hash": "339504c0f725d85d3c81fa0eb67eafc4",
+   "result": "pass"
+  },
+  "Rest": {
+   "hash": "6e2d85e1374c8b72318b66320edc993c",
+   "result": "pass"
+  },
+  "irgendwo": {
+   "hash": "472fcd872f80d8ae6aa1aec6b661640a",
+   "result": "pass"
+  },
+  "Lüge": {
+   "hash": "1f48247c54eec4a745a0eaaf96fc180c",
+   "result": "pass"
+  },
+  "genauso": {
+   "hash": "ed4ec685486a68af7c25f2754691ba53",
+   "result": "pass"
+  },
+  "Zukunft": {
+   "hash": "805a03a8a301bf8985df454ea9d2a7e1",
+   "result": "pass"
+  },
+  "Krankenhaus": {
+   "hash": "1ff696118dd2a7a01704b04c8bc50707",
+   "result": "pass"
+  },
+  "weniger": {
+   "hash": "0ff6d43ea78a7bcb844e8eaafc4aee1b",
+   "result": "pass"
+  },
+  "Gefängnis": {
+   "hash": "eb8cdedeb61e00166c1737cfab3b9edf",
+   "result": "pass"
+  },
+  "gucken": {
+   "hash": "83713575270a4b9203052b8ab4c10c86",
+   "result": "pass"
+  },
+  "Reise": {
+   "hash": "42cdb80358ecf259a231c6e8ad613aac",
+   "result": "pass"
+  },
+  "rot": {
+   "hash": "c6005cefae8cee5d2aa6712ea097c921",
+   "result": "pass"
+  },
+  "Kraft": {
+   "hash": "e8ba5b53115465884f553216988c7086",
+   "result": "pass"
+  },
+  "drüben": {
+   "hash": "0acc1a986533966ec057c248166ff98f",
+   "result": "pass"
+  },
+  "merken": {
+   "hash": "3f1e0a0c781dcdae5f69d8c4b37b90e4",
+   "result": "pass"
+  },
+  "Schlüssel": {
+   "hash": "691da3bc6595b0b8f0ce2885cba80927",
+   "result": "pass"
+  },
+  "Wohnung": {
+   "hash": "31b6f3ba41c9e1de521c012b8c03dc84",
+   "result": "pass"
+  },
+  "Bein": {
+   "hash": "e634dde627fead2a5cb1e71646f5723f",
+   "result": "pass"
+  },
+  "Anwalt": {
+   "hash": "80e5df1a78d512d5d115844baf661f9e",
+   "result": "pass"
+  },
+  "stolz": {
+   "hash": "b9aad7a88657a84a4faed44c87bc401e",
+   "result": "pass"
+  },
+  "seltsam": {
+   "hash": "3e301983f177d7c1bc52e6822df46909",
+   "result": "pass"
+  },
+  "Regel": {
+   "hash": "a2926c933ef654b1f520bb8019cc6db6",
+   "result": "pass"
+  },
+  "Schutz": {
+   "hash": "23136ce772ea8e461387f68940db8952",
+   "result": "pass"
+  },
+  "verzeihen": {
+   "hash": "d836c9fa83e2fd41f388566ee863d33b",
+   "result": "pass"
+  },
+  "eher": {
+   "hash": "d2d39d137bf59cb7e5437939b788ba14",
+   "result": "pass"
+  },
+  "Team": {
+   "hash": "b0cfb9109b7a8113cdddd9ed97ae23a8",
+   "result": "pass"
+  },
+  "Entscheidung": {
+   "hash": "bcdf8b43b483c76b5bbd897972f73240",
+   "result": "pass"
+  },
+  "fürchten": {
+   "hash": "2cd00eaadee94a903b3be3eada7cab9e",
+   "result": "pass"
+  },
+  "nachdenken": {
+   "hash": "eba5f4bc8a8a39e4bcdfd8db6184a60b",
+   "result": "pass"
+  },
+  "vorsichtig": {
+   "hash": "7a9b40f266d27a9fa6f9ad4842d5b24a",
+   "result": "pass"
+  },
+  "ärgern": {
+   "hash": "5600ffade37e92e7959dbfc4ca98659a",
+   "result": "pass"
+  },
+  "außerdem": {
+   "hash": "3e123508bd39a83f2d6fdb02413182f6",
+   "result": "pass"
+  },
+  "Ziel": {
+   "hash": "ffa4092b38ccdd453c7224979738cb8d",
+   "result": "pass"
+  },
+  "offen": {
+   "hash": "432352a771201eb7fe5af2e34940b408",
+   "result": "pass"
+  },
+  "Klasse": {
+   "hash": "563010a8e15eedb228fca952957f05c6",
+   "result": "pass"
+  },
+  "tschüss": {
+   "hash": "e68a2914861057b7c76f7d193daa1191",
+   "result": "pass"
+  },
+  "kalt": {
+   "hash": "3915bf79e17ea831fa0863762ca41ced",
+   "result": "pass"
+  },
+  "nötig": {
+   "hash": "afc384c62d7c435a066852e180ee6888",
+   "result": "pass"
+  },
+  "sobald": {
+   "hash": "d5197cb7675f86c5a406f7fed7cf6baa",
+   "result": "pass"
+  },
+  "nochmal": {
+   "hash": "279bad09fe63e479a92ee6bd15f20a9a",
+   "result": "pass"
+  },
+  "Stand": {
+   "hash": "9071cb64396cbd8c41049189ee2bb029",
+   "result": "pass"
+  },
+  "Karte": {
+   "hash": "fab30ad522dfec3bd93a6a9c8e18624b",
+   "result": "pass"
+  },
+  "Laden": {
+   "hash": "fd346b733f154e2bd02c8d7d392548dc",
+   "result": "pass"
+  },
+  "Gedanke": {
+   "hash": "21d7643ed8e535cac6d89b72fff2fc01",
+   "result": "pass"
+  },
+  "wenigstens": {
+   "hash": "d861df0a8f31197ef65ddab57a2be448",
+   "result": "pass"
+  },
+  "Handy": {
+   "hash": "6217f3c0f1cc6fd9763b082895198934",
+   "result": "pass"
+  },
+  "Tier": {
+   "hash": "0cadb888022c7afa3220a155914f45b2",
+   "result": "pass"
+  },
+  "Raum": {
+   "hash": "d5b641bf35bdf66e4fb3d11be45af64d",
+   "result": "pass"
+  },
+  "Boden": {
+   "hash": "8dc22bc774fdb8a821957176075dcd49",
+   "result": "pass"
+  },
+  "Mund": {
+   "hash": "019f7d7449bb8e448c0b6ba471d091ea",
+   "result": "pass"
+  },
+  "bestehen": {
+   "hash": "38e8a6d67da5bb50bc3beb9903c1d251",
+   "result": "pass"
+  },
+  "besonders": {
+   "hash": "84f34c571f41aea048f337ae3d642164",
+   "result": "pass"
+  },
+  "überleben": {
+   "hash": "df35e9ecdacc75c1950821833fdad107",
+   "result": "pass"
+  },
+  "Brief": {
+   "hash": "fbc18562f98bc9568ab8c499d682b5d1",
+   "result": "pass"
+  },
+  "verändern": {
+   "hash": "b8652d902868fda6c398536be4619c37",
+   "result": "pass"
+  },
+  "Schluss": {
+   "hash": "f8a95201339f755104da49529c7d0f69",
+   "result": "pass"
+  },
+  "bekannt": {
+   "hash": "9bb7a8a43c9da419a0dd96f94314d670",
+   "result": "pass"
+  },
+  "solange": {
+   "hash": "13c8d06e0242e19ddacf3d075369b6ec",
+   "result": "pass"
+  },
+  "absolut": {
+   "hash": "4538943e20e6e3f81864b4ffb9902cfe",
+   "result": "pass"
+  },
+  "Sicherheit": {
+   "hash": "6476f512bd1b31ed58cadd9dcd952e69",
+   "result": "pass"
+  },
+  "verbringen": {
+   "hash": "73dab769a1d04f3de194f0cd0e5f6ca3",
+   "result": "pass"
+  },
+  "berichten": {
+   "hash": "baec7b384093134e4d18d0cffefc78e9",
+   "result": "pass"
+  },
+  "heilig": {
+   "hash": "8608ff7f06ce3a2a701c8c06fd3d59be",
+   "result": "pass"
+  },
+  "interessant": {
+   "hash": "d8acb7e5cf106a0be71581f719d3bcbb",
+   "result": "pass"
+  },
+  "beschützen": {
+   "hash": "9813eb8d7996b42cc544ef4c891cc451",
+   "result": "pass"
+  },
+  "Information": {
+   "hash": "85d405b2033e4e1b58fcd1d6a2858497",
+   "result": "pass"
+  },
+  "Meinung": {
+   "hash": "2947c612d098d7987ba0dd75e49af4da",
+   "result": "pass"
+  },
+  "erwischen": {
+   "hash": "d215e938fb4fa228556b2952daa9e617",
+   "result": "pass"
+  },
+  "irren": {
+   "hash": "0aa86e0852bdba045d7b3412e1c22035",
+   "result": "pass"
+  },
+  "Schlag": {
+   "hash": "275f50175b2103f49f7c6e12cbc94665",
+   "result": "pass"
+  },
+  "Geheimnis": {
+   "hash": "ccdb984f1400d7424397f3c867b63d09",
+   "result": "pass"
+  },
+  "küssen": {
+   "hash": "50d70f70db685dc26cff1fb975985b3f",
+   "result": "pass"
+  },
+  "stoppen": {
+   "hash": "82a59291e3efc747f6061dfda1ccd4b6",
+   "result": "pass"
+  },
+  "unmöglich": {
+   "hash": "de97d794eb2d2aabd784caacef1c2880",
+   "result": "pass"
+  },
+  "wetten": {
+   "hash": "e0cdfe71c1198a8e914e3fc6a9371dc5",
+   "result": "pass"
+  },
+  "überlegen": {
+   "hash": "1e34d99f2c41ebcae199af34eaf493e4",
+   "result": "pass"
+  },
+  "verlangen": {
+   "hash": "a2043467d94bab5545e7a157d8ddc126",
+   "result": "pass"
+  },
+  "kennenlernen": {
+   "hash": "d42526803d88e9c03fb5f46d7929c696",
+   "result": "pass"
+  },
+  "aufhalten": {
+   "hash": "db74ebcc8c4aa019e73eddc811036779",
+   "result": "pass"
+  },
+  "Hotel": {
+   "hash": "8c83d44f7d1a995a13baf1f828a45f84",
+   "result": "pass"
+  },
+  "streiten": {
+   "hash": "9543502ce992391c2e4c829877c4de57",
+   "result": "pass"
+  },
+  "Tisch": {
+   "hash": "64a4307f920d46c0e5f793930b8b174c",
+   "result": "pass"
+  },
+  "plötzlich": {
+   "hash": "810cefb5d89c89782b5526e9aa3be08d",
+   "result": "pass"
+  },
+  "handeln": {
+   "hash": "f6daa9325b75210e9e267183a36daf60",
+   "result": "pass"
+  },
+  "gewiss": {
+   "hash": "f7a71f6ebc646dc5d088dbc7a6faee65",
+   "result": "pass"
+  },
+  "Verzeihung": {
+   "hash": "023b053602de8c54708963d7ff1e0461",
+   "result": "pass"
+  },
+  "mitnehmen": {
+   "hash": "388059e454d5872de8bf09c0017ba953",
+   "result": "pass"
+  },
+  "Punkt": {
+   "hash": "cc7707597fb459116e4912d56c06b924",
+   "result": "pass"
+  },
+  "Anfang": {
+   "hash": "3d9125e9d22eddccb10ffd084583694c",
+   "result": "pass"
+  },
+  "traurig": {
+   "hash": "ecc368a89de2bd57c625388da92c68fa",
+   "result": "pass"
+  },
+  "feiern": {
+   "hash": "cc1b77f9a8ab5ef548f9e021f08a69e0",
+   "result": "pass"
+  },
+  "vorher": {
+   "hash": "6ee02317109ba545cfc9bcce6f102ae8",
+   "result": "pass"
+  },
+  "sieben": {
+   "hash": "15f3d63b2e18f7024b7936a904c3a488",
+   "result": "pass"
+  },
+  "Meister": {
+   "hash": "5bab153ef53c8eb158aff2e815a1b4b1",
+   "result": "pass"
+  },
+  "zählen": {
+   "hash": "97bead682b805da8cdaa2515aa475c7f",
+   "result": "pass"
+  },
+  "schützen": {
+   "hash": "863d521f5e1f1ea42dbe900416d03d89",
+   "result": "pass"
+  },
+  "Liebling": {
+   "hash": "b54ec4e917f3d24378498bee7dc22f86",
+   "result": "pass"
+  },
+  "wunderschön": {
+   "hash": "b560b16f8040c031415231765ea2e54a",
+   "result": "pass"
+  },
+  "entfernen": {
+   "hash": "3305fd0d60c371578fc08fe67e896900",
+   "result": "pass"
+  },
+  "Soldat": {
+   "hash": "2797ce0ed9578ffe8ce3ad3d2edf6c15",
+   "result": "pass"
+  },
+  "riechen": {
+   "hash": "5323fdeacf2aac36d8a5efb9ed87a5bd",
+   "result": "pass"
+  },
+  "Schmerz": {
+   "hash": "89f03a4620d124a6e16f896bb15ce394",
+   "result": "pass"
+  },
+  "Geschenk": {
+   "hash": "5d827256c78b95d4622fe73dba30e095",
+   "result": "pass"
+  },
+  "hinten": {
+   "hash": "a34f1f02af97566708b2e8b3b3b19613",
+   "result": "pass"
+  },
+  "Rolle": {
+   "hash": "f99db09c1ad7bba34985f56a92dab3eb",
+   "result": "pass"
+  },
+  "tatsächlich": {
+   "hash": "fc7e56ceaf1cbcd50f12692ecbf9acf1",
+   "result": "pass"
+  },
+  "greifen": {
+   "hash": "44eef5cd9834cca429282dc743b75a10",
+   "result": "pass"
+  },
+  "verheiratet": {
+   "hash": "693f8c62bc48af3149712fa8df1096e8",
+   "result": "pass"
+  },
+  "acht": {
+   "hash": "2e5194401993110054976ce3a3d7db10",
+   "result": "pass"
+  },
+  "besondere": {
+   "hash": "68e40c81863ce0626d4211c7ac16ed1e",
+   "result": "pass"
+  },
+  "wundern": {
+   "hash": "5ab4c29d959466299f81a07bd359dd32",
+   "result": "pass"
+  },
+  "deutsch": {
+   "hash": "9dd8c25440f1e5539b57af56133d483a",
+   "result": "pass"
+  },
+  "erhalten": {
+   "hash": "ca99c6514a079c7d2023dc2f96d7f0d7",
+   "result": "pass"
+  },
+  "heraus": {
+   "hash": "fa93614bf3818c161b83aebe1f7d26bd",
+   "result": "pass"
+  },
+  "spüren": {
+   "hash": "0bbe03eb8e5d794a69d841e3c3b2768c",
+   "result": "pass"
+  },
+  "Beziehung": {
+   "hash": "1d43282fe7448d54d3ba97e947fa1790",
+   "result": "pass"
+  },
+  "besitzen": {
+   "hash": "73aeac347804f1d0191f6bab0d841cfa",
+   "result": "pass"
+  },
+  "Seele": {
+   "hash": "581a7af869c7c6e79e85e8e7e29028a5",
+   "result": "pass"
+  },
+  "Partner": {
+   "hash": "c5cf04b41a71a5c6f505a2252b5e8f45",
+   "result": "pass"
+  },
+  "verlieben": {
+   "hash": "ef3055bbc91765207e66500b109f34af",
+   "result": "pass"
+  },
+  "Nähe": {
+   "hash": "8993bf34630ec8031e6a1745688f9a81",
+   "result": "pass"
+  },
+  "Kuss": {
+   "hash": "dc5017ec5cac5cd14e69589dbf507ed5",
+   "result": "pass"
+  },
+  "ständig": {
+   "hash": "1edcab57f32840823a5ea6854be183ae",
+   "result": "pass"
+  },
+  "Feind": {
+   "hash": "24dc87d6baf1dd4d716a4aaeaaca4b5f",
+   "result": "pass"
+  },
+  "beenden": {
+   "hash": "ba372d52dd8d494a229d2f9fe84633ad",
+   "result": "pass"
+  },
+  "Chef": {
+   "hash": "bcaa1cf6af4b9a2f0d4e68557e8044e2",
+   "result": "pass"
+  },
+  "Polizist": {
+   "hash": "f08efe9c1a5897114c6cacbb8b3db8fa",
+   "result": "pass"
+  },
+  "verfolgen": {
+   "hash": "8e266e3bfece804a4d0d5765f29ff806",
+   "result": "pass"
+  },
+  "Bescheid": {
+   "hash": "eacfdf887cf3d620a9a59733b9006c98",
+   "result": "pass"
+  },
+  "jemals": {
+   "hash": "882e9b26712bb2db6ca22c41f85e8732",
+   "result": "pass"
+  },
+  "überraschen": {
+   "hash": "21b1c7f00a2c4f83c0d11c59705329d6",
+   "result": "pass"
+  },
+  "Bewegung": {
+   "hash": "b00a1a0a105bfc9896b3d105b1146fcf",
+   "result": "pass"
+  },
+  "dienen": {
+   "hash": "97782ce52f003abb0e5613267c1beafa",
+   "result": "pass"
+  },
+  "springen": {
+   "hash": "473bf576cfc0e93f179590ce283c9d33",
+   "result": "pass"
+  },
+  "neben": {
+   "hash": "41fc494de80698fd4558072a92fc058f",
+   "result": "pass"
+  },
+  "Bericht": {
+   "hash": "cbc205a17205f6c2123559d86d6f40a2",
+   "result": "pass"
+  },
+  "treiben": {
+   "hash": "67e83487b986bc03a2ee7cfb347fdfc4",
+   "result": "pass"
+  },
+  "blicken": {
+   "hash": "0b159108af7460641e339c21a5c4c186",
+   "result": "pass"
+  },
+  "Finger": {
+   "hash": "8c689e5677113f768582b5e3c6639723",
+   "result": "pass"
+  },
+  "aufgeben": {
+   "hash": "3f42fd66e78809e2ce484a6130c1dd7c",
+   "result": "pass"
+  },
+  "obwohl": {
+   "hash": "5342a9b6094cdbf63ab18eaa0a428e3e",
+   "result": "pass"
+  },
+  "binden": {
+   "hash": "928aac1afd679fe3b28a76f0363a893e",
+   "result": "pass"
+  },
+  "Zug": {
+   "hash": "abd3fbb35b0b98fb1743f8d828447cc8",
+   "result": "pass"
+  },
+  "Kleid": {
+   "hash": "069a30c9ccf4ced17ea6513b781f882b",
+   "result": "pass"
+  },
+  "Fenster": {
+   "hash": "a3a14b9da97a94370cf64d39b5472ec8",
+   "result": "pass"
+  },
+  "Augenblick": {
+   "hash": "dca8ecdad8ac9760ea9d20b10ce76dfe",
+   "result": "pass"
+  },
+  "verpassen": {
+   "hash": "a19ef0b11cadaefdbb76c3102f6090a9",
+   "result": "pass"
+  },
+  "Rat": {
+   "hash": "a05b4b0f63f7f18364d3fd6d125f2d8d",
+   "result": "pass"
+  },
+  "unterwegs": {
+   "hash": "ec1b30a2d9fea324d4c4be143d191488",
+   "result": "pass"
+  },
+  "Ärger": {
+   "hash": "0b4f24bb0867fbd9f370a84daffbcaf0",
+   "result": "pass"
+  },
+  "wirken": {
+   "hash": "1c3f3da010f028d651f7442bda243e7b",
+   "result": "pass"
+  },
+  "Spur": {
+   "hash": "f60cb8992ee4ef7c8723faf57503eecf",
+   "result": "pass"
+  },
+  "Tasche": {
+   "hash": "6ad6f4bb63bb13fbf718991771d3c363",
+   "result": "pass"
+  },
+  "Druck": {
+   "hash": "526c39cca923603029def8245aba1634",
+   "result": "pass"
+  },
+  "dagegen": {
+   "hash": "69e0a1eed56e8c051afe0dd5dcddf84a",
+   "result": "pass"
+  },
+  "zurückkommen": {
+   "hash": "835e8a6ccdd1838c93b243f03a587791",
+   "result": "pass"
+  },
+  "packen": {
+   "hash": "302ff199d235634e9c857cd73ac9017f",
+   "result": "pass"
+  },
+  "kochen": {
+   "hash": "eed6b1bbd1d8f5781f0d5b775bffe165",
+   "result": "pass"
+  },
+  "Chefin": {
+   "hash": "16c4366be4e6411d01de3931042914ee",
+   "result": "pass"
+  },
+  "behandeln": {
+   "hash": "d95b880dabe600fbe96e9f85432e8b55",
+   "result": "pass"
+  },
+  "zwingen": {
+   "hash": "5a7849951dd71126b1ef6f762fe6819c",
+   "result": "pass"
+  },
+  "Möglichkeit": {
+   "hash": "c887f86f1f4e48bc4fdf5c0a36c8298c",
+   "result": "pass"
+  },
+  "wählen": {
+   "hash": "f4169561c456ede0381a37f00ce01b64",
+   "result": "pass"
+  },
+  "erlauben": {
+   "hash": "ebd771c311c69c869c7ffec3cc0e1efe",
+   "result": "pass"
+  },
+  "ewig": {
+   "hash": "d95e06a5f927ba4d7ac35f9ac19a512d",
+   "result": "pass"
+  },
+  "atmen": {
+   "hash": "e76c5c6a33a4d9073188be6ce5be9ff2",
+   "result": "pass"
+  },
+  "schneiden": {
+   "hash": "537b4e761852993e1bcae2e36739c1d9",
+   "result": "pass"
+  },
+  "nutzen": {
+   "hash": "3884e9615f15260cae6577d94165a36c",
+   "result": "pass"
+  },
+  "Vogel": {
+   "hash": "9d54e664fe2d3f9fb0c9efd3a7bbedee",
+   "result": "pass"
+  },
+  "Schritt": {
+   "hash": "45fccdc0f194771fe50bcfd59b8db808",
+   "result": "pass"
+  },
+  "Hochzeit": {
+   "hash": "548b0940669ff1145bf6e3efa3aa5f68",
+   "result": "pass"
+  },
+  "Verbindung": {
+   "hash": "968e4bae9642b814ade869b44ea3b257",
+   "result": "pass"
+  },
+  "überzeugen": {
+   "hash": "120598fe3b76ca52b38b2d8a4c220501",
+   "result": "pass"
+  },
+  "vorne": {
+   "hash": "85f8f136a5fe646a0a4a477a02c2a3a8",
+   "result": "pass"
+  },
+  "Bier": {
+   "hash": "acc31382a0fb3d410d6383df259255a7",
+   "result": "pass"
+  },
+  "Preis": {
+   "hash": "e98b73fee062276d8774479f3335ff27",
+   "result": "pass"
+  },
+  "Blick": {
+   "hash": "55442c2f627f00d2f0e8bab09243afea",
+   "result": "pass"
+  },
+  "Ehe": {
+   "hash": "756624a8e95261c9758fbccb8911557b",
+   "result": "pass"
+  },
+  "Lage": {
+   "hash": "334bb09b7362b868b08304a695141144",
+   "result": "pass"
+  },
+  "Schwein": {
+   "hash": "86d17245d38278a7a7bea9c9d94daf74",
+   "result": "pass"
+  },
+  "Unfall": {
+   "hash": "8a48cab313ea221c55d80387042b1c7a",
+   "result": "pass"
+  },
+  "schwierig": {
+   "hash": "74e6518b624bf8822eb11d96e559fe66",
+   "result": "pass"
+  },
+  "annehmen": {
+   "hash": "5b1cb3d6fd421207479754a2182eb325",
+   "result": "pass"
+  },
+  "gemeinsam": {
+   "hash": "da9ab2af7025eaa0156195170c39ec6c",
+   "result": "pass"
+  },
+  "aufnehmen": {
+   "hash": "e5b672883e8c6648f0a2c1511440a1d6",
+   "result": "pass"
+  },
+  "Patient": {
+   "hash": "e5a4b5d3140832f66bd4cf137c4cea2e",
+   "result": "pass"
+  },
+  "leer": {
+   "hash": "d52c164aa7c8b5e984cd85d9274f102e",
+   "result": "pass"
+  },
+  "wütend": {
+   "hash": "ba5c21586e431b58e44a157b9813818f",
+   "result": "pass"
+  },
+  "Boot": {
+   "hash": "b76a158c6fd2bb2d0605bbfaf5bd9b03",
+   "result": "pass"
+  },
+  "furchtbar": {
+   "hash": "bf3270e73c49d0a10b0b93d059f4ca0c",
+   "result": "pass"
+  },
+  "Gesetz": {
+   "hash": "f596c6311d93b6e3a8144f69f370f3af",
+   "result": "pass"
+  },
+  "herum": {
+   "hash": "9e8773d77301b318890e4c5b213f66ab",
+   "result": "pass"
+  },
+  "schenken": {
+   "hash": "ba3945c09ed8a946ae7113a134efe42d",
+   "result": "pass"
+  },
+  "einladen": {
+   "hash": "560672d8e597e796eee269d5d5e235bb",
+   "result": "pass"
+  },
+  "Test": {
+   "hash": "9e07e8fadb41942845ff4f4bf0d2eb84",
+   "result": "pass"
+  },
+  "lösen": {
+   "hash": "fb48d8c0b2211a7c0f444cd9ea9457d8",
+   "result": "pass"
+  },
+  "Wunder": {
+   "hash": "52112f2e00787cde60a8f497cb9b2eda",
+   "result": "pass"
+  },
+  "wozu": {
+   "hash": "5044d372a819bc4d3c675e2cb32dea6a",
+   "result": "pass"
+  },
+  "rauchen": {
+   "hash": "cef632f59b598620cd79b3c73eae75a7",
+   "result": "pass"
+  },
+  "dunkel": {
+   "hash": "d4b2ce375c6f037c7e58b7bdf6698389",
+   "result": "pass"
+  },
+  "hoffentlich": {
+   "hash": "e20ed43d12b104ff0ba3798338cbd946",
+   "result": "pass"
+  },
+  "beschäftigen": {
+   "hash": "e56f200b42fdc36cc759023fec89aee0",
+   "result": "pass"
+  },
+  "Schuh": {
+   "hash": "6e5d420fdc3b95e78eabd6fb06977c00",
+   "result": "pass"
+  },
+  "Zuhause": {
+   "hash": "3d1435707623bfd18a8267378154b205",
+   "result": "pass"
+  },
+  "verliebt": {
+   "hash": "3efe3d4863f860ebef4ec2c0a776c121",
+   "result": "pass"
+  },
+  "Firma": {
+   "hash": "c52f0176ab07fd1cd6286dc9166aa3b2",
+   "result": "pass"
+  },
+  "Katze": {
+   "hash": "a5fe67ab707ec76905171063864f381c",
+   "result": "pass"
+  },
+  "fremd": {
+   "hash": "a7b59406847f3612bd8a2c192143901f",
+   "result": "pass"
+  },
+  "sauber": {
+   "hash": "f160772be9f5de7c5ab42f36dca3b7f5",
+   "result": "pass"
+  },
+  "irgendwann": {
+   "hash": "54ad1a3a5ddc76e4cb2acd5bfba22a18",
+   "result": "pass"
+  },
+  "müde": {
+   "hash": "a13c19ab5736bec5dfef19b32371b1c6",
+   "result": "pass"
+  },
+  "jedenfalls": {
+   "hash": "ddde6a9af5c94c7f43d239dc584f4708",
+   "result": "pass"
+  },
+  "Ehemann": {
+   "hash": "7994d84b8f00b16a7f206fe3e6bbdc0f",
+   "result": "pass"
+  },
+  "Mitte": {
+   "hash": "e3089ccf0478aa941902c699e89c1830",
+   "result": "pass"
+  },
+  "Gast": {
+   "hash": "ee412ed640516254ebb42968c28f3729",
+   "result": "pass"
+  },
+  "Beginn": {
+   "hash": "1c2254c38e2209268b885e79b81499d7",
+   "result": "pass"
+  },
+  "Richtung": {
+   "hash": "ac2aa2c8fa7c293785dc5f9b2df45c37",
+   "result": "pass"
+  },
+  "bisher": {
+   "hash": "9f83e221b3010f5663398468045739b7",
+   "result": "pass"
+  },
+  "unbedingt": {
+   "hash": "c1124984c4aabea4084251230c505fff",
+   "result": "pass"
+  },
+  "Ohr": {
+   "hash": "bdcf88c182f5156587733ea4313d83ed",
+   "result": "pass"
+  },
+  "blau": {
+   "hash": "6e8c5adfdada2ed2ee9d9d9640b7abce",
+   "result": "pass"
+  },
+  "verwenden": {
+   "hash": "982a59ae2d4fe381598bf39e8decdac6",
+   "result": "pass"
+  },
+  "drücken": {
+   "hash": "095b30fd15439d6390625676812d4d5b",
+   "result": "pass"
+  },
+  "Streit": {
+   "hash": "384d9803408a00b0ec9cf44f9e1949cf",
+   "result": "pass"
+  },
+  "Kontrolle": {
+   "hash": "8ed3a4979546712321f9084b7218532d",
+   "result": "pass"
+  },
+  "Kamera": {
+   "hash": "830078df7a64058fdbb1a13ac04e0fe5",
+   "result": "pass"
+  },
+  "Held": {
+   "hash": "ed48d5a7d24d69d139937e2436be6b94",
+   "result": "pass"
+  },
+  "erwähnen": {
+   "hash": "6018a34469adca11174a2c4cd953ef38",
+   "result": "pass"
+  },
+  "Feier": {
+   "hash": "c7bd8ef179d78714d14a8dc48146291b",
+   "result": "pass"
+  },
+  "Beispiel": {
+   "hash": "bd6656d4d4d6f6bb4daa27ee6748c757",
+   "result": "pass"
+  },
+  "Kontakt": {
+   "hash": "4aea31899ed35e0dd195c704e336a1d8",
+   "result": "pass"
+  },
+  "wild": {
+   "hash": "af568c5e27697cc1722714b472b03d2a",
+   "result": "pass"
+  },
+  "gebrauchen": {
+   "hash": "cc22f4582a37109c31aeadfad5bb9d99",
+   "result": "pass"
+  },
+  "Überraschung": {
+   "hash": "dc788a312fd72a950deb693e312b6a33",
+   "result": "pass"
+  },
+  "sauer": {
+   "hash": "0c2148378f4223e3a663aad9553b0aea",
+   "result": "pass"
+  },
+  "Bank": {
+   "hash": "0845434ec62682701c91e3a576c5e029",
+   "result": "pass"
+  },
+  "beobachten": {
+   "hash": "f793bb64d77df7cd116beae83b91d49c",
+   "result": "pass"
+  },
+  "Volk": {
+   "hash": "28e4ba05cc3b4ad3cc811a30c55d48ad",
+   "result": "pass"
+  },
+  "Flugzeug": {
+   "hash": "706da97715b94266daeb273b66e34e2f",
+   "result": "pass"
+  },
+  "Tante": {
+   "hash": "95b559218d87cf3b3654ee12f5188746",
+   "result": "pass"
+  },
+  "frisch": {
+   "hash": "ef17eebb079aaa36883d4ec128d2e788",
+   "result": "pass"
+  },
+  "Liste": {
+   "hash": "68c3b597ffc8171f21b08f07aad4ba32",
+   "result": "pass"
+  },
+  "Wochenende": {
+   "hash": "8aa9b21356e074f8c6101c12f87b00df",
+   "result": "pass"
+  },
+  "Ehefrau": {
+   "hash": "f78e6bb26ac73bd99df107673bd8bc22",
+   "result": "pass"
+  },
+  "Angebot": {
+   "hash": "00079ca79322d991f17c478d6c3472f6",
+   "result": "pass"
+  },
+  "klingeln": {
+   "hash": "f979445bb74003c22e882ea3648bc894",
+   "result": "pass"
+  },
+  "entfernt": {
+   "hash": "f94e8026de75d95da7a50e8b0d19fb9e",
+   "result": "pass"
+  },
+  "genießen": {
+   "hash": "28dcdc9c4885ce59eeac00c933f56221",
+   "result": "pass"
+  },
+  "Vorsicht": {
+   "hash": "8050837c301585fa4d0f7ed0afd503f3",
+   "result": "pass"
+  },
+  "zumindest": {
+   "hash": "fd32fe3163cbe476416f960f56c6ec14",
+   "result": "pass"
+  },
+  "aufpassen": {
+   "hash": "5d61e1b6202b8c14a476fec65f8fa9dd",
+   "result": "pass"
+  },
+  "trennen": {
+   "hash": "5f333daa8b4f91f57c58f8703cc1aa58",
+   "result": "pass"
+  },
+  "Zeuge": {
+   "hash": "fb6cbfac53c78cd2d6534bd25e21a7c7",
+   "result": "pass"
+  },
+  "Gericht": {
+   "hash": "59eb5dd947b529bdf32549dab99b31b9",
+   "result": "pass"
+  },
+  "Hunger": {
+   "hash": "8e663850dd9bd62fe6633299360baa7c",
+   "result": "pass"
+  },
+  "gesund": {
+   "hash": "b7b6054ba5b268f5f9f2443fed15e40b",
+   "result": "pass"
+  },
+  "Baum": {
+   "hash": "5d060fb9540cd3d6eb8d4b7e7c70538f",
+   "result": "pass"
+  },
+  "trauen": {
+   "hash": "a9765ace803eadeda1f18e982269bc24",
+   "result": "pass"
+  },
+  "Erinnerung": {
+   "hash": "f4e24c57398d9d76d3e49e45b15f67d0",
+   "result": "pass"
+  },
+  "kaputt": {
+   "hash": "ade4db78b72a2f685a9f3448d7db93f0",
+   "result": "pass"
+  },
+  "wachsen": {
+   "hash": "f4557abc1efccf77afa5ac945d91cb59",
+   "result": "pass"
+  },
+  "Geburtstag": {
+   "hash": "5b255088e640ba8d98e037cd4178f420",
+   "result": "pass"
+  },
+  "Hoffnung": {
+   "hash": "fff95425f8ac1a84b92258eb0655f9b7",
+   "result": "pass"
+  },
+  "Wald": {
+   "hash": "1103787a242e736cc674c644a7b043fb",
+   "result": "pass"
+  },
+  "warnen": {
+   "hash": "eca54154e12e39f071d3dd02c0d29dee",
+   "result": "pass"
+  },
+  "Kirche": {
+   "hash": "22b0415de2c64a11ee9c073cdfff4921",
+   "result": "pass"
+  },
+  "dick": {
+   "hash": "2bbeb2acd57b94178df6291da0306f47",
+   "result": "pass"
+  },
+  "Rücken": {
+   "hash": "1019526e7056f90d049e806d4a849b7c",
+   "result": "pass"
+  },
+  "witzig": {
+   "hash": "0c9200c021cfabb5a2704cefb168fd7b",
+   "result": "pass"
+  },
+  "Professor": {
+   "hash": "69b266aa6ff59a9d136f24ab84bdc903",
+   "result": "pass"
+  },
+  "leise": {
+   "hash": "51314465e7b7f17dd11939187f992cfd",
+   "result": "pass"
+  },
+  "Glas": {
+   "hash": "4b388122c0684cd8d901f6ff7e34ca32",
+   "result": "pass"
+  },
+  "testen": {
+   "hash": "4750f814922354101f2fac50271c97e9",
+   "result": "pass"
+  },
+  "entspannen": {
+   "hash": "3616e56aa9ec5b2b0135803c4c51b0b3",
+   "result": "pass"
+  },
+  "Haut": {
+   "hash": "4a314e5394d6913cbb427c544cb596d0",
+   "result": "pass"
+  },
+  "Fisch": {
+   "hash": "6629d77e2f8140a0734f96cd78860c88",
+   "result": "pass"
+  },
+  "starten": {
+   "hash": "c9395611bb7a0e142b43f77025b34cd7",
+   "result": "pass"
+  },
+  "vermutlich": {
+   "hash": "0e21899cc51ba7e4aeb67a1868c1f6b8",
+   "result": "pass"
+  },
+  "näher": {
+   "hash": "aa6298baccbde67e5a66b5fd838d7340",
+   "result": "pass"
+  },
+  "offensichtlich": {
+   "hash": "624b14471821596bce285ab5d318792d",
+   "result": "pass"
+  },
+  "Computer": {
+   "hash": "1a4392504bf27fa344c736ad16c5cf50",
+   "result": "pass"
+  },
+  "links": {
+   "hash": "63aff2f81346bb6053053f7ef1dce17e",
+   "result": "pass"
+  },
+  "aufregen": {
+   "hash": "72ccb4094fcf9450bf5fa622ab846c63",
+   "result": "pass"
+  },
+  "unschuldig": {
+   "hash": "41ad6bd4a83a5717e27d9746082ed0a3",
+   "result": "pass"
+  },
+  "nerven": {
+   "hash": "a2471dff767c52fde8ef4581a48c360f",
+   "result": "pass"
+  },
+  "Nase": {
+   "hash": "bf5dfb0269fc3c0f76b474b114cc136c",
+   "result": "pass"
+  },
+  "beschäftigt": {
+   "hash": "7000c31c2d38ec6ee64e58281222bdcb",
+   "result": "pass"
+  },
+  "Hose": {
+   "hash": "db2c3e4149907c0872012ce27bffac35",
+   "result": "pass"
+  },
+  "Sonne": {
+   "hash": "f5356654538f8ddab7e5922fd301e3ce",
+   "result": "pass"
+  },
+  "erleben": {
+   "hash": "e71b33938d3318da3336733334f960d1",
+   "result": "pass"
+  },
+  "mitbringen": {
+   "hash": "b35675c8951c22d4f3500c9d3bbba027",
+   "result": "pass"
+  },
+  "dritte": {
+   "hash": "adcf870be825336af57433a3973e3515",
+   "result": "pass"
+  },
+  "Regierung": {
+   "hash": "2e37feb4cbdec0efdac5ecae04710212",
+   "result": "pass"
+  },
+  "fantastisch": {
+   "hash": "b49af2a47b3e8f17053c3f8cffe916de",
+   "result": "pass"
+  },
+  "Aufgabe": {
+   "hash": "ee68a63e329d5951520fe36c50a6c073",
+   "result": "pass"
+  },
+  "parken": {
+   "hash": "e556d7928f074139a8db95579c6bc62f",
+   "result": "pass"
+  },
+  "ausgehen": {
+   "hash": "d9d5e4296b316c94553794d2edfd4970",
+   "result": "pass"
+  },
+  "Berg": {
+   "hash": "742b9b8d809847775eed066374db79a7",
+   "result": "pass"
+  },
+  "diesmal": {
+   "hash": "6f01f2b7a0a0573cd530e2fd604fae64",
+   "result": "pass"
+  },
+  "schade": {
+   "hash": "edfe627602f73bee840ca5ff73a5b503",
+   "result": "pass"
+  },
+  "entdecken": {
+   "hash": "65b2aab32e3f1f501131f4adc1ec2eed",
+   "result": "pass"
+  },
+  "verbinden": {
+   "hash": "a81c553afecfe6746f9dc543b2c23e9f",
+   "result": "pass"
+  },
+  "heilen": {
+   "hash": "980f46fd92c1cdb6a7dd103e1649f640",
+   "result": "pass"
+  },
+  "vorbereiten": {
+   "hash": "1067bb9007032ec23dfa37688fab3429",
+   "result": "pass"
+  },
+  "ankommen": {
+   "hash": "178e0e5dd98a4d2d2ce7ab5ae8e04a58",
+   "result": "pass"
+  },
+  "lächeln": {
+   "hash": "9ac28e745b68a5ad7569a2a1ccb29f34",
+   "result": "pass"
+  },
+  "nämlich": {
+   "hash": "85891e1ec1fc06972489abc0e03df3e4",
+   "result": "pass"
+  },
+  "probieren": {
+   "hash": "05c4dc84fd10cecb34b7575be307e10a",
+   "result": "pass"
+  },
+  "Richter": {
+   "hash": "251d1706d28f5c3b0666afabcf00a7a3",
+   "result": "pass"
+  },
+  "Gebäude": {
+   "hash": "0b28478dfb849366edcca4f0b08497d3",
+   "result": "pass"
+  },
+  "Gold": {
+   "hash": "556b41465e9e84a2ae2bd1aecaee41db",
+   "result": "pass"
+  },
+  "klopfen": {
+   "hash": "363eec629955ec77f7e4bf990a2b39be",
+   "result": "pass"
+  },
+  "Situation": {
+   "hash": "e0be250ecde2a0e0eeafe42d79c297d5",
+   "result": "pass"
+  },
+  "Freude": {
+   "hash": "8205adfc5807edfac846f579b0d6c025",
+   "result": "pass"
+  },
+  "Zeitung": {
+   "hash": "b19245727e81c9f46055c02665ebaaae",
+   "result": "pass"
+  },
+  "Stein": {
+   "hash": "be82a0c3f9b4144cd35e72c0353964c6",
+   "result": "pass"
+  },
+  "Wand": {
+   "hash": "3d249b288a626561cd9d8c396ac6548e",
+   "result": "pass"
+  },
+  "besorgt": {
+   "hash": "ffbcdeb97974bee8651f8bcd761b642f",
+   "result": "pass"
+  },
+  "Sprache": {
+   "hash": "11a7bc9626adb23eef91e1a3e124f549",
+   "result": "pass"
+  },
+  "Lehrer": {
+   "hash": "58736d172c734ddb43d6c95b8df99cd0",
+   "result": "pass"
+  },
+  "klug": {
+   "hash": "ef0041b56f0e7cfd78705d241d0dc9f9",
+   "result": "pass"
+  },
+  "abholen": {
+   "hash": "facefd06645258085edebefbe549d676",
+   "result": "pass"
+  },
+  "Maschine": {
+   "hash": "2f7d96c2707153c7e50ce00d41f3787e",
+   "result": "pass"
+  },
+  "Grad": {
+   "hash": "0a40513efc10272212dddd95e51b5df3",
+   "result": "pass"
+  },
+  "gegenüber": {
+   "hash": "d6053c06edd1c76d93be8bf23434cc35",
+   "result": "pass"
+  },
+  "Lust": {
+   "hash": "13e6436c52ab1f295b7a74555d7c985b",
+   "result": "pass"
+  },
+  "nervös": {
+   "hash": "5cd9d51a8ec0f90d905b8496ab328ba8",
+   "result": "pass"
+  },
+  "übrigens": {
+   "hash": "742d0f6f21cd110266d594ab3a8ff2e9",
+   "result": "pass"
+  },
+  "verantwortlich": {
+   "hash": "c00804d3628eac8ceeccee669e6220fe",
+   "result": "pass"
+  },
+  "Flasche": {
+   "hash": "c5a2563185712d6c27f98a9521896201",
+   "result": "pass"
+  },
+  "Ring": {
+   "hash": "b77dde580092915c5a82a24958f211d4",
+   "result": "pass"
+  },
+  "schmecken": {
+   "hash": "eec89bced2fa38b0cd55ae29a978aeb8",
+   "result": "pass"
+  },
+  "Gespräch": {
+   "hash": "4fa37f62bcb1eabab792afd72c23a675",
+   "result": "pass"
+  },
+  "bestellen": {
+   "hash": "c9af4f7ad3f825c9e1b21b346f409338",
+   "result": "pass"
+  },
+  "Lied": {
+   "hash": "00feb3453c78b39a3829099cbae1ef3b",
+   "result": "pass"
+  },
+  "Park": {
+   "hash": "c1a1038bfe54242db73cb47000ed08be",
+   "result": "pass"
+  },
+  "geheim": {
+   "hash": "fda65249821bdabeecc62a93af338e8e",
+   "result": "pass"
+  },
+  "Lehrerin": {
+   "hash": "c68418ab87653236f3a24cdfd208f69d",
+   "result": "pass"
+  },
+  "rechts": {
+   "hash": "f9dd8e4fa4343dbbccb9fb9fa3ef6f18",
+   "result": "pass"
+  },
+  "miteinander": {
+   "hash": "958493a015700c5a16a513ff782e185f",
+   "result": "pass"
+  },
+  "Tee": {
+   "hash": "541d37175492e0ebbaa1c48c2b7ed521",
+   "result": "pass"
+  },
+  "weder": {
+   "hash": "0f075f4cb3d80c547382f740325e1b76",
+   "result": "pass"
+  },
+  "Gesellschaft": {
+   "hash": "c4fbcf8f67e6dfe4f418fe0c48177f37",
+   "result": "pass"
+  },
+  "Hals": {
+   "hash": "cf79f396208ef421991e96eacbd1ac42",
+   "result": "pass"
+  },
+  "beten": {
+   "hash": "0bae7ad25b068a9079704b853c3d95de",
+   "result": "pass"
+  },
+  "unterhalten": {
+   "hash": "9fa805e3317d339e5e60e7c1d88ce5c7",
+   "result": "pass"
+  },
+  "entweder": {
+   "hash": "ee31e00a70fccce984897ca497d987bb",
+   "result": "pass"
+  },
+  "Kollege": {
+   "hash": "009660f6e1df07d17e426e76b127018a",
+   "result": "pass"
+  },
+  "Gruppe": {
+   "hash": "87a3b6cded2da6182b105cfbe8d685b8",
+   "result": "pass"
+  },
+  "Blume": {
+   "hash": "a050551fb0444f2f52fdb70ebb9c45db",
+   "result": "pass"
+  },
+  "Eis": {
+   "hash": "e53bf18c7e24de505e34e152e4785513",
+   "result": "pass"
+  },
+  "Loch": {
+   "hash": "7a50d758a532dda19b7235186c22f675",
+   "result": "pass"
+  },
+  "erscheinen": {
+   "hash": "1249fee6ccf475e91dd28e23ed1a15aa",
+   "result": "pass"
+  },
+  "Ball": {
+   "hash": "2be250101dfa95887bf487620b4ecce4",
+   "result": "pass"
+  },
+  "grün": {
+   "hash": "1916a234096bde587143d92010c375db",
+   "result": "pass"
+  },
+  "Königin": {
+   "hash": "22918714178bf5a1a078814bf7e9a06b",
+   "result": "pass"
+  },
+  "aufstehen": {
+   "hash": "50c4a27e5197859faf267214f7cf9ca8",
+   "result": "pass"
+  },
+  "Glückwunsch": {
+   "hash": "b93938c758418ff10a8e35c3c91f41ef",
+   "result": "pass"
+  },
+  "Kunde": {
+   "hash": "aa148f83adddbc020d9e44e7559b6bb9",
+   "result": "pass"
+  },
+  "brennen": {
+   "hash": "fb77a19c8f3bea8998f0520232b1c111",
+   "result": "pass"
+  },
+  "frühstücken": {
+   "hash": "dde38a0c1d3c094cfdb93e094ab76658",
+   "result": "pass"
+  },
+  "Küche": {
+   "hash": "d59762ad8982799e71f33e9721ce702d",
+   "result": "pass"
+  },
+  "mitkommen": {
+   "hash": "cdd5ab825c307b017177f4abfe4a25f2",
+   "result": "pass"
+  },
+  "schwanger": {
+   "hash": "e379119dec38544331530c1ed46769f8",
+   "result": "pass"
+  },
+  "Kugel": {
+   "hash": "dea7c209dc71f65bbe176819edca781c",
+   "result": "pass"
+  },
+  "Erfolg": {
+   "hash": "6fd71051fad5a42fe41ecf9cf3ac381e",
+   "result": "pass"
+  },
+  "Zeichen": {
+   "hash": "8b9d19d59d03b01c46fdd09fe8834ebf",
+   "result": "pass"
+  },
+  "Adresse": {
+   "hash": "507e97ed04215bf2e2427721872f0954",
+   "result": "pass"
+  },
+  "quatschen": {
+   "hash": "13ed88c73dd5d9010aa72f27ff6622db",
+   "result": "pass"
+  },
+  "schwach": {
+   "hash": "f59a88614438731431644f86deee3de6",
+   "result": "pass"
+  },
+  "Gegend": {
+   "hash": "d3655685fb64265b253a6d12556fd848",
+   "result": "pass"
+  },
+  "gelten": {
+   "hash": "b1e5e2b518062612b09a6d8908fea679",
+   "result": "pass"
+  },
+  "behaupten": {
+   "hash": "40773dd8c841f924e790439f908ef1b5",
+   "result": "pass"
+  },
+  "Dienst": {
+   "hash": "b72085e544e8e6621a4708db7ca458b9",
+   "result": "pass"
+  },
+  "konzentrieren": {
+   "hash": "949aaebd2cff9ee612ce8be35ffe6dc1",
+   "result": "pass"
+  },
+  "Hut": {
+   "hash": "d661ba3ea16c86a0790c39a5e55939c2",
+   "result": "pass"
+  },
+  "allerdings": {
+   "hash": "90c5e65f6d2c5862431a49f737b03e67",
+   "result": "pass"
+  },
+  "empfangen": {
+   "hash": "7fb12a5fa2c9cc4284c9af69a19d1201",
+   "result": "pass"
+  },
+  "baden": {
+   "hash": "f0e8b274e2a6e0ce708e9eb3e599e0d9",
+   "result": "pass"
+  },
+  "ähnlich": {
+   "hash": "2015a341430a51075ae19b18a9861d5c",
+   "result": "pass"
+  },
+  "Grenze": {
+   "hash": "0c88ff8ba4134ba9974689627cc8f4de",
+   "result": "pass"
+  },
+  "aufwachen": {
+   "hash": "655d0d35061e56ed5bec75e1e2ac002d",
+   "result": "pass"
+  },
+  "untersuchen": {
+   "hash": "9c32a0a7424a41b7748321e53b0e41e0",
+   "result": "pass"
+  },
+  "Dorf": {
+   "hash": "0c725c8221fb50e82893a1c23ef50d6c",
+   "result": "pass"
+  },
+  "warm": {
+   "hash": "83d7a3c5760c2ef29b3b82c6a6353711",
+   "result": "pass"
+  },
+  "statt": {
+   "hash": "35f51876487509c544f27b2dfc1d14f5",
+   "result": "pass"
+  },
+  "Interesse": {
+   "hash": "d4eec56ba5b962bcbbe819fabdf6307f",
+   "result": "pass"
+  },
+  "Staat": {
+   "hash": "b8f36f2930243d2d96db904584f6ed16",
+   "result": "pass"
+  },
+  "Messer": {
+   "hash": "298e4627c739ed7c937ca803a3989246",
+   "result": "pass"
+  },
+  "Position": {
+   "hash": "3d83bbfd18819af0af716331cfe7f0d4",
+   "result": "pass"
+  },
+  "Dauer": {
+   "hash": "42bc514bb48f562e1b887b0afaf9c898",
+   "result": "pass"
+  },
+  "bemerken": {
+   "hash": "0c0b0efb1412f7bd60f0b378f2312290",
+   "result": "pass"
+  },
+  "System": {
+   "hash": "b432506cc10c96d783c9715901861fc0",
+   "result": "pass"
+  },
+  "Rose": {
+   "hash": "1de0cd456cb42ef765dc08a4ba55dff8",
+   "result": "pass"
+  },
+  "akzeptieren": {
+   "hash": "2b073a9becb4d1116edd64c6dc1945b3",
+   "result": "pass"
+  },
+  "ungefähr": {
+   "hash": "4be1a608110c198f5a77bb6a8707c545",
+   "result": "pass"
+  },
+  "Abendessen": {
+   "hash": "e11545068e5228b8aa2847dd770baf09",
+   "result": "pass"
+  },
+  "teuer": {
+   "hash": "b12947c395c9fdd5a6585dd4de7097b0",
+   "result": "pass"
+  },
+  "Papier": {
+   "hash": "b7338ad9a99b7c83b90203ef72d3aa2e",
+   "result": "pass"
+  },
+  "neun": {
+   "hash": "721e521e24ac6c0df9102b7c60e357f0",
+   "result": "pass"
+  },
+  "Gehalt": {
+   "hash": "d1edd36610ec2889fca34bddf24896b1",
+   "result": "pass"
+  },
+  "Frühstück": {
+   "hash": "bb312033e4944ff9d2ab5e6b21cc8383",
+   "result": "pass"
+  },
+  "zuvor": {
+   "hash": "2cccacf70c438290869b4b03df264910",
+   "result": "pass"
+  },
+  "begleiten": {
+   "hash": "53dc8f21443816109ca1b4b19025764e",
+   "result": "pass"
+  },
+  "enttäuschen": {
+   "hash": "a0e4d1e87f83fc3b87a686abea7d0bf0",
+   "result": "pass"
+  },
+  "Hälfte": {
+   "hash": "c79bb0e0507f2901f09cffbe8ea23f89",
+   "result": "pass"
+  },
+  "Insel": {
+   "hash": "42cad78fc7c6615146b2c6272c71b215",
+   "result": "pass"
+  },
+  "zweifeln": {
+   "hash": "bba61e9592d6e1e5899cb45232a02d94",
+   "result": "pass"
+  },
+  "bestätigen": {
+   "hash": "1e943c4aa1cca23a5f5fdf05dea9d831",
+   "result": "pass"
+  },
+  "Schwierigkeit": {
+   "hash": "c03b78b7f85e90f646c494b309c2fbe9",
+   "result": "pass"
+  },
+  "Respekt": {
+   "hash": "b47b754fa0beaac7068bd13734ed565a",
+   "result": "pass"
+  },
+  "wiederholen": {
+   "hash": "1bad077822d361ca968926a8b3ce280c",
+   "result": "pass"
+  },
+  "Cousine": {
+   "hash": "43f18381b90c4ca6576873f9ac54fc01",
+   "result": "pass"
+  },
+  "Wind": {
+   "hash": "b0f670eb3e43a2c8efc88b141213adc5",
+   "result": "pass"
+  },
+  "Unsinn": {
+   "hash": "f2d9a73a9422fe09c43e1893e472aba8",
+   "result": "pass"
+  },
+  "grüßen": {
+   "hash": "8b943ea318eb9670a59a50efe9601197",
+   "result": "pass"
+  },
+  "ernsthaft": {
+   "hash": "36521f20e8cde9689755f21e33f77ce4",
+   "result": "pass"
+  },
+  "reparieren": {
+   "hash": "a47eee89d90275d8b9f76ea312e63af0",
+   "result": "pass"
+  },
+  "zufällig": {
+   "hash": "876cad2a1c97ebd73f64ea97f759e789",
+   "result": "pass"
+  },
+  "zufrieden": {
+   "hash": "08b54acda615275b3873de1a1211ff3a",
+   "result": "pass"
+  },
+  "Nachbar": {
+   "hash": "956ca0e0ef4334891a995f54d9f5e9b4",
+   "result": "pass"
+  },
+  "reiten": {
+   "hash": "b131a898f77ea6067d45d26e78562036",
+   "result": "pass"
+  },
+  "fernsehen": {
+   "hash": "ec7e262876f2c5a9b60fe62d65928062",
+   "result": "pass"
+  },
+  "zuhören": {
+   "hash": "951f4a30e9bb25916ea7988225facb1f",
+   "result": "pass"
+  },
+  "besprechen": {
+   "hash": "2fe556e18c0f31d9f4936d74d2303f8a",
+   "result": "pass"
+  },
+  "begreifen": {
+   "hash": "c18654d1d35fb20cda9f72c40c25ac3e",
+   "result": "pass"
+  },
+  "herzlich": {
+   "hash": "b4bee5475d4cccda263bab966e26a0d0",
+   "result": "pass"
+  },
+  "Schloss": {
+   "hash": "92db55e07d55416df91a3e497be6a43a",
+   "result": "pass"
+  },
+  "Post": {
+   "hash": "d92d26e80fbede782271ea0a00c9f434",
+   "result": "pass"
+  },
+  "leiten": {
+   "hash": "86da970a6d942e47a19cb8aee44a1083",
+   "result": "pass"
+  },
+  "verschieden": {
+   "hash": "aa93b3a69a95f0c85102e0d90991adf3",
+   "result": "pass"
+  },
+  "stammen": {
+   "hash": "f6919d9452dd5de7680658e38d4b2b91",
+   "result": "pass"
+  },
+  "Meer": {
+   "hash": "9d90566ba612e85aa793690ba0b61866",
+   "result": "pass"
+  },
+  "See": {
+   "hash": "7ebbe73df959c552c25bf62b8c533fe4",
+   "result": "pass"
+  },
+  "Neuigkeit": {
+   "hash": "29121040a1386fd32f279edad73f2b06",
+   "result": "pass"
+  },
+  "wundervoll": {
+   "hash": "217b6a847e214732b83d67bb7a4eedda",
+   "result": "pass"
+  },
+  "Farbe": {
+   "hash": "6e5b8b91235d35d38f70f89391fbdacb",
+   "result": "pass"
+  },
+  "Kissen": {
+   "hash": "c440f976290fa7f439fca74137a65678",
+   "result": "pass"
+  },
+  "entwickeln": {
+   "hash": "93b61089b9f7bdce0d5c6ee806efcda8",
+   "result": "pass"
+  },
+  "Cousin": {
+   "hash": "55ea98e7d4167668ea88a1802cfbd626",
+   "result": "pass"
+  },
+  "Erfahrung": {
+   "hash": "61104a008895c05fccfceed5bfa0f80d",
+   "result": "pass"
+  },
+  "waschen": {
+   "hash": "21d719a1938ae498e6d8368189297005",
+   "result": "pass"
+  },
+  "beißen": {
+   "hash": "1877a2d99579bce729ec08fdaaf26e80",
+   "result": "pass"
+  },
+  "Fernsehen": {
+   "hash": "ba20f6a6b9cd766a1bb712f576931edd",
+   "result": "pass"
+  },
+  "Unternehmen": {
+   "hash": "4f68e2c17119e9c99b27519cc3b9e7fa",
+   "result": "pass"
+  },
+  "Stern": {
+   "hash": "06dc56edb8188a90e5a44fe4c7de7491",
+   "result": "pass"
+  },
+  "verbieten": {
+   "hash": "d4b7c70e1b77c0a5c389a8ebb363ab24",
+   "result": "pass"
+  },
+  "nachts": {
+   "hash": "c36d587bae944e0d44c8af91acfe0582",
+   "result": "pass"
+  },
+  "Meter": {
+   "hash": "006812488ef5e549b01b8ded95d03fb7",
+   "result": "pass"
+  },
+  "riesig": {
+   "hash": "23835c35bb4f581a051d6f3820af5f49",
+   "result": "pass"
+  },
+  "schließlich": {
+   "hash": "76a325e8c061be9906db20e70ea7e8b0",
+   "result": "pass"
+  },
+  "Zahn": {
+   "hash": "b7091490bc65dc3456ea02d94604722f",
+   "result": "pass"
+  },
+  "Runde": {
+   "hash": "677c146954b38469c6b5352a543d5fb3",
+   "result": "pass"
+  },
+  "Unterschied": {
+   "hash": "ce8f61da75b743234f9e954de3bc4a88",
+   "result": "pass"
+  },
+  "Risiko": {
+   "hash": "eeccbf205a0f2b3524e714a6295e37be",
+   "result": "pass"
+  },
+  "Aussage": {
+   "hash": "ace802bf176219dd012bf80f452f4e1d",
+   "result": "pass"
+  },
+  "erfüllen": {
+   "hash": "bac805d4c139a2a66fcc1f4b02f0d965",
+   "result": "pass"
+  },
+  "Auftrag": {
+   "hash": "7a77c0a840d18aeba2eb99f66e0336ba",
+   "result": "pass"
+  },
+  "anbieten": {
+   "hash": "57467d011c563ba61261069aa861db24",
+   "result": "pass"
+  },
+  "Ecke": {
+   "hash": "f7db8c64e3a4657a18ee0df1c6930259",
+   "result": "pass"
+  },
+  "Freiheit": {
+   "hash": "31c3a8d8bc1a86f29166fb4ccb4711bc",
+   "result": "pass"
+  },
+  "Gang": {
+   "hash": "e5a7aa95377c973d9c45dbc3417d452a",
+   "result": "pass"
+  },
+  "existieren": {
+   "hash": "a148c43cd53c956cf0c85b71da677a4b",
+   "result": "pass"
+  },
+  "liefern": {
+   "hash": "face95c984d5cdfaad6dbc724e65ff80",
+   "result": "pass"
+  },
+  "Bus": {
+   "hash": "4ab916806343048598c9ff930272505a",
+   "result": "pass"
+  },
+  "betrachten": {
+   "hash": "cf6bee707800e7889fd6e95a39a440f0",
+   "result": "pass"
+  },
+  "daher": {
+   "hash": "10f00b3642454d7ef3f32aa1e12de88a",
+   "result": "pass"
+  },
+  "schwimmen": {
+   "hash": "337de911027bfb7c2c8c656f5bb83b80",
+   "result": "pass"
+  },
+  "Taxi": {
+   "hash": "bde462802061ba57d567b8699a7b8677",
+   "result": "pass"
+  },
+  "dringend": {
+   "hash": "e12f7faaf22c2f9a1d69bfedfb27f8b4",
+   "result": "pass"
+  },
+  "einverstanden": {
+   "hash": "053271f405e9e8a43bf0204f0076953c",
+   "result": "pass"
+  },
+  "scharf": {
+   "hash": "69cc3999da7011afd3c1420fcb5bbe9d",
+   "result": "pass"
+  },
+  "schweigen": {
+   "hash": "b92eca4bc79b3eb832cc568e9abfb799",
+   "result": "pass"
+  },
+  "Fleisch": {
+   "hash": "1cfbb4a3d49de971791de9f41c949d6a",
+   "result": "pass"
+  },
+  "Energie": {
+   "hash": "294f4219706bafbcf369ae25178b79c3",
+   "result": "pass"
+  },
+  "berühren": {
+   "hash": "2a7328264379105565b775121575b8bb",
+   "result": "pass"
+  },
+  "Brücke": {
+   "hash": "9e23beed5eba9416f67166e7511f2445",
+   "result": "pass"
+  },
+  "Gelegenheit": {
+   "hash": "98dfd3c30ed6fc6d676dafbdd9518dd8",
+   "result": "pass"
+  },
+  "Nachmittag": {
+   "hash": "8c1ffdaa29a6452e6a603fea262d99d3",
+   "result": "pass"
+  },
+  "Oma": {
+   "hash": "b288516b5550e55d6b66a530e3fdf3c4",
+   "result": "pass"
+  },
+  "Dach": {
+   "hash": "17bff40cf501016810f0cc733c5ec411",
+   "result": "pass"
+  },
+  "Thema": {
+   "hash": "1198bc37a3553d024c32e2ba82fb3fa9",
+   "result": "pass"
+  },
+  "Pause": {
+   "hash": "8505164289ccc8088f822a755032d615",
+   "result": "pass"
+  },
+  "Restaurant": {
+   "hash": "478c7234910e20ec62acbd49a9afc86c",
+   "result": "pass"
+  },
+  "Keller": {
+   "hash": "d3ec9d18cb5ce237c784e7af0414afb9",
+   "result": "pass"
+  },
+  "studieren": {
+   "hash": "440ad68dcd5217f8bf5bd4deb644be2d",
+   "result": "pass"
+  },
+  "Termin": {
+   "hash": "af11c1ed7966b794afe8802bb935283b",
+   "result": "pass"
+  },
+  "Fluss": {
+   "hash": "9bdd4496231f395d4718b19d05b26158",
+   "result": "pass"
+  },
+  "Großvater": {
+   "hash": "14fb1867790cb2031edcb3df28622dbd",
+   "result": "pass"
+  },
+  "Datum": {
+   "hash": "402fb49ae9c446a29c76538b430a7e52",
+   "result": "pass"
+  },
+  "Sommer": {
+   "hash": "1c750e02579a784f6f96b0ccd17e8d38",
+   "result": "pass"
+  },
+  "Kurs": {
+   "hash": "dc92ad84ba7c2cf8bf9564aad27263a0",
+   "result": "pass"
+  },
+  "Urlaub": {
+   "hash": "fe074c1861965a4b79d06cd3cf4401de",
+   "result": "pass"
+  },
+  "Bad": {
+   "hash": "c6f5e1ed650b7998077e96610a6055f7",
+   "result": "pass"
+  },
+  "Garten": {
+   "hash": "d48d5ee798b5c2e00123b1a05100372c",
+   "result": "pass"
+  },
+  "aufmachen": {
+   "hash": "23f2ff22f7310869f4302689fbd2753d",
+   "result": "pass"
+  },
+  "Rechnung": {
+   "hash": "dce1867ee5b9e8fad69a08e57bd182dc",
+   "result": "pass"
+  },
+  "Schüler": {
+   "hash": "3e2012771fa995cd52586b1707b73b59",
+   "result": "pass"
+  },
+  "duschen": {
+   "hash": "7b9b58ec2507108624f8bb712c5831a2",
+   "result": "pass"
+  },
+  "Stuhl": {
+   "hash": "ada9f938b2e0801f70cc28ede7dabf70",
+   "result": "pass"
+  },
+  "Huhn": {
+   "hash": "b8bc51ffa08766992d2bd52bca4299a9",
+   "result": "pass"
+  },
+  "Kuchen": {
+   "hash": "e42295a9a4e24fcbc4df426c01461cbd",
+   "result": "pass"
+  },
+  "billig": {
+   "hash": "bba0c5242a6abe880845b01f43eef347",
+   "result": "pass"
+  },
+  "Toilette": {
+   "hash": "b3d1dfe9b0b58be504a4683f2fc1e7be",
+   "result": "pass"
+  },
+  "üben": {
+   "hash": "7bad4218570a73e87315ac1a232945ed",
+   "result": "pass"
+  },
+  "telefonieren": {
+   "hash": "78ec16df27f2af08c3f55a0d64b96cf0",
+   "result": "pass"
+  },
+  "Großmutter": {
+   "hash": "8de46298ab83e858662cbeec300d62d7",
+   "result": "pass"
+  },
+  "Opa": {
+   "hash": "8bf9b7fc2e76271ef0913adb46c753df",
+   "result": "pass"
+  },
+  "Unterricht": {
+   "hash": "0f56ce6a231edb54b3a97d570b63e156",
+   "result": "pass"
+  },
+  "Stock": {
+   "hash": "612bccae796fad889768794ebb0d1528",
+   "result": "pass"
+  },
+  "Sonntag": {
+   "hash": "124c8193a11bd65937733918ff31c1c5",
+   "result": "pass"
+  },
+  "Freitag": {
+   "hash": "907c984708523343b5ac3dacc38f3b14",
+   "result": "pass"
+  },
+  "Medikament": {
+   "hash": "f4dba0713fabeba5abc199f67e96f0bf",
+   "result": "pass"
+  },
+  "Milch": {
+   "hash": "6bf3c90d8cca2c91f46b6f37b5b71648",
+   "result": "pass"
+  },
+  "Beruf": {
+   "hash": "d8dcc8a7d392a03bdfaaf848fbda0642",
+   "result": "pass"
+  },
+  "Brot": {
+   "hash": "75bf5165bd049805ae261638d50b8404",
+   "result": "pass"
+  },
+  "Flughafen": {
+   "hash": "4c81d75e692493287ae9db4ad6252b81",
+   "result": "pass"
+  },
+  "Regen": {
+   "hash": "0bee0544c956d0d1b8659d099faac624",
+   "result": "pass"
+  },
+  "Kino": {
+   "hash": "caa9194688155593b4f6cf7313d9dcf8",
+   "result": "pass"
+  },
+  "lecker": {
+   "hash": "9776e5741cad3894784b3dff8b0d7b38",
+   "result": "pass"
+  },
+  "Hemd": {
+   "hash": "a07cf44c4415c14518286d468ab9db06",
+   "result": "pass"
+  },
+  "Samstag": {
+   "hash": "0d19cad518542aee6d1583de9465cf3f",
+   "result": "pass"
+  },
+  "Montag": {
+   "hash": "0df8019e53e74ab7b3f65a11314b8caf",
+   "result": "pass"
+  },
+  "Englisch": {
+   "hash": "50996c805bf4e81e405d986fe6d63877",
+   "result": "pass"
+  },
+  "zwölf": {
+   "hash": "34ccd2fe70fb67de669697a94a31eb0a",
+   "result": "pass"
+  },
+  "Mittag": {
+   "hash": "a28661fe05b9bcb3993c285250f1e43e",
+   "result": "pass"
+  },
+  "Bauch": {
+   "hash": "245466db2db0c00841cc0104a6a0839a",
+   "result": "pass"
+  },
+  "Treppe": {
+   "hash": "9dd280398d4c7a7427772e159ca7a9cd",
+   "result": "pass"
+  },
+  "gelb": {
+   "hash": "cc3184d4d8b16fa7df019c8c4c71ff25",
+   "result": "pass"
+  },
+  "Jacke": {
+   "hash": "0aceeb75f5c9cb6b2841fa0069251ecf",
+   "result": "pass"
+  },
+  "Winter": {
+   "hash": "51933fcd1cea709ddcba89ab15caf681",
+   "result": "pass"
+  },
+  "Schlafzimmer": {
+   "hash": "1c102b9d4271930ea9ae2f29c26ba86c",
+   "result": "pass"
+  },
+  "Schrank": {
+   "hash": "fb97fa22d7818cbf7371d7008ae8f3a4",
+   "result": "pass"
+  },
+  "Wetter": {
+   "hash": "11767e809382abae396f49f897b53868",
+   "result": "pass"
+  },
+  "Kilometer": {
+   "hash": "49ac88a2953228eb6d447d3280b113c0",
+   "result": "pass"
+  },
+  "Miete": {
+   "hash": "d17b1bebedf851270026a409503eaa78",
+   "result": "pass"
+  },
+  "Cent": {
+   "hash": "66307a479008de073d2d8678a349092e",
+   "result": "pass"
+  },
+  "Mittagessen": {
+   "hash": "fc151583c6af2935f76da56db01c187d",
+   "result": "pass"
+  },
+  "aussteigen": {
+   "hash": "35516ccd63a934f23d1e945685dd28f5",
+   "result": "pass"
+  },
+  "Kleidung": {
+   "hash": "4b0f7fd2fcd4858132e617679482c1af",
+   "result": "pass"
+  },
+  "Mantel": {
+   "hash": "146f8307c998bae16ad00040012b538c",
+   "result": "pass"
+  },
+  "Ausweis": {
+   "hash": "4c37d83080cb3c48948c53a9b16d6f6f",
+   "result": "pass"
+  },
+  "Student": {
+   "hash": "d7ca3af82b80fe97bdd2b49640d051ee",
+   "result": "pass"
+  },
+  "Tasse": {
+   "hash": "a957542fd5e7088a841cae8353de7dbb",
+   "result": "pass"
+  },
+  "tausend": {
+   "hash": "aa465865f8589df659a954d6f7beccb5",
+   "result": "pass"
+  },
+  "Markt": {
+   "hash": "9978f3d6fb416b3a33b087559132a8f6",
+   "result": "pass"
+  },
+  "Schnee": {
+   "hash": "dab3b5764f76a42798ade17ddd4a7d61",
+   "result": "pass"
+  },
+  "einkaufen": {
+   "hash": "083c3a9c9366076bcc64ba855781ff5c",
+   "result": "pass"
+  },
+  "braun": {
+   "hash": "553056eddafecf82a4ff96171527e823",
+   "result": "pass"
+  },
+  "Mai": {
+   "hash": "df85420860d122b96270e1e26f631ee2",
+   "result": "pass"
+  },
+  "Dienstag": {
+   "hash": "b82bec354b030e1b8202e59750b8b117",
+   "result": "pass"
+  },
+  "grau": {
+   "hash": "beaeaf367428103faa6b7543a6e8042e",
+   "result": "pass"
+  },
+  "April": {
+   "hash": "d3ee16085bb4c93bd4bdd47c840f48d8",
+   "result": "pass"
+  },
+  "Prüfung": {
+   "hash": "04a4b751fd3d19b440679f1309632348",
+   "result": "pass"
+  },
+  "Käse": {
+   "hash": "d573004c619cbc56d4e08aee07f32ea9",
+   "result": "pass"
+  },
+  "Donnerstag": {
+   "hash": "8b7314052ab1baf10fa72e05c78765a6",
+   "result": "pass"
+  },
+  "Zucker": {
+   "hash": "88e681880b5bce355005311457c4356d",
+   "result": "pass"
+  },
+  "Sport": {
+   "hash": "c1ac392ffcda3733de168c2df4c85a8f",
+   "result": "pass"
+  },
+  "elf": {
+   "hash": "776cdcd4b9803203d95f0caa4ae5a9aa",
+   "result": "pass"
+  },
+  "Ticket": {
+   "hash": "e0f345126b06846c8127eb44f431184f",
+   "result": "pass"
+  },
+  "Suppe": {
+   "hash": "a99da9c459f253d2300d2b59fe267560",
+   "result": "pass"
+  },
+  "abfahren": {
+   "hash": "de86d7afc9c7fe932f6b5f15bd4658c3",
+   "result": "pass"
+  },
+  "Nachbarin": {
+   "hash": "fb7e1c5f21b2b472fe32abbbe1b34670",
+   "result": "pass"
+  },
+  "einsteigen": {
+   "hash": "e93ecc1c4f4a29d5d518607d3fe4abf3",
+   "result": "pass"
+  },
+  "hundert": {
+   "hash": "c1f16430a99c619d5cd0b4e0abeb57ec",
+   "result": "pass"
+  },
+  "Fieber": {
+   "hash": "8b592d3234d0f4fc3c8581a760b8318d",
+   "result": "pass"
+  },
+  "Kühlschrank": {
+   "hash": "406297453b30193d8f341b8c0e903393",
+   "result": "pass"
+  },
+  "Kellner": {
+   "hash": "ae02974839251aba6c2bf08c1526a497",
+   "result": "pass"
+  },
+  "Kellnerin": {
+   "hash": "68ee9175a5d5d8b17238be2119a26378",
+   "result": "pass"
+  },
+  "Schokolade": {
+   "hash": "427e976f6d85b181cadbaa6bf59b1e31",
+   "result": "pass"
+  },
+  "Fahrrad": {
+   "hash": "9b779c995c2bba4c994222081950bc72",
+   "result": "pass"
+  },
+  "Apfel": {
+   "hash": "874b9824e28e983c01b4496c1aa26521",
+   "result": "pass"
+  },
+  "Garage": {
+   "hash": "1c265dba64b158112470963ec8d21a26",
+   "result": "pass"
+  },
+  "Museum": {
+   "hash": "41761aeb18bde898622a9d0061f34dfb",
+   "result": "pass"
+  },
+  "Hausaufgabe": {
+   "hash": "e64d7a7ba6617f943b94df0451515877",
+   "result": "pass"
+  },
+  "Universität": {
+   "hash": "70bd13c2bb96a867aaaeb31c01fa446a",
+   "result": "pass"
+  },
+  "Euro": {
+   "hash": "624388fae380ba6e764b4bb3a6a26bb9",
+   "result": "pass"
+  },
+  "aufräumen": {
+   "hash": "cfc8ba07540e9345304282f5a22b4e4d",
+   "result": "pass"
+  },
+  "Note": {
+   "hash": "b69bed2a529fa659d0a82524a4e55afe",
+   "result": "pass"
+  },
+  "Wäsche": {
+   "hash": "4ba0ef351a80fe70e511a212578c3ca7",
+   "result": "pass"
+  },
+  "Bibliothek": {
+   "hash": "a18ffba131152bf7d99a218bf757f2ff",
+   "result": "pass"
+  },
+  "Bahnhof": {
+   "hash": "33bd445feae2f5a80f74bc5e387068bd",
+   "result": "pass"
+  },
+  "Öl": {
+   "hash": "ab7043a80275db99848aa70b7b9dc157",
+   "result": "pass"
+  },
+  "August": {
+   "hash": "cb2577400b569f88fc92e471b8b8aa66",
+   "result": "pass"
+  },
+  "Rezept": {
+   "hash": "f40d22a94de5aaf257f26999ef3ae464",
+   "result": "pass"
+  },
+  "Mittwoch": {
+   "hash": "a4461c96e84c603887f0f54db8cc9c89",
+   "result": "pass"
+  },
+  "Wurst": {
+   "hash": "d4c334539c05593b7119ea633904679b",
+   "result": "pass"
+  },
+  "Herd": {
+   "hash": "c6cd5d5de4562ea51440c155ebf4af2f",
+   "result": "pass"
+  },
+  "Teppich": {
+   "hash": "5201653ee96f19d5e4a99b12bc513450",
+   "result": "pass"
+  },
+  "Socke": {
+   "hash": "63720dfa832f1f3c57445aca4f26c22e",
+   "result": "pass"
+  },
+  "Unterschrift": {
+   "hash": "771c84fb29184ee2837dd9132e82951d",
+   "result": "pass"
+  },
+  "Lampe": {
+   "hash": "378f50d6726447b3ac5a6b77f00d5ad3",
+   "result": "pass"
+  },
+  "Wohnzimmer": {
+   "hash": "09340f624a73eddb0a05dd8dc6ce8759",
+   "result": "pass"
+  },
+  "Durst": {
+   "hash": "4f8e7876a112f0ef7e37f466c5116092",
+   "result": "pass"
+  },
+  "Juli": {
+   "hash": "ae370c99b861ab1c9ebf0b78cf3736f1",
+   "result": "pass"
+  },
+  "Ferien": {
+   "hash": "c6e5e46978d443d93a62520ede55cad0",
+   "result": "pass"
+  },
+  "Aufzug": {
+   "hash": "587f31a6bea32e05516038e38c5823e7",
+   "result": "pass"
+  },
+  "Tablette": {
+   "hash": "4d1242d19fbbc28e5a4a5caa38d517c0",
+   "result": "pass"
+  },
+  "Bahn": {
+   "hash": "17d449af51dc1550f7345f6d29a3e2ec",
+   "result": "pass"
+  },
+  "Juni": {
+   "hash": "697cfa7c887c112afa36f990537fb02d",
+   "result": "pass"
+  },
+  "Kartoffel": {
+   "hash": "fa1d39d1af29fec5802290e9b908db91",
+   "result": "pass"
+  },
+  "Tüte": {
+   "hash": "baaf200aa8076431add3d7d55dc569c2",
+   "result": "pass"
+  },
+  "Salz": {
+   "hash": "3a6d6758d56c97e16531e221da8a1253",
+   "result": "pass"
+  },
+  "Studentin": {
+   "hash": "0242e4b8edc6916b993cdbaf4e4d6b3f",
+   "result": "pass"
+  },
+  "September": {
+   "hash": "918e6c36d7d4ab635a1645cec11c7640",
+   "result": "pass"
+  },
+  "Salat": {
+   "hash": "bff699fe576c0b3c1acfbfe4848e012a",
+   "result": "pass"
+  },
+  "Sofa": {
+   "hash": "46c02460194e4582353f86214b4c57ad",
+   "result": "pass"
+  },
+  "Fußball": {
+   "hash": "68f5b485c1c0606275a744f2cf692ae2",
+   "result": "pass"
+  },
+  "Saft": {
+   "hash": "416a4ba716fd3569034c711ca37cd656",
+   "result": "pass"
+  },
+  "Getränk": {
+   "hash": "cdb2d0f76a54b92b062bdb9ef19ffb68",
+   "result": "pass"
+  },
+  "Orange": {
+   "hash": "093a4fa3abd5a73cdb8d897a31933ff6",
+   "result": "pass"
+  },
+  "Kasse": {
+   "hash": "2cc4048462252574526474f669f8b7bd",
+   "result": "pass"
+  },
+  "Frühling": {
+   "hash": "3b0b9fffba240e1d38b8299680e4d748",
+   "result": "pass"
+  },
+  "Schere": {
+   "hash": "c4c960a1a01f2cc3eaf15737da8999c5",
+   "result": "pass"
+  },
+  "Gemüse": {
+   "hash": "2352e15fb5b3cf6af923ddaa5ea5c752",
+   "result": "pass"
+  },
+  "Oktober": {
+   "hash": "0fe1b02ec2af1547b6eb5def4839cfbc",
+   "result": "pass"
+  },
+  "geradeaus": {
+   "hash": "bb2c93a50d8c53ed1ed93b385532dc44",
+   "result": "pass"
+  },
+  "Trinkgeld": {
+   "hash": "eb92e09936c39eb1823842c02d22fee0",
+   "result": "pass"
+  },
+  "Hobby": {
+   "hash": "0dd0de4545382188bb0780cacc949103",
+   "result": "pass"
+  },
+  "Pullover": {
+   "hash": "57dd494b67d1c78f147ee4cc7ed1fc49",
+   "result": "pass"
+  },
+  "zwanzig": {
+   "hash": "2c1b06ced57a1ead54f79c8426c1b4ec",
+   "result": "pass"
+  },
+  "November": {
+   "hash": "8cd2d5aac14184eee905912e7b0b607f",
+   "result": "pass"
+  },
+  "Banane": {
+   "hash": "dcd2e9f3a0ed4819f21df5fae20f897f",
+   "result": "pass"
+  },
+  "Zahnarzt": {
+   "hash": "2622d65f69b2deb19ef98e3120abf273",
+   "result": "pass"
+  },
+  "Dezember": {
+   "hash": "2dda11a913f6bf709b391baea3145ec5",
+   "result": "pass"
+  },
+  "Tafel": {
+   "hash": "c269bdfefcb6267f3269deeac8014ed9",
+   "result": "pass"
+  },
+  "Löffel": {
+   "hash": "d40ea44af52a6da6f1cefda146128e90",
+   "result": "pass"
+  },
+  "März": {
+   "hash": "56669836e789cf525df11c6b3f5915d0",
+   "result": "pass"
+  },
+  "Supermarkt": {
+   "hash": "016d7a98687020005bc5f357d425b4d7",
+   "result": "pass"
+  },
+  "Herbst": {
+   "hash": "115433b77d5d8a2f42ae0479544bd5eb",
+   "result": "pass"
+  },
+  "zumachen": {
+   "hash": "c52edec9b27c6f34bc31193c57b0d5a2",
+   "result": "pass"
+  },
+  "Husten": {
+   "hash": "1ab575f485fa32be3f5c5295f1a3ff69",
+   "result": "pass"
+  },
+  "Tomate": {
+   "hash": "11e97573aa5b63f69df91fcd3dc8b339",
+   "result": "pass"
+  },
+  "Januar": {
+   "hash": "37f6f0ba7bb36b722da7c63902b97a3a",
+   "result": "pass"
+  },
+  "Geschwister": {
+   "hash": "a43e70f949f19b247ff6bbb61ee9f8b4",
+   "result": "pass"
+  },
+  "Honig": {
+   "hash": "1709f847f0139cc2e8b2f425b9194081",
+   "result": "pass"
+  },
+  "Februar": {
+   "hash": "1dd9746aa99e087c483c5cb322520c93",
+   "result": "pass"
+  },
+  "Formular": {
+   "hash": "a50f27034c20060791a496c17bce75ec",
+   "result": "pass"
+  },
+  "Nudel": {
+   "hash": "3fbaa9699dab4254885e003e23b45824",
+   "result": "pass"
+  },
+  "Apotheke": {
+   "hash": "6f39a37d816e9947f73a347c181dcfd4",
+   "result": "pass"
+  },
+  "Obst": {
+   "hash": "d1d40cdf716792278bbca31a2a3565f4",
+   "result": "pass"
+  },
+  "Birne": {
+   "hash": "c4b11c7e6666f8caaca597d7df761cc9",
+   "result": "pass"
+  },
+  "Balkon": {
+   "hash": "0ad878b92a1ebb2fb49e3e5403c0f195",
+   "result": "pass"
+  },
+  "Fahrkarte": {
+   "hash": "f15753e337c873aafae202fe0cda0989",
+   "result": "pass"
+  },
+  "Zitrone": {
+   "hash": "5339711cf25adcb55bab7bc4daf3bde3",
+   "result": "pass"
+  },
+  "Gabel": {
+   "hash": "d9ea3dfbd5cda9d9d52fbc53beb3a938",
+   "result": "pass"
+  },
+  "Gleis": {
+   "hash": "d01d12f10cbfd21be85f7ca3f98d0e0a",
+   "result": "pass"
+  },
+  "Brötchen": {
+   "hash": "d2be5d2aa3192093efd2c44bcc52b669",
+   "result": "pass"
+  },
+  "Vermieter": {
+   "hash": "0ea518da17437540966e88f866721e29",
+   "result": "pass"
+  },
+  "Heft": {
+   "hash": "4d59e67d32812883b74c2e3e82f998d9",
+   "result": "pass"
+  },
+  "Ampel": {
+   "hash": "2b57fc31fdae474bd200881f9df06ab0",
+   "result": "pass"
+  },
+  "Zeugnis": {
+   "hash": "fe96b1d5619d05395dbd0958546165b1",
+   "result": "pass"
+  },
+  "Gurke": {
+   "hash": "63b1b6c433acc5b06a1253f02402c7c9",
+   "result": "pass"
+  },
+  "Heizung": {
+   "hash": "fd4e17cd3fb07b795fe773d508b00a88",
+   "result": "pass"
+  },
+  "Erdbeere": {
+   "hash": "9f1b872cccad49d1dc0587d38a7dae81",
+   "result": "pass"
+  },
+  "Vormittag": {
+   "hash": "0296c3e71184cfddbc9f305051a408a9",
+   "result": "pass"
+  },
+  "Erkältung": {
+   "hash": "5a42fd0c842a256028f96544988f0665",
+   "result": "pass"
+  },
+  "dreißig": {
+   "hash": "c772b5065e36a1b358941388ba096ac4",
+   "result": "pass"
+  },
+  "Bleistift": {
+   "hash": "d4d546635abcc0364a06923cb1cc4b66",
+   "result": "pass"
+  },
+  "Marmelade": {
+   "hash": "6fecc73c77d976f87dd3ac0ec61f1b5d",
+   "result": "pass"
+  },
+  "buchstabieren": {
+   "hash": "a78faaf0931e529d2dfb7c899ba26ef5",
+   "result": "pass"
+  },
+  "Pfeffer": {
+   "hash": "b8d8fad71689272b7bafb92f75330056",
+   "result": "pass"
+  },
+  "Bäckerei": {
+   "hash": "f546da16640cd0ebd5e707ea38cecb83",
+   "result": "pass"
+  },
+  "Hähnchen": {
+   "hash": "23d5a66a79271ac1cdc7da7aefb34386",
+   "result": "pass"
+  },
+  "Speisekarte": {
+   "hash": "e223c735023f2171f53302100e68389b",
+   "result": "pass"
+  },
+  "Joghurt": {
+   "hash": "f8d39a97a51dff24d0604b6dc416eb7f",
+   "result": "pass"
+  },
+  "ledig": {
+   "hash": "503fc73d91676d43747ef062510578ff",
+   "result": "pass"
+  },
+  "Kugelschreiber": {
+   "hash": "0b2a162bc075b5a88c84826ea708ff18",
+   "result": "pass"
+  },
+  "Regenschirm": {
+   "hash": "2f573a9ab143cf559b813ab0fc8b591b",
+   "result": "pass"
+  },
+  "Schwimmbad": {
+   "hash": "f5029f15b9f2f4adb9056bca68d47ada",
+   "result": "pass"
+  },
+  "Schnupfen": {
+   "hash": "412ace66c24ba975f8224b0662c31c6c",
+   "result": "pass"
+  },
+  "Wörterbuch": {
+   "hash": "539fca60fbd87b93330a9fd52209fe3d",
+   "result": "pass"
+  },
+  "Lehrbuch": {
+   "hash": "7e86f8207ba9a542e2776e35d69bcb4f",
+   "result": "pass"
+  },
+  "Mineralwasser": {
+   "hash": "3f9b1ec5c148280a72bd3678a9c354d2",
+   "result": "pass"
+  },
+  "Haltestelle": {
+   "hash": "1d95c2fb1b1379acc3324ecec81e63f6",
+   "result": "pass"
+  },
+  "Anmeldung": {
+   "hash": "65197b3ef313ff3a78ba47fe5fee4448",
+   "result": "pass"
+  },
+  "Straßenbahn": {
+   "hash": "9e3b6158a5a0fe2afafc3da10af9ef13",
+   "result": "pass"
+  },
+  "umsteigen": {
+   "hash": "62ca567a4992191b1d14a93d64b1d44e",
+   "result": "pass"
+  },
+  "Krankenkasse": {
+   "hash": "11f4ea88e9772f7df2b70e160d2b3129",
+   "result": "pass"
+  }
+ }
+}

@@ -9,6 +9,7 @@ import {
   SETTINGS_LIMITS,
   type Settings,
   type FormSettingsKey,
+  type GermanSettingsKey,
   TTS_ACCENTS,
   taskKeys,
 } from "@/lib/settings";
@@ -119,6 +120,57 @@ export function SettingsForm({
       <legend className="px-1 text-sm font-semibold text-muted">{title}</legend>
       {children}
     </fieldset>
+  );
+
+  const G = tr.settings.germanFields;
+  const germanNumber = (key: "de_daily_new" | "de_review_cap" | "de_extra_new" | "de_daily_minutes") => (
+    <div className="space-y-1.5">
+      <label htmlFor={key} className="block text-sm font-medium">
+        {G[key].label}
+      </label>
+      <input
+        id={key}
+        name={key}
+        type="number"
+        inputMode="numeric"
+        min={SETTINGS_LIMITS[key].min}
+        max={SETTINGS_LIMITS[key].max}
+        step={1}
+        defaultValue={values[key]}
+        required
+        aria-invalid={errors[key] ? true : undefined}
+        aria-describedby={[`${key}-hint`, errors[key] ? `${key}-error` : null].filter(Boolean).join(" ")}
+        className={inputClass}
+      />
+      <p id={`${key}-hint`} className="text-xs text-muted">
+        {G[key].hint}
+      </p>
+      {errors[key] && (
+        <p id={`${key}-error`} role="alert" className="text-xs text-danger">
+          {tr.settings.errors.generic}
+        </p>
+      )}
+    </div>
+  );
+  const germanCheckbox = (key: Extract<GermanSettingsKey, "de_require_article" | "de_required">) => (
+    <div className="flex items-start gap-3">
+      <input
+        id={key}
+        name={key}
+        type="checkbox"
+        defaultChecked={values[key]}
+        aria-describedby={`${key}-hint`}
+        className="mt-1 size-5 accent-[var(--accent)]"
+      />
+      <div>
+        <label htmlFor={key} className="font-medium">
+          {G[key].label}
+        </label>
+        <p id={`${key}-hint`} className="text-xs text-muted">
+          {G[key].hint}
+        </p>
+      </div>
+    </div>
   );
 
   // Kaydedilen değerler formu yeniden doldursun diye key ile yeniden oluştur.
@@ -256,6 +308,21 @@ export function SettingsForm({
           {numberInput("ap_review_cap")}
           {numberInput("ap_daily_minutes")}
         </div>,
+      )}
+
+      {section(
+        tr.settings.sections.de,
+        <>
+          <input type="hidden" name="de_section" value="1" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {germanNumber("de_daily_new")}
+            {germanNumber("de_review_cap")}
+            {germanNumber("de_extra_new")}
+            {germanNumber("de_daily_minutes")}
+          </div>
+          {germanCheckbox("de_require_article")}
+          {germanCheckbox("de_required")}
+        </>,
       )}
 
       {section(

@@ -7,11 +7,14 @@ const T = tr.about;
 const LINKS = {
   ngsl: "https://www.newgeneralservicelist.com/",
   nawl: "https://www.newgeneralservicelist.com/new-academic-word-list",
+  wiktionary: "https://www.wiktionary.org/",
+  kaikki: "https://kaikki.org/",
+  frequency: "https://github.com/hermitdave/FrequencyWords",
   ccBySa: "https://creativecommons.org/licenses/by-sa/4.0/",
   mit: "https://opensource.org/license/mit",
 } as const;
 
-// Lisans ve atıflar (SPEC 12): NGSL/NAWL atfı, CC BY-SA 4.0, kod MIT, Gemini ücretsiz katman gizlilik notu.
+// Lisans ve atıflar (SPEC 12, DE_SPEC 1): NGSL/NAWL ve Almanca Wiktionary/FrequencyWords atfı, CC BY-SA 4.0, kod MIT, Gemini gizlilik notu.
 export default function AboutPage() {
   return (
     <div className="space-y-5">
@@ -26,6 +29,15 @@ export default function AboutPage() {
         <p className="flex flex-wrap gap-x-4 gap-y-1">
           <ExternalLink href={LINKS.ngsl}>{T.ngslLink}</ExternalLink>
           <ExternalLink href={LINKS.nawl}>{T.nawlLink}</ExternalLink>
+        </p>
+      </Section>
+
+      <Section title={T.germanTitle}>
+        <p>{T.germanBody}</p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
+          <ExternalLink href={LINKS.wiktionary}>{T.wiktionaryLink}</ExternalLink>
+          <ExternalLink href={LINKS.kaikki}>{T.kaikkiLink}</ExternalLink>
+          <ExternalLink href={LINKS.frequency}>{T.frequencyLink}</ExternalLink>
         </p>
       </Section>
 

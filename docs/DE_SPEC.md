@@ -65,12 +65,19 @@ Bu belge EnglishForge'un Almanca bölümünü tarif eder. Ana şartname `docs/SP
   - "Temel ihtiyaç" tamamlaması: Europass A1/A2 tanımlarındaki konulara göre (kişisel bilgi, aile, sayılar, zaman, alışveriş, yemek, ev, şehir, yol, sağlık, iş/okul, hava) Claude'un seçtiği ~150–200 kelime (`CLAUDE-TOPIC`). Dilbilgisi alanları yine kaynaktan gelir.
 - **Kelime alanları** (`data/de/words.json`):
   - `lemma`, `pos` (noun, verb, adjective, adverb, pronoun, preposition, conjunction, determiner, numeral, particle, interjection)
-  - İsim: `genders` (`m`/`f`/`n`, birden çok olabilir; ilk değer asıl artikel), `plural` (biçimler; çoğulu yoksa `null` + `plural_none = true`)
-  - Fiil: `present` (ich, du, er, wir, ihr, sie), `preterite` (er/sie/es), `participle` (Partizip II), `aux` (`haben` / `sein` / ikisi)
+  - İsim: `genders` (`m`/`f`/`n`, birden çok olabilir; ilk değer asıl artikel), `plural` (biçimler; çoğulu yoksa `null` + `plural_none = true`). Yalnız çoğul isimlerde (die Eltern, die Leute, die Ferien) `plural_only = true`; cins ve çoğul alanı olmaz, artikel her zaman `die`.
+  - Birden çok çoğul varsa hepsi doğru kabul edilir; kartta ilki gösterilir. Sıra yalnızca kaynaktaki çoğullar arasından seçilebilir (`authored.json` → `pl`, ör. Bank → Banken), yeni değer yazılamaz.
+  - Fiil: `present` (ich, du, er, wir, ihr, sie), `preterite` (er/sie/es), `participle` (Partizip II), `aux` (`haben` / `sein` / ikisi). Ayrılabilen fiillerde her kişi için önce ana cümle biçimi, sonra yan cümle biçimi gelir (`rufe an`, `anrufe`); ikisi de doğru kabul edilir. Dönüşlü fiillerde zamir çekime yazılmaz (`freue`, `sich freuen`).
   - `tr_meanings`: 1–3 kısa anlam; her biri `{text, origin: "wiktionary" | "claude"}`
   - `example_de`, `example_tr`: özgün (Claude yazımı, `CLAUDE-EX`)
   - `cefr` + `cefr_estimated`, `rank`, `forms` (sözlük için çekimli biçimler), `source_ids`
 - **Bankaya giriş şartı:** `de:verify` sonucu `pass` (bölüm 13).
+- **Kaynak eşleme kuralları** (`scripts/de-raw.ts`, `compareFacts`):
+  - İsimde asıl girdi: İngilizce Wiktionary'deki ilk girdi + aynı cinsli girdiler. Eş yazımlı başka isimler (der Tag / das Tag gibi) karşılaştırmaya girmez; Almanca Wiktionary girdileri de cins kümesine göre eşlenir.
+  - İşlev kelimelerinde (zamir, edat, bağlaç …) iki sürümün tür adları farklı olabildiği için aynı yazımlı her Almanca Wiktionary girdisi kabul edilir; bu kelimelerde dilbilgisi alanı yoktur.
+  - Yardımcı fiil kümeleri birebir aynı olmalı; Partizip II, Präteritum ve Präsens biçimleri iki kaynakta kesişmeli. `wir/ihr/sie` biçimleri yalnızca İngilizce Wiktionary'den gelebilir (Almanca Wiktionary başlıkta yalnızca ich/du/er verir).
+  - Bütün anlamları kaba/hakaret etiketli kelimeler elenir. "obsolete/archaic" etiketi eleme sebebi değildir (yanlış etiketler görüldü, ör. März).
+  - Çelişkili kalanlar `DOĞRULANMADI` olur ve bankaya girmez (2026-12-07 itibarıyla ör. Butter, Zwiebel, Teller, Kopfschmerzen, regnen, anziehen, tanzen, laufen, folgen).
 
 ---
 
@@ -213,7 +220,8 @@ Her oturum 10 soru. Sorular kullanıcının tanıştığı kelimelerden (learnin
 - `scripts/de-build.ts`: ham veriden `data/de/candidates.json` üretir (bölüm 3).
 - `scripts/de-verify.ts`:
   - Her kelimenin `genders`, `plural`, `present`, `preterite`, `participle`, `aux` alanlarını İngilizce Wiktionary (`KAIKKI-EN-DE`) ile karşılaştırır; Almanca Wiktionary (`KAIKKI-DE`) ile çapraz kontrol eder. İki kaynak çelişirse `DOĞRULANMADI`.
-  - Örnek cümlede lemmanın doğrulanmış biçimlerinden biri geçmeli.
+  - Örnek cümlede lemmanın doğrulanmış biçimlerinden biri geçmeli (ayrılabilen fiilde "rufe … an" gibi bütün parçalar).
+  - Kelimenin `forms` listesi ham kaynaklardaki biçimlerin alt kümesi olmalı.
   - Ders alıştırmalarında kelime ya da tablo bilgisine dayanan cevaplar veriyle karşılaştırılır.
   - Çıktı `data/de/verification.json`: `{sources: {id: sha256}, items: {id: {hash, result, problems?}}}`.
 - `src/lib/de/content.test.ts`: her öğenin kaydı olmalı, `result = pass`, `hash` eşleşmeli, artık kayıt olmamalı. Şema kuralları (isimde artikel, fiilde yardımcı fiil, 1–3 anlam, geçerli `source_ids`). Ham veri gerekmez.

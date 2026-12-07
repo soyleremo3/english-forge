@@ -20,6 +20,18 @@ New Academic Word List (NAWL) 1.2
   https://www.newgeneralservicelist.com/new-academic-word-list
   Licensed under CC BY-SA 4.0.
 
+German word data (data/de/)
+  Derived from Wiktionary (English and German editions) via kaikki.org /
+  wiktextract (Tatu Ylönen): https://kaikki.org/dictionary/German/ and
+  https://kaikki.org/dewiktionary/ — Wiktionary contributors, CC BY-SA 4.0
+  (also GFDL; CC BY-SA 4.0 is used here). Articles, plurals, verb forms and
+  Turkish translations marked "wiktionary" come from these sources.
+  Frequency ranks: FrequencyWords by Hermit Dave (OpenSubtitles 2018),
+  https://github.com/hermitdave/FrequencyWords, content CC BY-SA 4.0.
+  Turkish meanings marked "claude", all example sentences and the topic word
+  selection were written by Claude (Anthropic). Sources and versions are listed
+  in docs/DE_SOURCES.md and data/de/sources.lock.json.
+
 Changes
 -------
 
@@ -30,3 +42,6 @@ Changes
   estimated CEFR level to each NGSL lemma. These additions were generated with
   Google Gemini and may be edited by hand. They are shared under the same
   CC BY-SA 4.0 license.
+- data/de/*.json (candidates, words, verification) are derived from the German
+  sources above (selection, merging, cross-checking of the two Wiktionary
+  editions) and shared under CC BY-SA 4.0.

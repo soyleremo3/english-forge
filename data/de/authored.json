@@ -1,0 +1,11854 @@
+{
+"note": "Claude yazımı (DE_SPEC 3): yalnızca Türkçe anlamlar ve özgün örnek cümleler. Dilbilgisi alanları burada YOK; scripts/de-assemble.ts candidates.json'dan alır.",
+"words": [
+{
+"l": "ich",
+"p": "pron",
+"tr": [
+"ben"
+],
+"de": "Ich bin heute müde.",
+"trx": "Bugün yorgunum."
+},
+{
+"l": "du",
+"p": "pron",
+"tr": [
+"sen"
+],
+"de": "Du bist sehr nett.",
+"trx": "Sen çok naziksin."
+},
+{
+"l": "er",
+"p": "pron",
+"tr": [
+"o (eril)"
+],
+"de": "Er wohnt in Berlin.",
+"trx": "O, Berlin'de oturuyor."
+},
+{
+"l": "sie",
+"p": "pron",
+"tr": [
+"o (dişil)",
+"onlar"
+],
+"de": "Sie trinkt gern Tee.",
+"trx": "O, çay içmeyi sever."
+},
+{
+"l": "es",
+"p": "pron",
+"tr": [
+"o (nötr)"
+],
+"de": "Es ist schon spät.",
+"trx": "Saat epey geç oldu."
+},
+{
+"l": "wir",
+"p": "pron",
+"tr": [
+"biz"
+],
+"de": "Wir lernen zusammen Deutsch.",
+"trx": "Birlikte Almanca öğreniyoruz."
+},
+{
+"l": "ihr",
+"p": "pron",
+"tr": [
+"siz (samimi, çoğul)"
+],
+"de": "Kommt ihr morgen auch?",
+"trx": "Yarın siz de geliyor musunuz?"
+},
+{
+"l": "Sie",
+"p": "pron",
+"tr": [
+"siz (resmî)"
+],
+"de": "Wie heißen Sie?",
+"trx": "Adınız ne?"
+},
+{
+"l": "der",
+"p": "article",
+"tr": [
+"belirli tanımlık (eril)"
+],
+"de": "Der Mann liest die Zeitung.",
+"trx": "Adam gazeteyi okuyor."
+},
+{
+"l": "ein",
+"p": "article",
+"tr": [
+"bir (belirsiz tanımlık)"
+],
+"de": "Ich habe ein Fahrrad.",
+"trx": "Bir bisikletim var."
+},
+{
+"l": "das",
+"p": "pron",
+"tr": [
+"bu",
+"şu"
+],
+"de": "Das ist mein Zimmer.",
+"trx": "Bu benim odam."
+},
+{
+"l": "nicht",
+"p": "adv",
+"tr": [
+"değil",
+"-me, -ma"
+],
+"de": "Ich bin nicht müde.",
+"trx": "Yorgun değilim."
+},
+{
+"l": "und",
+"p": "conj",
+"tr": [
+"ve"
+],
+"de": "Ich trinke Kaffee und Wasser.",
+"trx": "Kahve ve su içiyorum."
+},
+{
+"l": "dass",
+"p": "conj",
+"tr": [
+"ki",
+"-dığını"
+],
+"de": "Ich weiß, dass du recht hast.",
+"trx": "Haklı olduğunu biliyorum."
+},
+{
+"l": "etwas",
+"p": "pron",
+"tr": [
+"bir şey",
+"biraz"
+],
+"de": "Möchtest du etwas trinken?",
+"trx": "Bir şey içmek ister misin?"
+},
+{
+"l": "was",
+"p": "pron",
+"tr": [
+"ne"
+],
+"de": "Was machst du heute?",
+"trx": "Bugün ne yapıyorsun?"
+},
+{
+"l": "zu",
+"p": "prep",
+"tr": [
+"-e, -a (yön)",
+"-de, -da"
+],
+"de": "Ich gehe zu meiner Mutter.",
+"trx": "Anneme gidiyorum."
+},
+{
+"l": "in",
+"p": "prep",
+"tr": [
+"içinde",
+"-de, -da"
+],
+"de": "Das Buch ist in der Tasche.",
+"trx": "Kitap çantanın içinde."
+},
+{
+"l": "mit",
+"p": "prep",
+"tr": [
+"ile"
+],
+"de": "Ich fahre mit dem Bus.",
+"trx": "Otobüsle gidiyorum."
+},
+{
+"l": "für",
+"p": "prep",
+"tr": [
+"için"
+],
+"de": "Das Geschenk ist für dich.",
+"trx": "Hediye senin için."
+},
+{
+"l": "mein",
+"p": "det",
+"tr": [
+"benim"
+],
+"de": "Das ist mein Bruder.",
+"trx": "Bu benim erkek kardeşim."
+},
+{
+"l": "dein",
+"p": "det",
+"tr": [
+"senin"
+],
+"de": "Ist das dein Handy?",
+"trx": "Bu senin telefonun mu?"
+},
+{
+"l": "sein",
+"p": "verb",
+"tr": [
+"olmak"
+],
+"de": "Ich bin Student.",
+"trx": "Ben öğrenciyim."
+},
+{
+"l": "haben",
+"p": "verb",
+"tr": [
+"sahip olmak",
+"-si olmak"
+],
+"de": "Ich habe zwei Kinder.",
+"trx": "İki çocuğum var."
+},
+{
+"l": "werden",
+"p": "verb",
+"tr": [
+"olmak",
+"-ecek (gelecek zaman)"
+],
+"de": "Im Winter wird es früh dunkel.",
+"trx": "Kışın hava erken kararır."
+},
+{
+"l": "können",
+"p": "verb",
+"tr": [
+"-ebilmek"
+],
+"de": "Ich kann gut schwimmen.",
+"trx": "İyi yüzebilirim."
+},
+{
+"l": "müssen",
+"p": "verb",
+"tr": [
+"zorunda olmak",
+"-meli"
+],
+"de": "Ich muss heute arbeiten.",
+"trx": "Bugün çalışmak zorundayım."
+},
+{
+"l": "wollen",
+"p": "verb",
+"tr": [
+"istemek"
+],
+"de": "Ich will nach Hause gehen.",
+"trx": "Eve gitmek istiyorum."
+},
+{
+"l": "sollen",
+"p": "verb",
+"tr": [
+"-meli",
+"-mesi gerekmek"
+],
+"de": "Du sollst mehr Wasser trinken.",
+"trx": "Daha çok su içmelisin."
+},
+{
+"l": "dürfen",
+"p": "verb",
+"tr": [
+"izinli olmak",
+"-ebilmek (izin)"
+],
+"de": "Darf ich hier sitzen?",
+"trx": "Buraya oturabilir miyim?"
+},
+{
+"l": "mögen",
+"p": "verb",
+"tr": [
+"sevmek, hoşlanmak"
+],
+"de": "Ich mag Schokolade.",
+"trx": "Çikolatayı severim."
+},
+{
+"l": "wissen",
+"p": "verb",
+"tr": [
+"bilmek"
+],
+"de": "Ich weiß es nicht.",
+"trx": "Bilmiyorum."
+},
+{
+"l": "sagen",
+"p": "verb",
+"tr": [
+"söylemek",
+"demek"
+],
+"de": "Was sagst du dazu?",
+"trx": "Buna ne diyorsun?"
+},
+{
+"l": "gehen",
+"p": "verb",
+"tr": [
+"gitmek",
+"yürümek"
+],
+"de": "Wir gehen heute ins Kino.",
+"trx": "Bugün sinemaya gidiyoruz."
+},
+{
+"l": "kommen",
+"p": "verb",
+"tr": [
+"gelmek"
+],
+"de": "Ich komme aus der Türkei.",
+"trx": "Türkiye'den geliyorum."
+},
+{
+"l": "machen",
+"p": "verb",
+"tr": [
+"yapmak"
+],
+"de": "Was machst du am Wochenende?",
+"trx": "Hafta sonu ne yapıyorsun?"
+},
+{
+"l": "sehen",
+"p": "verb",
+"tr": [
+"görmek"
+],
+"de": "Ich sehe einen Hund im Garten.",
+"trx": "Bahçede bir köpek görüyorum."
+},
+{
+"l": "tun",
+"p": "verb",
+"tr": [
+"yapmak, etmek"
+],
+"de": "Was kann ich für dich tun?",
+"trx": "Senin için ne yapabilirim?"
+},
+{
+"l": "geben",
+"p": "verb",
+"tr": [
+"vermek"
+],
+"de": "Ich gebe dir das Buch morgen.",
+"trx": "Kitabı sana yarın veririm."
+},
+{
+"l": "lassen",
+"p": "verb",
+"tr": [
+"bırakmak",
+"-tirmek, -dirmek"
+],
+"de": "Ich lasse das Auto heute zu Hause.",
+"trx": "Arabayı bugün evde bırakıyorum."
+},
+{
+"l": "hören",
+"p": "verb",
+"tr": [
+"duymak",
+"dinlemek"
+],
+"de": "Ich höre gern Musik.",
+"trx": "Müzik dinlemeyi severim."
+},
+{
+"l": "denken",
+"p": "verb",
+"tr": [
+"düşünmek"
+],
+"de": "Ich denke oft an dich.",
+"trx": "Seni sık sık düşünüyorum."
+},
+{
+"l": "bitten",
+"p": "verb",
+"tr": [
+"rica etmek"
+],
+"de": "Ich bitte dich um Hilfe.",
+"trx": "Senden yardım rica ediyorum."
+},
+{
+"l": "danken",
+"p": "verb",
+"tr": [
+"teşekkür etmek"
+],
+"de": "Ich danke dir für alles.",
+"trx": "Her şey için sana teşekkür ederim."
+},
+{
+"l": "glauben",
+"p": "verb",
+"tr": [
+"inanmak",
+"sanmak"
+],
+"de": "Ich glaube, er kommt nicht.",
+"trx": "Sanırım o gelmiyor."
+},
+{
+"l": "finden",
+"p": "verb",
+"tr": [
+"bulmak"
+],
+"de": "Ich finde meinen Schlüssel nicht.",
+"trx": "Anahtarımı bulamıyorum."
+},
+{
+"l": "leben",
+"p": "verb",
+"tr": [
+"yaşamak"
+],
+"de": "Meine Eltern leben in Izmir.",
+"trx": "Annemle babam İzmir'de yaşıyor."
+},
+{
+"l": "brauchen",
+"p": "verb",
+"tr": [
+"ihtiyaç duymak"
+],
+"de": "Ich brauche einen Stift.",
+"trx": "Bir kaleme ihtiyacım var."
+},
+{
+"l": "nehmen",
+"p": "verb",
+"tr": [
+"almak"
+],
+"de": "Ich nehme den Bus zur Arbeit.",
+"trx": "İşe otobüsle gidiyorum."
+},
+{
+"l": "halten",
+"p": "verb",
+"tr": [
+"tutmak",
+"durmak"
+],
+"de": "Der Bus hält vor der Schule.",
+"trx": "Otobüs okulun önünde duruyor."
+},
+{
+"l": "bringen",
+"p": "verb",
+"tr": [
+"getirmek",
+"götürmek"
+],
+"de": "Ich bringe dir einen Kaffee.",
+"trx": "Sana bir kahve getiriyorum."
+},
+{
+"l": "lieben",
+"p": "verb",
+"tr": [
+"sevmek"
+],
+"de": "Ich liebe meine Familie.",
+"trx": "Ailemi seviyorum."
+},
+{
+"l": "reden",
+"p": "verb",
+"tr": [
+"konuşmak"
+],
+"de": "Wir reden später darüber.",
+"trx": "Bunu sonra konuşuruz."
+},
+{
+"l": "warten",
+"p": "verb",
+"tr": [
+"beklemek"
+],
+"de": "Ich warte auf den Bus.",
+"trx": "Otobüsü bekliyorum."
+},
+{
+"l": "verstehen",
+"p": "verb",
+"tr": [
+"anlamak"
+],
+"de": "Ich verstehe dich nicht.",
+"trx": "Seni anlamıyorum."
+},
+{
+"l": "bleiben",
+"p": "verb",
+"tr": [
+"kalmak"
+],
+"de": "Ich bleibe heute zu Hause.",
+"trx": "Bugün evde kalıyorum."
+},
+{
+"l": "fragen",
+"p": "verb",
+"tr": [
+"sormak"
+],
+"de": "Darf ich dich etwas fragen?",
+"trx": "Sana bir şey sorabilir miyim?"
+},
+{
+"l": "stehen",
+"p": "verb",
+"tr": [
+"ayakta durmak",
+"bulunmak"
+],
+"de": "Das Auto steht vor dem Haus.",
+"trx": "Araba evin önünde duruyor."
+},
+{
+"l": "arbeiten",
+"p": "verb",
+"tr": [
+"çalışmak"
+],
+"de": "Ich arbeite in einem Büro.",
+"trx": "Bir ofiste çalışıyorum."
+},
+{
+"l": "kennen",
+"p": "verb",
+"tr": [
+"tanımak",
+"bilmek"
+],
+"de": "Kennst du meinen Bruder?",
+"trx": "Erkek kardeşimi tanıyor musun?"
+},
+{
+"l": "helfen",
+"p": "verb",
+"tr": [
+"yardım etmek"
+],
+"de": "Kannst du mir helfen?",
+"trx": "Bana yardım edebilir misin?"
+},
+{
+"l": "fahren",
+"p": "verb",
+"tr": [
+"(araçla) gitmek",
+"sürmek"
+],
+"de": "Ich fahre mit dem Zug nach München.",
+"trx": "Trenle Münih'e gidiyorum."
+},
+{
+"l": "sprechen",
+"p": "verb",
+"tr": [
+"konuşmak"
+],
+"de": "Sprechen Sie Deutsch?",
+"trx": "Almanca konuşuyor musunuz?"
+},
+{
+"l": "heißen",
+"p": "verb",
+"tr": [
+"adı olmak"
+],
+"de": "Ich heiße Ayşe.",
+"trx": "Benim adım Ayşe."
+},
+{
+"l": "spielen",
+"p": "verb",
+"tr": [
+"oynamak",
+"çalmak (çalgı)"
+],
+"de": "Die Kinder spielen im Park.",
+"trx": "Çocuklar parkta oynuyor."
+},
+{
+"l": "passieren",
+"p": "verb",
+"tr": [
+"olmak, meydana gelmek"
+],
+"de": "Was ist passiert?",
+"trx": "Ne oldu?"
+},
+{
+"l": "versuchen",
+"p": "verb",
+"tr": [
+"denemek"
+],
+"de": "Ich versuche es noch einmal.",
+"trx": "Bir kez daha deniyorum."
+},
+{
+"l": "gehören",
+"p": "verb",
+"tr": [
+"ait olmak"
+],
+"de": "Das Buch gehört mir.",
+"trx": "Kitap bana ait."
+},
+{
+"l": "fallen",
+"p": "verb",
+"tr": [
+"düşmek"
+],
+"de": "Im Herbst fallen die Blätter.",
+"trx": "Sonbaharda yapraklar düşer."
+},
+{
+"l": "meinen",
+"p": "verb",
+"tr": [
+"kastetmek",
+"düşünmek"
+],
+"de": "Was meinst du damit?",
+"trx": "Bununla ne demek istiyorsun?"
+},
+{
+"l": "essen",
+"p": "verb",
+"tr": [
+"yemek yemek"
+],
+"de": "Wir essen um sieben Uhr.",
+"trx": "Saat yedide yemek yiyoruz."
+},
+{
+"l": "suchen",
+"p": "verb",
+"tr": [
+"aramak"
+],
+"de": "Ich suche meine Brille.",
+"trx": "Gözlüğümü arıyorum."
+},
+{
+"l": "erzählen",
+"p": "verb",
+"tr": [
+"anlatmak"
+],
+"de": "Sie erzählt eine lustige Geschichte.",
+"trx": "Komik bir hikâye anlatıyor."
+},
+{
+"l": "stimmen",
+"p": "verb",
+"tr": [
+"doğru olmak"
+],
+"de": "Das stimmt nicht.",
+"trx": "Bu doğru değil."
+},
+{
+"l": "bekommen",
+"p": "verb",
+"tr": [
+"almak, elde etmek"
+],
+"de": "Ich bekomme jeden Monat Geld.",
+"trx": "Her ay para alıyorum."
+},
+{
+"l": "treffen",
+"p": "verb",
+"tr": [
+"buluşmak",
+"rastlamak"
+],
+"de": "Ich treffe meine Freunde am Abend.",
+"trx": "Akşam arkadaşlarımla buluşuyorum."
+},
+{
+"l": "stellen",
+"p": "verb",
+"tr": [
+"(dik) koymak"
+],
+"de": "Ich stelle die Flasche auf den Tisch.",
+"trx": "Şişeyi masaya koyuyorum."
+},
+{
+"l": "rufen",
+"p": "verb",
+"tr": [
+"seslenmek",
+"çağırmak"
+],
+"de": "Die Mutter ruft ihre Kinder.",
+"trx": "Anne çocuklarını çağırıyor."
+},
+{
+"l": "holen",
+"p": "verb",
+"tr": [
+"gidip almak, getirmek"
+],
+"de": "Ich hole schnell das Brot.",
+"trx": "Hemen gidip ekmeği alıyorum."
+},
+{
+"l": "liegen",
+"p": "verb",
+"tr": [
+"yatmak",
+"bulunmak"
+],
+"de": "Das Buch liegt auf dem Tisch.",
+"trx": "Kitap masanın üstünde duruyor."
+},
+{
+"l": "schlafen",
+"p": "verb",
+"tr": [
+"uyumak"
+],
+"de": "Ich schlafe acht Stunden.",
+"trx": "Sekiz saat uyuyorum."
+},
+{
+"l": "zeigen",
+"p": "verb",
+"tr": [
+"göstermek"
+],
+"de": "Kannst du mir den Weg zeigen?",
+"trx": "Bana yolu gösterebilir misin?"
+},
+{
+"l": "vergessen",
+"p": "verb",
+"tr": [
+"unutmak"
+],
+"de": "Ich vergesse oft meinen Schlüssel.",
+"trx": "Anahtarımı sık sık unuturum."
+},
+{
+"l": "verlieren",
+"p": "verb",
+"tr": [
+"kaybetmek"
+],
+"de": "Unsere Mannschaft verliert das Spiel.",
+"trx": "Takımımız maçı kaybediyor."
+},
+{
+"l": "fühlen",
+"p": "verb",
+"tr": [
+"hissetmek"
+],
+"de": "Ich fühle mich heute gut.",
+"trx": "Bugün kendimi iyi hissediyorum."
+},
+{
+"l": "gefallen",
+"p": "verb",
+"tr": [
+"hoşuna gitmek"
+],
+"de": "Die Stadt gefällt mir sehr.",
+"trx": "Şehir çok hoşuma gidiyor."
+},
+{
+"l": "schauen",
+"p": "verb",
+"tr": [
+"bakmak"
+],
+"de": "Ich schaue aus dem Fenster.",
+"trx": "Pencereden dışarı bakıyorum."
+},
+{
+"l": "erinnern",
+"p": "verb",
+"tr": [
+"hatırlatmak",
+"hatırlamak"
+],
+"de": "Ich erinnere mich gut an den Tag.",
+"trx": "O günü iyi hatırlıyorum."
+},
+{
+"l": "entschuldigen",
+"p": "verb",
+"tr": [
+"özür dilemek",
+"affetmek"
+],
+"de": "Ich entschuldige mich für den Fehler.",
+"trx": "Hata için özür dilerim."
+},
+{
+"l": "passen",
+"p": "verb",
+"tr": [
+"uymak"
+],
+"de": "Die Hose passt mir nicht.",
+"trx": "Pantolon bana uymuyor."
+},
+{
+"l": "trinken",
+"p": "verb",
+"tr": [
+"içmek"
+],
+"de": "Ich trinke jeden Morgen Tee.",
+"trx": "Her sabah çay içerim."
+},
+{
+"l": "schreiben",
+"p": "verb",
+"tr": [
+"yazmak"
+],
+"de": "Ich schreibe meiner Freundin einen Brief.",
+"trx": "Kız arkadaşıma bir mektup yazıyorum."
+},
+{
+"l": "hoffen",
+"p": "verb",
+"tr": [
+"ummak"
+],
+"de": "Ich hoffe, es geht dir gut.",
+"trx": "Umarım iyisindir."
+},
+{
+"l": "schicken",
+"p": "verb",
+"tr": [
+"göndermek"
+],
+"de": "Ich schicke dir ein Foto.",
+"trx": "Sana bir fotoğraf gönderiyorum."
+},
+{
+"l": "lesen",
+"p": "verb",
+"tr": [
+"okumak"
+],
+"de": "Am Abend lese ich ein Buch.",
+"trx": "Akşamları bir kitap okurum."
+},
+{
+"l": "lernen",
+"p": "verb",
+"tr": [
+"öğrenmek"
+],
+"de": "Ich lerne jeden Tag Deutsch.",
+"trx": "Her gün Almanca öğreniyorum."
+},
+{
+"l": "kaufen",
+"p": "verb",
+"tr": [
+"satın almak"
+],
+"de": "Ich kaufe Brot und Milch.",
+"trx": "Ekmek ve süt alıyorum."
+},
+{
+"l": "anrufen",
+"p": "verb",
+"tr": [
+"telefonla aramak"
+],
+"de": "Ich rufe dich morgen an.",
+"trx": "Seni yarın ararım."
+},
+{
+"l": "tragen",
+"p": "verb",
+"tr": [
+"taşımak",
+"giymek"
+],
+"de": "Sie trägt eine rote Jacke.",
+"trx": "Kırmızı bir ceket giyiyor."
+},
+{
+"l": "teilen",
+"p": "verb",
+"tr": [
+"paylaşmak",
+"bölmek"
+],
+"de": "Wir teilen die Pizza.",
+"trx": "Pizzayı paylaşıyoruz."
+},
+{
+"l": "lachen",
+"p": "verb",
+"tr": [
+"gülmek"
+],
+"de": "Die Kinder lachen laut.",
+"trx": "Çocuklar yüksek sesle gülüyor."
+},
+{
+"l": "heiraten",
+"p": "verb",
+"tr": [
+"evlenmek"
+],
+"de": "Sie heiraten im Sommer.",
+"trx": "Yazın evleniyorlar."
+},
+{
+"l": "freuen",
+"p": "verb",
+"tr": [
+"sevindirmek",
+"sevinmek"
+],
+"de": "Ich freue mich auf das Wochenende.",
+"trx": "Hafta sonunu dört gözle bekliyorum."
+},
+{
+"l": "erwarten",
+"p": "verb",
+"tr": [
+"beklemek, ummak"
+],
+"de": "Wir erwarten heute Gäste.",
+"trx": "Bugün misafir bekliyoruz."
+},
+{
+"l": "wünschen",
+"p": "verb",
+"tr": [
+"dilemek"
+],
+"de": "Ich wünsche dir viel Glück.",
+"trx": "Sana bol şans dilerim."
+},
+{
+"l": "verkaufen",
+"p": "verb",
+"tr": [
+"satmak"
+],
+"de": "Er verkauft sein altes Auto.",
+"trx": "Eski arabasını satıyor."
+},
+{
+"l": "erklären",
+"p": "verb",
+"tr": [
+"açıklamak"
+],
+"de": "Kannst du mir das erklären?",
+"trx": "Bunu bana açıklayabilir misin?"
+},
+{
+"l": "ändern",
+"p": "verb",
+"tr": [
+"değiştirmek"
+],
+"de": "Ich ändere meinen Plan.",
+"trx": "Planımı değiştiriyorum."
+},
+{
+"l": "fliegen",
+"p": "verb",
+"tr": [
+"uçmak"
+],
+"de": "Wir fliegen im Mai nach Istanbul.",
+"trx": "Mayısta İstanbul'a uçuyoruz."
+},
+{
+"l": "antworten",
+"p": "verb",
+"tr": [
+"cevap vermek"
+],
+"de": "Sie antwortet sofort.",
+"trx": "Hemen cevap veriyor."
+},
+{
+"l": "benutzen",
+"p": "verb",
+"tr": [
+"kullanmak"
+],
+"de": "Ich benutze jeden Tag mein Handy.",
+"trx": "Telefonumu her gün kullanıyorum."
+},
+{
+"l": "schließen",
+"p": "verb",
+"tr": [
+"kapatmak"
+],
+"de": "Ich schließe die Tür.",
+"trx": "Kapıyı kapatıyorum."
+},
+{
+"l": "wohnen",
+"p": "verb",
+"tr": [
+"oturmak, ikamet etmek"
+],
+"de": "Ich wohne in Hamburg.",
+"trx": "Hamburg'da oturuyorum."
+},
+{
+"l": "verdienen",
+"p": "verb",
+"tr": [
+"(para) kazanmak"
+],
+"de": "Er verdient gut.",
+"trx": "İyi para kazanıyor."
+},
+{
+"l": "anfangen",
+"p": "verb",
+"tr": [
+"başlamak"
+],
+"de": "Der Kurs fängt um neun Uhr an.",
+"trx": "Kurs saat dokuzda başlıyor."
+},
+{
+"l": "beginnen",
+"p": "verb",
+"tr": [
+"başlamak"
+],
+"de": "Der Film beginnt um acht.",
+"trx": "Film sekizde başlıyor."
+},
+{
+"l": "aufhören",
+"p": "verb",
+"tr": [
+"bırakmak",
+"durmak"
+],
+"de": "Der Regen hört bald auf.",
+"trx": "Yağmur birazdan diner."
+},
+{
+"l": "funktionieren",
+"p": "verb",
+"tr": [
+"çalışmak (cihaz)"
+],
+"de": "Mein Computer funktioniert nicht.",
+"trx": "Bilgisayarım çalışmıyor."
+},
+{
+"l": "reisen",
+"p": "verb",
+"tr": [
+"seyahat etmek"
+],
+"de": "Ich reise gern mit dem Zug.",
+"trx": "Trenle seyahat etmeyi severim."
+},
+{
+"l": "weinen",
+"p": "verb",
+"tr": [
+"ağlamak"
+],
+"de": "Das Baby weint.",
+"trx": "Bebek ağlıyor."
+},
+{
+"l": "besuchen",
+"p": "verb",
+"tr": [
+"ziyaret etmek"
+],
+"de": "Am Sonntag besuche ich meine Oma.",
+"trx": "Pazar günü büyükannemi ziyaret ediyorum."
+},
+{
+"l": "zahlen",
+"p": "verb",
+"tr": [
+"ödemek"
+],
+"de": "Ich zahle mit Karte.",
+"trx": "Kartla ödüyorum."
+},
+{
+"l": "bezahlen",
+"p": "verb",
+"tr": [
+"ödemek"
+],
+"de": "Wo kann ich bezahlen?",
+"trx": "Nerede ödeyebilirim?"
+},
+{
+"l": "werfen",
+"p": "verb",
+"tr": [
+"atmak, fırlatmak"
+],
+"de": "Er wirft den Ball.",
+"trx": "Topu atıyor."
+},
+{
+"l": "singen",
+"p": "verb",
+"tr": [
+"şarkı söylemek"
+],
+"de": "Sie singt sehr schön.",
+"trx": "Çok güzel şarkı söylüyor."
+},
+{
+"l": "öffnen",
+"p": "verb",
+"tr": [
+"açmak"
+],
+"de": "Ich öffne das Fenster.",
+"trx": "Pencereyi açıyorum."
+},
+{
+"l": "entscheiden",
+"p": "verb",
+"tr": [
+"karar vermek"
+],
+"de": "Du musst heute entscheiden.",
+"trx": "Bugün karar vermelisin."
+},
+{
+"l": "interessieren",
+"p": "verb",
+"tr": [
+"ilgilendirmek"
+],
+"de": "Ich interessiere mich für Musik.",
+"trx": "Müzikle ilgileniyorum."
+},
+{
+"l": "vermissen",
+"p": "verb",
+"tr": [
+"özlemek"
+],
+"de": "Ich vermisse dich.",
+"trx": "Seni özlüyorum."
+},
+{
+"l": "bauen",
+"p": "verb",
+"tr": [
+"inşa etmek"
+],
+"de": "Sie bauen ein neues Haus.",
+"trx": "Yeni bir ev inşa ediyorlar."
+},
+{
+"l": "fehlen",
+"p": "verb",
+"tr": [
+"eksik olmak"
+],
+"de": "Mir fehlt noch ein Euro.",
+"trx": "Bir avrom eksik."
+},
+{
+"l": "kosten",
+"p": "verb",
+"tr": [
+"(fiyatı) tutmak"
+],
+"de": "Was kostet das?",
+"trx": "Bu ne kadar?"
+},
+{
+"l": "stören",
+"p": "verb",
+"tr": [
+"rahatsız etmek"
+],
+"de": "Störe ich gerade?",
+"trx": "Şu an rahatsız ediyor muyum?"
+},
+{
+"l": "erreichen",
+"p": "verb",
+"tr": [
+"ulaşmak",
+"yetişmek"
+],
+"de": "Ich erreiche den Zug noch.",
+"trx": "Trene hâlâ yetişebilirim."
+},
+{
+"l": "kochen",
+"p": "verb",
+"tr": [
+"yemek pişirmek"
+],
+"de": "Ich koche heute eine Suppe.",
+"trx": "Bugün çorba pişiriyorum."
+},
+{
+"l": "waschen",
+"p": "verb",
+"tr": [
+"yıkamak"
+],
+"de": "Ich wasche meine Hände.",
+"trx": "Ellerimi yıkıyorum."
+},
+{
+"l": "ja",
+"p": "intj",
+"tr": [
+"evet"
+],
+"de": "Ja, ich komme mit.",
+"trx": "Evet, ben de geliyorum."
+},
+{
+"l": "nein",
+"p": "intj",
+"tr": [
+"hayır"
+],
+"de": "Nein, danke.",
+"trx": "Hayır, teşekkürler."
+},
+{
+"l": "auf",
+"p": "prep",
+"tr": [
+"üstünde",
+"üstüne"
+],
+"de": "Die Katze sitzt auf dem Stuhl.",
+"trx": "Kedi sandalyenin üstünde oturuyor."
+},
+{
+"l": "wie",
+"p": "adv",
+"tr": [
+"nasıl"
+],
+"de": "Wie geht es dir?",
+"trx": "Nasılsın?"
+},
+{
+"l": "aber",
+"p": "conj",
+"tr": [
+"ama, fakat"
+],
+"de": "Ich bin müde, aber glücklich.",
+"trx": "Yorgunum ama mutluyum."
+},
+{
+"l": "gut",
+"p": "adj",
+"tr": [
+"iyi"
+],
+"de": "Das Essen ist sehr gut.",
+"trx": "Yemek çok iyi."
+},
+{
+"l": "so",
+"p": "adv",
+"tr": [
+"böyle",
+"öyle",
+"bu kadar"
+],
+"de": "Warum bist du so traurig?",
+"trx": "Neden bu kadar üzgünsün?"
+},
+{
+"l": "von",
+"p": "prep",
+"tr": [
+"-den, -dan",
+"-in, -ın"
+],
+"de": "Ich komme gerade von der Arbeit.",
+"trx": "Şimdi işten geliyorum."
+},
+{
+"l": "hier",
+"p": "adv",
+"tr": [
+"burada"
+],
+"de": "Ich wohne hier.",
+"trx": "Ben burada oturuyorum."
+},
+{
+"l": "all",
+"p": "det",
+"tr": [
+"bütün, tüm"
+],
+"de": "Alle Kinder spielen draußen.",
+"trx": "Bütün çocuklar dışarıda oynuyor."
+},
+{
+"l": "wenn",
+"p": "conj",
+"tr": [
+"eğer",
+"-dığında"
+],
+"de": "Wenn es regnet, bleibe ich zu Hause.",
+"trx": "Yağmur yağarsa evde kalırım."
+},
+{
+"l": "an",
+"p": "prep",
+"tr": [
+"-de, -da (yanında)",
+"-e, -a"
+],
+"de": "Das Bild hängt an der Wand.",
+"trx": "Resim duvarda asılı."
+},
+{
+"l": "kein",
+"p": "pron",
+"tr": [
+"hiç",
+"hiçbir"
+],
+"de": "Ich habe kein Auto.",
+"trx": "Hiç arabam yok."
+},
+{
+"l": "dieser",
+"p": "pron",
+"tr": [
+"bu"
+],
+"de": "Dieser Film ist sehr gut.",
+"trx": "Bu film çok iyi."
+},
+{
+"l": "noch",
+"p": "adv",
+"tr": [
+"hâlâ",
+"daha"
+],
+"de": "Ich habe noch Zeit.",
+"trx": "Hâlâ vaktim var."
+},
+{
+"l": "nur",
+"p": "adv",
+"tr": [
+"sadece"
+],
+"de": "Ich habe nur fünf Euro.",
+"trx": "Sadece beş avrom var."
+},
+{
+"l": "da",
+"p": "adv",
+"tr": [
+"orada",
+"o zaman"
+],
+"de": "Da ist der Bahnhof.",
+"trx": "Tren istasyonu orada."
+},
+{
+"l": "sich",
+"p": "pron",
+"tr": [
+"kendini, kendine"
+],
+"de": "Er wäscht sich.",
+"trx": "O, yıkanıyor."
+},
+{
+"l": "sehr",
+"p": "adv",
+"tr": [
+"çok"
+],
+"de": "Das ist sehr schön.",
+"trx": "Bu çok güzel."
+},
+{
+"l": "viel",
+"p": "det",
+"tr": [
+"çok",
+"birçok"
+],
+"de": "Ich habe viel Arbeit.",
+"trx": "Çok işim var."
+},
+{
+"l": "auch",
+"p": "adv",
+"tr": [
+"de, da",
+"ayrıca"
+],
+"de": "Ich komme auch.",
+"trx": "Ben de geliyorum."
+},
+{
+"l": "um",
+"p": "prep",
+"tr": [
+"etrafında",
+"saat (zaman)"
+],
+"de": "Der Unterricht beginnt um acht Uhr.",
+"trx": "Ders saat sekizde başlıyor."
+},
+{
+"l": "schon",
+"p": "adv",
+"tr": [
+"zaten",
+"çoktan"
+],
+"de": "Ich habe schon gegessen.",
+"trx": "Ben zaten yemek yedim."
+},
+{
+"l": "als",
+"p": "conj",
+"tr": [
+"-dığında",
+"-den (karşılaştırma)"
+],
+"de": "Er ist größer als ich.",
+"trx": "O benden daha uzun."
+},
+{
+"l": "mal",
+"p": "adv",
+"tr": [
+"bir kere",
+"hele"
+],
+"de": "Komm mal her!",
+"trx": "Hele bir buraya gel!"
+},
+{
+"l": "jetzt",
+"p": "adv",
+"tr": [
+"şimdi"
+],
+"de": "Ich habe jetzt keine Zeit.",
+"trx": "Şimdi vaktim yok."
+},
+{
+"l": "aus",
+"p": "prep",
+"tr": [
+"-den, -dan",
+"içinden"
+],
+"de": "Sie kommt aus Spanien.",
+"trx": "O, İspanya'dan geliyor."
+},
+{
+"l": "dann",
+"p": "adv",
+"tr": [
+"sonra",
+"o zaman"
+],
+"de": "Erst essen wir, dann gehen wir spazieren.",
+"trx": "Önce yemek yiyoruz, sonra yürüyüşe çıkıyoruz."
+},
+{
+"l": "doch",
+"p": "particle",
+"tr": [
+"ama",
+"yine de",
+"tabii ki (olumsuz soruya)"
+],
+"de": "Kommst du nicht? Doch!",
+"trx": "Gelmiyor musun? Tabii ki geliyorum!"
+},
+{
+"l": "alles",
+"p": "pron",
+"tr": [
+"her şey"
+],
+"de": "Alles ist in Ordnung.",
+"trx": "Her şey yolunda."
+},
+{
+"l": "nach",
+"p": "prep",
+"tr": [
+"sonra",
+"-e, -a (yön)"
+],
+"de": "Nach dem Essen trinke ich Tee.",
+"trx": "Yemekten sonra çay içerim."
+},
+{
+"l": "oder",
+"p": "conj",
+"tr": [
+"veya, ya da"
+],
+"de": "Möchtest du Tee oder Kaffee?",
+"trx": "Çay mı istersin, kahve mi?"
+},
+{
+"l": "bei",
+"p": "prep",
+"tr": [
+"yanında",
+"-de, -da"
+],
+"de": "Ich wohne bei meinen Eltern.",
+"trx": "Annemle babamın yanında oturuyorum."
+},
+{
+"l": "nichts",
+"p": "pron",
+"tr": [
+"hiçbir şey"
+],
+"de": "Ich habe nichts gesehen.",
+"trx": "Hiçbir şey görmedim."
+},
+{
+"l": "man",
+"p": "pron",
+"tr": [
+"insan (genel özne)"
+],
+"de": "Hier darf man nicht rauchen.",
+"trx": "Burada sigara içilmez."
+},
+{
+"l": "wo",
+"p": "adv",
+"tr": [
+"nerede"
+],
+"de": "Wo wohnst du?",
+"trx": "Nerede oturuyorsun?"
+},
+{
+"l": "mehr",
+"p": "adv",
+"tr": [
+"daha çok",
+"artık (olumsuz)"
+],
+"de": "Ich möchte mehr lernen.",
+"trx": "Daha çok öğrenmek istiyorum."
+},
+{
+"l": "also",
+"p": "adv",
+"tr": [
+"yani",
+"demek ki"
+],
+"de": "Also, wir treffen uns um drei.",
+"trx": "Yani saat üçte buluşuyoruz."
+},
+{
+"l": "wer",
+"p": "pron",
+"tr": [
+"kim"
+],
+"de": "Wer ist das?",
+"trx": "Bu kim?"
+},
+{
+"l": "bitte",
+"p": "adv",
+"tr": [
+"lütfen"
+],
+"de": "Einen Kaffee, bitte.",
+"trx": "Bir kahve lütfen."
+},
+{
+"l": "immer",
+"p": "adv",
+"tr": [
+"her zaman, hep"
+],
+"de": "Er ist immer pünktlich.",
+"trx": "O her zaman dakiktir."
+},
+{
+"l": "vor",
+"p": "prep",
+"tr": [
+"önünde",
+"önce"
+],
+"de": "Ich warte vor dem Kino.",
+"trx": "Sinemanın önünde bekliyorum."
+},
+{
+"l": "ganz",
+"p": "adv",
+"tr": [
+"tamamen",
+"oldukça"
+],
+"de": "Das ist ganz einfach.",
+"trx": "Bu çok kolay."
+},
+{
+"l": "über",
+"p": "prep",
+"tr": [
+"üstünde",
+"hakkında"
+],
+"de": "Wir sprechen über das Wetter.",
+"trx": "Hava hakkında konuşuyoruz."
+},
+{
+"l": "unser",
+"p": "det",
+"tr": [
+"bizim"
+],
+"de": "Unser Haus ist klein.",
+"trx": "Bizim evimiz küçük."
+},
+{
+"l": "warum",
+"p": "adv",
+"tr": [
+"neden, niçin"
+],
+"de": "Warum lernst du Deutsch?",
+"trx": "Neden Almanca öğreniyorsun?"
+},
+{
+"l": "wieder",
+"p": "adv",
+"tr": [
+"yine, tekrar"
+],
+"de": "Morgen regnet es wieder.",
+"trx": "Yarın yine yağmur yağacak."
+},
+{
+"l": "danke",
+"p": "intj",
+"tr": [
+"teşekkürler"
+],
+"de": "Danke für deine Hilfe!",
+"trx": "Yardımın için teşekkürler!"
+},
+{
+"l": "denn",
+"p": "conj",
+"tr": [
+"çünkü"
+],
+"de": "Ich bleibe zu Hause, denn ich bin krank.",
+"trx": "Evde kalıyorum çünkü hastayım."
+},
+{
+"l": "vielleicht",
+"p": "adv",
+"tr": [
+"belki"
+],
+"de": "Vielleicht komme ich später.",
+"trx": "Belki sonra gelirim."
+},
+{
+"l": "anderer",
+"p": "adj",
+"tr": [
+"başka, diğer"
+],
+"de": "Ich möchte einen anderen Tisch.",
+"trx": "Başka bir masa istiyorum."
+},
+{
+"l": "wirklich",
+"p": "adv",
+"tr": [
+"gerçekten"
+],
+"de": "Das ist wirklich lecker.",
+"trx": "Bu gerçekten lezzetli."
+},
+{
+"l": "nie",
+"p": "adv",
+"tr": [
+"asla, hiç"
+],
+"de": "Ich trinke nie Alkohol.",
+"trx": "Hiç alkol içmem."
+},
+{
+"l": "einfach",
+"p": "adj",
+"tr": [
+"kolay",
+"basit"
+],
+"de": "Die Aufgabe ist einfach.",
+"trx": "Ödev kolay."
+},
+{
+"l": "heute",
+"p": "adv",
+"tr": [
+"bugün"
+],
+"de": "Heute ist Montag.",
+"trx": "Bugün pazartesi."
+},
+{
+"l": "weil",
+"p": "conj",
+"tr": [
+"çünkü, -dığı için"
+],
+"de": "Ich komme nicht, weil ich krank bin.",
+"trx": "Hasta olduğum için gelmiyorum."
+},
+{
+"l": "schön",
+"p": "adj",
+"tr": [
+"güzel"
+],
+"de": "Das Wetter ist heute schön.",
+"trx": "Bugün hava güzel."
+},
+{
+"l": "jeder",
+"p": "pron",
+"tr": [
+"her",
+"herkes"
+],
+"de": "Jeder Schüler hat ein Buch.",
+"trx": "Her öğrencinin bir kitabı var."
+},
+{
+"l": "damit",
+"p": "conj",
+"tr": [
+"-sin diye, -mesi için"
+],
+"de": "Ich spreche langsam, damit du mich verstehst.",
+"trx": "Beni anlayasın diye yavaş konuşuyorum."
+},
+{
+"l": "jemand",
+"p": "pron",
+"tr": [
+"biri, birisi"
+],
+"de": "Ist jemand zu Hause?",
+"trx": "Evde biri var mı?"
+},
+{
+"l": "lang",
+"p": "adj",
+"tr": [
+"uzun"
+],
+"de": "Der Winter ist hier sehr lang.",
+"trx": "Burada kış çok uzun sürer."
+},
+{
+"l": "weit",
+"p": "adj",
+"tr": [
+"uzak",
+"geniş"
+],
+"de": "Der Bahnhof ist nicht weit.",
+"trx": "Tren istasyonu uzak değil."
+},
+{
+"l": "nun",
+"p": "adv",
+"tr": [
+"şimdi",
+"peki"
+],
+"de": "Was machen wir nun?",
+"trx": "Şimdi ne yapıyoruz?"
+},
+{
+"l": "gern",
+"p": "adv",
+"tr": [
+"seve seve",
+"severek"
+],
+"de": "Ich koche gern.",
+"trx": "Yemek yapmayı severim."
+},
+{
+"l": "bis",
+"p": "prep",
+"tr": [
+"-e kadar"
+],
+"de": "Der Laden ist bis acht Uhr offen.",
+"trx": "Dükkân saat sekize kadar açık."
+},
+{
+"l": "groß",
+"p": "adj",
+"tr": [
+"büyük",
+"uzun boylu"
+],
+"de": "Berlin ist eine große Stadt.",
+"trx": "Berlin büyük bir şehir."
+},
+{
+"l": "klein",
+"p": "adj",
+"tr": [
+"küçük"
+],
+"de": "Wir haben eine kleine Wohnung.",
+"trx": "Küçük bir dairemiz var."
+},
+{
+"l": "zurück",
+"p": "adv",
+"tr": [
+"geri"
+],
+"de": "Ich bin um sechs Uhr zurück.",
+"trx": "Saat altıda geri dönerim."
+},
+{
+"l": "neu",
+"p": "adj",
+"tr": [
+"yeni"
+],
+"de": "Ich habe ein neues Handy.",
+"trx": "Yeni bir telefonum var."
+},
+{
+"l": "zwei",
+"p": "num",
+"tr": [
+"iki"
+],
+"de": "Ich habe zwei Schwestern.",
+"trx": "İki kız kardeşim var."
+},
+{
+"l": "alt",
+"p": "adj",
+"tr": [
+"yaşlı",
+"eski"
+],
+"de": "Mein Großvater ist sehr alt.",
+"trx": "Büyükbabam çok yaşlı."
+},
+{
+"l": "genau",
+"p": "adv",
+"tr": [
+"tam olarak",
+"aynen"
+],
+"de": "Das ist genau richtig.",
+"trx": "Bu tam olarak doğru."
+},
+{
+"l": "tot",
+"p": "adj",
+"tr": [
+"ölü"
+],
+"de": "Die Pflanze ist tot.",
+"trx": "Bitki ölmüş."
+},
+{
+"l": "lange",
+"p": "adv",
+"tr": [
+"uzun süre"
+],
+"de": "Ich warte schon lange.",
+"trx": "Uzun süredir bekliyorum."
+},
+{
+"l": "klar",
+"p": "adj",
+"tr": [
+"açık, net",
+"anlaşılır"
+],
+"de": "Die Antwort ist klar.",
+"trx": "Cevap açık."
+},
+{
+"l": "gerade",
+"p": "adv",
+"tr": [
+"şu anda",
+"az önce"
+],
+"de": "Ich esse gerade.",
+"trx": "Şu anda yemek yiyorum."
+},
+{
+"l": "morgen",
+"p": "adv",
+"tr": [
+"yarın"
+],
+"de": "Morgen habe ich frei.",
+"trx": "Yarın izinliyim."
+},
+{
+"l": "richtig",
+"p": "adj",
+"tr": [
+"doğru"
+],
+"de": "Deine Antwort ist richtig.",
+"trx": "Cevabın doğru."
+},
+{
+"l": "jung",
+"p": "adj",
+"tr": [
+"genç"
+],
+"de": "Meine Lehrerin ist noch jung.",
+"trx": "Öğretmenim daha genç."
+},
+{
+"l": "ab",
+"p": "prep",
+"tr": [
+"-den itibaren"
+],
+"de": "Ab Montag arbeite ich.",
+"trx": "Pazartesiden itibaren çalışıyorum."
+},
+{
+"l": "durch",
+"p": "prep",
+"tr": [
+"içinden",
+"boyunca"
+],
+"de": "Wir gehen durch den Park.",
+"trx": "Parkın içinden geçiyoruz."
+},
+{
+"l": "wohl",
+"p": "adv",
+"tr": [
+"herhalde, muhtemelen"
+],
+"de": "Er ist wohl krank.",
+"trx": "Herhalde hasta."
+},
+{
+"l": "letzte",
+"p": "adj",
+"tr": [
+"son",
+"geçen"
+],
+"de": "Letzte Woche war ich in Köln.",
+"trx": "Geçen hafta Köln'deydim."
+},
+{
+"l": "gleich",
+"p": "adv",
+"tr": [
+"hemen, birazdan"
+],
+"de": "Ich komme gleich.",
+"trx": "Hemen geliyorum."
+},
+{
+"l": "ob",
+"p": "conj",
+"tr": [
+"-ip -mediğini"
+],
+"de": "Ich weiß nicht, ob er kommt.",
+"trx": "Gelip gelmeyeceğini bilmiyorum."
+},
+{
+"l": "ohne",
+"p": "prep",
+"tr": [
+"-siz, -sız",
+"olmadan"
+],
+"de": "Ich trinke Kaffee ohne Zucker.",
+"trx": "Kahveyi şekersiz içerim."
+},
+{
+"l": "selbst",
+"p": "adv",
+"tr": [
+"bile",
+"kendisi"
+],
+"de": "Das kann ich selbst machen.",
+"trx": "Bunu kendim yapabilirim."
+},
+{
+"l": "recht",
+"p": "adv",
+"tr": [
+"oldukça"
+],
+"de": "Das Zimmer ist recht groß.",
+"trx": "Oda oldukça büyük."
+},
+{
+"l": "nah",
+"p": "adj",
+"tr": [
+"yakın"
+],
+"de": "Die Schule ist ganz nah.",
+"trx": "Okul çok yakın."
+},
+{
+"l": "schnell",
+"p": "adj",
+"tr": [
+"hızlı"
+],
+"de": "Der Zug ist sehr schnell.",
+"trx": "Tren çok hızlı."
+},
+{
+"l": "beide",
+"p": "pron",
+"tr": [
+"her ikisi"
+],
+"de": "Beide Brüder wohnen in Berlin.",
+"trx": "İki erkek kardeş de Berlin'de oturuyor."
+},
+{
+"l": "natürlich",
+"p": "adv",
+"tr": [
+"tabii ki, elbette"
+],
+"de": "Natürlich helfe ich dir.",
+"trx": "Tabii ki sana yardım ederim."
+},
+{
+"l": "spät",
+"p": "adj",
+"tr": [
+"geç"
+],
+"de": "Es ist schon spät.",
+"trx": "Saat epey geç oldu."
+},
+{
+"l": "dort",
+"p": "adv",
+"tr": [
+"orada"
+],
+"de": "Dort ist die Apotheke.",
+"trx": "Eczane orada."
+},
+{
+"l": "weiter",
+"p": "adv",
+"tr": [
+"devam",
+"daha ileri"
+],
+"de": "Bitte lies weiter.",
+"trx": "Lütfen okumaya devam et."
+},
+{
+"l": "niemand",
+"p": "pron",
+"tr": [
+"hiç kimse"
+],
+"de": "Niemand ist zu Hause.",
+"trx": "Evde kimse yok."
+},
+{
+"l": "seit",
+"p": "prep",
+"tr": [
+"-den beri"
+],
+"de": "Ich wohne seit zwei Jahren hier.",
+"trx": "İki yıldır burada oturuyorum."
+},
+{
+"l": "erste",
+"p": "adj",
+"tr": [
+"birinci, ilk"
+],
+"de": "Das ist mein erster Tag hier.",
+"trx": "Bu benim buradaki ilk günüm."
+},
+{
+"l": "gegen",
+"p": "prep",
+"tr": [
+"-e karşı",
+"sularında (zaman)"
+],
+"de": "Ich komme gegen acht Uhr.",
+"trx": "Saat sekiz gibi gelirim."
+},
+{
+"l": "allein",
+"p": "adv",
+"tr": [
+"yalnız, tek başına"
+],
+"de": "Sie wohnt allein.",
+"trx": "Tek başına oturuyor."
+},
+{
+"l": "wegen",
+"p": "prep",
+"tr": [
+"yüzünden, nedeniyle"
+],
+"de": "Wegen des Regens bleiben wir zu Hause.",
+"trx": "Yağmur yüzünden evde kalıyoruz."
+},
+{
+"l": "drei",
+"p": "num",
+"tr": [
+"üç"
+],
+"de": "Wir haben drei Katzen.",
+"trx": "Üç kedimiz var."
+},
+{
+"l": "früh",
+"p": "adj",
+"tr": [
+"erken"
+],
+"de": "Am Morgen ist es noch früh.",
+"trx": "Sabah henüz erken."
+},
+{
+"l": "welcher",
+"p": "det",
+"tr": [
+"hangi"
+],
+"de": "Welcher Bus fährt zum Bahnhof?",
+"trx": "Hangi otobüs istasyona gidiyor?"
+},
+{
+"l": "unter",
+"p": "prep",
+"tr": [
+"altında"
+],
+"de": "Der Hund liegt unter dem Tisch.",
+"trx": "Köpek masanın altında yatıyor."
+},
+{
+"l": "zusammen",
+"p": "adv",
+"tr": [
+"birlikte"
+],
+"de": "Wir essen zusammen.",
+"trx": "Birlikte yemek yiyoruz."
+},
+{
+"l": "echt",
+"p": "adv",
+"tr": [
+"gerçekten"
+],
+"de": "Das ist echt toll!",
+"trx": "Bu gerçekten harika!"
+},
+{
+"l": "wahr",
+"p": "adj",
+"tr": [
+"doğru, gerçek"
+],
+"de": "Ist das wahr?",
+"trx": "Bu doğru mu?"
+},
+{
+"l": "erst",
+"p": "adv",
+"tr": [
+"önce",
+"ancak, daha (zaman)"
+],
+"de": "Ich komme erst um zehn.",
+"trx": "Ancak saat onda gelirim."
+},
+{
+"l": "genug",
+"p": "adv",
+"tr": [
+"yeterince"
+],
+"de": "Ich habe genug gegessen.",
+"trx": "Yeterince yedim."
+},
+{
+"l": "sonst",
+"p": "adv",
+"tr": [
+"yoksa",
+"başka"
+],
+"de": "Beeil dich, sonst verpassen wir den Bus.",
+"trx": "Acele et, yoksa otobüsü kaçırırız."
+},
+{
+"l": "bald",
+"p": "adv",
+"tr": [
+"yakında"
+],
+"de": "Bis bald!",
+"trx": "Görüşmek üzere!"
+},
+{
+"l": "nächster",
+"p": "adj",
+"tr": [
+"bir sonraki",
+"en yakın"
+],
+"de": "Wo ist die nächste Haltestelle?",
+"trx": "En yakın durak nerede?"
+},
+{
+"l": "wenig",
+"p": "adj",
+"tr": [
+"az"
+],
+"de": "Ich habe wenig Zeit.",
+"trx": "Az vaktim var."
+},
+{
+"l": "sofort",
+"p": "adv",
+"tr": [
+"hemen"
+],
+"de": "Komm sofort nach Hause!",
+"trx": "Hemen eve gel!"
+},
+{
+"l": "bevor",
+"p": "conj",
+"tr": [
+"-meden önce"
+],
+"de": "Ich frühstücke, bevor ich arbeite.",
+"trx": "Çalışmadan önce kahvaltı yaparım."
+},
+{
+"l": "einmal",
+"p": "adv",
+"tr": [
+"bir kez",
+"bir zamanlar"
+],
+"de": "Ich war einmal in Wien.",
+"trx": "Bir kez Viyana'da bulundum."
+},
+{
+"l": "wann",
+"p": "adv",
+"tr": [
+"ne zaman"
+],
+"de": "Wann kommst du?",
+"trx": "Ne zaman geliyorsun?"
+},
+{
+"l": "fertig",
+"p": "adj",
+"tr": [
+"hazır",
+"bitmiş"
+],
+"de": "Das Essen ist fertig.",
+"trx": "Yemek hazır."
+},
+{
+"l": "schlecht",
+"p": "adj",
+"tr": [
+"kötü"
+],
+"de": "Das Wetter ist schlecht.",
+"trx": "Hava kötü."
+},
+{
+"l": "wichtig",
+"p": "adj",
+"tr": [
+"önemli"
+],
+"de": "Das ist sehr wichtig.",
+"trx": "Bu çok önemli."
+},
+{
+"l": "hoch",
+"p": "adj",
+"tr": [
+"yüksek"
+],
+"de": "Der Berg ist sehr hoch.",
+"trx": "Dağ çok yüksek."
+},
+{
+"l": "nett",
+"p": "adj",
+"tr": [
+"nazik, sevimli"
+],
+"de": "Deine Freundin ist sehr nett.",
+"trx": "Kız arkadaşın çok sevimli."
+},
+{
+"l": "kurz",
+"p": "adj",
+"tr": [
+"kısa"
+],
+"de": "Der Film ist kurz.",
+"trx": "Film kısa."
+},
+{
+"l": "egal",
+"p": "adj",
+"tr": [
+"fark etmez"
+],
+"de": "Das ist mir egal.",
+"trx": "Bana fark etmez."
+},
+{
+"l": "eigentlich",
+"p": "adv",
+"tr": [
+"aslında"
+],
+"de": "Eigentlich habe ich keine Zeit.",
+"trx": "Aslında vaktim yok."
+},
+{
+"l": "falsch",
+"p": "adj",
+"tr": [
+"yanlış"
+],
+"de": "Die Antwort ist falsch.",
+"trx": "Cevap yanlış."
+},
+{
+"l": "schwer",
+"p": "adj",
+"tr": [
+"ağır",
+"zor"
+],
+"de": "Der Koffer ist schwer.",
+"trx": "Bavul ağır."
+},
+{
+"l": "später",
+"p": "adv",
+"tr": [
+"daha sonra"
+],
+"de": "Wir sprechen später.",
+"trx": "Sonra konuşuruz."
+},
+{
+"l": "heiß",
+"p": "adj",
+"tr": [
+"sıcak"
+],
+"de": "Der Tee ist sehr heiß.",
+"trx": "Çay çok sıcak."
+},
+{
+"l": "bisschen",
+"p": "adv",
+"tr": [
+"biraz"
+],
+"de": "Ich spreche ein bisschen Deutsch.",
+"trx": "Biraz Almanca konuşuyorum."
+},
+{
+"l": "sogar",
+"p": "adv",
+"tr": [
+"hatta, bile"
+],
+"de": "Er spricht sogar Japanisch.",
+"trx": "Japonca bile konuşuyor."
+},
+{
+"l": "voll",
+"p": "adj",
+"tr": [
+"dolu",
+"tok"
+],
+"de": "Der Bus ist voll.",
+"trx": "Otobüs dolu."
+},
+{
+"l": "ruhig",
+"p": "adj",
+"tr": [
+"sakin, sessiz"
+],
+"de": "Unsere Straße ist sehr ruhig.",
+"trx": "Sokağımız çok sakin."
+},
+{
+"l": "fast",
+"p": "adv",
+"tr": [
+"neredeyse"
+],
+"de": "Ich bin fast fertig.",
+"trx": "Neredeyse bitirdim."
+},
+{
+"l": "arm",
+"p": "adj",
+"tr": [
+"fakir",
+"zavallı"
+],
+"de": "Die Familie ist sehr arm.",
+"trx": "Aile çok fakir."
+},
+{
+"l": "ziemlich",
+"p": "adv",
+"tr": [
+"oldukça"
+],
+"de": "Es ist ziemlich kalt heute.",
+"trx": "Bugün hava oldukça soğuk."
+},
+{
+"l": "woher",
+"p": "adv",
+"tr": [
+"nereden"
+],
+"de": "Woher kommst du?",
+"trx": "Nerelisin?"
+},
+{
+"l": "frei",
+"p": "adj",
+"tr": [
+"serbest",
+"boş",
+"özgür"
+],
+"de": "Ist dieser Platz frei?",
+"trx": "Bu yer boş mu?"
+},
+{
+"l": "gestern",
+"p": "adv",
+"tr": [
+"dün"
+],
+"de": "Gestern war ich im Kino.",
+"trx": "Dün sinemadaydım."
+},
+{
+"l": "oben",
+"p": "adv",
+"tr": [
+"yukarıda"
+],
+"de": "Mein Zimmer ist oben.",
+"trx": "Odam yukarıda."
+},
+{
+"l": "endlich",
+"p": "adv",
+"tr": [
+"sonunda"
+],
+"de": "Endlich ist Wochenende!",
+"trx": "Sonunda hafta sonu geldi!"
+},
+{
+"l": "etwa",
+"p": "adv",
+"tr": [
+"yaklaşık"
+],
+"de": "Die Fahrt dauert etwa eine Stunde.",
+"trx": "Yolculuk yaklaşık bir saat sürüyor."
+},
+{
+"l": "anders",
+"p": "adv",
+"tr": [
+"farklı, başka türlü"
+],
+"de": "Heute ist alles anders.",
+"trx": "Bugün her şey farklı."
+},
+{
+"l": "Mann",
+"p": "noun",
+"tr": [
+"adam",
+"koca"
+],
+"de": "Der Mann wartet an der Tür.",
+"trx": "Adam kapıda bekliyor."
+},
+{
+"l": "Zeit",
+"p": "noun",
+"tr": [
+"zaman, vakit"
+],
+"de": "Ich habe heute keine Zeit.",
+"trx": "Bugün vaktim yok."
+},
+{
+"l": "Tag",
+"p": "noun",
+"tr": [
+"gün"
+],
+"de": "Der Tag beginnt mit einem Kaffee.",
+"trx": "Gün bir kahveyle başlıyor."
+},
+{
+"l": "Freund",
+"p": "noun",
+"tr": [
+"arkadaş",
+"erkek arkadaş"
+],
+"de": "Mein Freund heißt Tim.",
+"trx": "Arkadaşımın adı Tim."
+},
+{
+"l": "Haus",
+"p": "noun",
+"tr": [
+"ev"
+],
+"de": "Das Haus hat einen Garten.",
+"trx": "Evin bir bahçesi var."
+},
+{
+"l": "Jahr",
+"p": "noun",
+"tr": [
+"yıl"
+],
+"de": "Das Jahr hat zwölf Monate.",
+"trx": "Yılda on iki ay vardır."
+},
+{
+"l": "Junge",
+"p": "noun",
+"tr": [
+"erkek çocuk, oğlan"
+],
+"de": "Der Junge spielt Fußball.",
+"trx": "Oğlan futbol oynuyor."
+},
+{
+"l": "Kind",
+"p": "noun",
+"tr": [
+"çocuk"
+],
+"de": "Das Kind schläft schon.",
+"trx": "Çocuk çoktan uyudu."
+},
+{
+"l": "Liebe",
+"p": "noun",
+"tr": [
+"aşk",
+"sevgi"
+],
+"de": "Die Liebe ist wichtig im Leben.",
+"trx": "Sevgi hayatta önemlidir."
+},
+{
+"l": "Vater",
+"p": "noun",
+"tr": [
+"baba"
+],
+"de": "Mein Vater arbeitet in einer Bank.",
+"trx": "Babam bir bankada çalışıyor."
+},
+{
+"l": "Morgen",
+"p": "noun",
+"tr": [
+"sabah"
+],
+"de": "Am Morgen trinke ich Tee.",
+"trx": "Sabahları çay içerim."
+},
+{
+"l": "Frage",
+"p": "noun",
+"tr": [
+"soru"
+],
+"de": "Ich habe eine Frage.",
+"trx": "Bir sorum var."
+},
+{
+"l": "Geld",
+"p": "noun",
+"tr": [
+"para"
+],
+"de": "Ich habe kein Geld dabei.",
+"trx": "Yanımda para yok."
+},
+{
+"l": "Mutter",
+"p": "noun",
+"tr": [
+"anne"
+],
+"de": "Meine Mutter kocht sehr gut.",
+"trx": "Annem çok iyi yemek yapar."
+},
+{
+"l": "Arbeit",
+"p": "noun",
+"tr": [
+"iş",
+"çalışma"
+],
+"de": "Die Arbeit beginnt um acht.",
+"trx": "İş saat sekizde başlıyor."
+},
+{
+"l": "Mensch",
+"p": "noun",
+"tr": [
+"insan"
+],
+"de": "Jeder Mensch braucht Freunde.",
+"trx": "Her insanın arkadaşa ihtiyacı vardır."
+},
+{
+"l": "Name",
+"p": "noun",
+"tr": [
+"ad, isim"
+],
+"de": "Wie ist Ihr Name?",
+"trx": "Adınız nedir?"
+},
+{
+"l": "Nacht",
+"p": "noun",
+"tr": [
+"gece"
+],
+"de": "Gute Nacht!",
+"trx": "İyi geceler!"
+},
+{
+"l": "Herr",
+"p": "noun",
+"tr": [
+"bay, bey"
+],
+"de": "Herr Müller ist unser Lehrer.",
+"trx": "Bay Müller bizim öğretmenimiz."
+},
+{
+"l": "Sache",
+"p": "noun",
+"tr": [
+"şey",
+"iş, mesele"
+],
+"de": "Das ist eine wichtige Sache.",
+"trx": "Bu önemli bir mesele."
+},
+{
+"l": "Ding",
+"p": "noun",
+"tr": [
+"şey, nesne"
+],
+"de": "Was ist das für ein Ding?",
+"trx": "Bu ne biçim bir şey?"
+},
+{
+"l": "Problem",
+"p": "noun",
+"tr": [
+"sorun, problem"
+],
+"de": "Kein Problem!",
+"trx": "Sorun değil!"
+},
+{
+"l": "Abend",
+"p": "noun",
+"tr": [
+"akşam"
+],
+"de": "Am Abend sehe ich fern.",
+"trx": "Akşamları televizyon izlerim."
+},
+{
+"l": "Spiel",
+"p": "noun",
+"tr": [
+"oyun",
+"maç"
+],
+"de": "Das Spiel beginnt um drei Uhr.",
+"trx": "Maç saat üçte başlıyor."
+},
+{
+"l": "Mädchen",
+"p": "noun",
+"tr": [
+"kız çocuk"
+],
+"de": "Das Mädchen liest ein Buch.",
+"trx": "Kız bir kitap okuyor."
+},
+{
+"l": "Welt",
+"p": "noun",
+"tr": [
+"dünya"
+],
+"de": "Ich möchte die Welt sehen.",
+"trx": "Dünyayı görmek istiyorum."
+},
+{
+"l": "Angst",
+"p": "noun",
+"tr": [
+"korku"
+],
+"de": "Ich habe Angst vor Hunden.",
+"trx": "Köpeklerden korkarım."
+},
+{
+"l": "Hand",
+"p": "noun",
+"tr": [
+"el"
+],
+"de": "Gib mir deine Hand.",
+"trx": "Bana elini ver."
+},
+{
+"l": "Familie",
+"p": "noun",
+"tr": [
+"aile"
+],
+"de": "Meine Familie wohnt in Ankara.",
+"trx": "Ailem Ankara'da oturuyor."
+},
+{
+"l": "Sohn",
+"p": "noun",
+"tr": [
+"oğul"
+],
+"de": "Ihr Sohn ist fünf Jahre alt.",
+"trx": "Oğlu beş yaşında."
+},
+{
+"l": "Bruder",
+"p": "noun",
+"tr": [
+"erkek kardeş",
+"ağabey"
+],
+"de": "Mein Bruder studiert in Köln.",
+"trx": "Erkek kardeşim Köln'de okuyor."
+},
+{
+"l": "Musik",
+"p": "noun",
+"tr": [
+"müzik"
+],
+"de": "Ich höre gern laute Musik.",
+"trx": "Yüksek sesle müzik dinlemeyi severim."
+},
+{
+"l": "Stunde",
+"p": "noun",
+"tr": [
+"saat (süre)"
+],
+"de": "Der Film dauert zwei Stunden.",
+"trx": "Film iki saat sürüyor."
+},
+{
+"l": "Woche",
+"p": "noun",
+"tr": [
+"hafta"
+],
+"de": "Die Woche hat sieben Tage.",
+"trx": "Haftada yedi gün vardır."
+},
+{
+"l": "Auge",
+"p": "noun",
+"tr": [
+"göz"
+],
+"de": "Sie hat blaue Augen.",
+"trx": "Onun mavi gözleri var."
+},
+{
+"l": "Minute",
+"p": "noun",
+"tr": [
+"dakika"
+],
+"de": "Ich komme in fünf Minuten.",
+"trx": "Beş dakika içinde geliyorum."
+},
+{
+"l": "Hilfe",
+"p": "noun",
+"tr": [
+"yardım"
+],
+"de": "Danke für die Hilfe!",
+"trx": "Yardım için teşekkürler!"
+},
+{
+"l": "Baby",
+"p": "noun",
+"tr": [
+"bebek"
+],
+"de": "Das Baby schläft.",
+"trx": "Bebek uyuyor."
+},
+{
+"l": "Uhr",
+"p": "noun",
+"tr": [
+"saat (alet)",
+"saat (zaman)"
+],
+"de": "Wie viel Uhr ist es?",
+"trx": "Saat kaç?"
+},
+{
+"l": "Ende",
+"p": "noun",
+"tr": [
+"son"
+],
+"de": "Das Ende des Films war traurig.",
+"trx": "Filmin sonu üzücüydü."
+},
+{
+"l": "Kopf",
+"p": "noun",
+"tr": [
+"baş, kafa"
+],
+"de": "Mein Kopf tut weh.",
+"trx": "Başım ağrıyor."
+},
+{
+"l": "Stadt",
+"p": "noun",
+"tr": [
+"şehir"
+],
+"de": "Die Stadt ist sehr schön.",
+"trx": "Şehir çok güzel."
+},
+{
+"l": "Auto",
+"p": "noun",
+"tr": [
+"araba"
+],
+"de": "Das Auto ist neu.",
+"trx": "Araba yeni."
+},
+{
+"l": "Wort",
+"p": "noun",
+"tr": [
+"kelime",
+"söz"
+],
+"de": "Dieses Wort ist neu für mich.",
+"trx": "Bu kelime benim için yeni."
+},
+{
+"l": "Grund",
+"p": "noun",
+"tr": [
+"neden, sebep"
+],
+"de": "Was ist der Grund?",
+"trx": "Sebebi nedir?"
+},
+{
+"l": "Tür",
+"p": "noun",
+"tr": [
+"kapı"
+],
+"de": "Die Tür ist offen.",
+"trx": "Kapı açık."
+},
+{
+"l": "Glück",
+"p": "noun",
+"tr": [
+"şans",
+"mutluluk"
+],
+"de": "Viel Glück bei der Prüfung!",
+"trx": "Sınavda bol şans!"
+},
+{
+"l": "Land",
+"p": "noun",
+"tr": [
+"ülke",
+"kırsal"
+],
+"de": "Deutschland ist ein großes Land.",
+"trx": "Almanya büyük bir ülke."
+},
+{
+"l": "Schwester",
+"p": "noun",
+"tr": [
+"kız kardeş",
+"abla"
+],
+"de": "Meine Schwester ist Ärztin.",
+"trx": "Kız kardeşim doktor."
+},
+{
+"l": "Idee",
+"p": "noun",
+"tr": [
+"fikir"
+],
+"de": "Das ist eine gute Idee.",
+"trx": "Bu iyi bir fikir."
+},
+{
+"l": "Tochter",
+"p": "noun",
+"tr": [
+"kız evlat"
+],
+"de": "Unsere Tochter geht in die Schule.",
+"trx": "Kızımız okula gidiyor."
+},
+{
+"l": "Teil",
+"p": "noun",
+"tr": [
+"parça, kısım"
+],
+"de": "Der erste Teil ist einfach.",
+"trx": "İlk kısım kolay."
+},
+{
+"l": "Polizei",
+"p": "noun",
+"tr": [
+"polis (kurum)"
+],
+"de": "Die Polizei kommt sofort.",
+"trx": "Polis hemen geliyor."
+},
+{
+"l": "Geschichte",
+"p": "noun",
+"tr": [
+"hikâye",
+"tarih"
+],
+"de": "Die Geschichte ist sehr spannend.",
+"trx": "Hikâye çok heyecanlı."
+},
+{
+"l": "Job",
+"p": "noun",
+"tr": [
+"iş"
+],
+"de": "Ich suche einen neuen Job.",
+"trx": "Yeni bir iş arıyorum."
+},
+{
+"l": "Mama",
+"p": "noun",
+"tr": [
+"anne (samimi)"
+],
+"de": "Mama, ich habe Hunger!",
+"trx": "Anne, acıktım!"
+},
+{
+"l": "Art",
+"p": "noun",
+"tr": [
+"tür, çeşit",
+"tarz"
+],
+"de": "Welche Art Musik hörst du?",
+"trx": "Ne tür müzik dinliyorsun?"
+},
+{
+"l": "Seite",
+"p": "noun",
+"tr": [
+"sayfa",
+"taraf"
+],
+"de": "Lest bitte die Seite zehn.",
+"trx": "Lütfen onuncu sayfayı okuyun."
+},
+{
+"l": "Ort",
+"p": "noun",
+"tr": [
+"yer"
+],
+"de": "Das ist ein schöner Ort.",
+"trx": "Burası güzel bir yer."
+},
+{
+"l": "Plan",
+"p": "noun",
+"tr": [
+"plan"
+],
+"de": "Hast du einen Plan für morgen?",
+"trx": "Yarın için bir planın var mı?"
+},
+{
+"l": "Arm",
+"p": "noun",
+"tr": [
+"kol"
+],
+"de": "Mein Arm tut weh.",
+"trx": "Kolum ağrıyor."
+},
+{
+"l": "Wasser",
+"p": "noun",
+"tr": [
+"su"
+],
+"de": "Ein Glas Wasser, bitte.",
+"trx": "Bir bardak su lütfen."
+},
+{
+"l": "Chance",
+"p": "noun",
+"tr": [
+"fırsat, şans"
+],
+"de": "Das ist deine Chance.",
+"trx": "Bu senin fırsatın."
+},
+{
+"l": "Wahrheit",
+"p": "noun",
+"tr": [
+"gerçek, hakikat"
+],
+"de": "Sag mir die Wahrheit.",
+"trx": "Bana gerçeği söyle."
+},
+{
+"l": "Spaß",
+"p": "noun",
+"tr": [
+"eğlence",
+"şaka"
+],
+"de": "Das macht Spaß!",
+"trx": "Bu eğlenceli!"
+},
+{
+"l": "Zimmer",
+"p": "noun",
+"tr": [
+"oda"
+],
+"de": "Mein Zimmer ist klein.",
+"trx": "Odam küçük."
+},
+{
+"l": "Bett",
+"p": "noun",
+"tr": [
+"yatak"
+],
+"de": "Das Bett ist sehr bequem.",
+"trx": "Yatak çok rahat."
+},
+{
+"l": "Gesicht",
+"p": "noun",
+"tr": [
+"yüz, surat"
+],
+"de": "Sie hat ein freundliches Gesicht.",
+"trx": "Güler yüzlü biri."
+},
+{
+"l": "Hund",
+"p": "noun",
+"tr": [
+"köpek"
+],
+"de": "Der Hund bellt laut.",
+"trx": "Köpek yüksek sesle havlıyor."
+},
+{
+"l": "Schule",
+"p": "noun",
+"tr": [
+"okul"
+],
+"de": "Die Schule beginnt um acht Uhr.",
+"trx": "Okul saat sekizde başlıyor."
+},
+{
+"l": "Film",
+"p": "noun",
+"tr": [
+"film"
+],
+"de": "Der Film war sehr lustig.",
+"trx": "Film çok komikti."
+},
+{
+"l": "Gefühl",
+"p": "noun",
+"tr": [
+"duygu, his"
+],
+"de": "Ich habe ein gutes Gefühl.",
+"trx": "İçimde iyi bir his var."
+},
+{
+"l": "Buch",
+"p": "noun",
+"tr": [
+"kitap"
+],
+"de": "Das Buch ist sehr interessant.",
+"trx": "Kitap çok ilginç."
+},
+{
+"l": "Platz",
+"p": "noun",
+"tr": [
+"yer",
+"meydan"
+],
+"de": "Ist hier noch ein Platz frei?",
+"trx": "Burada boş bir yer var mı?"
+},
+{
+"l": "Arzt",
+"p": "noun",
+"tr": [
+"doktor, hekim (erkek)"
+],
+"de": "Der Arzt kommt gleich.",
+"trx": "Doktor birazdan geliyor."
+},
+{
+"l": "Nummer",
+"p": "noun",
+"tr": [
+"numara"
+],
+"de": "Wie ist deine Nummer?",
+"trx": "Numaran kaç?"
+},
+{
+"l": "Papa",
+"p": "noun",
+"tr": [
+"baba (samimi)"
+],
+"de": "Papa liest die Zeitung.",
+"trx": "Babam gazete okuyor."
+},
+{
+"l": "Traum",
+"p": "noun",
+"tr": [
+"rüya",
+"hayal"
+],
+"de": "Ich hatte einen schönen Traum.",
+"trx": "Güzel bir rüya gördüm."
+},
+{
+"l": "Feuer",
+"p": "noun",
+"tr": [
+"ateş",
+"yangın"
+],
+"de": "Das Feuer ist sehr heiß.",
+"trx": "Ateş çok sıcak."
+},
+{
+"l": "Telefon",
+"p": "noun",
+"tr": [
+"telefon"
+],
+"de": "Das Telefon klingelt.",
+"trx": "Telefon çalıyor."
+},
+{
+"l": "Fehler",
+"p": "noun",
+"tr": [
+"hata, yanlış"
+],
+"de": "Ich mache viele Fehler.",
+"trx": "Çok hata yapıyorum."
+},
+{
+"l": "Antwort",
+"p": "noun",
+"tr": [
+"cevap"
+],
+"de": "Die Antwort ist richtig.",
+"trx": "Cevap doğru."
+},
+{
+"l": "Straße",
+"p": "noun",
+"tr": [
+"sokak, cadde",
+"yol"
+],
+"de": "Die Straße ist sehr lang.",
+"trx": "Sokak çok uzun."
+},
+{
+"l": "Dame",
+"p": "noun",
+"tr": [
+"hanımefendi, bayan"
+],
+"de": "Die Dame trägt einen Hut.",
+"trx": "Hanımefendi şapka takıyor."
+},
+{
+"l": "Büro",
+"p": "noun",
+"tr": [
+"ofis, büro"
+],
+"de": "Das Büro ist im ersten Stock.",
+"trx": "Ofis birinci katta."
+},
+{
+"l": "Bild",
+"p": "noun",
+"tr": [
+"resim",
+"fotoğraf"
+],
+"de": "Das Bild hängt an der Wand.",
+"trx": "Resim duvarda asılı."
+},
+{
+"l": "Stück",
+"p": "noun",
+"tr": [
+"parça",
+"adet"
+],
+"de": "Ich möchte ein Stück Kuchen.",
+"trx": "Bir dilim pasta istiyorum."
+},
+{
+"l": "Geschäft",
+"p": "noun",
+"tr": [
+"dükkân, mağaza",
+"iş"
+],
+"de": "Das Geschäft ist heute geschlossen.",
+"trx": "Dükkân bugün kapalı."
+},
+{
+"l": "Gefahr",
+"p": "noun",
+"tr": [
+"tehlike"
+],
+"de": "Hier besteht keine Gefahr.",
+"trx": "Burada tehlike yok."
+},
+{
+"l": "Million",
+"p": "noun",
+"tr": [
+"milyon"
+],
+"de": "Die Stadt hat eine Million Einwohner.",
+"trx": "Şehrin bir milyon sakini var."
+},
+{
+"l": "Licht",
+"p": "noun",
+"tr": [
+"ışık"
+],
+"de": "Mach bitte das Licht an.",
+"trx": "Lütfen ışığı aç."
+},
+{
+"l": "Besuch",
+"p": "noun",
+"tr": [
+"ziyaret",
+"misafir"
+],
+"de": "Am Sonntag bekommen wir Besuch.",
+"trx": "Pazar günü misafirimiz geliyor."
+},
+{
+"l": "Ei",
+"p": "noun",
+"tr": [
+"yumurta"
+],
+"de": "Ich esse ein Ei zum Frühstück.",
+"trx": "Kahvaltıda bir yumurta yerim."
+},
+{
+"l": "Luft",
+"p": "noun",
+"tr": [
+"hava"
+],
+"de": "Die Luft ist hier sehr frisch.",
+"trx": "Burada hava çok temiz."
+},
+{
+"l": "Kaffee",
+"p": "noun",
+"tr": [
+"kahve"
+],
+"de": "Der Kaffee ist zu heiß.",
+"trx": "Kahve çok sıcak."
+},
+{
+"l": "Party",
+"p": "noun",
+"tr": [
+"parti"
+],
+"de": "Die Party beginnt um neun.",
+"trx": "Parti saat dokuzda başlıyor."
+},
+{
+"l": "Person",
+"p": "noun",
+"tr": [
+"kişi"
+],
+"de": "Der Tisch ist für vier Personen.",
+"trx": "Masa dört kişilik."
+},
+{
+"l": "Zahl",
+"p": "noun",
+"tr": [
+"sayı"
+],
+"de": "Die Zahl sieben ist meine Glückszahl.",
+"trx": "Yedi sayısı benim şans sayım."
+},
+{
+"l": "Fuß",
+"p": "noun",
+"tr": [
+"ayak"
+],
+"de": "Ich gehe zu Fuß zur Schule.",
+"trx": "Okula yürüyerek gidiyorum."
+},
+{
+"l": "Erde",
+"p": "noun",
+"tr": [
+"toprak",
+"Dünya"
+],
+"de": "Die Erde ist rund.",
+"trx": "Dünya yuvarlaktır."
+},
+{
+"l": "Reis",
+"p": "noun",
+"tr": [
+"pirinç",
+"pilav"
+],
+"de": "Wir essen heute Reis mit Gemüse.",
+"trx": "Bugün sebzeli pilav yiyoruz."
+},
+{
+"l": "Pferd",
+"p": "noun",
+"tr": [
+"at"
+],
+"de": "Das Pferd läuft schnell.",
+"trx": "At hızlı koşuyor."
+},
+{
+"l": "Wein",
+"p": "noun",
+"tr": [
+"şarap"
+],
+"de": "Der Wein kommt aus Italien.",
+"trx": "Şarap İtalya'dan geliyor."
+},
+{
+"l": "Onkel",
+"p": "noun",
+"tr": [
+"amca",
+"dayı"
+],
+"de": "Mein Onkel wohnt in Bremen.",
+"trx": "Amcam Bremen'de oturuyor."
+},
+{
+"l": "Witz",
+"p": "noun",
+"tr": [
+"fıkra",
+"şaka"
+],
+"de": "Der Witz ist nicht lustig.",
+"trx": "Fıkra komik değil."
+},
+{
+"l": "Krankenhaus",
+"p": "noun",
+"tr": [
+"hastane"
+],
+"de": "Das Krankenhaus ist in der Nähe.",
+"trx": "Hastane yakında."
+},
+{
+"l": "Reise",
+"p": "noun",
+"tr": [
+"yolculuk, seyahat"
+],
+"de": "Gute Reise!",
+"trx": "İyi yolculuklar!"
+},
+{
+"l": "Schlüssel",
+"p": "noun",
+"tr": [
+"anahtar"
+],
+"de": "Der Schlüssel liegt auf dem Tisch.",
+"trx": "Anahtar masanın üstünde."
+},
+{
+"l": "Wohnung",
+"p": "noun",
+"tr": [
+"daire, ev"
+],
+"de": "Die Wohnung hat drei Zimmer.",
+"trx": "Dairenin üç odası var."
+},
+{
+"l": "Bein",
+"p": "noun",
+"tr": [
+"bacak"
+],
+"de": "Mein Bein tut weh.",
+"trx": "Bacağım ağrıyor."
+},
+{
+"l": "Regel",
+"p": "noun",
+"tr": [
+"kural"
+],
+"de": "Die Regel ist einfach.",
+"trx": "Kural basit."
+},
+{
+"l": "Team",
+"p": "noun",
+"tr": [
+"takım, ekip"
+],
+"de": "Unser Team gewinnt.",
+"trx": "Takımımız kazanıyor."
+},
+{
+"l": "Ziel",
+"p": "noun",
+"tr": [
+"hedef",
+"varış yeri"
+],
+"de": "Mein Ziel ist ein guter Job.",
+"trx": "Hedefim iyi bir iş."
+},
+{
+"l": "Klasse",
+"p": "noun",
+"tr": [
+"sınıf"
+],
+"de": "Die Klasse hat zwanzig Schüler.",
+"trx": "Sınıfta yirmi öğrenci var."
+},
+{
+"l": "Karte",
+"p": "noun",
+"tr": [
+"kart",
+"bilet",
+"harita"
+],
+"de": "Ich zahle mit Karte.",
+"trx": "Kartla ödüyorum."
+},
+{
+"l": "Gedanke",
+"p": "noun",
+"tr": [
+"düşünce"
+],
+"de": "Das ist ein guter Gedanke.",
+"trx": "Bu iyi bir düşünce."
+},
+{
+"l": "Handy",
+"p": "noun",
+"tr": [
+"cep telefonu"
+],
+"de": "Mein Handy ist kaputt.",
+"trx": "Telefonum bozuk."
+},
+{
+"l": "Tier",
+"p": "noun",
+"tr": [
+"hayvan"
+],
+"de": "Welches Tier magst du?",
+"trx": "Hangi hayvanı seversin?"
+},
+{
+"l": "Raum",
+"p": "noun",
+"tr": [
+"oda",
+"alan"
+],
+"de": "Der Raum ist hell.",
+"trx": "Oda aydınlık."
+},
+{
+"l": "Mund",
+"p": "noun",
+"tr": [
+"ağız"
+],
+"de": "Mach den Mund auf.",
+"trx": "Ağzını aç."
+},
+{
+"l": "Brief",
+"p": "noun",
+"tr": [
+"mektup"
+],
+"de": "Der Brief ist von meiner Oma.",
+"trx": "Mektup büyükannemden."
+},
+{
+"l": "Meinung",
+"p": "noun",
+"tr": [
+"fikir, görüş"
+],
+"de": "Was ist deine Meinung?",
+"trx": "Senin fikrin ne?"
+},
+{
+"l": "Hotel",
+"p": "noun",
+"tr": [
+"otel"
+],
+"de": "Das Hotel liegt am Meer.",
+"trx": "Otel deniz kenarında."
+},
+{
+"l": "Tisch",
+"p": "noun",
+"tr": [
+"masa"
+],
+"de": "Der Tisch ist aus Holz.",
+"trx": "Masa ahşaptan."
+},
+{
+"l": "Anfang",
+"p": "noun",
+"tr": [
+"başlangıç"
+],
+"de": "Am Anfang war alles schwer.",
+"trx": "Başta her şey zordu."
+},
+{
+"l": "Geschenk",
+"p": "noun",
+"tr": [
+"hediye"
+],
+"de": "Das Geschenk ist für dich.",
+"trx": "Hediye senin için."
+},
+{
+"l": "Zug",
+"p": "noun",
+"tr": [
+"tren"
+],
+"de": "Der Zug kommt pünktlich.",
+"trx": "Tren zamanında geliyor."
+},
+{
+"l": "Kleid",
+"p": "noun",
+"tr": [
+"elbise"
+],
+"de": "Das Kleid ist sehr schön.",
+"trx": "Elbise çok güzel."
+},
+{
+"l": "Fenster",
+"p": "noun",
+"tr": [
+"pencere"
+],
+"de": "Das Fenster ist offen.",
+"trx": "Pencere açık."
+},
+{
+"l": "Vogel",
+"p": "noun",
+"tr": [
+"kuş"
+],
+"de": "Der Vogel singt.",
+"trx": "Kuş ötüyor."
+},
+{
+"l": "Bier",
+"p": "noun",
+"tr": [
+"bira"
+],
+"de": "Ein Bier, bitte.",
+"trx": "Bir bira lütfen."
+},
+{
+"l": "Preis",
+"p": "noun",
+"tr": [
+"fiyat",
+"ödül"
+],
+"de": "Der Preis ist zu hoch.",
+"trx": "Fiyat çok yüksek."
+},
+{
+"l": "Unfall",
+"p": "noun",
+"tr": [
+"kaza"
+],
+"de": "Der Unfall war gestern Abend.",
+"trx": "Kaza dün akşam oldu."
+},
+{
+"l": "Katze",
+"p": "noun",
+"tr": [
+"kedi"
+],
+"de": "Die Katze schläft auf dem Sofa.",
+"trx": "Kedi kanepede uyuyor."
+},
+{
+"l": "Schuh",
+"p": "noun",
+"tr": [
+"ayakkabı"
+],
+"de": "Der Schuh ist zu klein.",
+"trx": "Ayakkabı çok küçük."
+},
+{
+"l": "Firma",
+"p": "noun",
+"tr": [
+"şirket, firma"
+],
+"de": "Die Firma hat hundert Mitarbeiter.",
+"trx": "Şirketin yüz çalışanı var."
+},
+{
+"l": "Gast",
+"p": "noun",
+"tr": [
+"misafir, konuk"
+],
+"de": "Der Gast kommt aus Frankreich.",
+"trx": "Misafir Fransa'dan geliyor."
+},
+{
+"l": "Richtung",
+"p": "noun",
+"tr": [
+"yön"
+],
+"de": "In welche Richtung gehen wir?",
+"trx": "Hangi yöne gidiyoruz?"
+},
+{
+"l": "Ohr",
+"p": "noun",
+"tr": [
+"kulak"
+],
+"de": "Mein Ohr tut weh.",
+"trx": "Kulağım ağrıyor."
+},
+{
+"l": "Beispiel",
+"p": "noun",
+"tr": [
+"örnek"
+],
+"de": "Kannst du ein Beispiel geben?",
+"trx": "Bir örnek verebilir misin?"
+},
+{
+"l": "Kamera",
+"p": "noun",
+"tr": [
+"kamera",
+"fotoğraf makinesi"
+],
+"de": "Die Kamera ist neu.",
+"trx": "Fotoğraf makinesi yeni."
+},
+{
+"l": "Bank",
+"p": "noun",
+"tr": [
+"banka",
+"bank (oturak)"
+],
+"de": "Die Bank ist am Montag geöffnet.",
+"trx": "Banka pazartesi açık.",
+"pl": "Banken"
+},
+{
+"l": "Flugzeug",
+"p": "noun",
+"tr": [
+"uçak"
+],
+"de": "Das Flugzeug landet um zehn Uhr.",
+"trx": "Uçak saat onda iniyor."
+},
+{
+"l": "Tante",
+"p": "noun",
+"tr": [
+"teyze",
+"hala"
+],
+"de": "Meine Tante wohnt in Wien.",
+"trx": "Teyzem Viyana'da oturuyor."
+},
+{
+"l": "Liste",
+"p": "noun",
+"tr": [
+"liste"
+],
+"de": "Ich schreibe eine Liste.",
+"trx": "Bir liste yazıyorum."
+},
+{
+"l": "Wochenende",
+"p": "noun",
+"tr": [
+"hafta sonu"
+],
+"de": "Am Wochenende schlafe ich lange.",
+"trx": "Hafta sonları geç kalkarım."
+},
+{
+"l": "Papier",
+"p": "noun",
+"tr": [
+"kâğıt"
+],
+"de": "Hast du ein Blatt Papier?",
+"trx": "Bir yaprak kâğıdın var mı?"
+},
+{
+"l": "Abendessen",
+"p": "noun",
+"tr": [
+"akşam yemeği"
+],
+"de": "Das Abendessen ist fertig.",
+"trx": "Akşam yemeği hazır."
+},
+{
+"l": "Frühstück",
+"p": "noun",
+"tr": [
+"kahvaltı"
+],
+"de": "Das Frühstück ist um sieben Uhr.",
+"trx": "Kahvaltı saat yedide."
+},
+{
+"l": "Insel",
+"p": "noun",
+"tr": [
+"ada"
+],
+"de": "Die Insel ist sehr klein.",
+"trx": "Ada çok küçük."
+},
+{
+"l": "Nachbar",
+"p": "noun",
+"tr": [
+"komşu (erkek)"
+],
+"de": "Unser Nachbar ist sehr nett.",
+"trx": "Komşumuz çok nazik."
+},
+{
+"l": "Meer",
+"p": "noun",
+"tr": [
+"deniz"
+],
+"de": "Im Sommer fahren wir ans Meer.",
+"trx": "Yazın denize gidiyoruz."
+},
+{
+"l": "See",
+"p": "noun",
+"tr": [
+"göl"
+],
+"de": "Der See ist sehr tief.",
+"trx": "Göl çok derin."
+},
+{
+"l": "Farbe",
+"p": "noun",
+"tr": [
+"renk",
+"boya"
+],
+"de": "Welche Farbe magst du?",
+"trx": "Hangi rengi seversin?"
+},
+{
+"l": "Fernsehen",
+"p": "noun",
+"tr": [
+"televizyon (yayın)"
+],
+"de": "Im Fernsehen läuft ein guter Film.",
+"trx": "Televizyonda güzel bir film var."
+},
+{
+"l": "Zahn",
+"p": "noun",
+"tr": [
+"diş"
+],
+"de": "Mein Zahn tut weh.",
+"trx": "Dişim ağrıyor."
+},
+{
+"l": "Bus",
+"p": "noun",
+"tr": [
+"otobüs"
+],
+"de": "Der Bus kommt in zehn Minuten.",
+"trx": "Otobüs on dakika içinde geliyor."
+},
+{
+"l": "Fleisch",
+"p": "noun",
+"tr": [
+"et"
+],
+"de": "Ich esse kein Fleisch.",
+"trx": "Et yemem."
+},
+{
+"l": "Brücke",
+"p": "noun",
+"tr": [
+"köprü"
+],
+"de": "Die Brücke ist sehr alt.",
+"trx": "Köprü çok eski."
+},
+{
+"l": "Restaurant",
+"p": "noun",
+"tr": [
+"restoran"
+],
+"de": "Das Restaurant ist heute voll.",
+"trx": "Restoran bugün dolu."
+},
+{
+"l": "Oma",
+"p": "noun",
+"tr": [
+"büyükanne, nine"
+],
+"de": "Meine Oma backt einen Kuchen.",
+"trx": "Büyükannem kek yapıyor."
+},
+{
+"l": "Opa",
+"p": "noun",
+"tr": [
+"büyükbaba, dede"
+],
+"de": "Mein Opa erzählt gern Geschichten.",
+"trx": "Dedem hikâye anlatmayı sever."
+},
+{
+"l": "Dach",
+"p": "noun",
+"tr": [
+"çatı"
+],
+"de": "Die Katze sitzt auf dem Dach.",
+"trx": "Kedi çatıda oturuyor."
+},
+{
+"l": "Thema",
+"p": "noun",
+"tr": [
+"konu"
+],
+"de": "Das Thema ist sehr interessant.",
+"trx": "Konu çok ilginç."
+},
+{
+"l": "Pause",
+"p": "noun",
+"tr": [
+"ara, mola"
+],
+"de": "Wir machen eine kurze Pause.",
+"trx": "Kısa bir ara veriyoruz."
+},
+{
+"l": "Fluss",
+"p": "noun",
+"tr": [
+"nehir"
+],
+"de": "Der Fluss fließt durch die Stadt.",
+"trx": "Nehir şehrin içinden akıyor."
+},
+{
+"l": "Großvater",
+"p": "noun",
+"tr": [
+"büyükbaba"
+],
+"de": "Mein Großvater ist achtzig Jahre alt.",
+"trx": "Büyükbabam seksen yaşında."
+},
+{
+"l": "Großmutter",
+"p": "noun",
+"tr": [
+"büyükanne"
+],
+"de": "Meine Großmutter wohnt bei uns.",
+"trx": "Büyükannem bizimle oturuyor."
+},
+{
+"l": "Datum",
+"p": "noun",
+"tr": [
+"tarih (gün)"
+],
+"de": "Welches Datum ist heute?",
+"trx": "Bugün ayın kaçı?"
+},
+{
+"l": "Sommer",
+"p": "noun",
+"tr": [
+"yaz"
+],
+"de": "Im Sommer ist es heiß.",
+"trx": "Yazın hava sıcak olur."
+},
+{
+"l": "Winter",
+"p": "noun",
+"tr": [
+"kış"
+],
+"de": "Der Winter ist kalt.",
+"trx": "Kış soğuktur."
+},
+{
+"l": "Frühling",
+"p": "noun",
+"tr": [
+"ilkbahar"
+],
+"de": "Im Frühling blühen die Blumen.",
+"trx": "İlkbaharda çiçekler açar."
+},
+{
+"l": "Herbst",
+"p": "noun",
+"tr": [
+"sonbahar"
+],
+"de": "Der Herbst ist oft regnerisch.",
+"trx": "Sonbahar çoğu zaman yağmurludur."
+},
+{
+"l": "Kurs",
+"p": "noun",
+"tr": [
+"kurs"
+],
+"de": "Der Kurs dauert drei Monate.",
+"trx": "Kurs üç ay sürüyor."
+},
+{
+"l": "Urlaub",
+"p": "noun",
+"tr": [
+"tatil",
+"izin"
+],
+"de": "Im August mache ich Urlaub.",
+"trx": "Ağustosta tatil yapıyorum."
+},
+{
+"l": "Bad",
+"p": "noun",
+"tr": [
+"banyo"
+],
+"de": "Das Bad ist neben der Küche.",
+"trx": "Banyo mutfağın yanında."
+},
+{
+"l": "Garten",
+"p": "noun",
+"tr": [
+"bahçe"
+],
+"de": "Die Kinder spielen im Garten.",
+"trx": "Çocuklar bahçede oynuyor."
+},
+{
+"l": "Schüler",
+"p": "noun",
+"tr": [
+"öğrenci (okul, erkek)"
+],
+"de": "Der Schüler macht seine Hausaufgaben.",
+"trx": "Öğrenci ödevlerini yapıyor."
+},
+{
+"l": "Stuhl",
+"p": "noun",
+"tr": [
+"sandalye"
+],
+"de": "Der Stuhl ist kaputt.",
+"trx": "Sandalye bozuk."
+},
+{
+"l": "Huhn",
+"p": "noun",
+"tr": [
+"tavuk"
+],
+"de": "Das Huhn legt ein Ei.",
+"trx": "Tavuk bir yumurta yumurtluyor."
+},
+{
+"l": "Kuchen",
+"p": "noun",
+"tr": [
+"kek, pasta"
+],
+"de": "Der Kuchen schmeckt sehr gut.",
+"trx": "Kek çok lezzetli."
+},
+{
+"l": "Montag",
+"p": "noun",
+"tr": [
+"pazartesi"
+],
+"de": "Am Montag arbeite ich.",
+"trx": "Pazartesi çalışıyorum."
+},
+{
+"l": "Dienstag",
+"p": "noun",
+"tr": [
+"salı"
+],
+"de": "Am Dienstag habe ich einen Termin.",
+"trx": "Salı günü bir randevum var."
+},
+{
+"l": "Mittwoch",
+"p": "noun",
+"tr": [
+"çarşamba"
+],
+"de": "Am Mittwoch gehe ich schwimmen.",
+"trx": "Çarşamba günü yüzmeye gidiyorum."
+},
+{
+"l": "Donnerstag",
+"p": "noun",
+"tr": [
+"perşembe"
+],
+"de": "Am Donnerstag kommt meine Schwester.",
+"trx": "Perşembe günü kız kardeşim geliyor."
+},
+{
+"l": "Freitag",
+"p": "noun",
+"tr": [
+"cuma"
+],
+"de": "Am Freitag gehen wir tanzen.",
+"trx": "Cuma günü dansa gidiyoruz."
+},
+{
+"l": "Samstag",
+"p": "noun",
+"tr": [
+"cumartesi"
+],
+"de": "Am Samstag kaufe ich ein.",
+"trx": "Cumartesi alışveriş yapıyorum."
+},
+{
+"l": "Sonntag",
+"p": "noun",
+"tr": [
+"pazar"
+],
+"de": "Am Sonntag schlafe ich lange.",
+"trx": "Pazar günü geç kalkarım."
+},
+{
+"l": "Januar",
+"p": "noun",
+"tr": [
+"ocak"
+],
+"de": "Im Januar ist es sehr kalt.",
+"trx": "Ocakta hava çok soğuk olur."
+},
+{
+"l": "Februar",
+"p": "noun",
+"tr": [
+"şubat"
+],
+"de": "Der Februar ist kurz.",
+"trx": "Şubat kısadır."
+},
+{
+"l": "März",
+"p": "noun",
+"tr": [
+"mart"
+],
+"de": "Im März beginnt der Frühling.",
+"trx": "Martta ilkbahar başlar."
+},
+{
+"l": "April",
+"p": "noun",
+"tr": [
+"nisan"
+],
+"de": "Mein Geburtstag ist im April.",
+"trx": "Doğum günüm nisanda."
+},
+{
+"l": "Mai",
+"p": "noun",
+"tr": [
+"mayıs"
+],
+"de": "Im Mai fliegen wir nach Spanien.",
+"trx": "Mayısta İspanya'ya uçuyoruz."
+},
+{
+"l": "Juni",
+"p": "noun",
+"tr": [
+"haziran"
+],
+"de": "Im Juni endet die Schule.",
+"trx": "Haziranda okul bitiyor."
+},
+{
+"l": "Juli",
+"p": "noun",
+"tr": [
+"temmuz"
+],
+"de": "Im Juli ist es sehr heiß.",
+"trx": "Temmuzda hava çok sıcak olur."
+},
+{
+"l": "August",
+"p": "noun",
+"tr": [
+"ağustos"
+],
+"de": "Im August haben wir Ferien.",
+"trx": "Ağustosta tatilimiz var."
+},
+{
+"l": "September",
+"p": "noun",
+"tr": [
+"eylül"
+],
+"de": "Im September beginnt der Kurs.",
+"trx": "Kurs eylülde başlıyor."
+},
+{
+"l": "Oktober",
+"p": "noun",
+"tr": [
+"ekim"
+],
+"de": "Im Oktober fallen die Blätter.",
+"trx": "Ekimde yapraklar dökülür."
+},
+{
+"l": "November",
+"p": "noun",
+"tr": [
+"kasım"
+],
+"de": "Der November ist oft grau.",
+"trx": "Kasım çoğu zaman gri geçer."
+},
+{
+"l": "Dezember",
+"p": "noun",
+"tr": [
+"aralık"
+],
+"de": "Im Dezember schneit es oft.",
+"trx": "Aralıkta sık sık kar yağar."
+},
+{
+"l": "Milch",
+"p": "noun",
+"tr": [
+"süt"
+],
+"de": "Die Milch ist im Kühlschrank.",
+"trx": "Süt buzdolabında."
+},
+{
+"l": "Beruf",
+"p": "noun",
+"tr": [
+"meslek"
+],
+"de": "Was sind Sie von Beruf?",
+"trx": "Mesleğiniz ne?"
+},
+{
+"l": "Brot",
+"p": "noun",
+"tr": [
+"ekmek"
+],
+"de": "Das Brot ist frisch.",
+"trx": "Ekmek taze."
+},
+{
+"l": "Flughafen",
+"p": "noun",
+"tr": [
+"havalimanı"
+],
+"de": "Der Flughafen ist weit weg.",
+"trx": "Havalimanı çok uzakta."
+},
+{
+"l": "Regen",
+"p": "noun",
+"tr": [
+"yağmur"
+],
+"de": "Der Regen hört nicht auf.",
+"trx": "Yağmur dinmiyor."
+},
+{
+"l": "Kino",
+"p": "noun",
+"tr": [
+"sinema"
+],
+"de": "Das Kino ist in der Stadtmitte.",
+"trx": "Sinema şehir merkezinde."
+},
+{
+"l": "Hemd",
+"p": "noun",
+"tr": [
+"gömlek"
+],
+"de": "Das Hemd ist weiß.",
+"trx": "Gömlek beyaz."
+},
+{
+"l": "Mittag",
+"p": "noun",
+"tr": [
+"öğle"
+],
+"de": "Zu Mittag esse ich in der Kantine.",
+"trx": "Öğleyin yemekhanede yemek yerim."
+},
+{
+"l": "Bauch",
+"p": "noun",
+"tr": [
+"karın"
+],
+"de": "Mein Bauch tut weh.",
+"trx": "Karnım ağrıyor."
+},
+{
+"l": "Jacke",
+"p": "noun",
+"tr": [
+"ceket, mont"
+],
+"de": "Die Jacke ist warm.",
+"trx": "Mont sıcak tutuyor."
+},
+{
+"l": "Schlafzimmer",
+"p": "noun",
+"tr": [
+"yatak odası"
+],
+"de": "Das Schlafzimmer ist ruhig.",
+"trx": "Yatak odası sessiz."
+},
+{
+"l": "Wohnzimmer",
+"p": "noun",
+"tr": [
+"oturma odası"
+],
+"de": "Das Wohnzimmer ist groß.",
+"trx": "Oturma odası büyük."
+},
+{
+"l": "Küche",
+"p": "noun",
+"tr": [
+"mutfak"
+],
+"de": "Die Küche ist sauber.",
+"trx": "Mutfak temiz."
+},
+{
+"l": "Schrank",
+"p": "noun",
+"tr": [
+"dolap"
+],
+"de": "Der Schrank ist voll.",
+"trx": "Dolap dolu."
+},
+{
+"l": "Wetter",
+"p": "noun",
+"tr": [
+"hava (durumu)"
+],
+"de": "Wie ist das Wetter heute?",
+"trx": "Bugün hava nasıl?"
+},
+{
+"l": "Miete",
+"p": "noun",
+"tr": [
+"kira"
+],
+"de": "Die Miete ist sehr hoch.",
+"trx": "Kira çok yüksek."
+},
+{
+"l": "Cent",
+"p": "noun",
+"tr": [
+"sent"
+],
+"de": "Das kostet neunzig Cent.",
+"trx": "Bu doksan sent."
+},
+{
+"l": "Euro",
+"p": "noun",
+"tr": [
+"avro"
+],
+"de": "Das Buch kostet zehn Euro.",
+"trx": "Kitap on avro."
+},
+{
+"l": "Mittagessen",
+"p": "noun",
+"tr": [
+"öğle yemeği"
+],
+"de": "Das Mittagessen ist um zwölf.",
+"trx": "Öğle yemeği saat on ikide."
+},
+{
+"l": "Kleidung",
+"p": "noun",
+"tr": [
+"giysi, kıyafet"
+],
+"de": "Die Kleidung ist im Schrank.",
+"trx": "Giysiler dolapta."
+},
+{
+"l": "Mantel",
+"p": "noun",
+"tr": [
+"palto"
+],
+"de": "Der Mantel ist sehr warm.",
+"trx": "Palto çok sıcak tutar."
+},
+{
+"l": "Student",
+"p": "noun",
+"tr": [
+"üniversite öğrencisi (erkek)"
+],
+"de": "Der Student wohnt in einem Wohnheim.",
+"trx": "Öğrenci bir yurtta kalıyor."
+},
+{
+"l": "Markt",
+"p": "noun",
+"tr": [
+"pazar"
+],
+"de": "Der Markt ist am Samstag.",
+"trx": "Pazar cumartesi kuruluyor."
+},
+{
+"l": "Schnee",
+"p": "noun",
+"tr": [
+"kar"
+],
+"de": "Der Schnee ist weiß.",
+"trx": "Kar beyazdır."
+},
+{
+"l": "Prüfung",
+"p": "noun",
+"tr": [
+"sınav"
+],
+"de": "Die Prüfung ist morgen.",
+"trx": "Sınav yarın."
+},
+{
+"l": "Käse",
+"p": "noun",
+"tr": [
+"peynir"
+],
+"de": "Der Käse kommt aus der Schweiz.",
+"trx": "Peynir İsviçre'den geliyor."
+},
+{
+"l": "Zucker",
+"p": "noun",
+"tr": [
+"şeker"
+],
+"de": "Ich trinke Tee ohne Zucker.",
+"trx": "Çayı şekersiz içerim."
+},
+{
+"l": "Suppe",
+"p": "noun",
+"tr": [
+"çorba"
+],
+"de": "Die Suppe ist zu salzig.",
+"trx": "Çorba çok tuzlu."
+},
+{
+"l": "Fieber",
+"p": "noun",
+"tr": [
+"ateş (hastalık)"
+],
+"de": "Das Kind hat Fieber.",
+"trx": "Çocuğun ateşi var."
+},
+{
+"l": "Fahrrad",
+"p": "noun",
+"tr": [
+"bisiklet"
+],
+"de": "Ich fahre mit dem Fahrrad zur Arbeit.",
+"trx": "İşe bisikletle gidiyorum."
+},
+{
+"l": "Apfel",
+"p": "noun",
+"tr": [
+"elma"
+],
+"de": "Der Apfel ist rot.",
+"trx": "Elma kırmızı."
+},
+{
+"l": "Museum",
+"p": "noun",
+"tr": [
+"müze"
+],
+"de": "Das Museum ist am Montag geschlossen.",
+"trx": "Müze pazartesi kapalı."
+},
+{
+"l": "Hausaufgabe",
+"p": "noun",
+"tr": [
+"ev ödevi"
+],
+"de": "Die Hausaufgabe ist schwer.",
+"trx": "Ev ödevi zor."
+},
+{
+"l": "Universität",
+"p": "noun",
+"tr": [
+"üniversite"
+],
+"de": "Die Universität ist sehr alt.",
+"trx": "Üniversite çok eski."
+},
+{
+"l": "Bahnhof",
+"p": "noun",
+"tr": [
+"tren istasyonu, gar"
+],
+"de": "Der Bahnhof ist in der Stadtmitte.",
+"trx": "Tren istasyonu şehir merkezinde."
+},
+{
+"l": "Durst",
+"p": "noun",
+"tr": [
+"susuzluk"
+],
+"de": "Ich habe Durst.",
+"trx": "Susadım."
+},
+{
+"l": "Hunger",
+"p": "noun",
+"tr": [
+"açlık"
+],
+"de": "Ich habe großen Hunger.",
+"trx": "Çok acıktım."
+},
+{
+"l": "Tablette",
+"p": "noun",
+"tr": [
+"tablet, hap"
+],
+"de": "Nimm eine Tablette gegen Kopfschmerzen.",
+"trx": "Baş ağrısına karşı bir hap al."
+},
+{
+"l": "Kartoffel",
+"p": "noun",
+"tr": [
+"patates"
+],
+"de": "Die Kartoffel ist noch hart.",
+"trx": "Patates hâlâ sert."
+},
+{
+"l": "Tüte",
+"p": "noun",
+"tr": [
+"poşet, torba"
+],
+"de": "Brauchen Sie eine Tüte?",
+"trx": "Poşet ister misiniz?"
+},
+{
+"l": "Salz",
+"p": "noun",
+"tr": [
+"tuz"
+],
+"de": "Das Salz steht auf dem Tisch.",
+"trx": "Tuz masanın üstünde."
+},
+{
+"l": "Salat",
+"p": "noun",
+"tr": [
+"salata",
+"marul"
+],
+"de": "Der Salat ist frisch.",
+"trx": "Salata taze."
+},
+{
+"l": "Fußball",
+"p": "noun",
+"tr": [
+"futbol",
+"futbol topu"
+],
+"de": "Fußball ist mein Hobby.",
+"trx": "Futbol benim hobim."
+},
+{
+"l": "Saft",
+"p": "noun",
+"tr": [
+"meyve suyu"
+],
+"de": "Der Saft ist kalt.",
+"trx": "Meyve suyu soğuk."
+},
+{
+"l": "Kasse",
+"p": "noun",
+"tr": [
+"kasa"
+],
+"de": "Bitte zahlen Sie an der Kasse.",
+"trx": "Lütfen kasada ödeyin."
+},
+{
+"l": "Gemüse",
+"p": "noun",
+"tr": [
+"sebze"
+],
+"de": "Das Gemüse ist frisch.",
+"trx": "Sebzeler taze."
+},
+{
+"l": "Hobby",
+"p": "noun",
+"tr": [
+"hobi"
+],
+"de": "Mein Hobby ist Lesen.",
+"trx": "Hobim okumak."
+},
+{
+"l": "Pullover",
+"p": "noun",
+"tr": [
+"kazak"
+],
+"de": "Der Pullover ist zu groß.",
+"trx": "Kazak çok büyük."
+},
+{
+"l": "Banane",
+"p": "noun",
+"tr": [
+"muz"
+],
+"de": "Die Banane ist gelb.",
+"trx": "Muz sarı."
+},
+{
+"l": "Supermarkt",
+"p": "noun",
+"tr": [
+"süpermarket"
+],
+"de": "Der Supermarkt ist bis zehn Uhr offen.",
+"trx": "Süpermarket saat ona kadar açık."
+},
+{
+"l": "Tomate",
+"p": "noun",
+"tr": [
+"domates"
+],
+"de": "Die Tomate ist rot.",
+"trx": "Domates kırmızı."
+},
+{
+"l": "Nudel",
+"p": "noun",
+"tr": [
+"makarna"
+],
+"de": "Die Kinder essen gern Nudeln.",
+"trx": "Çocuklar makarna yemeyi sever."
+},
+{
+"l": "Apotheke",
+"p": "noun",
+"tr": [
+"eczane"
+],
+"de": "Die Apotheke ist neben der Bank.",
+"trx": "Eczane bankanın yanında."
+},
+{
+"l": "Obst",
+"p": "noun",
+"tr": [
+"meyve"
+],
+"de": "Ich esse jeden Tag Obst.",
+"trx": "Her gün meyve yerim."
+},
+{
+"l": "Fahrkarte",
+"p": "noun",
+"tr": [
+"bilet (ulaşım)"
+],
+"de": "Die Fahrkarte kostet drei Euro.",
+"trx": "Bilet üç avro."
+},
+{
+"l": "Brötchen",
+"p": "noun",
+"tr": [
+"küçük ekmek"
+],
+"de": "Ich kaufe zwei Brötchen.",
+"trx": "İki küçük ekmek alıyorum."
+},
+{
+"l": "Heft",
+"p": "noun",
+"tr": [
+"defter"
+],
+"de": "Das Heft liegt in der Tasche.",
+"trx": "Defter çantada."
+},
+{
+"l": "Ampel",
+"p": "noun",
+"tr": [
+"trafik lambası"
+],
+"de": "Die Ampel ist rot.",
+"trx": "Trafik lambası kırmızı."
+},
+{
+"l": "Vormittag",
+"p": "noun",
+"tr": [
+"öğleden önce"
+],
+"de": "Am Vormittag habe ich Unterricht.",
+"trx": "Öğleden önce dersim var."
+},
+{
+"l": "Nachmittag",
+"p": "noun",
+"tr": [
+"öğleden sonra"
+],
+"de": "Am Nachmittag gehe ich spazieren.",
+"trx": "Öğleden sonra yürüyüşe çıkarım."
+},
+{
+"l": "Speisekarte",
+"p": "noun",
+"tr": [
+"menü, yemek listesi"
+],
+"de": "Die Speisekarte, bitte.",
+"trx": "Menü lütfen."
+},
+{
+"l": "Kugelschreiber",
+"p": "noun",
+"tr": [
+"tükenmez kalem"
+],
+"de": "Der Kugelschreiber schreibt nicht.",
+"trx": "Tükenmez kalem yazmıyor."
+},
+{
+"l": "Wörterbuch",
+"p": "noun",
+"tr": [
+"sözlük"
+],
+"de": "Das Wörterbuch ist sehr dick.",
+"trx": "Sözlük çok kalın."
+},
+{
+"l": "Haltestelle",
+"p": "noun",
+"tr": [
+"durak"
+],
+"de": "Die Haltestelle ist gleich um die Ecke.",
+"trx": "Durak hemen köşede."
+},
+{
+"l": "Eltern",
+"p": "noun",
+"tr": [
+"anne baba",
+"ebeveyn"
+],
+"de": "Meine Eltern kommen am Sonntag.",
+"trx": "Annemle babam pazar günü geliyor."
+},
+{
+"l": "Tee",
+"p": "noun",
+"tr": [
+"çay"
+],
+"de": "Der Tee ist noch heiß.",
+"trx": "Çay hâlâ sıcak."
+},
+{
+"l": "Sport",
+"p": "noun",
+"tr": [
+"spor"
+],
+"de": "Ich mache jeden Tag Sport.",
+"trx": "Her gün spor yapıyorum."
+},
+{
+"l": "Lehrer",
+"p": "noun",
+"tr": [
+"öğretmen (erkek)"
+],
+"de": "Der Lehrer erklärt die Regel.",
+"trx": "Öğretmen kuralı açıklıyor."
+},
+{
+"l": "Lehrerin",
+"p": "noun",
+"tr": [
+"öğretmen (kadın)"
+],
+"de": "Die Lehrerin ist sehr freundlich.",
+"trx": "Öğretmen çok güler yüzlü."
+},
+{
+"l": "Freundin",
+"p": "noun",
+"tr": [
+"kız arkadaş",
+"arkadaş (kadın)"
+],
+"de": "Meine Freundin wohnt in Paris.",
+"trx": "Kız arkadaşım Paris'te oturuyor."
+},
+{
+"l": "Studentin",
+"p": "noun",
+"tr": [
+"üniversite öğrencisi (kadın)"
+],
+"de": "Die Studentin lernt in der Bibliothek.",
+"trx": "Öğrenci kütüphanede ders çalışıyor."
+},
+{
+"l": "Ärztin",
+"p": "noun",
+"tr": [
+"doktor (kadın)"
+],
+"de": "Die Ärztin hat heute keine Zeit.",
+"trx": "Doktorun bugün vakti yok."
+},
+{
+"l": "Termin",
+"p": "noun",
+"tr": [
+"randevu"
+],
+"de": "Ich habe morgen einen Termin beim Arzt.",
+"trx": "Yarın doktordan randevum var."
+},
+{
+"l": "Geburtstag",
+"p": "noun",
+"tr": [
+"doğum günü"
+],
+"de": "Alles Gute zum Geburtstag!",
+"trx": "Doğum günün kutlu olsun!"
+},
+{
+"l": "Adresse",
+"p": "noun",
+"tr": [
+"adres"
+],
+"de": "Wie ist deine Adresse?",
+"trx": "Adresin ne?"
+},
+{
+"l": "Sprache",
+"p": "noun",
+"tr": [
+"dil, lisan"
+],
+"de": "Deutsch ist eine schöne Sprache.",
+"trx": "Almanca güzel bir dil."
+},
+{
+"l": "Monat",
+"p": "noun",
+"tr": [
+"ay (takvim)"
+],
+"de": "Der Monat hat dreißig Tage.",
+"trx": "Bu ayda otuz gün var."
+},
+{
+"l": "Leute",
+"p": "noun",
+"tr": [
+"insanlar"
+],
+"de": "Die Leute hier sind sehr nett.",
+"trx": "Buradaki insanlar çok nazik."
+},
+{
+"l": "Alter",
+"p": "noun",
+"tr": [
+"yaş",
+"yaşlılık"
+],
+"de": "Wie ist Ihr Alter?",
+"trx": "Yaşınız kaç?"
+},
+{
+"l": "Nase",
+"p": "noun",
+"tr": [
+"burun"
+],
+"de": "Meine Nase ist kalt.",
+"trx": "Burnum üşüdü."
+},
+{
+"l": "Rücken",
+"p": "noun",
+"tr": [
+"sırt"
+],
+"de": "Mein Rücken tut weh.",
+"trx": "Sırtım ağrıyor."
+},
+{
+"l": "Hose",
+"p": "noun",
+"tr": [
+"pantolon"
+],
+"de": "Die Hose ist zu lang.",
+"trx": "Pantolon çok uzun."
+},
+{
+"l": "Sonne",
+"p": "noun",
+"tr": [
+"güneş"
+],
+"de": "Die Sonne scheint.",
+"trx": "Güneş parlıyor."
+},
+{
+"l": "Wind",
+"p": "noun",
+"tr": [
+"rüzgâr"
+],
+"de": "Der Wind ist heute stark.",
+"trx": "Bugün rüzgâr sert."
+},
+{
+"l": "Grad",
+"p": "noun",
+"tr": [
+"derece"
+],
+"de": "Heute sind es zwanzig Grad.",
+"trx": "Bugün hava yirmi derece."
+},
+{
+"l": "Kirche",
+"p": "noun",
+"tr": [
+"kilise"
+],
+"de": "Die Kirche ist sehr alt.",
+"trx": "Kilise çok eski."
+},
+{
+"l": "Fisch",
+"p": "noun",
+"tr": [
+"balık"
+],
+"de": "Der Fisch ist frisch.",
+"trx": "Balık taze."
+},
+{
+"l": "Rose",
+"p": "noun",
+"tr": [
+"gül"
+],
+"de": "Die Rose ist rot.",
+"trx": "Gül kırmızı."
+},
+{
+"l": "Blume",
+"p": "noun",
+"tr": [
+"çiçek"
+],
+"de": "Die Blume riecht gut.",
+"trx": "Çiçek güzel kokuyor."
+},
+{
+"l": "Baum",
+"p": "noun",
+"tr": [
+"ağaç"
+],
+"de": "Der Baum ist sehr hoch.",
+"trx": "Ağaç çok yüksek."
+},
+{
+"l": "Wald",
+"p": "noun",
+"tr": [
+"orman"
+],
+"de": "Wir gehen im Wald spazieren.",
+"trx": "Ormanda yürüyüş yapıyoruz."
+},
+{
+"l": "Berg",
+"p": "noun",
+"tr": [
+"dağ"
+],
+"de": "Der Berg ist sehr hoch.",
+"trx": "Dağ çok yüksek."
+},
+{
+"l": "Dorf",
+"p": "noun",
+"tr": [
+"köy"
+],
+"de": "Das Dorf ist klein und ruhig.",
+"trx": "Köy küçük ve sakin."
+},
+{
+"l": "Glas",
+"p": "noun",
+"tr": [
+"bardak",
+"cam"
+],
+"de": "Das Glas ist leer.",
+"trx": "Bardak boş."
+},
+{
+"l": "Flasche",
+"p": "noun",
+"tr": [
+"şişe"
+],
+"de": "Die Flasche ist voll.",
+"trx": "Şişe dolu."
+},
+{
+"l": "Messer",
+"p": "noun",
+"tr": [
+"bıçak"
+],
+"de": "Das Messer ist scharf.",
+"trx": "Bıçak keskin."
+},
+{
+"l": "Tasche",
+"p": "noun",
+"tr": [
+"çanta",
+"cep"
+],
+"de": "Die Tasche ist schwer.",
+"trx": "Çanta ağır."
+},
+{
+"l": "Zeitung",
+"p": "noun",
+"tr": [
+"gazete"
+],
+"de": "Die Zeitung liegt auf dem Tisch.",
+"trx": "Gazete masanın üstünde."
+},
+{
+"l": "Computer",
+"p": "noun",
+"tr": [
+"bilgisayar"
+],
+"de": "Der Computer ist neu.",
+"trx": "Bilgisayar yeni."
+},
+{
+"l": "Lied",
+"p": "noun",
+"tr": [
+"şarkı"
+],
+"de": "Das Lied ist sehr schön.",
+"trx": "Şarkı çok güzel."
+},
+{
+"l": "Park",
+"p": "noun",
+"tr": [
+"park"
+],
+"de": "Der Park ist sehr groß.",
+"trx": "Park çok büyük."
+},
+{
+"l": "Gespräch",
+"p": "noun",
+"tr": [
+"konuşma, sohbet"
+],
+"de": "Das Gespräch war sehr nett.",
+"trx": "Sohbet çok hoştu."
+},
+{
+"l": "Eis",
+"p": "noun",
+"tr": [
+"buz",
+"dondurma"
+],
+"de": "Im Sommer esse ich gern Eis.",
+"trx": "Yazın dondurma yemeyi severim."
+},
+{
+"l": "Ball",
+"p": "noun",
+"tr": [
+"top"
+],
+"de": "Der Ball ist rund.",
+"trx": "Top yuvarlaktır."
+},
+{
+"l": "Frau",
+"p": "noun",
+"tr": [
+"kadın",
+"eş",
+"Bayan (hitap)"
+],
+"de": "Die Frau arbeitet in einem Krankenhaus.",
+"trx": "Kadın bir hastanede çalışıyor."
+},
+{
+"l": "Weg",
+"p": "noun",
+"tr": [
+"yol"
+],
+"de": "Der Weg zum Bahnhof ist kurz.",
+"trx": "İstasyona giden yol kısa."
+},
+{
+"l": "weiß",
+"p": "adj",
+"tr": [
+"beyaz"
+],
+"de": "Die Wand ist weiß.",
+"trx": "Duvar beyaz."
+},
+{
+"l": "okay",
+"p": "adj",
+"tr": [
+"tamam, iyi"
+],
+"de": "Alles ist okay.",
+"trx": "Her şey yolunda."
+},
+{
+"l": "Dank",
+"p": "noun",
+"tr": [
+"teşekkür",
+"minnet"
+],
+"de": "Vielen Dank für das Geschenk!",
+"trx": "Hediye için çok teşekkürler!"
+},
+{
+"l": "lieb",
+"p": "adj",
+"tr": [
+"sevgili",
+"tatlı, iyi kalpli"
+],
+"de": "Das ist sehr lieb von dir.",
+"trx": "Çok tatlısın."
+},
+{
+"l": "sicher",
+"p": "adj",
+"tr": [
+"güvenli",
+"emin"
+],
+"de": "Bist du sicher?",
+"trx": "Emin misin?"
+},
+{
+"l": "hallo",
+"p": "intj",
+"tr": [
+"merhaba"
+],
+"de": "Hallo, wie geht's?",
+"trx": "Merhaba, nasılsın?"
+},
+{
+"l": "Paar",
+"p": "noun",
+"tr": [
+"çift"
+],
+"de": "Das Paar wohnt neben uns.",
+"trx": "Çift yanımızda oturuyor."
+},
+{
+"l": "paar",
+"p": "det",
+"tr": [
+"birkaç"
+],
+"de": "Ich brauche ein paar Minuten.",
+"trx": "Birkaç dakikaya ihtiyacım var."
+},
+{
+"l": "euer",
+"p": "det",
+"tr": [
+"sizin (samimi, çoğul)"
+],
+"de": "Ist das euer Auto?",
+"trx": "Bu sizin arabanız mı?"
+},
+{
+"l": "sterben",
+"p": "verb",
+"tr": [
+"ölmek"
+],
+"de": "Die Blumen sterben ohne Wasser.",
+"trx": "Çiçekler susuz ölür."
+},
+{
+"l": "wieso",
+"p": "adv",
+"tr": [
+"neden, niye"
+],
+"de": "Wieso kommst du so spät?",
+"trx": "Neden bu kadar geç geliyorsun?"
+},
+{
+"l": "her",
+"p": "adv",
+"tr": [
+"buraya (konuşana doğru)"
+],
+"de": "Komm bitte her!",
+"trx": "Lütfen buraya gel!"
+},
+{
+"l": "Ordnung",
+"p": "noun",
+"tr": [
+"düzen"
+],
+"de": "Alles ist in Ordnung.",
+"trx": "Her şey yolunda."
+},
+{
+"l": "sorgen",
+"p": "verb",
+"tr": [
+"ilgilenmek, bakmak",
+"endişelenmek"
+],
+"de": "Ich sorge für meine Katze.",
+"trx": "Kedime ben bakıyorum."
+},
+{
+"l": "Versuch",
+"p": "noun",
+"tr": [
+"deneme, girişim"
+],
+"de": "Der erste Versuch war gut.",
+"trx": "İlk deneme iyiydi."
+},
+{
+"l": "toll",
+"p": "adj",
+"tr": [
+"harika, süper"
+],
+"de": "Der Urlaub war toll.",
+"trx": "Tatil harikaydı."
+},
+{
+"l": "Sorge",
+"p": "noun",
+"tr": [
+"endişe, kaygı"
+],
+"de": "Mach dir keine Sorgen!",
+"trx": "Hiç endişelenme!"
+},
+{
+"l": "Moment",
+"p": "noun",
+"tr": [
+"an"
+],
+"de": "Einen Moment, bitte.",
+"trx": "Bir dakika lütfen."
+},
+{
+"l": "ziehen",
+"p": "verb",
+"tr": [
+"çekmek",
+"taşınmak"
+],
+"de": "Wir ziehen nächstes Jahr nach Berlin.",
+"trx": "Gelecek yıl Berlin'e taşınıyoruz."
+},
+{
+"l": "nennen",
+"p": "verb",
+"tr": [
+"adlandırmak"
+],
+"de": "Wir nennen den Hund Max.",
+"trx": "Köpeğe Max adını veriyoruz."
+},
+{
+"l": "Stelle",
+"p": "noun",
+"tr": [
+"yer",
+"iş yeri, pozisyon"
+],
+"de": "Ich suche eine neue Stelle.",
+"trx": "Yeni bir iş arıyorum."
+},
+{
+"l": "sitzen",
+"p": "verb",
+"tr": [
+"oturmak"
+],
+"de": "Wir sitzen im Garten.",
+"trx": "Bahçede oturuyoruz."
+},
+{
+"l": "bereit",
+"p": "adj",
+"tr": [
+"hazır"
+],
+"de": "Bist du bereit?",
+"trx": "Hazır mısın?"
+},
+{
+"l": "verlassen",
+"p": "verb",
+"tr": [
+"terk etmek",
+"(bir yerden) ayrılmak"
+],
+"de": "Ich verlasse das Haus um acht Uhr.",
+"trx": "Evden saat sekizde çıkıyorum."
+},
+{
+"l": "schlagen",
+"p": "verb",
+"tr": [
+"vurmak",
+"yenmek"
+],
+"de": "Unser Team schlägt die Gäste.",
+"trx": "Takımımız konuk takımı yeniyor."
+},
+{
+"l": "schlimm",
+"p": "adj",
+"tr": [
+"kötü, fena"
+],
+"de": "Das ist nicht so schlimm.",
+"trx": "O kadar da kötü değil."
+},
+{
+"l": "retten",
+"p": "verb",
+"tr": [
+"kurtarmak"
+],
+"de": "Die Feuerwehr rettet die Katze.",
+"trx": "İtfaiye kediyi kurtarıyor."
+},
+{
+"l": "bedeuten",
+"p": "verb",
+"tr": [
+"anlamına gelmek"
+],
+"de": "Was bedeutet dieses Wort?",
+"trx": "Bu kelime ne anlama geliyor?"
+},
+{
+"l": "scheinen",
+"p": "verb",
+"tr": [
+"parlamak",
+"gibi görünmek"
+],
+"de": "Heute scheint die Sonne.",
+"trx": "Bugün güneş parlıyor."
+},
+{
+"l": "fünf",
+"p": "num",
+"tr": [
+"beş"
+],
+"de": "Ich arbeite fünf Tage in der Woche.",
+"trx": "Haftada beş gün çalışıyorum."
+},
+{
+"l": "vier",
+"p": "num",
+"tr": [
+"dört"
+],
+"de": "Wir sind vier Personen.",
+"trx": "Dört kişiyiz."
+},
+{
+"l": "glücklich",
+"p": "adj",
+"tr": [
+"mutlu"
+],
+"de": "Ich bin sehr glücklich.",
+"trx": "Çok mutluyum."
+},
+{
+"l": "süß",
+"p": "adj",
+"tr": [
+"tatlı",
+"şirin"
+],
+"de": "Der Kuchen ist sehr süß.",
+"trx": "Kek çok tatlı."
+},
+{
+"l": "deshalb",
+"p": "adv",
+"tr": [
+"bu yüzden"
+],
+"de": "Ich bin krank, deshalb bleibe ich zu Hause.",
+"trx": "Hastayım, bu yüzden evde kalıyorum."
+},
+{
+"l": "zwischen",
+"p": "prep",
+"tr": [
+"arasında"
+],
+"de": "Die Bank ist zwischen der Post und dem Café.",
+"trx": "Banka postane ile kafenin arasında."
+},
+{
+"l": "niemals",
+"p": "adv",
+"tr": [
+"asla"
+],
+"de": "Ich rauche niemals.",
+"trx": "Asla sigara içmem."
+},
+{
+"l": "stark",
+"p": "adj",
+"tr": [
+"güçlü",
+"kuvvetli"
+],
+"de": "Der Kaffee ist sehr stark.",
+"trx": "Kahve çok sert."
+},
+{
+"l": "möglich",
+"p": "adj",
+"tr": [
+"mümkün"
+],
+"de": "Ist das möglich?",
+"trx": "Bu mümkün mü?"
+},
+{
+"l": "oft",
+"p": "adv",
+"tr": [
+"sık sık"
+],
+"de": "Ich gehe oft ins Kino.",
+"trx": "Sık sık sinemaya giderim."
+},
+{
+"l": "manchmal",
+"p": "adv",
+"tr": [
+"bazen"
+],
+"de": "Manchmal trinke ich Kaffee.",
+"trx": "Bazen kahve içerim."
+},
+{
+"l": "schreien",
+"p": "verb",
+"tr": [
+"bağırmak"
+],
+"de": "Das Kind schreit laut.",
+"trx": "Çocuk yüksek sesle bağırıyor."
+},
+{
+"l": "während",
+"p": "prep",
+"tr": [
+"sırasında, esnasında"
+],
+"de": "Während des Essens sehen wir nicht fern.",
+"trx": "Yemek sırasında televizyon izlemeyiz."
+},
+{
+"l": "fest",
+"p": "adj",
+"tr": [
+"sağlam",
+"sabit"
+],
+"de": "Der Termin ist fest.",
+"trx": "Randevu kesin."
+},
+{
+"l": "kämpfen",
+"p": "verb",
+"tr": [
+"savaşmak",
+"mücadele etmek"
+],
+"de": "Wir kämpfen für unser Ziel.",
+"trx": "Hedefimiz için mücadele ediyoruz."
+},
+{
+"l": "Entschuldigung",
+"p": "noun",
+"tr": [
+"özür",
+"(ünlem) affedersiniz"
+],
+"de": "Entschuldigung, wo ist der Bahnhof?",
+"trx": "Affedersiniz, istasyon nerede?"
+},
+{
+"l": "ehrlich",
+"p": "adj",
+"tr": [
+"dürüst"
+],
+"de": "Sei bitte ehrlich.",
+"trx": "Lütfen dürüst ol."
+},
+{
+"l": "dauern",
+"p": "verb",
+"tr": [
+"sürmek (zaman)"
+],
+"de": "Der Kurs dauert zwei Stunden.",
+"trx": "Kurs iki saat sürüyor."
+},
+{
+"l": "laut",
+"p": "adj",
+"tr": [
+"gürültülü, yüksek sesli"
+],
+"de": "Die Musik ist zu laut.",
+"trx": "Müzik çok yüksek."
+},
+{
+"l": "Nachricht",
+"p": "noun",
+"tr": [
+"haber",
+"mesaj"
+],
+"de": "Ich schreibe dir eine Nachricht.",
+"trx": "Sana bir mesaj yazıyorum."
+},
+{
+"l": "Fest",
+"p": "noun",
+"tr": [
+"şenlik, kutlama"
+],
+"de": "Das Fest beginnt am Abend.",
+"trx": "Şenlik akşam başlıyor."
+},
+{
+"l": "böse",
+"p": "adj",
+"tr": [
+"kötü",
+"kızgın"
+],
+"de": "Bist du mir böse?",
+"trx": "Bana kızgın mısın?"
+},
+{
+"l": "hart",
+"p": "adj",
+"tr": [
+"sert",
+"zor"
+],
+"de": "Das Brot ist hart.",
+"trx": "Ekmek sert."
+},
+{
+"l": "falls",
+"p": "conj",
+"tr": [
+"eğer, -dığı takdirde"
+],
+"de": "Falls es regnet, nehme ich einen Schirm.",
+"trx": "Yağmur yağarsa şemsiye alırım."
+},
+{
+"l": "unten",
+"p": "adv",
+"tr": [
+"aşağıda"
+],
+"de": "Die Küche ist unten.",
+"trx": "Mutfak aşağıda."
+},
+{
+"l": "früher",
+"p": "adv",
+"tr": [
+"eskiden",
+"daha erken"
+],
+"de": "Früher habe ich in Ankara gewohnt.",
+"trx": "Eskiden Ankara'da oturuyordum."
+},
+{
+"l": "Schiff",
+"p": "noun",
+"tr": [
+"gemi"
+],
+"de": "Das Schiff fährt nach Hamburg.",
+"trx": "Gemi Hamburg'a gidiyor."
+},
+{
+"l": "leicht",
+"p": "adj",
+"tr": [
+"hafif",
+"kolay"
+],
+"de": "Die Tasche ist leicht.",
+"trx": "Çanta hafif."
+},
+{
+"l": "langsam",
+"p": "adj",
+"tr": [
+"yavaş"
+],
+"de": "Sprich bitte langsam.",
+"trx": "Lütfen yavaş konuş."
+},
+{
+"l": "dumm",
+"p": "adj",
+"tr": [
+"aptal",
+"saçma"
+],
+"de": "Das war eine dumme Idee.",
+"trx": "Aptalca bir fikirdi."
+},
+{
+"l": "aussehen",
+"p": "verb",
+"tr": [
+"görünmek"
+],
+"de": "Du siehst heute müde aus.",
+"trx": "Bugün yorgun görünüyorsun."
+},
+{
+"l": "König",
+"p": "noun",
+"tr": [
+"kral"
+],
+"de": "Der König wohnt in einem Schloss.",
+"trx": "Kral bir şatoda yaşıyor."
+},
+{
+"l": "außer",
+"p": "prep",
+"tr": [
+"-den başka, hariç"
+],
+"de": "Alle kommen außer mir.",
+"trx": "Benden başka herkes geliyor."
+},
+{
+"l": "kaum",
+"p": "adv",
+"tr": [
+"neredeyse hiç, zar zor"
+],
+"de": "Ich habe kaum Zeit.",
+"trx": "Neredeyse hiç vaktim yok."
+},
+{
+"l": "Doktor",
+"p": "noun",
+"tr": [
+"doktor"
+],
+"de": "Der Doktor untersucht das Kind.",
+"trx": "Doktor çocuğu muayene ediyor."
+},
+{
+"l": "hübsch",
+"p": "adj",
+"tr": [
+"güzel, hoş"
+],
+"de": "Das Kleid ist hübsch.",
+"trx": "Elbise hoş."
+},
+{
+"l": "wahrscheinlich",
+"p": "adv",
+"tr": [
+"muhtemelen"
+],
+"de": "Er kommt wahrscheinlich morgen.",
+"trx": "Muhtemelen yarın gelir."
+},
+{
+"l": "drehen",
+"p": "verb",
+"tr": [
+"çevirmek, döndürmek"
+],
+"de": "Ich drehe den Schlüssel.",
+"trx": "Anahtarı çeviriyorum."
+},
+{
+"l": "wohin",
+"p": "adv",
+"tr": [
+"nereye"
+],
+"de": "Wohin fährst du im Sommer?",
+"trx": "Yazın nereye gidiyorsun?"
+},
+{
+"l": "verletzen",
+"p": "verb",
+"tr": [
+"yaralamak",
+"incitmek"
+],
+"de": "Ich verletze mich beim Sport.",
+"trx": "Sporda kendimi yaralıyorum."
+},
+{
+"l": "zuerst",
+"p": "adv",
+"tr": [
+"önce, ilk olarak"
+],
+"de": "Zuerst trinke ich einen Kaffee.",
+"trx": "Önce bir kahve içiyorum."
+},
+{
+"l": "Stimme",
+"p": "noun",
+"tr": [
+"ses",
+"oy"
+],
+"de": "Sie hat eine schöne Stimme.",
+"trx": "Güzel bir sesi var."
+},
+{
+"l": "raten",
+"p": "verb",
+"tr": [
+"tavsiye etmek",
+"tahmin etmek"
+],
+"de": "Ich rate dir, früh zu schlafen.",
+"trx": "Sana erken yatmanı tavsiye ederim."
+},
+{
+"l": "krank",
+"p": "adj",
+"tr": [
+"hasta"
+],
+"de": "Ich bin heute krank.",
+"trx": "Bugün hastayım."
+},
+{
+"l": "froh",
+"p": "adj",
+"tr": [
+"memnun, sevinçli"
+],
+"de": "Ich bin froh, dass du da bist.",
+"trx": "Burada olmana sevindim."
+},
+{
+"l": "willkommen",
+"p": "adj",
+"tr": [
+"hoş gelmiş"
+],
+"de": "Herzlich willkommen!",
+"trx": "Hoş geldiniz!"
+},
+{
+"l": "Menge",
+"p": "noun",
+"tr": [
+"miktar",
+"kalabalık"
+],
+"de": "Eine Menge Leute warten draußen.",
+"trx": "Dışarıda bir sürü insan bekliyor."
+},
+{
+"l": "hängen",
+"p": "verb",
+"tr": [
+"asmak",
+"asılı olmak"
+],
+"de": "Ich hänge das Bild an die Wand.",
+"trx": "Resmi duvara asıyorum."
+},
+{
+"l": "bewegen",
+"p": "verb",
+"tr": [
+"hareket ettirmek"
+],
+"de": "Bitte beweg dich nicht.",
+"trx": "Lütfen kıpırdama."
+},
+{
+"l": "vorstellen",
+"p": "verb",
+"tr": [
+"tanıştırmak",
+"tanıtmak"
+],
+"de": "Ich stelle dir meine Freundin vor.",
+"trx": "Seni kız arkadaşımla tanıştırıyorum."
+},
+{
+"l": "direkt",
+"p": "adv",
+"tr": [
+"doğrudan",
+"hemen"
+],
+"de": "Das Hotel liegt direkt am Bahnhof.",
+"trx": "Otel tam istasyonun yanında."
+},
+{
+"l": "wach",
+"p": "adj",
+"tr": [
+"uyanık"
+],
+"de": "Bist du schon wach?",
+"trx": "Uyandın mı?"
+},
+{
+"l": "zehn",
+"p": "num",
+"tr": [
+"on"
+],
+"de": "Der Kurs hat zehn Teilnehmer.",
+"trx": "Kursta on katılımcı var."
+},
+{
+"l": "reich",
+"p": "adj",
+"tr": [
+"zengin"
+],
+"de": "Er ist sehr reich.",
+"trx": "O çok zengin."
+},
+{
+"l": "perfekt",
+"p": "adj",
+"tr": [
+"mükemmel"
+],
+"de": "Dein Deutsch ist perfekt.",
+"trx": "Almancan mükemmel."
+},
+{
+"l": "bereits",
+"p": "adv",
+"tr": [
+"zaten, çoktan"
+],
+"de": "Der Zug ist bereits weg.",
+"trx": "Tren çoktan gitti."
+},
+{
+"l": "sechs",
+"p": "num",
+"tr": [
+"altı"
+],
+"de": "Ich stehe um sechs Uhr auf.",
+"trx": "Saat altıda kalkarım."
+},
+{
+"l": "steigen",
+"p": "verb",
+"tr": [
+"çıkmak",
+"yükselmek"
+],
+"de": "Die Preise steigen jedes Jahr.",
+"trx": "Fiyatlar her yıl yükseliyor."
+},
+{
+"l": "behalten",
+"p": "verb",
+"tr": [
+"tutmak, saklamak"
+],
+"de": "Du kannst das Buch behalten.",
+"trx": "Kitabı alıkoyabilirsin."
+},
+{
+"l": "großartig",
+"p": "adj",
+"tr": [
+"harika, muhteşem"
+],
+"de": "Das ist eine großartige Idee.",
+"trx": "Bu harika bir fikir."
+},
+{
+"l": "erkennen",
+"p": "verb",
+"tr": [
+"tanımak",
+"fark etmek"
+],
+"de": "Ich erkenne dich nicht.",
+"trx": "Seni tanıyamıyorum."
+},
+{
+"l": "schwarz",
+"p": "adj",
+"tr": [
+"siyah"
+],
+"de": "Ich trinke den Kaffee schwarz.",
+"trx": "Kahveyi sade içerim."
+},
+{
+"l": "buchen",
+"p": "verb",
+"tr": [
+"rezervasyon yapmak"
+],
+"de": "Ich buche ein Zimmer im Hotel.",
+"trx": "Otelde bir oda ayırtıyorum."
+},
+{
+"l": "Wunsch",
+"p": "noun",
+"tr": [
+"dilek, istek"
+],
+"de": "Hast du einen Wunsch?",
+"trx": "Bir dileğin var mı?"
+},
+{
+"l": "Sekunde",
+"p": "noun",
+"tr": [
+"saniye"
+],
+"de": "Warte eine Sekunde!",
+"trx": "Bir saniye bekle!"
+},
+{
+"l": "stehlen",
+"p": "verb",
+"tr": [
+"çalmak (hırsızlık)"
+],
+"de": "Jemand stiehlt mein Fahrrad.",
+"trx": "Biri bisikletimi çalıyor."
+},
+{
+"l": "cool",
+"p": "adj",
+"tr": [
+"havalı",
+"sakin"
+],
+"de": "Deine Jacke ist cool.",
+"trx": "Ceketin havalı."
+},
+{
+"l": "leider",
+"p": "adv",
+"tr": [
+"maalesef"
+],
+"de": "Ich habe leider keine Zeit.",
+"trx": "Maalesef vaktim yok."
+},
+{
+"l": "ansehen",
+"p": "verb",
+"tr": [
+"bakmak, izlemek"
+],
+"de": "Wir sehen uns einen Film an.",
+"trx": "Bir film izliyoruz."
+},
+{
+"l": "trotzdem",
+"p": "adv",
+"tr": [
+"yine de"
+],
+"de": "Es regnet, trotzdem gehe ich spazieren.",
+"trx": "Yağmur yağıyor, yine de yürüyüşe çıkıyorum."
+},
+{
+"l": "halb",
+"p": "adj",
+"tr": [
+"yarım"
+],
+"de": "Es ist halb acht.",
+"trx": "Saat yedi buçuk."
+},
+{
+"l": "überall",
+"p": "adv",
+"tr": [
+"her yerde"
+],
+"de": "Ich suche dich überall.",
+"trx": "Seni her yerde arıyorum."
+},
+{
+"l": "Himmel",
+"p": "noun",
+"tr": [
+"gökyüzü",
+"cennet"
+],
+"de": "Der Himmel ist blau.",
+"trx": "Gökyüzü mavi."
+},
+{
+"l": "normal",
+"p": "adj",
+"tr": [
+"normal"
+],
+"de": "Das ist ganz normal.",
+"trx": "Bu çok normal."
+},
+{
+"l": "danach",
+"p": "adv",
+"tr": [
+"ondan sonra"
+],
+"de": "Danach gehen wir nach Hause.",
+"trx": "Ondan sonra eve gidiyoruz."
+},
+{
+"l": "zweite",
+"p": "adj",
+"tr": [
+"ikinci"
+],
+"de": "Das ist mein zweiter Kaffee heute.",
+"trx": "Bu bugünkü ikinci kahvem."
+},
+{
+"l": "tief",
+"p": "adj",
+"tr": [
+"derin"
+],
+"de": "Der See ist sehr tief.",
+"trx": "Göl çok derin."
+},
+{
+"l": "still",
+"p": "adj",
+"tr": [
+"sessiz",
+"durgun"
+],
+"de": "Im Wald ist es still.",
+"trx": "Ormanda her yer sessiz."
+},
+{
+"l": "schrecklich",
+"p": "adj",
+"tr": [
+"korkunç, berbat"
+],
+"de": "Das Wetter ist schrecklich.",
+"trx": "Hava berbat."
+},
+{
+"l": "träumen",
+"p": "verb",
+"tr": [
+"rüya görmek",
+"hayal kurmak"
+],
+"de": "Ich träume von einem Haus am Meer.",
+"trx": "Deniz kenarında bir ev hayal ediyorum."
+},
+{
+"l": "gefährlich",
+"p": "adj",
+"tr": [
+"tehlikeli"
+],
+"de": "Die Straße ist gefährlich.",
+"trx": "Yol tehlikeli."
+},
+{
+"l": "komisch",
+"p": "adj",
+"tr": [
+"tuhaf",
+"komik"
+],
+"de": "Das ist komisch.",
+"trx": "Bu tuhaf."
+},
+{
+"l": "lustig",
+"p": "adj",
+"tr": [
+"komik, eğlenceli"
+],
+"de": "Der Film ist sehr lustig.",
+"trx": "Film çok komik."
+},
+{
+"l": "interessiert",
+"p": "adj",
+"tr": [
+"ilgili, meraklı"
+],
+"de": "Ich bin an Kunst interessiert.",
+"trx": "Sanata ilgiliyim."
+},
+{
+"l": "super",
+"p": "adj",
+"tr": [
+"süper"
+],
+"de": "Das Essen war super!",
+"trx": "Yemek süperdi!"
+},
+{
+"l": "Körper",
+"p": "noun",
+"tr": [
+"vücut, beden"
+],
+"de": "Sport ist gut für den Körper.",
+"trx": "Spor vücut için iyidir."
+},
+{
+"l": "wunderbar",
+"p": "adj",
+"tr": [
+"harika"
+],
+"de": "Das Wetter ist wunderbar.",
+"trx": "Hava harika."
+},
+{
+"l": "damals",
+"p": "adv",
+"tr": [
+"o zamanlar"
+],
+"de": "Damals war ich noch ein Kind.",
+"trx": "O zamanlar daha çocuktum."
+},
+{
+"l": "Haar",
+"p": "noun",
+"tr": [
+"saç",
+"kıl"
+],
+"de": "Sie hat lange Haare.",
+"trx": "Uzun saçları var."
+},
+{
+"l": "persönlich",
+"p": "adj",
+"tr": [
+"kişisel",
+"bizzat"
+],
+"de": "Ich spreche persönlich mit ihm.",
+"trx": "Onunla bizzat konuşuyorum."
+},
+{
+"l": "nachdem",
+"p": "conj",
+"tr": [
+"-dıktan sonra"
+],
+"de": "Nachdem ich gegessen habe, gehe ich schlafen.",
+"trx": "Yemek yedikten sonra yatıyorum."
+},
+{
+"l": "unglaublich",
+"p": "adj",
+"tr": [
+"inanılmaz"
+],
+"de": "Das ist unglaublich!",
+"trx": "Bu inanılmaz!"
+},
+{
+"l": "Rest",
+"p": "noun",
+"tr": [
+"geri kalan, artık"
+],
+"de": "Den Rest essen wir morgen.",
+"trx": "Kalanını yarın yeriz."
+},
+{
+"l": "irgendwo",
+"p": "adv",
+"tr": [
+"bir yerde"
+],
+"de": "Mein Handy ist irgendwo hier.",
+"trx": "Telefonum buralarda bir yerde."
+},
+{
+"l": "genauso",
+"p": "adv",
+"tr": [
+"aynı şekilde"
+],
+"de": "Ich sehe das genauso.",
+"trx": "Ben de aynı şekilde düşünüyorum."
+},
+{
+"l": "Zukunft",
+"p": "noun",
+"tr": [
+"gelecek"
+],
+"de": "Die Zukunft ist offen.",
+"trx": "Gelecek belirsiz."
+},
+{
+"l": "weniger",
+"p": "adv",
+"tr": [
+"daha az"
+],
+"de": "Ich möchte weniger arbeiten.",
+"trx": "Daha az çalışmak istiyorum."
+},
+{
+"l": "rot",
+"p": "adj",
+"tr": [
+"kırmızı"
+],
+"de": "Die Ampel ist rot.",
+"trx": "Trafik lambası kırmızı."
+},
+{
+"l": "Kraft",
+"p": "noun",
+"tr": [
+"güç, kuvvet"
+],
+"de": "Ich habe keine Kraft mehr.",
+"trx": "Hiç gücüm kalmadı."
+},
+{
+"l": "drüben",
+"p": "adv",
+"tr": [
+"karşıda, öte tarafta"
+],
+"de": "Der Supermarkt ist da drüben.",
+"trx": "Süpermarket şu karşıda."
+},
+{
+"l": "merken",
+"p": "verb",
+"tr": [
+"fark etmek",
+"aklında tutmak"
+],
+"de": "Ich merke mir deine Nummer.",
+"trx": "Numaranı aklımda tutuyorum."
+},
+{
+"l": "Anwalt",
+"p": "noun",
+"tr": [
+"avukat (erkek)"
+],
+"de": "Der Anwalt hilft uns.",
+"trx": "Avukat bize yardım ediyor."
+},
+{
+"l": "stolz",
+"p": "adj",
+"tr": [
+"gururlu"
+],
+"de": "Ich bin stolz auf dich.",
+"trx": "Seninle gurur duyuyorum."
+},
+{
+"l": "seltsam",
+"p": "adj",
+"tr": [
+"garip, tuhaf"
+],
+"de": "Das ist eine seltsame Geschichte.",
+"trx": "Bu garip bir hikâye."
+},
+{
+"l": "verzeihen",
+"p": "verb",
+"tr": [
+"affetmek"
+],
+"de": "Bitte verzeih mir!",
+"trx": "Lütfen beni affet!"
+},
+{
+"l": "eher",
+"p": "adv",
+"tr": [
+"daha çok",
+"daha erken"
+],
+"de": "Ich trinke eher Tee als Kaffee.",
+"trx": "Kahveden çok çay içerim."
+},
+{
+"l": "Entscheidung",
+"p": "noun",
+"tr": [
+"karar"
+],
+"de": "Das ist eine schwere Entscheidung.",
+"trx": "Bu zor bir karar."
+},
+{
+"l": "nachdenken",
+"p": "verb",
+"tr": [
+"düşünüp taşınmak"
+],
+"de": "Ich denke über deine Frage nach.",
+"trx": "Sorun üzerine düşünüyorum."
+},
+{
+"l": "vorsichtig",
+"p": "adj",
+"tr": [
+"dikkatli"
+],
+"de": "Sei vorsichtig auf der Straße!",
+"trx": "Yolda dikkatli ol!"
+},
+{
+"l": "ärgern",
+"p": "verb",
+"tr": [
+"kızdırmak",
+"kızmak"
+],
+"de": "Ich ärgere mich über den Regen.",
+"trx": "Yağmura kızıyorum."
+},
+{
+"l": "außerdem",
+"p": "adv",
+"tr": [
+"ayrıca"
+],
+"de": "Außerdem brauche ich Milch.",
+"trx": "Ayrıca süte ihtiyacım var."
+},
+{
+"l": "offen",
+"p": "adj",
+"tr": [
+"açık"
+],
+"de": "Das Geschäft ist bis acht offen.",
+"trx": "Dükkân sekize kadar açık."
+},
+{
+"l": "tschüss",
+"p": "intj",
+"tr": [
+"hoşça kal"
+],
+"de": "Tschüss, bis morgen!",
+"trx": "Hoşça kal, yarın görüşürüz!"
+},
+{
+"l": "kalt",
+"p": "adj",
+"tr": [
+"soğuk"
+],
+"de": "Das Wasser ist kalt.",
+"trx": "Su soğuk."
+},
+{
+"l": "nötig",
+"p": "adj",
+"tr": [
+"gerekli"
+],
+"de": "Das ist nicht nötig.",
+"trx": "Buna gerek yok."
+},
+{
+"l": "sobald",
+"p": "conj",
+"tr": [
+"-ır -mez"
+],
+"de": "Ich rufe dich an, sobald ich zu Hause bin.",
+"trx": "Eve varır varmaz seni ararım."
+},
+{
+"l": "nochmal",
+"p": "adv",
+"tr": [
+"bir kez daha"
+],
+"de": "Sag das bitte nochmal.",
+"trx": "Lütfen bunu bir kez daha söyle."
+},
+{
+"l": "Laden",
+"p": "noun",
+"tr": [
+"dükkân"
+],
+"de": "Der Laden ist an der Ecke.",
+"trx": "Dükkân köşede."
+},
+{
+"l": "wenigstens",
+"p": "adv",
+"tr": [
+"en azından"
+],
+"de": "Wenigstens regnet es nicht.",
+"trx": "En azından yağmur yağmıyor."
+},
+{
+"l": "Boden",
+"p": "noun",
+"tr": [
+"yer, zemin",
+"toprak"
+],
+"de": "Das Buch liegt auf dem Boden.",
+"trx": "Kitap yerde duruyor."
+},
+{
+"l": "besonders",
+"p": "adv",
+"tr": [
+"özellikle"
+],
+"de": "Ich mag besonders Äpfel.",
+"trx": "Özellikle elmayı severim."
+},
+{
+"l": "verändern",
+"p": "verb",
+"tr": [
+"değiştirmek"
+],
+"de": "Die Stadt verändert sich sehr.",
+"trx": "Şehir çok değişiyor."
+},
+{
+"l": "bekannt",
+"p": "adj",
+"tr": [
+"tanınmış, ünlü",
+"tanıdık"
+],
+"de": "Das Lied ist sehr bekannt.",
+"trx": "Şarkı çok tanınmış."
+},
+{
+"l": "Sicherheit",
+"p": "noun",
+"tr": [
+"güvenlik",
+"kesinlik"
+],
+"de": "Sicherheit ist sehr wichtig.",
+"trx": "Güvenlik çok önemli."
+},
+{
+"l": "verbringen",
+"p": "verb",
+"tr": [
+"geçirmek (zaman)"
+],
+"de": "Ich verbringe den Sommer am Meer.",
+"trx": "Yazı deniz kenarında geçiriyorum."
+},
+{
+"l": "interessant",
+"p": "adj",
+"tr": [
+"ilginç"
+],
+"de": "Das Buch ist sehr interessant.",
+"trx": "Kitap çok ilginç."
+},
+{
+"l": "Information",
+"p": "noun",
+"tr": [
+"bilgi"
+],
+"de": "Ich brauche mehr Informationen.",
+"trx": "Daha çok bilgiye ihtiyacım var."
+},
+{
+"l": "Geheimnis",
+"p": "noun",
+"tr": [
+"sır"
+],
+"de": "Das ist ein Geheimnis.",
+"trx": "Bu bir sır."
+},
+{
+"l": "küssen",
+"p": "verb",
+"tr": [
+"öpmek"
+],
+"de": "Sie küsst ihr Kind.",
+"trx": "Çocuğunu öpüyor."
+},
+{
+"l": "unmöglich",
+"p": "adj",
+"tr": [
+"imkânsız"
+],
+"de": "Das ist unmöglich!",
+"trx": "Bu imkânsız!"
+},
+{
+"l": "überlegen",
+"p": "verb",
+"tr": [
+"düşünmek, tartmak"
+],
+"de": "Ich überlege noch.",
+"trx": "Hâlâ düşünüyorum."
+},
+{
+"l": "kennenlernen",
+"p": "verb",
+"tr": [
+"tanışmak"
+],
+"de": "Ich möchte dich gern kennenlernen.",
+"trx": "Seninle tanışmak isterim."
+},
+{
+"l": "streiten",
+"p": "verb",
+"tr": [
+"tartışmak, kavga etmek"
+],
+"de": "Die Kinder streiten oft.",
+"trx": "Çocuklar sık sık kavga ediyor."
+},
+{
+"l": "plötzlich",
+"p": "adv",
+"tr": [
+"aniden"
+],
+"de": "Plötzlich klingelt das Telefon.",
+"trx": "Telefon aniden çalıyor."
+},
+{
+"l": "Verzeihung",
+"p": "noun",
+"tr": [
+"af",
+"(ünlem) affedersiniz"
+],
+"de": "Verzeihung, ist der Platz frei?",
+"trx": "Affedersiniz, bu yer boş mu?"
+},
+{
+"l": "mitnehmen",
+"p": "verb",
+"tr": [
+"yanına almak"
+],
+"de": "Ich nehme einen Regenschirm mit.",
+"trx": "Yanıma bir şemsiye alıyorum."
+},
+{
+"l": "Punkt",
+"p": "noun",
+"tr": [
+"nokta",
+"puan"
+],
+"de": "Am Ende des Satzes steht ein Punkt.",
+"trx": "Cümlenin sonunda bir nokta var."
+},
+{
+"l": "traurig",
+"p": "adj",
+"tr": [
+"üzgün",
+"üzücü"
+],
+"de": "Warum bist du so traurig?",
+"trx": "Neden bu kadar üzgünsün?"
+},
+{
+"l": "feiern",
+"p": "verb",
+"tr": [
+"kutlamak"
+],
+"de": "Wir feiern heute meinen Geburtstag.",
+"trx": "Bugün doğum günümü kutluyoruz."
+},
+{
+"l": "vorher",
+"p": "adv",
+"tr": [
+"önceden"
+],
+"de": "Ruf mich bitte vorher an.",
+"trx": "Lütfen önceden beni ara."
+},
+{
+"l": "sieben",
+"p": "num",
+"tr": [
+"yedi"
+],
+"de": "Die Woche hat sieben Tage.",
+"trx": "Haftada yedi gün var."
+},
+{
+"l": "zählen",
+"p": "verb",
+"tr": [
+"saymak"
+],
+"de": "Das Kind zählt bis zehn.",
+"trx": "Çocuk ona kadar sayıyor."
+},
+{
+"l": "Liebling",
+"p": "noun",
+"tr": [
+"sevgili, canım"
+],
+"de": "Was möchtest du essen, Liebling?",
+"trx": "Ne yemek istersin, canım?"
+},
+{
+"l": "wunderschön",
+"p": "adj",
+"tr": [
+"çok güzel"
+],
+"de": "Die Aussicht ist wunderschön.",
+"trx": "Manzara çok güzel."
+},
+{
+"l": "riechen",
+"p": "verb",
+"tr": [
+"koklamak",
+"kokmak"
+],
+"de": "Die Blumen riechen gut.",
+"trx": "Çiçekler güzel kokuyor."
+},
+{
+"l": "Schmerz",
+"p": "noun",
+"tr": [
+"ağrı, acı"
+],
+"de": "Ich habe Schmerzen im Rücken.",
+"trx": "Sırtımda ağrı var."
+},
+{
+"l": "hinten",
+"p": "adv",
+"tr": [
+"arkada"
+],
+"de": "Der Garten ist hinten.",
+"trx": "Bahçe arkada."
+},
+{
+"l": "Rolle",
+"p": "noun",
+"tr": [
+"rol"
+],
+"de": "Sie spielt eine wichtige Rolle.",
+"trx": "Önemli bir rol oynuyor."
+},
+{
+"l": "tatsächlich",
+"p": "adv",
+"tr": [
+"gerçekten, hakikaten"
+],
+"de": "Das ist tatsächlich passiert.",
+"trx": "Bu gerçekten oldu."
+},
+{
+"l": "verheiratet",
+"p": "adj",
+"tr": [
+"evli"
+],
+"de": "Ich bin nicht verheiratet.",
+"trx": "Evli değilim."
+},
+{
+"l": "acht",
+"p": "num",
+"tr": [
+"sekiz"
+],
+"de": "Der Laden öffnet um acht.",
+"trx": "Dükkân sekizde açılıyor."
+},
+{
+"l": "deutsch",
+"p": "adj",
+"tr": [
+"Alman",
+"Almanca"
+],
+"de": "Ich lese ein deutsches Buch.",
+"trx": "Almanca bir kitap okuyorum."
+},
+{
+"l": "erhalten",
+"p": "verb",
+"tr": [
+"almak, elde etmek"
+],
+"de": "Ich erhalte eine E-Mail.",
+"trx": "Bir e-posta alıyorum."
+},
+{
+"l": "spüren",
+"p": "verb",
+"tr": [
+"hissetmek"
+],
+"de": "Ich spüre den Wind.",
+"trx": "Rüzgârı hissediyorum."
+},
+{
+"l": "Beziehung",
+"p": "noun",
+"tr": [
+"ilişki"
+],
+"de": "Die Beziehung ist sehr wichtig für mich.",
+"trx": "İlişki benim için çok önemli."
+},
+{
+"l": "besitzen",
+"p": "verb",
+"tr": [
+"sahip olmak"
+],
+"de": "Er besitzt zwei Autos.",
+"trx": "İki arabası var."
+},
+{
+"l": "Partner",
+"p": "noun",
+"tr": [
+"partner, ortak (erkek)"
+],
+"de": "Mein Partner kocht heute.",
+"trx": "Bugün partnerim yemek yapıyor."
+},
+{
+"l": "Kuss",
+"p": "noun",
+"tr": [
+"öpücük"
+],
+"de": "Sie gibt ihm einen Kuss.",
+"trx": "Ona bir öpücük veriyor."
+},
+{
+"l": "ständig",
+"p": "adj",
+"tr": [
+"sürekli"
+],
+"de": "Das ständige Klingeln stört mich.",
+"trx": "Sürekli zil sesi beni rahatsız ediyor."
+},
+{
+"l": "beenden",
+"p": "verb",
+"tr": [
+"bitirmek, sonlandırmak"
+],
+"de": "Ich beende meine Arbeit.",
+"trx": "İşimi bitiriyorum."
+},
+{
+"l": "Chef",
+"p": "noun",
+"tr": [
+"patron, şef (erkek)"
+],
+"de": "Mein Chef ist heute nicht da.",
+"trx": "Patronum bugün burada değil."
+},
+{
+"l": "Polizist",
+"p": "noun",
+"tr": [
+"polis memuru (erkek)"
+],
+"de": "Der Polizist hilft uns.",
+"trx": "Polis memuru bize yardım ediyor."
+},
+{
+"l": "Bescheid",
+"p": "noun",
+"tr": [
+"haber, bilgi"
+],
+"de": "Sag mir bitte Bescheid.",
+"trx": "Lütfen bana haber ver."
+},
+{
+"l": "jemals",
+"p": "adv",
+"tr": [
+"hiç (soru)"
+],
+"de": "Warst du jemals in Wien?",
+"trx": "Hiç Viyana'da bulundun mu?"
+},
+{
+"l": "überraschen",
+"p": "verb",
+"tr": [
+"şaşırtmak"
+],
+"de": "Wir überraschen ihn mit einer Party.",
+"trx": "Onu bir partiyle şaşırtıyoruz."
+},
+{
+"l": "Bewegung",
+"p": "noun",
+"tr": [
+"hareket"
+],
+"de": "Bewegung ist gesund.",
+"trx": "Hareket sağlıklıdır."
+},
+{
+"l": "springen",
+"p": "verb",
+"tr": [
+"atlamak, zıplamak"
+],
+"de": "Die Kinder springen ins Wasser.",
+"trx": "Çocuklar suya atlıyor."
+},
+{
+"l": "neben",
+"p": "prep",
+"tr": [
+"yanında"
+],
+"de": "Die Apotheke ist neben der Bank.",
+"trx": "Eczane bankanın yanında."
+},
+{
+"l": "Finger",
+"p": "noun",
+"tr": [
+"parmak"
+],
+"de": "Mein Finger tut weh.",
+"trx": "Parmağım ağrıyor."
+},
+{
+"l": "aufgeben",
+"p": "verb",
+"tr": [
+"vazgeçmek, bırakmak"
+],
+"de": "Ich gebe nicht auf.",
+"trx": "Pes etmiyorum."
+},
+{
+"l": "obwohl",
+"p": "conj",
+"tr": [
+"-e rağmen"
+],
+"de": "Obwohl es regnet, gehen wir spazieren.",
+"trx": "Yağmur yağmasına rağmen yürüyüşe çıkıyoruz."
+},
+{
+"l": "Augenblick",
+"p": "noun",
+"tr": [
+"an"
+],
+"de": "Einen Augenblick, bitte!",
+"trx": "Bir dakika lütfen!"
+},
+{
+"l": "verpassen",
+"p": "verb",
+"tr": [
+"kaçırmak"
+],
+"de": "Ich verpasse oft den Bus.",
+"trx": "Otobüsü sık sık kaçırırım."
+},
+{
+"l": "Rat",
+"p": "noun",
+"tr": [
+"öğüt, tavsiye"
+],
+"de": "Ich brauche deinen Rat.",
+"trx": "Senin tavsiyene ihtiyacım var."
+},
+{
+"l": "unterwegs",
+"p": "adv",
+"tr": [
+"yolda"
+],
+"de": "Ich bin gerade unterwegs.",
+"trx": "Şu an yoldayım."
+},
+{
+"l": "Ärger",
+"p": "noun",
+"tr": [
+"kızgınlık",
+"sıkıntı"
+],
+"de": "Ich habe Ärger mit meinem Chef.",
+"trx": "Patronumla başım dertte."
+},
+{
+"l": "zurückkommen",
+"p": "verb",
+"tr": [
+"geri gelmek"
+],
+"de": "Wann kommst du zurück?",
+"trx": "Ne zaman geri geliyorsun?"
+},
+{
+"l": "packen",
+"p": "verb",
+"tr": [
+"paketlemek, toplamak"
+],
+"de": "Ich packe meinen Koffer.",
+"trx": "Bavulumu topluyorum."
+},
+{
+"l": "Chefin",
+"p": "noun",
+"tr": [
+"patron, şef (kadın)"
+],
+"de": "Die Chefin ist sehr nett.",
+"trx": "Patron çok nazik."
+},
+{
+"l": "behandeln",
+"p": "verb",
+"tr": [
+"davranmak",
+"tedavi etmek"
+],
+"de": "Der Arzt behandelt den Patienten.",
+"trx": "Doktor hastayı tedavi ediyor."
+},
+{
+"l": "Möglichkeit",
+"p": "noun",
+"tr": [
+"imkân, olanak"
+],
+"de": "Es gibt eine andere Möglichkeit.",
+"trx": "Başka bir olanak var."
+},
+{
+"l": "wählen",
+"p": "verb",
+"tr": [
+"seçmek",
+"(numara) çevirmek"
+],
+"de": "Ich wähle das rote Kleid.",
+"trx": "Kırmızı elbiseyi seçiyorum."
+},
+{
+"l": "erlauben",
+"p": "verb",
+"tr": [
+"izin vermek"
+],
+"de": "Meine Mutter erlaubt das nicht.",
+"trx": "Annem buna izin vermiyor."
+},
+{
+"l": "atmen",
+"p": "verb",
+"tr": [
+"nefes almak"
+],
+"de": "Atme tief ein!",
+"trx": "Derin nefes al!"
+},
+{
+"l": "schneiden",
+"p": "verb",
+"tr": [
+"kesmek"
+],
+"de": "Ich schneide das Brot.",
+"trx": "Ekmeği kesiyorum."
+},
+{
+"l": "nutzen",
+"p": "verb",
+"tr": [
+"kullanmak, yararlanmak"
+],
+"de": "Ich nutze die Zeit zum Lernen.",
+"trx": "Zamanı öğrenmek için kullanıyorum."
+},
+{
+"l": "Schritt",
+"p": "noun",
+"tr": [
+"adım"
+],
+"de": "Das ist der erste Schritt.",
+"trx": "Bu ilk adım."
+},
+{
+"l": "Hochzeit",
+"p": "noun",
+"tr": [
+"düğün"
+],
+"de": "Die Hochzeit ist im Juni.",
+"trx": "Düğün haziranda."
+},
+{
+"l": "Blick",
+"p": "noun",
+"tr": [
+"bakış",
+"manzara"
+],
+"de": "Der Blick auf das Meer ist schön.",
+"trx": "Deniz manzarası güzel."
+},
+{
+"l": "Ehe",
+"p": "noun",
+"tr": [
+"evlilik"
+],
+"de": "Ihre Ehe ist sehr glücklich.",
+"trx": "Evlilikleri çok mutlu."
+},
+{
+"l": "Lage",
+"p": "noun",
+"tr": [
+"durum",
+"konum"
+],
+"de": "Die Wohnung hat eine gute Lage.",
+"trx": "Dairenin konumu iyi."
+},
+{
+"l": "Schwein",
+"p": "noun",
+"tr": [
+"domuz"
+],
+"de": "Das Schwein lebt auf dem Bauernhof.",
+"trx": "Domuz çiftlikte yaşıyor."
+},
+{
+"l": "schwierig",
+"p": "adj",
+"tr": [
+"zor"
+],
+"de": "Die Aufgabe ist schwierig.",
+"trx": "Görev zor."
+},
+{
+"l": "gemeinsam",
+"p": "adv",
+"tr": [
+"birlikte, ortaklaşa"
+],
+"de": "Wir kochen gemeinsam.",
+"trx": "Birlikte yemek yapıyoruz."
+},
+{
+"l": "Patient",
+"p": "noun",
+"tr": [
+"hasta (erkek)"
+],
+"de": "Der Patient wartet im Zimmer.",
+"trx": "Hasta odada bekliyor."
+},
+{
+"l": "leer",
+"p": "adj",
+"tr": [
+"boş"
+],
+"de": "Der Kühlschrank ist leer.",
+"trx": "Buzdolabı boş."
+},
+{
+"l": "wütend",
+"p": "adj",
+"tr": [
+"öfkeli"
+],
+"de": "Er ist sehr wütend.",
+"trx": "Çok öfkeli."
+},
+{
+"l": "Boot",
+"p": "noun",
+"tr": [
+"tekne, kayık"
+],
+"de": "Das Boot ist klein.",
+"trx": "Tekne küçük."
+},
+{
+"l": "furchtbar",
+"p": "adj",
+"tr": [
+"korkunç, berbat"
+],
+"de": "Der Film war furchtbar.",
+"trx": "Film berbattı."
+},
+{
+"l": "Gesetz",
+"p": "noun",
+"tr": [
+"yasa, kanun"
+],
+"de": "Das Gesetz ist neu.",
+"trx": "Kanun yeni."
+},
+{
+"l": "schenken",
+"p": "verb",
+"tr": [
+"hediye etmek"
+],
+"de": "Ich schenke meiner Mutter Blumen.",
+"trx": "Anneme çiçek hediye ediyorum."
+},
+{
+"l": "einladen",
+"p": "verb",
+"tr": [
+"davet etmek"
+],
+"de": "Ich lade dich zum Essen ein.",
+"trx": "Seni yemeğe davet ediyorum."
+},
+{
+"l": "Test",
+"p": "noun",
+"tr": [
+"test, sınav"
+],
+"de": "Der Test war einfach.",
+"trx": "Test kolaydı."
+},
+{
+"l": "lösen",
+"p": "verb",
+"tr": [
+"çözmek"
+],
+"de": "Ich löse die Aufgabe.",
+"trx": "Görevi çözüyorum."
+},
+{
+"l": "Wunder",
+"p": "noun",
+"tr": [
+"mucize"
+],
+"de": "Das ist ein Wunder!",
+"trx": "Bu bir mucize!"
+},
+{
+"l": "rauchen",
+"p": "verb",
+"tr": [
+"sigara içmek"
+],
+"de": "Hier darf man nicht rauchen.",
+"trx": "Burada sigara içilmez."
+},
+{
+"l": "dunkel",
+"p": "adj",
+"tr": [
+"karanlık",
+"koyu"
+],
+"de": "Im Winter ist es früh dunkel.",
+"trx": "Kışın erken kararır."
+},
+{
+"l": "hoffentlich",
+"p": "adv",
+"tr": [
+"umarım"
+],
+"de": "Hoffentlich regnet es morgen nicht.",
+"trx": "Umarım yarın yağmur yağmaz."
+},
+{
+"l": "studieren",
+"p": "verb",
+"tr": [
+"üniversitede okumak"
+],
+"de": "Meine Schwester studiert Medizin.",
+"trx": "Kız kardeşim tıp okuyor."
+},
+{
+"l": "aufmachen",
+"p": "verb",
+"tr": [
+"açmak"
+],
+"de": "Kannst du bitte das Fenster aufmachen?",
+"trx": "Lütfen pencereyi açabilir misin?"
+},
+{
+"l": "duschen",
+"p": "verb",
+"tr": [
+"duş almak"
+],
+"de": "Ich dusche jeden Morgen.",
+"trx": "Her sabah duş alırım."
+},
+{
+"l": "billig",
+"p": "adj",
+"tr": [
+"ucuz"
+],
+"de": "Das Hemd ist sehr billig.",
+"trx": "Gömlek çok ucuz."
+},
+{
+"l": "üben",
+"p": "verb",
+"tr": [
+"alıştırma yapmak"
+],
+"de": "Ich übe jeden Tag Deutsch.",
+"trx": "Her gün Almanca alıştırma yapıyorum."
+},
+{
+"l": "telefonieren",
+"p": "verb",
+"tr": [
+"telefonla konuşmak"
+],
+"de": "Ich telefoniere mit meiner Mutter.",
+"trx": "Annemle telefonda konuşuyorum."
+},
+{
+"l": "lecker",
+"p": "adj",
+"tr": [
+"lezzetli"
+],
+"de": "Die Suppe ist sehr lecker.",
+"trx": "Çorba çok lezzetli."
+},
+{
+"l": "Englisch",
+"p": "noun",
+"tr": [
+"İngilizce"
+],
+"de": "Ich spreche gut Englisch.",
+"trx": "İyi İngilizce konuşurum."
+},
+{
+"l": "zwölf",
+"p": "num",
+"tr": [
+"on iki"
+],
+"de": "Das Jahr hat zwölf Monate.",
+"trx": "Yılda on iki ay vardır."
+},
+{
+"l": "gelb",
+"p": "adj",
+"tr": [
+"sarı"
+],
+"de": "Die Banane ist gelb.",
+"trx": "Muz sarı."
+},
+{
+"l": "aussteigen",
+"p": "verb",
+"tr": [
+"(araçtan) inmek"
+],
+"de": "Wir steigen an der nächsten Haltestelle aus.",
+"trx": "Bir sonraki durakta iniyoruz."
+},
+{
+"l": "tausend",
+"p": "num",
+"tr": [
+"bin"
+],
+"de": "Das Fahrrad kostet tausend Euro.",
+"trx": "Bisiklet bin avro."
+},
+{
+"l": "einkaufen",
+"p": "verb",
+"tr": [
+"alışveriş yapmak"
+],
+"de": "Am Samstag kaufe ich ein.",
+"trx": "Cumartesi alışveriş yapıyorum."
+},
+{
+"l": "braun",
+"p": "adj",
+"tr": [
+"kahverengi"
+],
+"de": "Der Hund ist braun.",
+"trx": "Köpek kahverengi."
+},
+{
+"l": "grau",
+"p": "adj",
+"tr": [
+"gri"
+],
+"de": "Der Himmel ist heute grau.",
+"trx": "Bugün gökyüzü gri."
+},
+{
+"l": "elf",
+"p": "num",
+"tr": [
+"on bir"
+],
+"de": "Der Zug fährt um elf Uhr.",
+"trx": "Tren saat on birde kalkıyor."
+},
+{
+"l": "abfahren",
+"p": "verb",
+"tr": [
+"(araç) kalkmak, hareket etmek"
+],
+"de": "Der Zug fährt um acht Uhr ab.",
+"trx": "Tren saat sekizde kalkıyor."
+},
+{
+"l": "einsteigen",
+"p": "verb",
+"tr": [
+"(araca) binmek"
+],
+"de": "Bitte steigen Sie ein!",
+"trx": "Lütfen binin!"
+},
+{
+"l": "hundert",
+"p": "num",
+"tr": [
+"yüz"
+],
+"de": "Das Hotel hat hundert Zimmer.",
+"trx": "Otelin yüz odası var."
+},
+{
+"l": "aufräumen",
+"p": "verb",
+"tr": [
+"toplamak, düzenlemek"
+],
+"de": "Ich räume mein Zimmer auf.",
+"trx": "Odamı topluyorum."
+},
+{
+"l": "geradeaus",
+"p": "adv",
+"tr": [
+"dümdüz"
+],
+"de": "Gehen Sie geradeaus!",
+"trx": "Dümdüz gidin!"
+},
+{
+"l": "zwanzig",
+"p": "num",
+"tr": [
+"yirmi"
+],
+"de": "Ich bin zwanzig Jahre alt.",
+"trx": "Yirmi yaşındayım."
+},
+{
+"l": "zumachen",
+"p": "verb",
+"tr": [
+"kapatmak"
+],
+"de": "Ich mache die Tür zu.",
+"trx": "Kapıyı kapatıyorum."
+},
+{
+"l": "Geschwister",
+"p": "noun",
+"tr": [
+"kardeşler"
+],
+"de": "Hast du Geschwister?",
+"trx": "Kardeşlerin var mı?"
+},
+{
+"l": "dreißig",
+"p": "num",
+"tr": [
+"otuz"
+],
+"de": "Der Monat hat dreißig Tage.",
+"trx": "Bu ay otuz gün çekiyor."
+},
+{
+"l": "buchstabieren",
+"p": "verb",
+"tr": [
+"harf harf söylemek, kodlamak"
+],
+"de": "Können Sie das bitte buchstabieren?",
+"trx": "Bunu lütfen harf harf söyler misiniz?"
+},
+{
+"l": "ledig",
+"p": "adj",
+"tr": [
+"bekâr"
+],
+"de": "Mein Bruder ist noch ledig.",
+"trx": "Erkek kardeşim hâlâ bekâr."
+},
+{
+"l": "umsteigen",
+"p": "verb",
+"tr": [
+"aktarma yapmak"
+],
+"de": "In Köln steigen wir um.",
+"trx": "Köln'de aktarma yapıyoruz."
+},
+{
+"l": "beschäftigen",
+"p": "verb",
+"tr": [
+"meşgul etmek",
+"istihdam etmek"
+],
+"de": "Die Firma beschäftigt fünfzig Leute.",
+"trx": "Şirket elli kişi çalıştırıyor."
+},
+{
+"l": "Zuhause",
+"p": "noun",
+"tr": [
+"ev, yuva"
+],
+"de": "Mein Zuhause ist in Izmir.",
+"trx": "Benim yuvam İzmir'de."
+},
+{
+"l": "verliebt",
+"p": "adj",
+"tr": [
+"âşık"
+],
+"de": "Sie ist verliebt.",
+"trx": "O âşık."
+},
+{
+"l": "fremd",
+"p": "adj",
+"tr": [
+"yabancı"
+],
+"de": "Ich bin hier fremd.",
+"trx": "Buranın yabancısıyım."
+},
+{
+"l": "sauber",
+"p": "adj",
+"tr": [
+"temiz"
+],
+"de": "Die Küche ist sauber.",
+"trx": "Mutfak temiz."
+},
+{
+"l": "irgendwann",
+"p": "adv",
+"tr": [
+"bir gün, bir ara"
+],
+"de": "Irgendwann fahre ich nach Japan.",
+"trx": "Bir gün Japonya'ya gideceğim."
+},
+{
+"l": "müde",
+"p": "adj",
+"tr": [
+"yorgun",
+"uykulu"
+],
+"de": "Ich bin sehr müde.",
+"trx": "Çok yorgunum."
+},
+{
+"l": "jedenfalls",
+"p": "adv",
+"tr": [
+"her hâlükârda"
+],
+"de": "Ich komme jedenfalls morgen.",
+"trx": "Her hâlükârda yarın geliyorum."
+},
+{
+"l": "Ehemann",
+"p": "noun",
+"tr": [
+"koca, eş (erkek)"
+],
+"de": "Ihr Ehemann ist Lehrer.",
+"trx": "Kocası öğretmen."
+},
+{
+"l": "Mitte",
+"p": "noun",
+"tr": [
+"orta, merkez"
+],
+"de": "Das Hotel liegt in der Mitte der Stadt.",
+"trx": "Otel şehrin ortasında."
+},
+{
+"l": "Beginn",
+"p": "noun",
+"tr": [
+"başlangıç"
+],
+"de": "Der Beginn des Films ist um acht.",
+"trx": "Filmin başlangıcı saat sekizde."
+},
+{
+"l": "bisher",
+"p": "adv",
+"tr": [
+"şimdiye kadar"
+],
+"de": "Bisher ist alles gut.",
+"trx": "Şimdiye kadar her şey yolunda."
+},
+{
+"l": "unbedingt",
+"p": "adv",
+"tr": [
+"mutlaka"
+],
+"de": "Du musst unbedingt kommen!",
+"trx": "Mutlaka gelmelisin!"
+},
+{
+"l": "blau",
+"p": "adj",
+"tr": [
+"mavi"
+],
+"de": "Das Meer ist blau.",
+"trx": "Deniz mavi."
+},
+{
+"l": "verwenden",
+"p": "verb",
+"tr": [
+"kullanmak"
+],
+"de": "Ich verwende das Wörterbuch oft.",
+"trx": "Sözlüğü sık kullanırım."
+},
+{
+"l": "drücken",
+"p": "verb",
+"tr": [
+"bastırmak, itmek"
+],
+"de": "Drücken Sie den Knopf.",
+"trx": "Düğmeye basın."
+},
+{
+"l": "Streit",
+"p": "noun",
+"tr": [
+"kavga, tartışma"
+],
+"de": "Der Streit dauert schon lange.",
+"trx": "Tartışma uzun zamandır sürüyor."
+},
+{
+"l": "Kontrolle",
+"p": "noun",
+"tr": [
+"kontrol, denetim"
+],
+"de": "Die Kontrolle am Flughafen dauert lange.",
+"trx": "Havalimanındaki kontrol uzun sürüyor."
+},
+{
+"l": "Held",
+"p": "noun",
+"tr": [
+"kahraman"
+],
+"de": "Mein Vater ist mein Held.",
+"trx": "Babam benim kahramanım."
+},
+{
+"l": "erwähnen",
+"p": "verb",
+"tr": [
+"bahsetmek"
+],
+"de": "Er erwähnt seinen Bruder oft.",
+"trx": "Erkek kardeşinden sık sık bahsediyor."
+},
+{
+"l": "Feier",
+"p": "noun",
+"tr": [
+"kutlama, tören"
+],
+"de": "Die Feier war sehr schön.",
+"trx": "Kutlama çok güzeldi."
+},
+{
+"l": "Kontakt",
+"p": "noun",
+"tr": [
+"iletişim, bağlantı"
+],
+"de": "Wir bleiben in Kontakt.",
+"trx": "İletişimde kalalım."
+},
+{
+"l": "wild",
+"p": "adj",
+"tr": [
+"vahşi",
+"yabani"
+],
+"de": "Der Wolf ist ein wildes Tier.",
+"trx": "Kurt vahşi bir hayvandır."
+},
+{
+"l": "gebrauchen",
+"p": "verb",
+"tr": [
+"kullanmak"
+],
+"de": "Kannst du das gebrauchen?",
+"trx": "Bunu kullanabilir misin?"
+},
+{
+"l": "Überraschung",
+"p": "noun",
+"tr": [
+"sürpriz"
+],
+"de": "Das ist eine schöne Überraschung!",
+"trx": "Bu güzel bir sürpriz!"
+},
+{
+"l": "sauer",
+"p": "adj",
+"tr": [
+"ekşi",
+"kızgın"
+],
+"de": "Die Zitrone ist sauer.",
+"trx": "Limon ekşi."
+},
+{
+"l": "beobachten",
+"p": "verb",
+"tr": [
+"gözlemlemek"
+],
+"de": "Ich beobachte die Vögel.",
+"trx": "Kuşları gözlemliyorum."
+},
+{
+"l": "Volk",
+"p": "noun",
+"tr": [
+"halk, millet"
+],
+"de": "Das Volk feiert auf der Straße.",
+"trx": "Halk sokakta kutlama yapıyor."
+},
+{
+"l": "frisch",
+"p": "adj",
+"tr": [
+"taze",
+"serin"
+],
+"de": "Das Brot ist frisch.",
+"trx": "Ekmek taze."
+},
+{
+"l": "Ehefrau",
+"p": "noun",
+"tr": [
+"karı, eş (kadın)"
+],
+"de": "Seine Ehefrau ist Ärztin.",
+"trx": "Karısı doktor."
+},
+{
+"l": "Angebot",
+"p": "noun",
+"tr": [
+"teklif",
+"indirim"
+],
+"de": "Im Supermarkt gibt es heute ein gutes Angebot.",
+"trx": "Bugün süpermarkette iyi bir indirim var."
+},
+{
+"l": "klingeln",
+"p": "verb",
+"tr": [
+"çalmak (zil)"
+],
+"de": "Das Telefon klingelt.",
+"trx": "Telefon çalıyor."
+},
+{
+"l": "entfernt",
+"p": "adj",
+"tr": [
+"uzak"
+],
+"de": "Das Dorf ist zehn Kilometer entfernt.",
+"trx": "Köy on kilometre uzakta."
+},
+{
+"l": "genießen",
+"p": "verb",
+"tr": [
+"tadını çıkarmak"
+],
+"de": "Ich genieße die Sonne.",
+"trx": "Güneşin tadını çıkarıyorum."
+},
+{
+"l": "Vorsicht",
+"p": "noun",
+"tr": [
+"dikkat"
+],
+"de": "Vorsicht, die Treppe!",
+"trx": "Dikkat, merdiven!"
+},
+{
+"l": "zumindest",
+"p": "adv",
+"tr": [
+"en azından"
+],
+"de": "Zumindest ist es warm.",
+"trx": "En azından hava sıcak."
+},
+{
+"l": "aufpassen",
+"p": "verb",
+"tr": [
+"dikkat etmek",
+"göz kulak olmak"
+],
+"de": "Ich passe auf die Kinder auf.",
+"trx": "Çocuklara göz kulak oluyorum."
+},
+{
+"l": "trennen",
+"p": "verb",
+"tr": [
+"ayırmak"
+],
+"de": "Wir trennen den Müll.",
+"trx": "Çöpü ayırıyoruz."
+},
+{
+"l": "Zeuge",
+"p": "noun",
+"tr": [
+"tanık (erkek)"
+],
+"de": "Der Zeuge spricht mit der Polizei.",
+"trx": "Tanık polisle konuşuyor."
+},
+{
+"l": "Gericht",
+"p": "noun",
+"tr": [
+"mahkeme",
+"yemek (tabak)"
+],
+"de": "Das Gericht schmeckt sehr gut.",
+"trx": "Yemeğin tadı çok güzel."
+},
+{
+"l": "gesund",
+"p": "adj",
+"tr": [
+"sağlıklı"
+],
+"de": "Obst ist gesund.",
+"trx": "Meyve sağlıklıdır."
+},
+{
+"l": "trauen",
+"p": "verb",
+"tr": [
+"güvenmek"
+],
+"de": "Ich traue ihm nicht.",
+"trx": "Ona güvenmiyorum."
+},
+{
+"l": "Erinnerung",
+"p": "noun",
+"tr": [
+"anı",
+"hatıra"
+],
+"de": "Das ist eine schöne Erinnerung.",
+"trx": "Bu güzel bir anı."
+},
+{
+"l": "kaputt",
+"p": "adj",
+"tr": [
+"bozuk, kırık"
+],
+"de": "Die Waschmaschine ist kaputt.",
+"trx": "Çamaşır makinesi bozuk."
+},
+{
+"l": "wachsen",
+"p": "verb",
+"tr": [
+"büyümek"
+],
+"de": "Die Kinder wachsen schnell.",
+"trx": "Çocuklar çabuk büyüyor."
+},
+{
+"l": "Hoffnung",
+"p": "noun",
+"tr": [
+"umut"
+],
+"de": "Wir haben noch Hoffnung.",
+"trx": "Hâlâ umudumuz var."
+},
+{
+"l": "warnen",
+"p": "verb",
+"tr": [
+"uyarmak"
+],
+"de": "Ich warne dich!",
+"trx": "Seni uyarıyorum!"
+},
+{
+"l": "dick",
+"p": "adj",
+"tr": [
+"kalın",
+"şişman"
+],
+"de": "Das Buch ist sehr dick.",
+"trx": "Kitap çok kalın."
+},
+{
+"l": "witzig",
+"p": "adj",
+"tr": [
+"esprili, komik"
+],
+"de": "Mein Onkel ist sehr witzig.",
+"trx": "Amcam çok esprili."
+},
+{
+"l": "Professor",
+"p": "noun",
+"tr": [
+"profesör (erkek)"
+],
+"de": "Der Professor erklärt das Thema.",
+"trx": "Profesör konuyu açıklıyor."
+},
+{
+"l": "leise",
+"p": "adj",
+"tr": [
+"sessiz, alçak sesli"
+],
+"de": "Sprich bitte leise!",
+"trx": "Lütfen alçak sesle konuş!"
+},
+{
+"l": "testen",
+"p": "verb",
+"tr": [
+"test etmek, denemek"
+],
+"de": "Ich teste das neue Handy.",
+"trx": "Yeni telefonu deniyorum."
+},
+{
+"l": "entspannen",
+"p": "verb",
+"tr": [
+"rahatlamak, dinlenmek"
+],
+"de": "Am Wochenende entspanne ich mich.",
+"trx": "Hafta sonları dinlenirim."
+},
+{
+"l": "Haut",
+"p": "noun",
+"tr": [
+"deri, cilt"
+],
+"de": "Die Sonne ist schlecht für die Haut.",
+"trx": "Güneş cilt için kötü."
+},
+{
+"l": "starten",
+"p": "verb",
+"tr": [
+"başlatmak",
+"kalkmak (uçak)"
+],
+"de": "Das Flugzeug startet um neun Uhr.",
+"trx": "Uçak saat dokuzda kalkıyor."
+},
+{
+"l": "vermutlich",
+"p": "adv",
+"tr": [
+"tahminen, muhtemelen"
+],
+"de": "Er ist vermutlich zu Hause.",
+"trx": "Muhtemelen evde."
+},
+{
+"l": "näher",
+"p": "adj",
+"tr": [
+"daha yakın"
+],
+"de": "Der Supermarkt ist näher als der Markt.",
+"trx": "Süpermarket pazardan daha yakın."
+},
+{
+"l": "offensichtlich",
+"p": "adv",
+"tr": [
+"belli ki, açıkça"
+],
+"de": "Er ist offensichtlich müde.",
+"trx": "Belli ki yorgun."
+},
+{
+"l": "links",
+"p": "adv",
+"tr": [
+"solda",
+"sola"
+],
+"de": "Biegen Sie links ab!",
+"trx": "Sola dönün!"
+},
+{
+"l": "aufregen",
+"p": "verb",
+"tr": [
+"sinirlendirmek",
+"heyecanlandırmak"
+],
+"de": "Ich rege mich über den Lärm auf.",
+"trx": "Gürültüye sinirleniyorum."
+},
+{
+"l": "unschuldig",
+"p": "adj",
+"tr": [
+"masum, suçsuz"
+],
+"de": "Er ist unschuldig.",
+"trx": "O masum."
+},
+{
+"l": "nerven",
+"p": "verb",
+"tr": [
+"sinir bozmak"
+],
+"de": "Der Lärm nervt mich.",
+"trx": "Gürültü sinirimi bozuyor."
+},
+{
+"l": "beschäftigt",
+"p": "adj",
+"tr": [
+"meşgul"
+],
+"de": "Ich bin heute sehr beschäftigt.",
+"trx": "Bugün çok meşgulüm."
+},
+{
+"l": "erleben",
+"p": "verb",
+"tr": [
+"yaşamak, deneyimlemek"
+],
+"de": "Im Urlaub erleben wir viel.",
+"trx": "Tatilde çok şey yaşıyoruz."
+},
+{
+"l": "mitbringen",
+"p": "verb",
+"tr": [
+"yanında getirmek"
+],
+"de": "Ich bringe einen Kuchen mit.",
+"trx": "Yanımda bir kek getiriyorum."
+},
+{
+"l": "dritte",
+"p": "adj",
+"tr": [
+"üçüncü"
+],
+"de": "Wir wohnen im dritten Stock.",
+"trx": "Üçüncü katta oturuyoruz."
+},
+{
+"l": "Regierung",
+"p": "noun",
+"tr": [
+"hükümet"
+],
+"de": "Die Regierung plant ein neues Gesetz.",
+"trx": "Hükümet yeni bir yasa planlıyor."
+},
+{
+"l": "fantastisch",
+"p": "adj",
+"tr": [
+"harika, fantastik"
+],
+"de": "Das Konzert war fantastisch.",
+"trx": "Konser harikaydı."
+},
+{
+"l": "Aufgabe",
+"p": "noun",
+"tr": [
+"görev",
+"alıştırma"
+],
+"de": "Die Aufgabe ist nicht schwer.",
+"trx": "Alıştırma zor değil."
+},
+{
+"l": "parken",
+"p": "verb",
+"tr": [
+"park etmek"
+],
+"de": "Hier kann man nicht parken.",
+"trx": "Buraya park edilmez."
+},
+{
+"l": "ausgehen",
+"p": "verb",
+"tr": [
+"dışarı çıkmak (eğlence)",
+"bitmek"
+],
+"de": "Am Freitag gehen wir aus.",
+"trx": "Cuma günü dışarı çıkıyoruz."
+},
+{
+"l": "diesmal",
+"p": "adv",
+"tr": [
+"bu sefer"
+],
+"de": "Diesmal komme ich pünktlich.",
+"trx": "Bu sefer zamanında geliyorum."
+},
+{
+"l": "schade",
+"p": "adj",
+"tr": [
+"yazık"
+],
+"de": "Schade, dass du nicht kommst.",
+"trx": "Gelmemen yazık."
+},
+{
+"l": "entdecken",
+"p": "verb",
+"tr": [
+"keşfetmek"
+],
+"de": "Wir entdecken die Stadt zu Fuß.",
+"trx": "Şehri yürüyerek keşfediyoruz."
+},
+{
+"l": "verbinden",
+"p": "verb",
+"tr": [
+"bağlamak"
+],
+"de": "Die Brücke verbindet die zwei Städte.",
+"trx": "Köprü iki şehri birbirine bağlıyor."
+},
+{
+"l": "heilen",
+"p": "verb",
+"tr": [
+"iyileştirmek",
+"iyileşmek"
+],
+"de": "Die Wunde heilt schnell.",
+"trx": "Yara çabuk iyileşiyor."
+},
+{
+"l": "vorbereiten",
+"p": "verb",
+"tr": [
+"hazırlamak"
+],
+"de": "Ich bereite das Essen vor.",
+"trx": "Yemeği hazırlıyorum."
+},
+{
+"l": "ankommen",
+"p": "verb",
+"tr": [
+"varmak"
+],
+"de": "Der Zug kommt um zehn Uhr an.",
+"trx": "Tren saat onda varıyor."
+},
+{
+"l": "lächeln",
+"p": "verb",
+"tr": [
+"gülümsemek"
+],
+"de": "Das Baby lächelt.",
+"trx": "Bebek gülümsüyor."
+},
+{
+"l": "nämlich",
+"p": "adv",
+"tr": [
+"çünkü",
+"yani"
+],
+"de": "Ich komme nicht, ich bin nämlich krank.",
+"trx": "Gelmiyorum, çünkü hastayım."
+},
+{
+"l": "probieren",
+"p": "verb",
+"tr": [
+"denemek",
+"tatmak"
+],
+"de": "Probier mal den Kuchen!",
+"trx": "Keki bir tat!"
+},
+{
+"l": "Richter",
+"p": "noun",
+"tr": [
+"hâkim, yargıç (erkek)"
+],
+"de": "Der Richter spricht das Urteil.",
+"trx": "Hâkim kararı açıklıyor."
+},
+{
+"l": "Gebäude",
+"p": "noun",
+"tr": [
+"bina"
+],
+"de": "Das Gebäude ist sehr hoch.",
+"trx": "Bina çok yüksek."
+},
+{
+"l": "Gold",
+"p": "noun",
+"tr": [
+"altın"
+],
+"de": "Der Ring ist aus Gold.",
+"trx": "Yüzük altından."
+},
+{
+"l": "klopfen",
+"p": "verb",
+"tr": [
+"kapıyı çalmak, vurmak"
+],
+"de": "Jemand klopft an die Tür.",
+"trx": "Biri kapıyı çalıyor."
+},
+{
+"l": "Situation",
+"p": "noun",
+"tr": [
+"durum"
+],
+"de": "Die Situation ist schwierig.",
+"trx": "Durum zor."
+},
+{
+"l": "Freude",
+"p": "noun",
+"tr": [
+"sevinç, neşe"
+],
+"de": "Die Kinder haben viel Freude.",
+"trx": "Çocuklar çok neşeli."
+},
+{
+"l": "Stein",
+"p": "noun",
+"tr": [
+"taş"
+],
+"de": "Der Stein ist sehr schwer.",
+"trx": "Taş çok ağır."
+},
+{
+"l": "Wand",
+"p": "noun",
+"tr": [
+"duvar"
+],
+"de": "Die Wand ist weiß.",
+"trx": "Duvar beyaz."
+},
+{
+"l": "besorgt",
+"p": "adj",
+"tr": [
+"endişeli"
+],
+"de": "Die Mutter ist besorgt.",
+"trx": "Anne endişeli."
+},
+{
+"l": "klug",
+"p": "adj",
+"tr": [
+"akıllı"
+],
+"de": "Das Kind ist sehr klug.",
+"trx": "Çocuk çok akıllı."
+},
+{
+"l": "abholen",
+"p": "verb",
+"tr": [
+"gidip almak (birini/bir şeyi)"
+],
+"de": "Ich hole dich am Bahnhof ab.",
+"trx": "Seni istasyondan alırım."
+},
+{
+"l": "Maschine",
+"p": "noun",
+"tr": [
+"makine"
+],
+"de": "Die Maschine ist laut.",
+"trx": "Makine gürültülü."
+},
+{
+"l": "Lust",
+"p": "noun",
+"tr": [
+"istek, heves"
+],
+"de": "Hast du Lust auf Kino?",
+"trx": "Sinemaya gitmek ister misin?"
+},
+{
+"l": "gegenüber",
+"p": "prep",
+"tr": [
+"karşısında"
+],
+"de": "Die Bank ist gegenüber dem Bahnhof.",
+"trx": "Banka istasyonun karşısında."
+},
+{
+"l": "nervös",
+"p": "adj",
+"tr": [
+"gergin, sinirli"
+],
+"de": "Vor der Prüfung bin ich nervös.",
+"trx": "Sınavdan önce gerginim."
+},
+{
+"l": "übrigens",
+"p": "adv",
+"tr": [
+"bu arada"
+],
+"de": "Übrigens, ich habe ein neues Auto.",
+"trx": "Bu arada, yeni bir arabam var."
+},
+{
+"l": "verantwortlich",
+"p": "adj",
+"tr": [
+"sorumlu"
+],
+"de": "Wer ist dafür verantwortlich?",
+"trx": "Bundan kim sorumlu?"
+},
+{
+"l": "Ring",
+"p": "noun",
+"tr": [
+"yüzük",
+"halka"
+],
+"de": "Der Ring ist sehr schön.",
+"trx": "Yüzük çok güzel."
+},
+{
+"l": "schmecken",
+"p": "verb",
+"tr": [
+"tadı olmak",
+"lezzetli gelmek"
+],
+"de": "Der Kuchen schmeckt gut.",
+"trx": "Kekin tadı güzel."
+},
+{
+"l": "bestellen",
+"p": "verb",
+"tr": [
+"sipariş vermek"
+],
+"de": "Ich bestelle eine Pizza.",
+"trx": "Bir pizza sipariş ediyorum."
+},
+{
+"l": "geheim",
+"p": "adj",
+"tr": [
+"gizli"
+],
+"de": "Das ist eine geheime Information.",
+"trx": "Bu gizli bir bilgi."
+},
+{
+"l": "rechts",
+"p": "adv",
+"tr": [
+"sağda",
+"sağa"
+],
+"de": "Das Café ist rechts.",
+"trx": "Kafe sağda."
+},
+{
+"l": "miteinander",
+"p": "adv",
+"tr": [
+"birbiriyle"
+],
+"de": "Wir sprechen miteinander.",
+"trx": "Birbirimizle konuşuyoruz."
+},
+{
+"l": "weder",
+"p": "conj",
+"tr": [
+"ne … ne (weder … noch)"
+],
+"de": "Ich trinke weder Kaffee noch Tee.",
+"trx": "Ne kahve ne çay içerim."
+},
+{
+"l": "entweder",
+"p": "conj",
+"tr": [
+"ya … ya (entweder … oder)"
+],
+"de": "Entweder komme ich heute oder morgen.",
+"trx": "Ya bugün ya yarın gelirim."
+},
+{
+"l": "Gesellschaft",
+"p": "noun",
+"tr": [
+"toplum",
+"şirket"
+],
+"de": "Die Gesellschaft verändert sich.",
+"trx": "Toplum değişiyor."
+},
+{
+"l": "Hals",
+"p": "noun",
+"tr": [
+"boğaz",
+"boyun"
+],
+"de": "Mein Hals tut weh.",
+"trx": "Boğazım ağrıyor."
+},
+{
+"l": "Kollege",
+"p": "noun",
+"tr": [
+"iş arkadaşı (erkek)"
+],
+"de": "Mein Kollege ist heute krank.",
+"trx": "İş arkadaşım bugün hasta."
+},
+{
+"l": "Gruppe",
+"p": "noun",
+"tr": [
+"grup"
+],
+"de": "Wir lernen in einer Gruppe.",
+"trx": "Bir grupta öğreniyoruz."
+},
+{
+"l": "Loch",
+"p": "noun",
+"tr": [
+"delik"
+],
+"de": "Die Socke hat ein Loch.",
+"trx": "Çorapta bir delik var."
+},
+{
+"l": "erscheinen",
+"p": "verb",
+"tr": [
+"görünmek",
+"yayımlanmak"
+],
+"de": "Das Buch erscheint im Mai.",
+"trx": "Kitap mayısta yayımlanıyor."
+},
+{
+"l": "grün",
+"p": "adj",
+"tr": [
+"yeşil"
+],
+"de": "Die Ampel ist grün.",
+"trx": "Trafik lambası yeşil."
+},
+{
+"l": "Königin",
+"p": "noun",
+"tr": [
+"kraliçe"
+],
+"de": "Die Königin besucht die Stadt.",
+"trx": "Kraliçe şehri ziyaret ediyor."
+},
+{
+"l": "aufstehen",
+"p": "verb",
+"tr": [
+"kalkmak (yataktan)"
+],
+"de": "Ich stehe um sieben Uhr auf.",
+"trx": "Saat yedide kalkarım."
+},
+{
+"l": "Glückwunsch",
+"p": "noun",
+"tr": [
+"tebrik"
+],
+"de": "Herzlichen Glückwunsch!",
+"trx": "Tebrikler!"
+},
+{
+"l": "Kunde",
+"p": "noun",
+"tr": [
+"müşteri (erkek)"
+],
+"de": "Der Kunde wartet an der Kasse.",
+"trx": "Müşteri kasada bekliyor."
+},
+{
+"l": "brennen",
+"p": "verb",
+"tr": [
+"yanmak"
+],
+"de": "Das Licht brennt noch.",
+"trx": "Işık hâlâ yanıyor."
+},
+{
+"l": "frühstücken",
+"p": "verb",
+"tr": [
+"kahvaltı yapmak"
+],
+"de": "Wir frühstücken um acht Uhr.",
+"trx": "Saat sekizde kahvaltı yapıyoruz."
+},
+{
+"l": "mitkommen",
+"p": "verb",
+"tr": [
+"birlikte gelmek"
+],
+"de": "Kommst du mit ins Kino?",
+"trx": "Sinemaya benimle gelir misin?"
+},
+{
+"l": "schwanger",
+"p": "adj",
+"tr": [
+"hamile"
+],
+"de": "Meine Schwester ist schwanger.",
+"trx": "Kız kardeşim hamile."
+},
+{
+"l": "Erfolg",
+"p": "noun",
+"tr": [
+"başarı"
+],
+"de": "Viel Erfolg bei der Prüfung!",
+"trx": "Sınavda başarılar!"
+},
+{
+"l": "Zeichen",
+"p": "noun",
+"tr": [
+"işaret"
+],
+"de": "Das ist ein gutes Zeichen.",
+"trx": "Bu iyi bir işaret."
+},
+{
+"l": "schwach",
+"p": "adj",
+"tr": [
+"zayıf, güçsüz"
+],
+"de": "Ich fühle mich schwach.",
+"trx": "Kendimi güçsüz hissediyorum."
+},
+{
+"l": "Gegend",
+"p": "noun",
+"tr": [
+"bölge, çevre"
+],
+"de": "Die Gegend ist sehr ruhig.",
+"trx": "Çevre çok sakin."
+},
+{
+"l": "gelten",
+"p": "verb",
+"tr": [
+"geçerli olmak"
+],
+"de": "Die Fahrkarte gilt einen Tag.",
+"trx": "Bilet bir gün geçerli."
+},
+{
+"l": "Dienst",
+"p": "noun",
+"tr": [
+"hizmet",
+"görev"
+],
+"de": "Der Arzt hat heute Dienst.",
+"trx": "Doktor bugün nöbetçi."
+},
+{
+"l": "Hut",
+"p": "noun",
+"tr": [
+"şapka"
+],
+"de": "Der Hut ist zu groß.",
+"trx": "Şapka çok büyük."
+},
+{
+"l": "allerdings",
+"p": "adv",
+"tr": [
+"ancak",
+"elbette"
+],
+"de": "Das Essen ist gut, allerdings teuer.",
+"trx": "Yemek güzel ama pahalı."
+},
+{
+"l": "baden",
+"p": "verb",
+"tr": [
+"banyo yapmak",
+"yüzmek"
+],
+"de": "Die Kinder baden im See.",
+"trx": "Çocuklar gölde yüzüyor."
+},
+{
+"l": "ähnlich",
+"p": "adj",
+"tr": [
+"benzer"
+],
+"de": "Die Schwestern sind sich sehr ähnlich.",
+"trx": "Kız kardeşler birbirine çok benziyor."
+},
+{
+"l": "Grenze",
+"p": "noun",
+"tr": [
+"sınır"
+],
+"de": "Die Grenze ist nicht weit.",
+"trx": "Sınır uzak değil."
+},
+{
+"l": "aufwachen",
+"p": "verb",
+"tr": [
+"uyanmak"
+],
+"de": "Ich wache um sechs Uhr auf.",
+"trx": "Saat altıda uyanırım."
+},
+{
+"l": "untersuchen",
+"p": "verb",
+"tr": [
+"incelemek",
+"muayene etmek"
+],
+"de": "Die Ärztin untersucht mich.",
+"trx": "Doktor beni muayene ediyor."
+},
+{
+"l": "warm",
+"p": "adj",
+"tr": [
+"sıcak, ılık"
+],
+"de": "Heute ist es warm.",
+"trx": "Bugün hava ılık."
+},
+{
+"l": "statt",
+"p": "prep",
+"tr": [
+"yerine"
+],
+"de": "Ich trinke Tee statt Kaffee.",
+"trx": "Kahve yerine çay içiyorum."
+},
+{
+"l": "Interesse",
+"p": "noun",
+"tr": [
+"ilgi"
+],
+"de": "Ich habe großes Interesse an Musik.",
+"trx": "Müziğe büyük ilgim var."
+},
+{
+"l": "Staat",
+"p": "noun",
+"tr": [
+"devlet"
+],
+"de": "Der Staat baut neue Schulen.",
+"trx": "Devlet yeni okullar yapıyor."
+},
+{
+"l": "Dauer",
+"p": "noun",
+"tr": [
+"süre"
+],
+"de": "Die Dauer des Kurses ist drei Monate.",
+"trx": "Kursun süresi üç ay."
+},
+{
+"l": "bemerken",
+"p": "verb",
+"tr": [
+"fark etmek"
+],
+"de": "Ich bemerke den Fehler sofort.",
+"trx": "Hatayı hemen fark ediyorum."
+},
+{
+"l": "System",
+"p": "noun",
+"tr": [
+"sistem"
+],
+"de": "Das System funktioniert gut.",
+"trx": "Sistem iyi çalışıyor."
+},
+{
+"l": "akzeptieren",
+"p": "verb",
+"tr": [
+"kabul etmek"
+],
+"de": "Ich akzeptiere deine Entscheidung.",
+"trx": "Kararını kabul ediyorum."
+},
+{
+"l": "ungefähr",
+"p": "adv",
+"tr": [
+"yaklaşık"
+],
+"de": "Die Fahrt dauert ungefähr zwei Stunden.",
+"trx": "Yolculuk yaklaşık iki saat sürüyor."
+},
+{
+"l": "teuer",
+"p": "adj",
+"tr": [
+"pahalı"
+],
+"de": "Die Wohnung ist zu teuer.",
+"trx": "Daire çok pahalı."
+},
+{
+"l": "neun",
+"p": "num",
+"tr": [
+"dokuz"
+],
+"de": "Der Kurs beginnt um neun Uhr.",
+"trx": "Kurs saat dokuzda başlıyor."
+},
+{
+"l": "Gehalt",
+"p": "noun",
+"tr": [
+"maaş"
+],
+"de": "Das Gehalt ist gut.",
+"trx": "Maaş iyi."
+},
+{
+"l": "zuvor",
+"p": "adv",
+"tr": [
+"önce, daha önce"
+],
+"de": "Ich habe ihn nie zuvor gesehen.",
+"trx": "Onu daha önce hiç görmedim."
+},
+{
+"l": "begleiten",
+"p": "verb",
+"tr": [
+"eşlik etmek"
+],
+"de": "Ich begleite dich nach Hause.",
+"trx": "Seni eve kadar götürürüm."
+},
+{
+"l": "Hälfte",
+"p": "noun",
+"tr": [
+"yarı"
+],
+"de": "Die Hälfte der Klasse ist krank.",
+"trx": "Sınıfın yarısı hasta."
+},
+{
+"l": "bestätigen",
+"p": "verb",
+"tr": [
+"onaylamak"
+],
+"de": "Bitte bestätigen Sie den Termin.",
+"trx": "Lütfen randevuyu onaylayın."
+},
+{
+"l": "Schwierigkeit",
+"p": "noun",
+"tr": [
+"zorluk"
+],
+"de": "Ich habe Schwierigkeiten mit der Grammatik.",
+"trx": "Dilbilgisinde zorlanıyorum."
+},
+{
+"l": "Respekt",
+"p": "noun",
+"tr": [
+"saygı"
+],
+"de": "Wir haben Respekt vor unseren Lehrern.",
+"trx": "Öğretmenlerimize saygı duyarız."
+},
+{
+"l": "wiederholen",
+"p": "verb",
+"tr": [
+"tekrarlamak"
+],
+"de": "Können Sie das bitte wiederholen?",
+"trx": "Bunu lütfen tekrarlar mısınız?"
+},
+{
+"l": "Cousine",
+"p": "noun",
+"tr": [
+"kuzen (kız)"
+],
+"de": "Meine Cousine wohnt in Hamburg.",
+"trx": "Kuzenim Hamburg'da oturuyor."
+},
+{
+"l": "Cousin",
+"p": "noun",
+"tr": [
+"kuzen (erkek)"
+],
+"de": "Mein Cousin spielt Fußball.",
+"trx": "Kuzenim futbol oynuyor."
+},
+{
+"l": "Unsinn",
+"p": "noun",
+"tr": [
+"saçmalık"
+],
+"de": "Das ist doch Unsinn!",
+"trx": "Bu saçmalık!"
+},
+{
+"l": "grüßen",
+"p": "verb",
+"tr": [
+"selamlamak"
+],
+"de": "Grüß deine Eltern von mir!",
+"trx": "Annenle babana benden selam söyle!"
+},
+{
+"l": "reparieren",
+"p": "verb",
+"tr": [
+"tamir etmek"
+],
+"de": "Mein Vater repariert das Fahrrad.",
+"trx": "Babam bisikleti tamir ediyor."
+},
+{
+"l": "zufällig",
+"p": "adv",
+"tr": [
+"tesadüfen"
+],
+"de": "Ich treffe ihn zufällig im Supermarkt.",
+"trx": "Onunla süpermarkette tesadüfen karşılaşıyorum."
+},
+{
+"l": "zufrieden",
+"p": "adj",
+"tr": [
+"memnun"
+],
+"de": "Ich bin mit meiner Arbeit zufrieden.",
+"trx": "İşimden memnunum."
+},
+{
+"l": "zuhören",
+"p": "verb",
+"tr": [
+"dinlemek (birini)"
+],
+"de": "Die Kinder hören dem Lehrer gut zu.",
+"trx": "Çocuklar öğretmeni iyi dinliyor."
+},
+{
+"l": "besprechen",
+"p": "verb",
+"tr": [
+"görüşmek, konuşmak (bir konuyu)"
+],
+"de": "Wir besprechen das morgen.",
+"trx": "Bunu yarın konuşuruz."
+},
+{
+"l": "herzlich",
+"p": "adj",
+"tr": [
+"içten, candan"
+],
+"de": "Herzliche Grüße aus Berlin!",
+"trx": "Berlin'den içten selamlar!"
+},
+{
+"l": "Schloss",
+"p": "noun",
+"tr": [
+"şato",
+"kilit"
+],
+"de": "Das Schloss ist sehr alt.",
+"trx": "Şato çok eski."
+},
+{
+"l": "verschieden",
+"p": "adj",
+"tr": [
+"farklı, çeşitli"
+],
+"de": "Wir haben verschiedene Meinungen.",
+"trx": "Farklı fikirlerimiz var."
+},
+{
+"l": "Kissen",
+"p": "noun",
+"tr": [
+"yastık"
+],
+"de": "Das Kissen ist weich.",
+"trx": "Yastık yumuşak."
+},
+{
+"l": "entwickeln",
+"p": "verb",
+"tr": [
+"geliştirmek"
+],
+"de": "Die Firma entwickelt ein neues Auto.",
+"trx": "Şirket yeni bir araba geliştiriyor."
+},
+{
+"l": "Erfahrung",
+"p": "noun",
+"tr": [
+"deneyim"
+],
+"de": "Ich habe viel Erfahrung.",
+"trx": "Çok deneyimim var."
+},
+{
+"l": "Unterschied",
+"p": "noun",
+"tr": [
+"fark"
+],
+"de": "Was ist der Unterschied?",
+"trx": "Fark ne?"
+},
+{
+"l": "Ecke",
+"p": "noun",
+"tr": [
+"köşe"
+],
+"de": "Die Bäckerei ist an der Ecke.",
+"trx": "Fırın köşede."
+},
+{
+"l": "Freiheit",
+"p": "noun",
+"tr": [
+"özgürlük"
+],
+"de": "Freiheit ist sehr wichtig.",
+"trx": "Özgürlük çok önemli."
+},
+{
+"l": "schwimmen",
+"p": "verb",
+"tr": [
+"yüzmek"
+],
+"de": "Im Sommer schwimme ich im Meer.",
+"trx": "Yazın denizde yüzerim."
+},
+{
+"l": "Taxi",
+"p": "noun",
+"tr": [
+"taksi"
+],
+"de": "Wir nehmen ein Taxi.",
+"trx": "Taksiye biniyoruz."
+},
+{
+"l": "dringend",
+"p": "adj",
+"tr": [
+"acil"
+],
+"de": "Ich brauche dringend Hilfe.",
+"trx": "Acilen yardıma ihtiyacım var."
+},
+{
+"l": "einverstanden",
+"p": "adj",
+"tr": [
+"hemfikir, razı"
+],
+"de": "Bist du einverstanden?",
+"trx": "Kabul ediyor musun?"
+},
+{
+"l": "scharf",
+"p": "adj",
+"tr": [
+"keskin",
+"acı (yemek)"
+],
+"de": "Das Essen ist sehr scharf.",
+"trx": "Yemek çok acı."
+},
+{
+"l": "schweigen",
+"p": "verb",
+"tr": [
+"susmak"
+],
+"de": "Er schweigt den ganzen Abend.",
+"trx": "Bütün akşam susuyor."
+},
+{
+"l": "Energie",
+"p": "noun",
+"tr": [
+"enerji"
+],
+"de": "Ich habe heute viel Energie.",
+"trx": "Bugün çok enerjim var."
+},
+{
+"l": "berühren",
+"p": "verb",
+"tr": [
+"dokunmak"
+],
+"de": "Bitte berühren Sie das Bild nicht.",
+"trx": "Lütfen resme dokunmayın."
+},
+{
+"l": "Gelegenheit",
+"p": "noun",
+"tr": [
+"fırsat"
+],
+"de": "Das ist eine gute Gelegenheit.",
+"trx": "Bu iyi bir fırsat."
+},
+{
+"l": "Glaube",
+"p": "noun",
+"tr": [
+"inanç"
+],
+"de": "Der Glaube ist ihm wichtig.",
+"trx": "İnanç onun için önemli."
+},
+{
+"l": "leiden",
+"p": "verb",
+"tr": [
+"acı çekmek"
+],
+"de": "Viele Menschen leiden unter der Hitze.",
+"trx": "Birçok insan sıcaktan muzdarip."
+},
+{
+"l": "Macht",
+"p": "noun",
+"tr": [
+"güç, iktidar"
+],
+"de": "Die Macht des Königs ist groß.",
+"trx": "Kralın gücü büyük."
+},
+{
+"l": "Rede",
+"p": "noun",
+"tr": [
+"konuşma, nutuk"
+],
+"de": "Die Rede war sehr lang.",
+"trx": "Konuşma çok uzundu."
+},
+{
+"l": "Ware",
+"p": "noun",
+"tr": [
+"mal, ürün"
+],
+"de": "Die Ware kommt morgen.",
+"trx": "Mal yarın geliyor."
+},
+{
+"l": "raus",
+"p": "adv",
+"tr": [
+"dışarı"
+],
+"de": "Geh raus und spiel im Garten!",
+"trx": "Dışarı çık ve bahçede oyna!"
+},
+{
+"l": "kriegen",
+"p": "verb",
+"tr": [
+"almak, edinmek (konuşma dili)"
+],
+"de": "Ich kriege jeden Tag viele E-Mails.",
+"trx": "Her gün çok e-posta alıyorum."
+},
+{
+"l": "daran",
+"p": "adv",
+"tr": [
+"ona, onun hakkında"
+],
+"de": "Ich denke oft daran.",
+"trx": "Onu sık sık düşünüyorum."
+},
+{
+"l": "davon",
+"p": "adv",
+"tr": [
+"ondan",
+"onun hakkında"
+],
+"de": "Ich habe davon gehört.",
+"trx": "Bunu duydum."
+},
+{
+"l": "dafür",
+"p": "adv",
+"tr": [
+"bunun için"
+],
+"de": "Ich habe keine Zeit dafür.",
+"trx": "Buna vaktim yok."
+},
+{
+"l": "Krieg",
+"p": "noun",
+"tr": [
+"savaş"
+],
+"de": "Der Krieg ist vorbei.",
+"trx": "Savaş bitti."
+},
+{
+"l": "dabei",
+"p": "adv",
+"tr": [
+"yanında",
+"bu sırada"
+],
+"de": "Hast du deinen Pass dabei?",
+"trx": "Pasaportun yanında mı?"
+},
+{
+"l": "darüber",
+"p": "adv",
+"tr": [
+"onun hakkında",
+"üstünde"
+],
+"de": "Wir sprechen morgen darüber.",
+"trx": "Bunu yarın konuşuruz."
+},
+{
+"l": "enden",
+"p": "verb",
+"tr": [
+"bitmek, sona ermek"
+],
+"de": "Der Film endet um zehn Uhr.",
+"trx": "Film saat onda bitiyor."
+},
+{
+"l": "Suche",
+"p": "noun",
+"tr": [
+"arama"
+],
+"de": "Die Suche nach einer Wohnung ist schwer.",
+"trx": "Ev aramak zor."
+},
+{
+"l": "einzig",
+"p": "adj",
+"tr": [
+"tek, biricik"
+],
+"de": "Das ist meine einzige Chance.",
+"trx": "Bu benim tek şansım."
+},
+{
+"l": "verrückt",
+"p": "adj",
+"tr": [
+"deli, çılgın"
+],
+"de": "Bist du verrückt?",
+"trx": "Deli misin?"
+},
+{
+"l": "dazu",
+"p": "adv",
+"tr": [
+"buna",
+"ayrıca"
+],
+"de": "Was sagst du dazu?",
+"trx": "Buna ne diyorsun?"
+},
+{
+"l": "fangen",
+"p": "verb",
+"tr": [
+"yakalamak"
+],
+"de": "Der Hund fängt den Ball.",
+"trx": "Köpek topu yakalıyor."
+},
+{
+"l": "reichen",
+"p": "verb",
+"tr": [
+"yetmek",
+"uzatmak"
+],
+"de": "Das Geld reicht nicht.",
+"trx": "Para yetmiyor."
+},
+{
+"l": "Typ",
+"p": "noun",
+"tr": [
+"tip",
+"adam (konuşma dili)"
+],
+"de": "Er ist ein netter Typ.",
+"trx": "O hoş bir adam."
+},
+{
+"l": "drinnen",
+"p": "adv",
+"tr": [
+"içeride"
+],
+"de": "Es regnet, wir bleiben drinnen.",
+"trx": "Yağmur yağıyor, içeride kalıyoruz."
+},
+{
+"l": "entlang",
+"p": "prep",
+"tr": [
+"boyunca"
+],
+"de": "Wir gehen die Straße entlang.",
+"trx": "Cadde boyunca yürüyoruz."
+},
+{
+"l": "Tod",
+"p": "noun",
+"tr": [
+"ölüm"
+],
+"de": "Der Tod seines Vaters war schwer für ihn.",
+"trx": "Babasının ölümü onun için zor oldu."
+},
+{
+"l": "führen",
+"p": "verb",
+"tr": [
+"götürmek",
+"yönetmek"
+],
+"de": "Der Weg führt zum See.",
+"trx": "Yol göle gidiyor."
+},
+{
+"l": "Ahnung",
+"p": "noun",
+"tr": [
+"fikir, sezgi"
+],
+"de": "Ich habe keine Ahnung.",
+"trx": "Hiçbir fikrim yok."
+},
+{
+"l": "draußen",
+"p": "adv",
+"tr": [
+"dışarıda"
+],
+"de": "Die Kinder spielen draußen.",
+"trx": "Çocuklar dışarıda oynuyor."
+},
+{
+"l": "legen",
+"p": "verb",
+"tr": [
+"(yatay) koymak"
+],
+"de": "Ich lege das Buch auf den Tisch.",
+"trx": "Kitabı masaya koyuyorum."
+},
+{
+"l": "ruhen",
+"p": "verb",
+"tr": [
+"dinlenmek"
+],
+"de": "Am Sonntag ruht die Arbeit.",
+"trx": "Pazar günü iş durur."
+},
+{
+"l": "darum",
+"p": "adv",
+"tr": [
+"bu yüzden"
+],
+"de": "Es ist kalt, darum trage ich eine Jacke.",
+"trx": "Hava soğuk, bu yüzden mont giyiyorum."
+},
+{
+"l": "eigen",
+"p": "adj",
+"tr": [
+"kendi, öz"
+],
+"de": "Ich habe ein eigenes Zimmer.",
+"trx": "Kendi odam var."
+},
+{
+"l": "versprechen",
+"p": "verb",
+"tr": [
+"söz vermek"
+],
+"de": "Ich verspreche dir, ich komme.",
+"trx": "Sana söz veriyorum, geleceğim."
+},
+{
+"l": "planen",
+"p": "verb",
+"tr": [
+"planlamak"
+],
+"de": "Wir planen eine Reise nach Italien.",
+"trx": "İtalya'ya bir gezi planlıyoruz."
+},
+{
+"l": "vorbei",
+"p": "adv",
+"tr": [
+"geçmiş, bitmiş",
+"yanından"
+],
+"de": "Der Sommer ist vorbei.",
+"trx": "Yaz bitti."
+},
+{
+"l": "bestimmt",
+"p": "adv",
+"tr": [
+"kesinlikle, mutlaka"
+],
+"de": "Er kommt bestimmt.",
+"trx": "Kesinlikle gelir."
+},
+{
+"l": "gewinnen",
+"p": "verb",
+"tr": [
+"kazanmak"
+],
+"de": "Wer gewinnt das Spiel?",
+"trx": "Maçı kim kazanıyor?"
+},
+{
+"l": "verloren",
+"p": "adj",
+"tr": [
+"kayıp"
+],
+"de": "Mein Schlüssel ist verloren.",
+"trx": "Anahtarım kayıp."
+},
+{
+"l": "messen",
+"p": "verb",
+"tr": [
+"ölçmek"
+],
+"de": "Die Ärztin misst das Fieber.",
+"trx": "Doktor ateşi ölçüyor."
+},
+{
+"l": "klingen",
+"p": "verb",
+"tr": [
+"kulağa gelmek",
+"çınlamak"
+],
+"de": "Das klingt gut!",
+"trx": "Kulağa hoş geliyor!"
+},
+{
+"l": "Ruhe",
+"p": "noun",
+"tr": [
+"sessizlik",
+"huzur"
+],
+"de": "Ich brauche jetzt Ruhe.",
+"trx": "Şimdi sessizliğe ihtiyacım var."
+},
+{
+"l": "Schuld",
+"p": "noun",
+"tr": [
+"suç, kabahat",
+"borç"
+],
+"de": "Das ist nicht deine Schuld.",
+"trx": "Bu senin suçun değil."
+},
+{
+"l": "je",
+"p": "adv",
+"tr": [
+"hiç (şimdiye kadar)",
+"başına"
+],
+"de": "Das Ticket kostet zehn Euro je Person.",
+"trx": "Bilet kişi başı on avro."
+},
+{
+"l": "vertrauen",
+"p": "verb",
+"tr": [
+"güvenmek"
+],
+"de": "Ich vertraue dir.",
+"trx": "Sana güveniyorum."
+},
+{
+"l": "überhaupt",
+"p": "adv",
+"tr": [
+"hiç",
+"genel olarak"
+],
+"de": "Ich habe überhaupt keine Zeit.",
+"trx": "Hiç vaktim yok."
+},
+{
+"l": "stecken",
+"p": "verb",
+"tr": [
+"sokmak",
+"takılı olmak"
+],
+"de": "Der Schlüssel steckt in der Tür.",
+"trx": "Anahtar kapıda takılı."
+},
+{
+"l": "ernst",
+"p": "adj",
+"tr": [
+"ciddi"
+],
+"de": "Das ist eine ernste Frage.",
+"trx": "Bu ciddi bir soru."
+},
+{
+"l": "hassen",
+"p": "verb",
+"tr": [
+"nefret etmek"
+],
+"de": "Ich hasse Regen.",
+"trx": "Yağmurdan nefret ederim."
+},
+{
+"l": "beweisen",
+"p": "verb",
+"tr": [
+"kanıtlamak"
+],
+"de": "Kannst du das beweisen?",
+"trx": "Bunu kanıtlayabilir misin?"
+},
+{
+"l": "lügen",
+"p": "verb",
+"tr": [
+"yalan söylemek"
+],
+"de": "Er lügt nie.",
+"trx": "O asla yalan söylemez."
+},
+{
+"l": "eben",
+"p": "adv",
+"tr": [
+"az önce",
+"işte"
+],
+"de": "Ich habe eben gegessen.",
+"trx": "Az önce yemek yedim."
+},
+{
+"l": "Wagen",
+"p": "noun",
+"tr": [
+"araba, araç",
+"vagon"
+],
+"de": "Der Wagen steht vor dem Haus.",
+"trx": "Araba evin önünde."
+},
+{
+"l": "meist",
+"p": "adv",
+"tr": [
+"çoğunlukla"
+],
+"de": "Ich fahre meist mit dem Bus.",
+"trx": "Çoğunlukla otobüsle giderim."
+},
+{
+"l": "Anruf",
+"p": "noun",
+"tr": [
+"telefon araması"
+],
+"de": "Danke für deinen Anruf!",
+"trx": "Aradığın için teşekkürler!"
+},
+{
+"l": "Tat",
+"p": "noun",
+"tr": [
+"eylem, iş"
+],
+"de": "Das war eine gute Tat.",
+"trx": "Bu iyi bir davranıştı."
+},
+{
+"l": "Beweis",
+"p": "noun",
+"tr": [
+"kanıt"
+],
+"de": "Die Polizei hat keinen Beweis.",
+"trx": "Polisin kanıtı yok."
+},
+{
+"l": "wiedersehen",
+"p": "verb",
+"tr": [
+"yeniden görmek"
+],
+"de": "Ich möchte dich bald wiedersehen.",
+"trx": "Seni yakında yeniden görmek istiyorum."
+},
+{
+"l": "Blut",
+"p": "noun",
+"tr": [
+"kan"
+],
+"de": "Der Arzt nimmt Blut ab.",
+"trx": "Doktor kan alıyor."
+},
+{
+"l": "verstecken",
+"p": "verb",
+"tr": [
+"saklamak"
+],
+"de": "Die Kinder verstecken sich im Garten.",
+"trx": "Çocuklar bahçede saklanıyor."
+},
+{
+"l": "schick",
+"p": "adj",
+"tr": [
+"şık"
+],
+"de": "Du siehst heute schick aus.",
+"trx": "Bugün şık görünüyorsun."
+},
+{
+"l": "derselbe",
+"p": "pron",
+"tr": [
+"aynı"
+],
+"de": "Wir fahren mit demselben Bus.",
+"trx": "Aynı otobüsle gidiyoruz."
+},
+{
+"l": "Pass",
+"p": "noun",
+"tr": [
+"pasaport",
+"geçit"
+],
+"de": "Ich brauche einen neuen Pass.",
+"trx": "Yeni bir pasaporta ihtiyacım var."
+},
+{
+"l": "Zeug",
+"p": "noun",
+"tr": [
+"şey, eşya (konuşma dili)"
+],
+"de": "Räum dein Zeug weg!",
+"trx": "Eşyalarını kaldır!"
+},
+{
+"l": "schätzen",
+"p": "verb",
+"tr": [
+"tahmin etmek",
+"takdir etmek"
+],
+"de": "Ich schätze, er ist dreißig.",
+"trx": "Sanırım otuz yaşında."
+},
+{
+"l": "irgendwie",
+"p": "adv",
+"tr": [
+"bir şekilde"
+],
+"de": "Irgendwie schaffen wir das.",
+"trx": "Bir şekilde bunu başarırız."
+},
+{
+"l": "Sitz",
+"p": "noun",
+"tr": [
+"koltuk",
+"merkez"
+],
+"de": "Der Sitz ist bequem.",
+"trx": "Koltuk rahat."
+},
+{
+"l": "erledigen",
+"p": "verb",
+"tr": [
+"halletmek"
+],
+"de": "Ich erledige das sofort.",
+"trx": "Bunu hemen hallediyorum."
+},
+{
+"l": "erfahren",
+"p": "verb",
+"tr": [
+"öğrenmek (haber)"
+],
+"de": "Wann erfahre ich das Ergebnis?",
+"trx": "Sonucu ne zaman öğreneceğim?"
+},
+{
+"l": "hierher",
+"p": "adv",
+"tr": [
+"buraya"
+],
+"de": "Komm bitte hierher!",
+"trx": "Lütfen buraya gel!"
+},
+{
+"l": "herausfinden",
+"p": "verb",
+"tr": [
+"bulmak, öğrenmek"
+],
+"de": "Ich finde die Antwort heraus.",
+"trx": "Cevabı buluyorum."
+},
+{
+"l": "klappen",
+"p": "verb",
+"tr": [
+"yolunda gitmek"
+],
+"de": "Hoffentlich klappt alles.",
+"trx": "Umarım her şey yolunda gider."
+},
+{
+"l": "laden",
+"p": "verb",
+"tr": [
+"yüklemek",
+"şarj etmek"
+],
+"de": "Ich lade mein Handy.",
+"trx": "Telefonumu şarj ediyorum."
+},
+{
+"l": "bellen",
+"p": "verb",
+"tr": [
+"havlamak"
+],
+"de": "Der Hund bellt die ganze Nacht.",
+"trx": "Köpek bütün gece havlıyor."
+},
+{
+"l": "Falle",
+"p": "noun",
+"tr": [
+"tuzak"
+],
+"de": "Das ist eine Falle!",
+"trx": "Bu bir tuzak!"
+},
+{
+"l": "wert",
+"p": "adj",
+"tr": [
+"değer, -e değer"
+],
+"de": "Das Buch ist zehn Euro wert.",
+"trx": "Kitap on avro değerinde."
+},
+{
+"l": "Opfer",
+"p": "noun",
+"tr": [
+"kurban",
+"fedakârlık"
+],
+"de": "Das Opfer spricht mit der Polizei.",
+"trx": "Mağdur polisle konuşuyor."
+},
+{
+"l": "Wert",
+"p": "noun",
+"tr": [
+"değer"
+],
+"de": "Der Wert des Hauses steigt.",
+"trx": "Evin değeri artıyor."
+},
+{
+"l": "achten",
+"p": "verb",
+"tr": [
+"dikkat etmek"
+],
+"de": "Achte auf den Verkehr!",
+"trx": "Trafiğe dikkat et!"
+},
+{
+"l": "total",
+"p": "adv",
+"tr": [
+"tamamen, çok"
+],
+"de": "Das ist total einfach.",
+"trx": "Bu çok kolay."
+},
+{
+"l": "völlig",
+"p": "adv",
+"tr": [
+"tamamen"
+],
+"de": "Ich bin völlig müde.",
+"trx": "Tamamen yorgunum."
+},
+{
+"l": "Folge",
+"p": "noun",
+"tr": [
+"sonuç",
+"bölüm (dizi)"
+],
+"de": "Ich sehe die nächste Folge.",
+"trx": "Sonraki bölümü izliyorum."
+},
+{
+"l": "regeln",
+"p": "verb",
+"tr": [
+"düzenlemek"
+],
+"de": "Wir regeln das morgen.",
+"trx": "Bunu yarın hallederiz."
+},
+{
+"l": "schaden",
+"p": "verb",
+"tr": [
+"zarar vermek"
+],
+"de": "Rauchen schadet der Gesundheit.",
+"trx": "Sigara sağlığa zarar verir."
+},
+{
+"l": "Sinn",
+"p": "noun",
+"tr": [
+"anlam",
+"duyu"
+],
+"de": "Das hat keinen Sinn.",
+"trx": "Bunun anlamı yok."
+},
+{
+"l": "zwar",
+"p": "adv",
+"tr": [
+"gerçi (zwar … aber)"
+],
+"de": "Das Auto ist zwar alt, aber gut.",
+"trx": "Araba gerçi eski ama iyi."
+},
+{
+"l": "Wahl",
+"p": "noun",
+"tr": [
+"seçim",
+"tercih"
+],
+"de": "Ich habe keine Wahl.",
+"trx": "Başka seçeneğim yok."
+},
+{
+"l": "bilden",
+"p": "verb",
+"tr": [
+"oluşturmak",
+"eğitmek"
+],
+"de": "Die Schüler bilden eine Gruppe.",
+"trx": "Öğrenciler bir grup oluşturuyor."
+},
+{
+"l": "übernehmen",
+"p": "verb",
+"tr": [
+"üstlenmek, devralmak"
+],
+"de": "Ich übernehme die Aufgabe.",
+"trx": "Görevi ben üstleniyorum."
+},
+{
+"l": "Schaden",
+"p": "noun",
+"tr": [
+"zarar, hasar"
+],
+"de": "Der Schaden ist nicht groß.",
+"trx": "Hasar büyük değil."
+},
+{
+"l": "blöd",
+"p": "adj",
+"tr": [
+"aptal",
+"can sıkıcı"
+],
+"de": "Das ist eine blöde Situation.",
+"trx": "Bu can sıkıcı bir durum."
+},
+{
+"l": "Befehl",
+"p": "noun",
+"tr": [
+"emir"
+],
+"de": "Der Soldat folgt dem Befehl.",
+"trx": "Asker emre uyuyor."
+},
+{
+"l": "Ehre",
+"p": "noun",
+"tr": [
+"onur, şeref"
+],
+"de": "Es ist mir eine Ehre.",
+"trx": "Benim için bir onur."
+},
+{
+"l": "Vertrauen",
+"p": "noun",
+"tr": [
+"güven"
+],
+"de": "Vertrauen ist wichtig.",
+"trx": "Güven önemlidir."
+},
+{
+"l": "treten",
+"p": "verb",
+"tr": [
+"adım atmak",
+"tekmelemek"
+],
+"de": "Bitte treten Sie zur Seite.",
+"trx": "Lütfen kenara çekilin."
+},
+{
+"l": "Gewinn",
+"p": "noun",
+"tr": [
+"kazanç",
+"ödül"
+],
+"de": "Die Firma macht viel Gewinn.",
+"trx": "Şirket çok kâr ediyor."
+},
+{
+"l": "beruhigen",
+"p": "verb",
+"tr": [
+"sakinleştirmek"
+],
+"de": "Die Mutter beruhigt das Baby.",
+"trx": "Anne bebeği sakinleştiriyor."
+},
+{
+"l": "Lüge",
+"p": "noun",
+"tr": [
+"yalan"
+],
+"de": "Das ist eine Lüge!",
+"trx": "Bu bir yalan!"
+},
+{
+"l": "Gefängnis",
+"p": "noun",
+"tr": [
+"hapishane"
+],
+"de": "Der Dieb ist im Gefängnis.",
+"trx": "Hırsız hapiste."
+},
+{
+"l": "gucken",
+"p": "verb",
+"tr": [
+"bakmak (konuşma dili)"
+],
+"de": "Guck mal, ein Vogel!",
+"trx": "Bak, bir kuş!"
+},
+{
+"l": "Schutz",
+"p": "noun",
+"tr": [
+"koruma"
+],
+"de": "Die Jacke bietet Schutz vor Regen.",
+"trx": "Mont yağmura karşı koruyor."
+},
+{
+"l": "fürchten",
+"p": "verb",
+"tr": [
+"korkmak"
+],
+"de": "Ich fürchte, es ist zu spät.",
+"trx": "Korkarım çok geç."
+},
+{
+"l": "Stern",
+"p": "noun",
+"tr": [
+"yıldız"
+],
+"de": "Heute sieht man viele Sterne.",
+"trx": "Bugün çok yıldız görünüyor."
+},
+{
+"l": "Meter",
+"p": "noun",
+"tr": [
+"metre"
+],
+"de": "Der Park ist hundert Meter entfernt.",
+"trx": "Park yüz metre uzakta."
+},
+{
+"l": "riesig",
+"p": "adj",
+"tr": [
+"kocaman, devasa"
+],
+"de": "Das Haus ist riesig.",
+"trx": "Ev kocaman."
+},
+{
+"l": "schließlich",
+"p": "adv",
+"tr": [
+"sonunda",
+"ne de olsa"
+],
+"de": "Schließlich finden wir das Hotel.",
+"trx": "Sonunda oteli buluyoruz."
+},
+{
+"l": "Runde",
+"p": "noun",
+"tr": [
+"tur"
+],
+"de": "Wir laufen eine Runde im Park.",
+"trx": "Parkta bir tur koşuyoruz."
+},
+{
+"l": "Risiko",
+"p": "noun",
+"tr": [
+"risk"
+],
+"de": "Das Risiko ist zu groß.",
+"trx": "Risk çok büyük."
+},
+{
+"l": "Aussage",
+"p": "noun",
+"tr": [
+"ifade",
+"açıklama"
+],
+"de": "Die Aussage ist nicht klar.",
+"trx": "İfade açık değil."
+},
+{
+"l": "erfüllen",
+"p": "verb",
+"tr": [
+"yerine getirmek"
+],
+"de": "Ich erfülle mir einen Traum.",
+"trx": "Bir hayalimi gerçekleştiriyorum."
+},
+{
+"l": "Auftrag",
+"p": "noun",
+"tr": [
+"görev",
+"sipariş"
+],
+"de": "Ich habe einen wichtigen Auftrag.",
+"trx": "Önemli bir görevim var."
+},
+{
+"l": "anbieten",
+"p": "verb",
+"tr": [
+"teklif etmek, sunmak"
+],
+"de": "Darf ich Ihnen einen Kaffee anbieten?",
+"trx": "Size bir kahve ikram edebilir miyim?"
+},
+{
+"l": "existieren",
+"p": "verb",
+"tr": [
+"var olmak"
+],
+"de": "Das Geschäft existiert nicht mehr.",
+"trx": "Dükkân artık yok."
+},
+{
+"l": "liefern",
+"p": "verb",
+"tr": [
+"teslim etmek"
+],
+"de": "Wir liefern die Pizza nach Hause.",
+"trx": "Pizzayı eve teslim ediyoruz."
+},
+{
+"l": "betrachten",
+"p": "verb",
+"tr": [
+"seyretmek, incelemek"
+],
+"de": "Sie betrachtet das Bild lange.",
+"trx": "Resmi uzun süre seyrediyor."
+},
+{
+"l": "daher",
+"p": "adv",
+"tr": [
+"bu nedenle"
+],
+"de": "Ich habe Fieber, daher bleibe ich im Bett.",
+"trx": "Ateşim var, bu nedenle yatakta kalıyorum."
+},
+{
+"l": "Gang",
+"p": "noun",
+"tr": [
+"koridor",
+"yürüyüş"
+],
+"de": "Die Toilette ist am Ende des Gangs.",
+"trx": "Tuvalet koridorun sonunda."
+},
+{
+"l": "nachts",
+"p": "adv",
+"tr": [
+"geceleri"
+],
+"de": "Nachts schlafe ich schlecht.",
+"trx": "Geceleri kötü uyuyorum."
+},
+{
+"l": "verbieten",
+"p": "verb",
+"tr": [
+"yasaklamak"
+],
+"de": "Der Arzt verbietet mir Zucker.",
+"trx": "Doktor bana şekeri yasaklıyor."
+},
+{
+"l": "Unternehmen",
+"p": "noun",
+"tr": [
+"şirket, işletme"
+],
+"de": "Das Unternehmen sucht neue Mitarbeiter.",
+"trx": "Şirket yeni çalışanlar arıyor."
+},
+{
+"l": "beißen",
+"p": "verb",
+"tr": [
+"ısırmak"
+],
+"de": "Der Hund beißt nicht.",
+"trx": "Köpek ısırmaz."
+},
+{
+"l": "stammen",
+"p": "verb",
+"tr": [
+"-den gelmek, kökenli olmak"
+],
+"de": "Meine Familie stammt aus Trabzon.",
+"trx": "Ailem Trabzonlu."
+},
+{
+"l": "leiten",
+"p": "verb",
+"tr": [
+"yönetmek"
+],
+"de": "Sie leitet die Firma.",
+"trx": "Şirketi o yönetiyor."
+},
+{
+"l": "Post",
+"p": "noun",
+"tr": [
+"posta",
+"postane"
+],
+"de": "Die Post ist heute geschlossen.",
+"trx": "Postane bugün kapalı."
+},
+{
+"l": "Neuigkeit",
+"p": "noun",
+"tr": [
+"yenilik, haber"
+],
+"de": "Ich habe eine Neuigkeit für dich.",
+"trx": "Sana bir haberim var."
+},
+{
+"l": "wundervoll",
+"p": "adj",
+"tr": [
+"harikulade"
+],
+"de": "Das war ein wundervoller Tag.",
+"trx": "Harikulade bir gündü."
+},
+{
+"l": "enttäuschen",
+"p": "verb",
+"tr": [
+"hayal kırıklığına uğratmak"
+],
+"de": "Ich enttäusche dich nicht.",
+"trx": "Seni hayal kırıklığına uğratmam."
+},
+{
+"l": "zweifeln",
+"p": "verb",
+"tr": [
+"şüphe etmek"
+],
+"de": "Ich zweifle an seiner Geschichte.",
+"trx": "Onun hikâyesinden şüphe ediyorum."
+},
+{
+"l": "ernsthaft",
+"p": "adv",
+"tr": [
+"ciddi olarak"
+],
+"de": "Ich denke ernsthaft darüber nach.",
+"trx": "Bunu ciddi olarak düşünüyorum."
+},
+{
+"l": "reiten",
+"p": "verb",
+"tr": [
+"ata binmek"
+],
+"de": "Meine Tochter reitet gern.",
+"trx": "Kızım ata binmeyi sever."
+},
+{
+"l": "begreifen",
+"p": "verb",
+"tr": [
+"kavramak"
+],
+"de": "Ich begreife das nicht.",
+"trx": "Bunu kavrayamıyorum."
+},
+{
+"l": "Stand",
+"p": "noun",
+"tr": [
+"durum",
+"stant"
+],
+"de": "Wie ist der Stand der Dinge?",
+"trx": "İşler ne durumda?"
+},
+{
+"l": "bestehen",
+"p": "verb",
+"tr": [
+"(sınavı) geçmek",
+"oluşmak"
+],
+"de": "Ich bestehe die Prüfung.",
+"trx": "Sınavı geçiyorum."
+},
+{
+"l": "überleben",
+"p": "verb",
+"tr": [
+"hayatta kalmak"
+],
+"de": "Die Pflanze überlebt den Winter.",
+"trx": "Bitki kışı atlatıyor."
+},
+{
+"l": "Schluss",
+"p": "noun",
+"tr": [
+"son"
+],
+"de": "Zum Schluss gibt es Kuchen.",
+"trx": "Sonunda pasta var."
+},
+{
+"l": "solange",
+"p": "conj",
+"tr": [
+"-dığı sürece"
+],
+"de": "Solange es regnet, bleiben wir drinnen.",
+"trx": "Yağmur yağdığı sürece içeride kalıyoruz."
+},
+{
+"l": "absolut",
+"p": "adv",
+"tr": [
+"kesinlikle, tamamen"
+],
+"de": "Das ist absolut richtig.",
+"trx": "Bu kesinlikle doğru."
+},
+{
+"l": "berichten",
+"p": "verb",
+"tr": [
+"bildirmek, anlatmak"
+],
+"de": "Die Zeitung berichtet über den Unfall.",
+"trx": "Gazete kaza hakkında haber veriyor."
+},
+{
+"l": "heilig",
+"p": "adj",
+"tr": [
+"kutsal"
+],
+"de": "Der Ort ist ihnen heilig.",
+"trx": "Bu yer onlar için kutsal."
+},
+{
+"l": "beschützen",
+"p": "verb",
+"tr": [
+"korumak"
+],
+"de": "Der Hund beschützt das Haus.",
+"trx": "Köpek evi koruyor."
+},
+{
+"l": "erwischen",
+"p": "verb",
+"tr": [
+"yakalamak",
+"yetişmek"
+],
+"de": "Ich erwische den letzten Bus.",
+"trx": "Son otobüse yetişiyorum."
+},
+{
+"l": "irren",
+"p": "verb",
+"tr": [
+"yanılmak"
+],
+"de": "Du irrst dich.",
+"trx": "Yanılıyorsun."
+},
+{
+"l": "Schlag",
+"p": "noun",
+"tr": [
+"darbe, vuruş"
+],
+"de": "Der Schlag war sehr stark.",
+"trx": "Darbe çok sertti."
+},
+{
+"l": "stoppen",
+"p": "verb",
+"tr": [
+"durdurmak"
+],
+"de": "Die Polizei stoppt das Auto.",
+"trx": "Polis arabayı durduruyor."
+},
+{
+"l": "wetten",
+"p": "verb",
+"tr": [
+"bahse girmek"
+],
+"de": "Ich wette, er kommt zu spät.",
+"trx": "Bahse girerim geç kalacak."
+},
+{
+"l": "verlangen",
+"p": "verb",
+"tr": [
+"istemek, talep etmek"
+],
+"de": "Er verlangt zu viel Geld.",
+"trx": "Çok fazla para istiyor."
+},
+{
+"l": "aufhalten",
+"p": "verb",
+"tr": [
+"alıkoymak, durdurmak"
+],
+"de": "Ich halte dich nicht lange auf.",
+"trx": "Seni uzun süre tutmayacağım."
+},
+{
+"l": "handeln",
+"p": "verb",
+"tr": [
+"davranmak",
+"ticaret yapmak"
+],
+"de": "Wir müssen jetzt handeln.",
+"trx": "Şimdi harekete geçmeliyiz."
+},
+{
+"l": "gewiss",
+"p": "adv",
+"tr": [
+"elbette, kesinlikle"
+],
+"de": "Das ist gewiss richtig.",
+"trx": "Bu elbette doğru."
+},
+{
+"l": "Meister",
+"p": "noun",
+"tr": [
+"usta",
+"şampiyon"
+],
+"de": "Er ist Meister im Schach.",
+"trx": "O satranç şampiyonu."
+},
+{
+"l": "schützen",
+"p": "verb",
+"tr": [
+"korumak"
+],
+"de": "Die Creme schützt die Haut.",
+"trx": "Krem cildi koruyor."
+},
+{
+"l": "entfernen",
+"p": "verb",
+"tr": [
+"uzaklaştırmak, çıkarmak"
+],
+"de": "Ich entferne den Fleck.",
+"trx": "Lekeyi çıkarıyorum."
+},
+{
+"l": "Soldat",
+"p": "noun",
+"tr": [
+"asker"
+],
+"de": "Der Soldat trägt eine Uniform.",
+"trx": "Asker üniforma giyiyor."
+},
+{
+"l": "greifen",
+"p": "verb",
+"tr": [
+"tutmak, kavramak"
+],
+"de": "Das Kind greift nach dem Ball.",
+"trx": "Çocuk topa uzanıyor."
+},
+{
+"l": "besondere",
+"p": "adj",
+"tr": [
+"özel"
+],
+"de": "Das ist ein besonderer Tag.",
+"trx": "Bu özel bir gün."
+},
+{
+"l": "wundern",
+"p": "verb",
+"tr": [
+"şaşırtmak",
+"şaşırmak"
+],
+"de": "Ich wundere mich über das Wetter.",
+"trx": "Havaya şaşırıyorum."
+},
+{
+"l": "heraus",
+"p": "adv",
+"tr": [
+"dışarı"
+],
+"de": "Komm heraus!",
+"trx": "Dışarı çık!"
+},
+{
+"l": "Seele",
+"p": "noun",
+"tr": [
+"ruh"
+],
+"de": "Musik ist gut für die Seele.",
+"trx": "Müzik ruha iyi gelir."
+},
+{
+"l": "verlieben",
+"p": "verb",
+"tr": [
+"âşık olmak"
+],
+"de": "Ich verliebe mich schnell.",
+"trx": "Çabuk âşık olurum."
+},
+{
+"l": "Nähe",
+"p": "noun",
+"tr": [
+"yakınlık",
+"civar"
+],
+"de": "Ich wohne in der Nähe.",
+"trx": "Yakınlarda oturuyorum."
+},
+{
+"l": "Feind",
+"p": "noun",
+"tr": [
+"düşman"
+],
+"de": "Er ist nicht dein Feind.",
+"trx": "O senin düşmanın değil."
+},
+{
+"l": "verfolgen",
+"p": "verb",
+"tr": [
+"takip etmek"
+],
+"de": "Ich verfolge die Nachrichten.",
+"trx": "Haberleri takip ediyorum."
+},
+{
+"l": "dienen",
+"p": "verb",
+"tr": [
+"hizmet etmek"
+],
+"de": "Wozu dient dieses Gerät?",
+"trx": "Bu cihaz ne işe yarıyor?"
+},
+{
+"l": "Bericht",
+"p": "noun",
+"tr": [
+"rapor"
+],
+"de": "Ich schreibe einen Bericht.",
+"trx": "Bir rapor yazıyorum."
+},
+{
+"l": "treiben",
+"p": "verb",
+"tr": [
+"(spor) yapmak",
+"sürmek"
+],
+"de": "Ich treibe jeden Tag Sport.",
+"trx": "Her gün spor yapıyorum."
+},
+{
+"l": "blicken",
+"p": "verb",
+"tr": [
+"bakmak"
+],
+"de": "Sie blickt aus dem Fenster.",
+"trx": "Pencereden bakıyor."
+},
+{
+"l": "binden",
+"p": "verb",
+"tr": [
+"bağlamak"
+],
+"de": "Ich binde meine Schuhe.",
+"trx": "Ayakkabılarımı bağlıyorum."
+},
+{
+"l": "wirken",
+"p": "verb",
+"tr": [
+"etki etmek",
+"görünmek"
+],
+"de": "Die Tablette wirkt schnell.",
+"trx": "Hap çabuk etki ediyor."
+},
+{
+"l": "Spur",
+"p": "noun",
+"tr": [
+"iz",
+"şerit"
+],
+"de": "Der Hund folgt der Spur.",
+"trx": "Köpek izi takip ediyor."
+},
+{
+"l": "Druck",
+"p": "noun",
+"tr": [
+"baskı",
+"basınç"
+],
+"de": "Ich stehe unter Druck.",
+"trx": "Baskı altındayım."
+},
+{
+"l": "dagegen",
+"p": "adv",
+"tr": [
+"buna karşı"
+],
+"de": "Ich habe nichts dagegen.",
+"trx": "Buna bir itirazım yok."
+},
+{
+"l": "zwingen",
+"p": "verb",
+"tr": [
+"zorlamak"
+],
+"de": "Niemand zwingt dich.",
+"trx": "Kimse seni zorlamıyor."
+},
+{
+"l": "ewig",
+"p": "adj",
+"tr": [
+"sonsuz, ebedî"
+],
+"de": "Ich warte schon ewig.",
+"trx": "Bir ömürdür bekliyorum."
+},
+{
+"l": "Verbindung",
+"p": "noun",
+"tr": [
+"bağlantı"
+],
+"de": "Die Verbindung ist schlecht.",
+"trx": "Bağlantı kötü."
+},
+{
+"l": "überzeugen",
+"p": "verb",
+"tr": [
+"ikna etmek"
+],
+"de": "Du überzeugst mich nicht.",
+"trx": "Beni ikna edemiyorsun."
+},
+{
+"l": "vorne",
+"p": "adv",
+"tr": [
+"önde"
+],
+"de": "Bitte steigen Sie vorne ein.",
+"trx": "Lütfen önden binin."
+},
+{
+"l": "annehmen",
+"p": "verb",
+"tr": [
+"kabul etmek",
+"varsaymak"
+],
+"de": "Ich nehme das Angebot an.",
+"trx": "Teklifi kabul ediyorum."
+},
+{
+"l": "aufnehmen",
+"p": "verb",
+"tr": [
+"kaydetmek",
+"almak"
+],
+"de": "Ich nehme ein Video auf.",
+"trx": "Bir video kaydediyorum."
+},
+{
+"l": "herum",
+"p": "adv",
+"tr": [
+"etrafında"
+],
+"de": "Wir sitzen um den Tisch herum.",
+"trx": "Masanın etrafında oturuyoruz."
+},
+{
+"l": "wozu",
+"p": "adv",
+"tr": [
+"ne için, niçin"
+],
+"de": "Wozu brauchst du das?",
+"trx": "Buna ne için ihtiyacın var?"
+},
+{
+"l": "beten",
+"p": "verb",
+"tr": [
+"dua etmek"
+],
+"de": "Meine Oma betet jeden Abend.",
+"trx": "Büyükannem her akşam dua eder."
+},
+{
+"l": "unterhalten",
+"p": "verb",
+"tr": [
+"sohbet etmek",
+"eğlendirmek"
+],
+"de": "Wir unterhalten uns über Musik.",
+"trx": "Müzik hakkında sohbet ediyoruz."
+},
+{
+"l": "Kugel",
+"p": "noun",
+"tr": [
+"top, küre",
+"kurşun"
+],
+"de": "Ich möchte zwei Kugeln Eis.",
+"trx": "İki top dondurma istiyorum."
+},
+{
+"l": "quatschen",
+"p": "verb",
+"tr": [
+"gevezelik etmek"
+],
+"de": "Wir quatschen den ganzen Abend.",
+"trx": "Bütün akşam sohbet ediyoruz."
+},
+{
+"l": "behaupten",
+"p": "verb",
+"tr": [
+"iddia etmek"
+],
+"de": "Er behauptet, er ist krank.",
+"trx": "Hasta olduğunu iddia ediyor."
+},
+{
+"l": "konzentrieren",
+"p": "verb",
+"tr": [
+"yoğunlaşmak"
+],
+"de": "Ich konzentriere mich auf die Arbeit.",
+"trx": "İşe yoğunlaşıyorum."
+},
+{
+"l": "empfangen",
+"p": "verb",
+"tr": [
+"karşılamak",
+"almak"
+],
+"de": "Wir empfangen die Gäste.",
+"trx": "Misafirleri karşılıyoruz."
+},
+{
+"l": "Position",
+"p": "noun",
+"tr": [
+"pozisyon, konum"
+],
+"de": "Die Position ist gut.",
+"trx": "Konum iyi."
+},
+{
+"l": "eins",
+"p": "num",
+"tr": [
+"bir (sayı)"
+],
+"de": "Eins plus eins ist zwei.",
+"trx": "Bir artı bir iki eder."
+},
+{
+"l": "fernsehen",
+"p": "verb",
+"tr": [
+"televizyon izlemek"
+],
+"de": "Am Abend sehe ich fern.",
+"trx": "Akşamları televizyon izlerim."
+},
+{
+"l": "Ausweis",
+"p": "noun",
+"tr": [
+"kimlik kartı"
+],
+"de": "Bitte zeigen Sie Ihren Ausweis.",
+"trx": "Lütfen kimliğinizi gösterin."
+},
+{
+"l": "Formular",
+"p": "noun",
+"tr": [
+"form"
+],
+"de": "Bitte füllen Sie das Formular aus.",
+"trx": "Lütfen formu doldurun."
+},
+{
+"l": "Unterschrift",
+"p": "noun",
+"tr": [
+"imza"
+],
+"de": "Hier fehlt noch Ihre Unterschrift.",
+"trx": "Burada imzanız eksik."
+},
+{
+"l": "Anmeldung",
+"p": "noun",
+"tr": [
+"kayıt, başvuru",
+"resepsiyon"
+],
+"de": "Die Anmeldung für den Kurs ist online.",
+"trx": "Kursa kayıt internetten yapılıyor."
+},
+{
+"l": "Nachbarin",
+"p": "noun",
+"tr": [
+"komşu (kadın)"
+],
+"de": "Meine Nachbarin hat einen Hund.",
+"trx": "Komşumun bir köpeği var."
+},
+{
+"l": "Vermieter",
+"p": "noun",
+"tr": [
+"ev sahibi (kiraya veren)"
+],
+"de": "Der Vermieter repariert die Heizung.",
+"trx": "Ev sahibi kaloriferi tamir ediyor."
+},
+{
+"l": "Zitrone",
+"p": "noun",
+"tr": [
+"limon"
+],
+"de": "Ich trinke Tee mit Zitrone.",
+"trx": "Limonlu çay içiyorum."
+},
+{
+"l": "Wurst",
+"p": "noun",
+"tr": [
+"sucuk, sosis"
+],
+"de": "Die Wurst ist sehr salzig.",
+"trx": "Sosis çok tuzlu."
+},
+{
+"l": "Marmelade",
+"p": "noun",
+"tr": [
+"reçel"
+],
+"de": "Ich esse Brot mit Marmelade.",
+"trx": "Reçelli ekmek yiyorum."
+},
+{
+"l": "Honig",
+"p": "noun",
+"tr": [
+"bal"
+],
+"de": "Der Honig ist sehr süß.",
+"trx": "Bal çok tatlı."
+},
+{
+"l": "Joghurt",
+"p": "noun",
+"tr": [
+"yoğurt"
+],
+"de": "Ich esse jeden Morgen Joghurt.",
+"trx": "Her sabah yoğurt yerim."
+},
+{
+"l": "Getränk",
+"p": "noun",
+"tr": [
+"içecek"
+],
+"de": "Welches Getränk möchten Sie?",
+"trx": "Hangi içeceği istersiniz?"
+},
+{
+"l": "Orange",
+"p": "noun",
+"tr": [
+"portakal"
+],
+"de": "Die Orange ist sehr saftig.",
+"trx": "Portakal çok sulu."
+},
+{
+"l": "Birne",
+"p": "noun",
+"tr": [
+"armut",
+"ampul"
+],
+"de": "Die Birne ist noch nicht reif.",
+"trx": "Armut henüz olmamış."
+},
+{
+"l": "Erdbeere",
+"p": "noun",
+"tr": [
+"çilek"
+],
+"de": "Im Juni gibt es frische Erdbeeren.",
+"trx": "Haziranda taze çilek olur."
+},
+{
+"l": "Gurke",
+"p": "noun",
+"tr": [
+"salatalık"
+],
+"de": "Die Gurke ist im Salat.",
+"trx": "Salatalık salatada."
+},
+{
+"l": "Pfeffer",
+"p": "noun",
+"tr": [
+"biber (karabiber)"
+],
+"de": "Bitte gib mir den Pfeffer.",
+"trx": "Lütfen bana karabiberi ver."
+},
+{
+"l": "Öl",
+"p": "noun",
+"tr": [
+"yağ"
+],
+"de": "Ich koche mit Öl.",
+"trx": "Yağla yemek yapıyorum."
+},
+{
+"l": "Schokolade",
+"p": "noun",
+"tr": [
+"çikolata"
+],
+"de": "Die Schokolade ist lecker.",
+"trx": "Çikolata lezzetli."
+},
+{
+"l": "Rechnung",
+"p": "noun",
+"tr": [
+"hesap",
+"fatura"
+],
+"de": "Die Rechnung, bitte!",
+"trx": "Hesap lütfen!"
+},
+{
+"l": "Trinkgeld",
+"p": "noun",
+"tr": [
+"bahşiş"
+],
+"de": "Ich gebe dem Kellner Trinkgeld.",
+"trx": "Garsona bahşiş veriyorum."
+},
+{
+"l": "Kellner",
+"p": "noun",
+"tr": [
+"garson (erkek)"
+],
+"de": "Der Kellner bringt die Speisekarte.",
+"trx": "Garson menüyü getiriyor."
+},
+{
+"l": "Kellnerin",
+"p": "noun",
+"tr": [
+"garson (kadın)"
+],
+"de": "Die Kellnerin ist sehr freundlich.",
+"trx": "Garson çok güler yüzlü."
+},
+{
+"l": "Hähnchen",
+"p": "noun",
+"tr": [
+"piliç, tavuk (yemek)"
+],
+"de": "Heute gibt es Hähnchen mit Reis.",
+"trx": "Bugün pilavlı tavuk var."
+},
+{
+"l": "Mineralwasser",
+"p": "noun",
+"tr": [
+"maden suyu"
+],
+"de": "Ein Mineralwasser, bitte.",
+"trx": "Bir maden suyu lütfen."
+},
+{
+"l": "Kühlschrank",
+"p": "noun",
+"tr": [
+"buzdolabı"
+],
+"de": "Die Milch ist im Kühlschrank.",
+"trx": "Süt buzdolabında."
+},
+{
+"l": "Treppe",
+"p": "noun",
+"tr": [
+"merdiven"
+],
+"de": "Die Treppe ist sehr steil.",
+"trx": "Merdiven çok dik."
+},
+{
+"l": "Toilette",
+"p": "noun",
+"tr": [
+"tuvalet"
+],
+"de": "Wo ist die Toilette?",
+"trx": "Tuvalet nerede?"
+},
+{
+"l": "Lampe",
+"p": "noun",
+"tr": [
+"lamba"
+],
+"de": "Die Lampe ist kaputt.",
+"trx": "Lamba bozuk."
+},
+{
+"l": "Sofa",
+"p": "noun",
+"tr": [
+"kanepe"
+],
+"de": "Die Katze schläft auf dem Sofa.",
+"trx": "Kedi kanepede uyuyor."
+},
+{
+"l": "Teppich",
+"p": "noun",
+"tr": [
+"halı"
+],
+"de": "Der Teppich ist aus der Türkei.",
+"trx": "Halı Türkiye'den."
+},
+{
+"l": "Heizung",
+"p": "noun",
+"tr": [
+"kalorifer, ısıtma"
+],
+"de": "Die Heizung funktioniert nicht.",
+"trx": "Kalorifer çalışmıyor."
+},
+{
+"l": "Herd",
+"p": "noun",
+"tr": [
+"ocak (mutfak)"
+],
+"de": "Der Topf steht auf dem Herd.",
+"trx": "Tencere ocağın üstünde."
+},
+{
+"l": "Keller",
+"p": "noun",
+"tr": [
+"bodrum"
+],
+"de": "Die Fahrräder sind im Keller.",
+"trx": "Bisikletler bodrumda."
+},
+{
+"l": "Balkon",
+"p": "noun",
+"tr": [
+"balkon"
+],
+"de": "Wir frühstücken auf dem Balkon.",
+"trx": "Balkonda kahvaltı yapıyoruz."
+},
+{
+"l": "Garage",
+"p": "noun",
+"tr": [
+"garaj"
+],
+"de": "Das Auto steht in der Garage.",
+"trx": "Araba garajda."
+},
+{
+"l": "Aufzug",
+"p": "noun",
+"tr": [
+"asansör"
+],
+"de": "Der Aufzug ist kaputt.",
+"trx": "Asansör bozuk."
+},
+{
+"l": "Stock",
+"p": "noun",
+"tr": [
+"kat",
+"sopa"
+],
+"de": "Ich wohne im zweiten Stock.",
+"trx": "İkinci katta oturuyorum."
+},
+{
+"l": "Wäsche",
+"p": "noun",
+"tr": [
+"çamaşır"
+],
+"de": "Ich wasche heute die Wäsche.",
+"trx": "Bugün çamaşırları yıkıyorum."
+},
+{
+"l": "Löffel",
+"p": "noun",
+"tr": [
+"kaşık"
+],
+"de": "Ich brauche einen Löffel für die Suppe.",
+"trx": "Çorba için bir kaşığa ihtiyacım var."
+},
+{
+"l": "Gabel",
+"p": "noun",
+"tr": [
+"çatal"
+],
+"de": "Die Gabel liegt neben dem Teller.",
+"trx": "Çatal tabağın yanında."
+},
+{
+"l": "Tasse",
+"p": "noun",
+"tr": [
+"fincan"
+],
+"de": "Möchtest du eine Tasse Kaffee?",
+"trx": "Bir fincan kahve ister misin?"
+},
+{
+"l": "Bäckerei",
+"p": "noun",
+"tr": [
+"fırın (ekmek)"
+],
+"de": "Die Bäckerei öffnet um sechs Uhr.",
+"trx": "Fırın saat altıda açılıyor."
+},
+{
+"l": "Schwimmbad",
+"p": "noun",
+"tr": [
+"yüzme havuzu"
+],
+"de": "Im Sommer gehen wir ins Schwimmbad.",
+"trx": "Yazın yüzme havuzuna gideriz."
+},
+{
+"l": "Bibliothek",
+"p": "noun",
+"tr": [
+"kütüphane"
+],
+"de": "Ich lerne in der Bibliothek.",
+"trx": "Kütüphanede ders çalışıyorum."
+},
+{
+"l": "Ticket",
+"p": "noun",
+"tr": [
+"bilet"
+],
+"de": "Ich kaufe ein Ticket für das Konzert.",
+"trx": "Konser için bir bilet alıyorum."
+},
+{
+"l": "Gleis",
+"p": "noun",
+"tr": [
+"peron, ray"
+],
+"de": "Der Zug fährt von Gleis drei.",
+"trx": "Tren üçüncü perondan kalkıyor."
+},
+{
+"l": "Bahn",
+"p": "noun",
+"tr": [
+"tren",
+"demiryolu"
+],
+"de": "Ich fahre mit der Bahn zur Arbeit.",
+"trx": "İşe trenle gidiyorum."
+},
+{
+"l": "Straßenbahn",
+"p": "noun",
+"tr": [
+"tramvay"
+],
+"de": "Die Straßenbahn kommt gleich.",
+"trx": "Tramvay birazdan geliyor."
+},
+{
+"l": "Kilometer",
+"p": "noun",
+"tr": [
+"kilometre"
+],
+"de": "Bis zum Meer sind es zwanzig Kilometer.",
+"trx": "Denize kadar yirmi kilometre var."
+},
+{
+"l": "Rezept",
+"p": "noun",
+"tr": [
+"reçete",
+"yemek tarifi"
+],
+"de": "Der Arzt schreibt mir ein Rezept.",
+"trx": "Doktor bana reçete yazıyor."
+},
+{
+"l": "Medikament",
+"p": "noun",
+"tr": [
+"ilaç"
+],
+"de": "Nehmen Sie das Medikament dreimal am Tag.",
+"trx": "İlacı günde üç kez alın."
+},
+{
+"l": "Erkältung",
+"p": "noun",
+"tr": [
+"soğuk algınlığı"
+],
+"de": "Ich habe eine Erkältung.",
+"trx": "Soğuk algınlığım var."
+},
+{
+"l": "Husten",
+"p": "noun",
+"tr": [
+"öksürük"
+],
+"de": "Der Husten ist schlimmer geworden.",
+"trx": "Öksürük kötüleşti."
+},
+{
+"l": "Schnupfen",
+"p": "noun",
+"tr": [
+"nezle"
+],
+"de": "Das Kind hat Schnupfen.",
+"trx": "Çocuk nezle."
+},
+{
+"l": "Zahnarzt",
+"p": "noun",
+"tr": [
+"diş hekimi (erkek)"
+],
+"de": "Morgen gehe ich zum Zahnarzt.",
+"trx": "Yarın diş hekimine gidiyorum."
+},
+{
+"l": "Krankenkasse",
+"p": "noun",
+"tr": [
+"sağlık sigortası (kurum)"
+],
+"de": "Die Krankenkasse bezahlt die Behandlung.",
+"trx": "Sağlık sigortası tedaviyi ödüyor."
+},
+{
+"l": "Unterricht",
+"p": "noun",
+"tr": [
+"ders, öğretim"
+],
+"de": "Der Unterricht beginnt um acht Uhr.",
+"trx": "Ders saat sekizde başlıyor."
+},
+{
+"l": "Tafel",
+"p": "noun",
+"tr": [
+"yazı tahtası"
+],
+"de": "Der Lehrer schreibt an die Tafel.",
+"trx": "Öğretmen tahtaya yazıyor."
+},
+{
+"l": "Bleistift",
+"p": "noun",
+"tr": [
+"kurşun kalem"
+],
+"de": "Hast du einen Bleistift?",
+"trx": "Kurşun kalemin var mı?"
+},
+{
+"l": "Schere",
+"p": "noun",
+"tr": [
+"makas"
+],
+"de": "Die Schere ist in der Schublade.",
+"trx": "Makas çekmecede."
+},
+{
+"l": "Note",
+"p": "noun",
+"tr": [
+"not (okul)",
+"nota"
+],
+"de": "Ich habe eine gute Note bekommen.",
+"trx": "İyi bir not aldım."
+},
+{
+"l": "Zeugnis",
+"p": "noun",
+"tr": [
+"karne",
+"belge"
+],
+"de": "Das Zeugnis kommt im Juli.",
+"trx": "Karne temmuzda veriliyor."
+},
+{
+"l": "Ferien",
+"p": "noun",
+"tr": [
+"tatil (okul)"
+],
+"de": "In den Ferien fahren wir ans Meer.",
+"trx": "Tatilde denize gidiyoruz."
+},
+{
+"l": "Lehrbuch",
+"p": "noun",
+"tr": [
+"ders kitabı"
+],
+"de": "Das Lehrbuch ist neu.",
+"trx": "Ders kitabı yeni."
+},
+{
+"l": "Socke",
+"p": "noun",
+"tr": [
+"çorap"
+],
+"de": "Die Socke hat ein Loch.",
+"trx": "Çorapta bir delik var."
+},
+{
+"l": "Regenschirm",
+"p": "noun",
+"tr": [
+"şemsiye"
+],
+"de": "Der Regenschirm steht an der Tür.",
+"trx": "Şemsiye kapının yanında duruyor."
+}
+]
+}

@@ -37,6 +37,11 @@ export const SETTINGS_LIMITS = {
   ap_daily_new: { min: 0, max: 20 },
   ap_review_cap: { min: 10, max: 200 },
   ap_daily_minutes: { min: 15, max: 90 },
+  /** Almanca (docs/DE_SPEC.md 4) */
+  de_daily_new: { min: 0, max: 20 },
+  de_review_cap: { min: 10, max: 200 },
+  de_extra_new: { min: 0, max: 20 },
+  de_daily_minutes: { min: 15, max: 120 },
 } as const;
 
 export const REVIEW_BUTTON_MODES = ["two", "four"] as const;
@@ -83,6 +88,16 @@ export const settingsSchema = z.object({
   ap_daily_minutes: z.number().int().min(L.ap_daily_minutes.min).max(L.ap_daily_minutes.max),
   /** AP kaydı yapıldığı an (AP_SPEC 8); doluysa kayıt hatırlatma kartı görünmez */
   ap_registered_at: z.iso.datetime({ offset: true }).nullable(),
+  /** Almanca: günlük yeni kelime, tekrar üst sınırı, "Biraz daha çalış" ek yeni kelime sınırı (docs/DE_SPEC.md 4) */
+  de_daily_new: z.number().int().min(L.de_daily_new.min).max(L.de_daily_new.max),
+  de_review_cap: z.number().int().min(L.de_review_cap.min).max(L.de_review_cap.max),
+  de_extra_new: z.number().int().min(L.de_extra_new.min).max(L.de_extra_new.max),
+  /** İsimlerde artikel istenir (DE_SPEC 7) */
+  de_require_article: z.boolean(),
+  /** Almanca görevi zorunlu; required_tasks listesinden bağımsız (DE_SPEC 4, 9) */
+  de_required: z.boolean(),
+  /** Hedef dakika, plan ekranı için (DE_SPEC 11) */
+  de_daily_minutes: z.number().int().min(L.de_daily_minutes.min).max(L.de_daily_minutes.max),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -112,6 +127,12 @@ export const DEFAULT_SETTINGS: Settings = {
   ap_review_cap: 50,
   ap_daily_minutes: 45,
   ap_registered_at: null,
+  de_daily_new: 5,
+  de_review_cap: 40,
+  de_extra_new: 5,
+  de_require_article: true,
+  de_required: true,
+  de_daily_minutes: 15,
 };
 
 /**
@@ -138,6 +159,13 @@ export const formSettingsSchema = settingsSchema.omit({
   ielts_target_band: true,
   speaking_ai_notice_at: true,
   ap_registered_at: true,
+  // Almanca ayarları ayrı form bölümünden okunur (parseGermanSettingsForm).
+  de_daily_new: true,
+  de_review_cap: true,
+  de_extra_new: true,
+  de_require_article: true,
+  de_required: true,
+  de_daily_minutes: true,
 });
 export type FormSettings = z.infer<typeof formSettingsSchema>;
 export type FormSettingsKey = keyof FormSettings;
@@ -192,4 +220,44 @@ export function parseSettingsForm(
   });
   if (parsed.success) return { ok: true, settings: parsed.data };
   return { ok: false, errors: z.flattenError(parsed.error).fieldErrors as SettingsFieldErrors };
+}
+
+/** Almanca ayarları (docs/DE_SPEC.md 4): Ayarlar formunun "Almanca" bölümü. */
+export const germanSettingsSchema = settingsSchema.pick({
+  de_daily_new: true,
+  de_review_cap: true,
+  de_extra_new: true,
+  de_require_article: true,
+  de_required: true,
+  de_daily_minutes: true,
+});
+export type GermanSettings = z.infer<typeof germanSettingsSchema>;
+export type GermanSettingsKey = keyof GermanSettings;
+
+/** Formda Almanca bölümü yoksa (eski form) null döner; ayarlar değişmez. */
+export function parseGermanSettingsForm(
+  formData: FormData,
+): { ok: true; settings: GermanSettings } | { ok: false; errors: Partial<Record<GermanSettingsKey, string[]>> } | null {
+  if (formData.get("de_section") !== "1") return null;
+  const text = (name: string) => String(formData.get(name) ?? "").trim();
+  const parsed = z
+    .object({
+      de_daily_new: z.coerce.number(),
+      de_review_cap: z.coerce.number(),
+      de_extra_new: z.coerce.number(),
+      de_require_article: z.boolean(),
+      de_required: z.boolean(),
+      de_daily_minutes: z.coerce.number(),
+    })
+    .pipe(germanSettingsSchema)
+    .safeParse({
+      de_daily_new: text("de_daily_new"),
+      de_review_cap: text("de_review_cap"),
+      de_extra_new: text("de_extra_new"),
+      de_require_article: formData.get("de_require_article") === "on",
+      de_required: formData.get("de_required") === "on",
+      de_daily_minutes: text("de_daily_minutes"),
+    });
+  if (parsed.success) return { ok: true, settings: parsed.data };
+  return { ok: false, errors: z.flattenError(parsed.error).fieldErrors as Partial<Record<GermanSettingsKey, string[]>> };
 }

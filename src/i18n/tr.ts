@@ -656,6 +656,15 @@ export const tr = {
       general: "Genel",
       ai: "Yapay zekâ",
       ap: "AP sınavları",
+      de: "Almanca",
+    },
+    germanFields: {
+      de_daily_new: { label: "Günlük yeni Almanca kelime", hint: "0–20 arası. İngilizce kelimelerden ayrı sayılır." },
+      de_review_cap: { label: "Günlük Almanca tekrar üst sınırı", hint: "10–200 arası" },
+      de_extra_new: { label: "\"Biraz daha çalış\" ek yeni kelime", hint: "0–20 arası. Ek kelimeler yarının tekrar yükünü artırır." },
+      de_daily_minutes: { label: "Günlük Almanca hedefi (dakika)", hint: "15–120 arası. Plan ekranındaki senaryolar buna göre." },
+      de_require_article: { label: "İsimlerde artikel iste", hint: "Açıkken \"Haus\" yerine \"das Haus\" yazılmalı; artikelsiz cevap yanlış sayılır." },
+      de_required: { label: "Almanca görevi zorunlu", hint: "Kapalıysa Almanca görevi günü engellemez." },
     },
     fields: {
       daily_new: { label: "Günlük yeni kelime", hint: "4–24 arası" },
@@ -953,6 +962,12 @@ export const tr = {
       "Kelimeler New General Service List (NGSL) 1.2 ve New Academic Word List (NAWL) 1.2 listelerinden gelir. Hazırlayanlar: Browne, C., Culligan, B. ve Phillips, J. (2013).",
     ngslLink: "NGSL",
     nawlLink: "NAWL",
+    germanTitle: "Almanca kelime verisi",
+    germanBody:
+      "Almanca kelimelerin artikel, çoğul ve fiil biçimleri ile Türkçe anlamların bir kısmı Wiktionary'den (İngilizce ve Almanca sürümler, Wiktionary katkıcıları) kaikki.org / wiktextract (Tatu Ylönen) aracılığıyla alındı. Sıklık sırası Hermit Dave'in FrequencyWords listesinden (OpenSubtitles 2018). İkisi de CC BY-SA 4.0. Örnek cümleler, kalan Türkçe anlamlar ve konu kelimesi seçimi Claude yazımıdır. Türetilmiş veri aynı lisansla paylaşılır.",
+    wiktionaryLink: "Wiktionary",
+    kaikkiLink: "kaikki.org",
+    frequencyLink: "FrequencyWords",
     dataLicenseTitle: "Veri lisansı: CC BY-SA 4.0",
     dataLicenseBody:
       "NGSL ve NAWL, Creative Commons Atıf-AynıLisanslaPaylaş 4.0 lisansıyla yayımlanır. Kelimelere eklenen Türkçe anlamlar, tanımlar, örnek cümleler ve seviye tahminleri Google Gemini ile üretildi, elle düzeltilebilir ve aynı lisansla paylaşılır.",

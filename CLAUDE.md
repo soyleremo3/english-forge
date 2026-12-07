@@ -46,6 +46,8 @@ npm run ap:verify  # AP kart ve sorularını gerçek Java (Temurin 21) ile çal�
 npm run de:verify  # Almanca kelime/ders verisini ham Wiktionary verisiyle karşılaştırır → data/de/verification.json (içerik değişince; önce npx tsx scripts/de-fetch.ts)
 npx tsx scripts/de-fetch.ts   # Almanca ham kaynakları .cache/de/ klasörüne indirir (~600 MB, ağa çıkar), sha256 → data/de/sources.lock.json
 npx tsx scripts/de-build.ts   # ham veriden data/de/candidates.json (lemma, sıklık, dilbilgisi, Türkçe adaylar)
+npx tsx scripts/de-assemble.ts   # candidates.json + authored.json (Claude yazımı anlam/örnek) → data/de/words.json; sonra npm run de:verify
+npm run de:seed    # data/de/words.json → words tablosu (yalnızca lang='de'; doğrulanmamış kelime varsa durur; service role, yalnızca yerel)
 npx tsx --conditions=react-server scripts/backup-user.ts   # gerçek hesabın user_words/review_logs/study_days/profiles satırlarını salt-okunur .cache/backup/<tarih>/ altına yazar
 npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading, video: -- video, IELTS: -- ielts; tek istekli: -- speaking (webm + m4a ses), -- ielts-reading, -- ielts-listening
 npx tsx scripts/verify-book-suggestions.ts   # kitap önerilerini Gutenberg RDF'lerinden doğrula (ağa çıkar; yalnızca liste değişince)
@@ -137,7 +139,7 @@ src/components/speaking   kayıt paneli, bilgi notu, Part 1/2/3 ve 4/3/2 oturuml
 src/lib/text/word-count.ts  ORTAK kelime sayacı (günlük yazı + IELTS; kural testle belgeli)
 docs/AP_SPEC.md, docs/AP_SOURCES.md  AP bölümünün şartnamesi ve kaynak kaydı (source_id); SPEC bölüm 16 buraya bağlanır
 docs/DE_SPEC.md, docs/DE_SOURCES.md  Almanca bölümünün şartnamesi ve kaynak/lisans kaydı (source_id); SPEC bölüm 17 buraya bağlanır
-data/de/                  Almanca içeriği: words.json (banka), candidates.json (veri hattı çıktısı), topic-words.json, grammar.json, sources.lock.json, verification.json (betik üretir); CC BY-SA 4.0
+data/de/                  Almanca içeriği: words.json (banka), candidates.json (veri hattı çıktısı), authored.json (Claude yazımı anlam + örnek; dilbilgisi yok), topic-words.json, grammar.json, sources.lock.json, verification.json (betik üretir); CC BY-SA 4.0
 src/lib/de/               Almanca saf kurallar (içerik şeması, alıştırmalar, görev, plan) ve de-server.ts (server-only)
 src/app/(app)/german      Almanca rotaları (Çalış'tan açılır; alt menüde sekme yok)
 src/components/de         artikel düğmeleri, kart arka yüzü, alıştırma oturumu

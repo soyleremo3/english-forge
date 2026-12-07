@@ -18,22 +18,22 @@ Almanca bölümündeki her veri bu dosyadaki bir kaynak kimliğine (`source_id`)
 ## Veri kaynakları (CC BY-SA)
 
 ### KAIKKI-EN-DE: İngilizce Wiktionary'nin Almanca girdileri (kaikki.org / wiktextract)
-- **Adres:** https://kaikki.org/dictionary/rawdata.html → `https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz` (sıkıştırılmış 295,8 MB, açık 2,9 GB).
-- **Sürüm:** İngilizce Wiktionary dump'ı 2026-10-01, çıkarım 2026-10-30. Erişim: 2026-12-07. İndirilen dosyanın sha256 değeri `data/de/sources.lock.json` dosyasında.
-- **Not:** rawdata sayfası ham indirmeleri "DEPRECATED, will be removed in the near future" diye işaretliyor; dil başına işlenmiş sayfalar kalıcı. Dosya kaldırılırsa `de-fetch` işlenmiş dil dosyasına geçer ve fark raporlanır.
+- **Adres:** https://kaikki.org/dictionary/German/index.html → `https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz` (sıkıştırılmış 99,3 MB, açık 1,1 GB).
+- **Sürüm:** sayfadaki ifade: "structured data extracted on 2026-10-30 from the enwiktionary dump dated 2026-10-01 using wiktextract (19f9a30 and 6f96ddf)". Dosya Last-Modified: 2026-10-30. Erişim: 2026-12-07. sha256: `data/de/sources.lock.json`.
+- **Düzeltme (2026-12-07):** ilk planda `dictionary/downloads/de/de-extract.jsonl.gz` adresi yazılmıştı. Örnek satırlar incelenince bu dosyanın İngilizce Wiktionary'nin Almanca girdileri değil, Almanca Wiktionary'nin bütün dilleri (`lang: "Deutsch"`, `"Latein"` …) olduğu görüldü; kullanılmadı, silindi.
 - **Lisans:** "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL" (https://kaikki.org/dewiktionary/). Wiktionary metni CC BY-SA 4.0 ve GFDL (`WIKT-COPY`). Biz CC BY-SA 4.0'ı seçiyoruz. Çıkarım aracı wiktextract MIT lisanslı (Tatu Ylönen); yalnızca verisi kullanılır.
-- **Buradan alınanlar:** POS; isimlerde cinsiyet etiketi (`masculine`/`feminine`/`neuter`) ve çoğul biçimleri (`tags: plural`); fiillerde 3. tekil şimdiki zaman (`present, singular, third-person`), Präsens çekim tablosu, Präteritum (`past` / `preterite`), Partizip II (`participle, past`), yardımcı fiil (`auxiliary`); `form_of` (çekimli biçim → lemma); kaba/argo etiketleri (eleme için).
-  - Örnek görüldü: `gehen` → "third-person singular present geht, past tense ging, past participle gegangen, auxiliary sein"; `Haus` → neuter, plural Häuser.
-- **Durum:** lisans doğrulandı; alan yapısı Haus ve gehen sayfalarında görüldü.
+- **Buradan alınanlar:** POS; isimlerde cinsiyet ve çoğul biçimleri; fiillerde Präsens çekimi, Präteritum, Partizip II, yardımcı fiil; `form_of` (çekimli biçim → lemma); kaba/argo etiketleri (eleme için).
+  - Örnek görüldü (sayfa görünümü): `gehen` → "third-person singular present geht, past tense ging, past participle gegangen, auxiliary sein"; `Haus` → neuter, plural Häuser.
+- **Durum:** lisans doğrulandı; adres ve sürüm sayfada doğrulandı.
 
-### KAIKKI-DE: Almanca Wiktionary (de.wiktionary) çıkarımı
-- **Adres:** https://kaikki.org/dewiktionary/rawdata.html → `https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz` (297,7 MB, açık 2,9 GB).
-- **Sürüm:** dump 2026-11-01, çıkarım 2026-11-01. Erişim: 2026-12-07. sha256: `data/de/sources.lock.json`.
+### KAIKKI-DE: Almanca Wiktionary (de.wiktionary), Almanca girdiler
+- **Adres:** https://kaikki.org/dewiktionary/Deutsch/index.html → `https://kaikki.org/dewiktionary/Deutsch/kaikki.org-dictionary-Deutsch.jsonl.gz` (sıkıştırılmış 314,4 MB).
+- **Sürüm:** sayfadaki ifade: "structured data extracted on 2026-11-01 from the dewiktionary dump dated 2026-11-01 using wiktextract (19f9a30 and 6f96ddf)". Erişim: 2026-12-07. sha256: `data/de/sources.lock.json`.
 - **Lisans:** aynı (CC BY-SA / GFDL).
 - **Buradan alınanlar:**
   - Türkçe çeviriler ("Übersetzungen", Türkisch). Örnek görüldü: Haus → "ev", "hane", "aile"…
   - Cinsiyet, çoğul ve fiil biçimleri için çapraz kontrol (`KAIKKI-EN-DE` ile çelişen öğe `DOĞRULANMADI`).
-- **Durum:** lisans doğrulandı; Türkçe çeviri alanı Haus sayfasında görüldü.
+- **Durum:** lisans doğrulandı; adres ve sürüm sayfada doğrulandı; dosyada `lang: "Deutsch"`, `pos_title` ("Substantiv"), `tags` (ör. `neuter`) alanları görüldü.
 
 ### WIKT-COPY: Wiktionary:Copyrights
 - **Adres:** https://en.wiktionary.org/wiki/Wiktionary:Copyrights
@@ -97,6 +97,14 @@ Almanca bölümündeki her veri bu dosyadaki bir kaynak kimliğine (`source_id`)
 - **Leipzig Corpora Collection:** CC BY 4.0, ama haber/web metni; konuşma dili hedefi için altyazı sıklığı tercih edildi.
 - **Goethe-Zertifikat kelime listeleri, ders kitapları, DW metinleri:** telif; kopyalanmaz, seviye etiketi için de kullanılmaz.
 - **Duden:** yalnızca elle kontrol; veri alınmaz.
+
+## Banka (DE-2, 2026-12-07)
+
+- `data/de/candidates.json`: sıklık listesinin ilk 2000 lemması + `data/de/topic-words.json` (Claude seçimi, `CLAUDE-TOPIC`); 2201 aday, en az bir türü doğrulanan 1955.
+- `data/de/authored.json`: Claude yazımı Türkçe anlamlar ve özgün örnek cümleler (dilbilgisi alanı YOK). İsteğe bağlı `pl`, kaynaktaki çoğullardan hangisinin önce gösterileceğini seçer.
+- `data/de/words.json` (`scripts/de-assemble.ts`): 1286 kelime (tahmini A1 600, A2 686). 1560 anlamın 802'si Claude çevirisi (`CLAUDE-TR`), gerisi Almanca Wiktionary Türkçe çevirisiyle eşleşiyor.
+- `data/de/verification.json` (`npm run de:verify`): 1286/1286 `pass`.
+- Konu listesinden doğrulanamayıp bankaya girmeyenler: Butter, Zwiebel (cins çelişkisi), Teller (İngilizce kaynakta cins yok), Kopfschmerzen (cins/çoğul), regnen (kişisiz fiil, Präsens tablosu yok), anziehen, tanzen (yardımcı fiil çelişkisi), Deutsch, Türkisch (İngilizce Wiktionary'de özel isim; sıfat `deutsch` bankada).
 
 ## Ham dosyalar ve silme
 

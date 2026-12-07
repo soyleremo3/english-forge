@@ -21,7 +21,9 @@
     "dev:lan": "next dev -H 0.0.0.0",
     "users": "tsx scripts/create-users.ts",
     "test:e2e:dev": "tsx --conditions=react-server scripts/e2e-dev.ts",
-    "ap:verify": "tsx scripts/ap-verify.ts"
+    "ap:verify": "tsx scripts/ap-verify.ts",
+    "de:verify": "tsx scripts/de-verify.ts",
+    "de:seed": "tsx --conditions=react-server scripts/seed-de.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.125",
