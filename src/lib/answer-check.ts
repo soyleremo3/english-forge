@@ -79,3 +79,94 @@ export function checkAnswer(
 export function isPassing(result: AnswerResult): boolean {
   return result === "correct" || result === "almost";
 }
+
+// ---------------------------------------------------------------------------
+// Almanca (docs/DE_SPEC.md 7)
+// ---------------------------------------------------------------------------
+
+/** Almanca kontrolün ek bilgisi: neden "neredeyse" ya da "yanlış". */
+export type GermanWarning = "capital" | "spelling" | "article_missing" | "article_wrong";
+
+export type GermanCheck = {
+  result: Exclude<AnswerResult, "unsure">;
+  warning?: GermanWarning;
+  /** Artikel yanlış/eksikse doğru artikel(ler) */
+  articles?: string[];
+};
+
+export const GERMAN_ARTICLES = ["der", "die", "das"] as const;
+
+/**
+ * Almanca karşılaştırma biçimi: küçük harf, ä→ae, ö→oe, ü→ue, ß→ss, noktalama atılır, boşluk sadeleşir.
+ * İki taraf da katlanır: "Strasse" = "Straße", "Mueller" = "Müller".
+ */
+export function foldGerman(text: string): string {
+  return text
+    .toLocaleLowerCase("de")
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(PUNCTUATION, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function splitArticle(text: string): { article: string | null; rest: string } {
+  const trimmed = text.trim().replace(/\s+/g, " ");
+  const [first, ...rest] = trimmed.split(" ");
+  const lower = (first ?? "").toLocaleLowerCase("de");
+  if (rest.length > 0 && (GERMAN_ARTICLES as readonly string[]).includes(lower)) {
+    return { article: lower, rest: rest.join(" ") };
+  }
+  return { article: null, rest: trimmed };
+}
+
+const startsUpper = (s: string) => {
+  const c = s.trim().charAt(0);
+  return c !== "" && c === c.toLocaleUpperCase("de") && c !== c.toLocaleLowerCase("de");
+};
+
+export type GermanCheckOptions = {
+  /** İsim mi (büyük harf kuralı ve artikel) */
+  noun: boolean;
+  /** Geçerli artikeller (isimde); verilmezse artikel ayrıştırılmaz */
+  articles?: readonly string[];
+  /** Artikel zorunlu mu (DE_SPEC 4 `de_require_article`) */
+  requireArticle?: boolean;
+  /** Yazım toleransı (DL 1 = neredeyse). Alıştırmalarda kapalı: tek harf kişi/çoğul ekini değiştirir (DE_SPEC 7). */
+  tolerance?: boolean;
+};
+
+/**
+ * Almanca cevabı kontrol eder (DE_SPEC 7):
+ * 1. Umlaut katlama (iki taraf), büyük/küçük harf farkı yanlış yapmaz.
+ * 2. İsimde artikel: yazıldıysa doğruluğu denetlenir (yazım toleransı yok); zorunluysa eksik artikel yanlış.
+ * 3. İsimde büyük harf eksikse "neredeyse" + uyarı.
+ * 4. 5+ harfli beklenen cevapta Damerau-Levenshtein 1 = "neredeyse".
+ */
+export function checkGermanAnswer(answer: string, expected: readonly string[], options: GermanCheckOptions): GermanCheck {
+  const articles = options.articles ?? null;
+  const { article, rest } = articles ? splitArticle(answer) : { article: null, rest: answer.trim() };
+  const given = foldGerman(rest);
+  if (given.length === 0) return { result: "wrong" };
+
+  if (articles) {
+    if (article !== null && !articles.includes(article)) {
+      return { result: "wrong", warning: "article_wrong", articles: [...articles] };
+    }
+    if (article === null && options.requireArticle) {
+      return { result: "wrong", warning: "article_missing", articles: [...articles] };
+    }
+  }
+
+  const candidates = [...new Set(expected.map(foldGerman).filter((e) => e.length > 0))];
+  if (candidates.includes(given)) {
+    if (options.noun && !startsUpper(rest)) return { result: "almost", warning: "capital" };
+    return { result: "correct" };
+  }
+  if (options.tolerance === false) return { result: "wrong" };
+  const close = candidates.find((c) => letterCount(c) >= ALMOST_MIN_LETTERS && damerauLevenshtein(given, c) === 1);
+  if (close) return { result: "almost", warning: "spelling" };
+  return { result: "wrong" };
+}

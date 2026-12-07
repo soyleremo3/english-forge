@@ -7,26 +7,9 @@ import { z } from "zod";
 // Dilbilgisi alanları (genders, plural, present, preterite, participle, aux, forms) ELLE yazılmaz:
 // scripts/de-assemble.ts onları data/de/candidates.json dosyasından (Wiktionary) kopyalar, de:verify ham veriyle karşılaştırır.
 
-export const DE_GENDERS = ["m", "f", "n"] as const;
-export type DeGender = (typeof DE_GENDERS)[number];
-export const DE_ARTICLE: Record<DeGender, "der" | "die" | "das"> = { m: "der", f: "die", n: "das" };
-export const DE_PERSONS = ["ich", "du", "er", "wir", "ihr", "sie"] as const;
-export type DePerson = (typeof DE_PERSONS)[number];
-export const DE_AUX = ["haben", "sein"] as const;
-export const DE_POS = [
-  "noun",
-  "verb",
-  "adjective",
-  "adverb",
-  "pronoun",
-  "preposition",
-  "conjunction",
-  "determiner",
-  "numeral",
-  "particle",
-  "interjection",
-] as const;
-export type DePos = (typeof DE_POS)[number];
+import { DE_AUX, DE_GENDERS, DE_PERSONS, DE_POS } from "@/lib/de/word";
+
+export { DE_ARTICLE, DE_AUX, DE_GENDERS, DE_PERSONS, DE_POS, type DeGender, type DePerson, type DePos } from "@/lib/de/word";
 
 /** Geçerli kaynak kimlikleri (docs/DE_SOURCES.md). */
 export const DE_SOURCE_IDS = [

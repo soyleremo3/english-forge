@@ -136,7 +136,7 @@ Her oturum 10 soru. Sorular kullanıcının tanıştığı kelimelerden (learnin
 3. **Artikel:**
    - TR→DE isim sorusunda artikel istenir (`de_require_article`). Artikel eksik ya da yanlışsa cevap **yanlış**; mesaj "artikel eksik" ya da "artikel yanlış: der".
    - Artikel kısmında yazım toleransı yoktur. Ayar kapalıysa artikel yazılırsa doğruluğu yine denetlenir, yazılmazsa sorun edilmez.
-4. **Yazım toleransı:** ≥5 harfli kelimede Damerau-Levenshtein 1 = **neredeyse** (SPEC 5.6).
+4. **Yazım toleransı:** ≥5 harfli kelimede Damerau-Levenshtein 1 = **neredeyse** (SPEC 5.6). Almancaya özel alıştırmalarda (çoğul, Präsens, Partizip II) tolerans yoktur: tek harf kişi ya da çoğul ekini değiştirir (`gehst`/`geht`, `Tische`/`Tisch`). Büyük harf kuralı yine geçerlidir.
 5. **DE→TR:** Türkçe normalleştirme (SPEC 5.6) aynen.
 6. Kabul listesi (`accepted_answers_*`) ve "Aslında doğruydu" itirazı İngilizceyle aynı çalışır.
 
