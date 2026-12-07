@@ -8,13 +8,17 @@ import {
   type DeExerciseResult,
   type DeGroupQuizResult,
   type DeReviewResult,
+  type DeLessonResult,
   markDeWordKnown,
   startDeExercise,
+  startDeLesson,
   submitDeExercise,
   submitDeGroupQuiz,
+  submitDeLesson,
   submitDeReview,
   undoDeWordKnown,
 } from "@/lib/de/de-server";
+import { completeDePlacement, recordDePlacementPage, saveDePlacementChoices } from "@/lib/de/de-placement-server";
 import type { DeExerciseItem } from "@/lib/de/exercises";
 import type { DeStudyWord } from "@/lib/de/word";
 
@@ -152,4 +156,58 @@ export async function addExtraGroupAction(): Promise<{ groupIndex: number } | nu
     console.error("Almanca ek grup eklenemedi:", e instanceof Error ? e.message : e);
     return null;
   }
+}
+
+const lessonIdSchema = z.string().regex(/^[a-z][a-z-]{1,39}$/);
+
+export async function startDeLessonAction(input: unknown): Promise<{ attemptId: number } | null> {
+  const parsed = lessonIdSchema.safeParse(input);
+  if (!parsed.success) return null;
+  const { supabase, userId, now } = await requireUser();
+  try {
+    return await startDeLesson(supabase, userId, now, parsed.data);
+  } catch (e) {
+    console.error("Ders alıştırması başlatılamadı:", e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
+export async function submitDeLessonAction(input: unknown): Promise<DeLessonResult | null> {
+  const parsed = exerciseSchema.safeParse(input);
+  if (!parsed.success) return null;
+  const { supabase, userId, now } = await requireUser();
+  try {
+    const result = await submitDeLesson(supabase, userId, now, parsed.data.attemptId, parsed.data.answers);
+    refresh();
+    revalidatePath("/german/grammar");
+    return result;
+  } catch (e) {
+    console.error("Ders alıştırması kaydedilemedi:", e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
+const placementIds = z.array(z.number().int().positive()).max(200);
+const placementSchema = z.object({
+  known: placementIds,
+  unknown: placementIds,
+  page: z.number().int().min(1).max(100),
+  complete: z.boolean(),
+});
+
+/** Almanca seviye tespiti otomatik kaydı (DE_SPEC 16; İngilizce savePlacementAction ile aynı sözleşme). */
+export async function saveDePlacementAction(input: z.infer<typeof placementSchema>): Promise<{ ok: boolean }> {
+  const parsed = placementSchema.safeParse(input);
+  if (!parsed.success) return { ok: false };
+  const { supabase, userId, now } = await requireUser();
+  try {
+    await saveDePlacementChoices(supabase, userId, parsed.data, now);
+    await recordDePlacementPage(supabase, userId, parsed.data.page);
+    if (parsed.data.complete) await completeDePlacement(supabase, userId, now);
+  } catch (e) {
+    console.error("Almanca seviye tespiti kaydedilemedi:", e instanceof Error ? e.message : e);
+    return { ok: false };
+  }
+  revalidatePath("/german");
+  return { ok: true };
 }

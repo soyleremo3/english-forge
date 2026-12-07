@@ -222,8 +222,9 @@ Her oturum 10 soru. Sorular kullanıcının tanıştığı kelimelerden (learnin
   - Her kelimenin `genders`, `plural`, `present`, `preterite`, `participle`, `aux` alanlarını İngilizce Wiktionary (`KAIKKI-EN-DE`) ile karşılaştırır; Almanca Wiktionary (`KAIKKI-DE`) ile çapraz kontrol eder. İki kaynak çelişirse `DOĞRULANMADI`.
   - Örnek cümlede lemmanın doğrulanmış biçimlerinden biri geçmeli (ayrılabilen fiilde "rufe … an" gibi bütün parçalar).
   - Kelimenin `forms` listesi ham kaynaklardaki biçimlerin alt kümesi olmalı.
-  - Ders alıştırmalarında kelime ya da tablo bilgisine dayanan cevaplar veriyle karşılaştırılır.
-  - Çıktı `data/de/verification.json`: `{sources: {id: sha256}, items: {id: {hash, result, problems?}}}`.
+  - Dilbilgisi dersleri (`data/de/grammar.json`): her tablo hücresi ve cevap dayanağa (`b`) bağlıdır. Banka dayanakları (Präsens kişisi, Partizip II, yardımcı fiil, cins, çoğul) `words.json` ile; ham dayanaklar `KAIKKI-EN-DE` etiketli biçimleriyle (ör. `der` + accusative masculine singular = `den`; zamirde biçimin kendi girdisi, ör. `dich` = `du` accusative), edatların hâli `KAIKKI-DE` "with-dative"/"with-accusative" etiketiyle karşılaştırılır. Ayrıca derslerdeki her Almanca kelime bankada ya da ham kaynakta bir biçim olarak bulunmalı (özel adlar `names` ile muaf).
+  - Çıktı `data/de/verification.json`: `{sources: {id: sha256}, items: {lemma: {hash, result, problems?}}, lessons: {id: {hash, result, problems?}}}`.
+- `src/lib/de/grammar.test.ts`: her dersin kaydı olmalı, `result = pass`, `hash` eşleşmeli; banka dayanakları ham veri olmadan da denetlenir.
 - `src/lib/de/content.test.ts`: her öğenin kaydı olmalı, `result = pass`, `hash` eşleşmeli, artık kayıt olmamalı. Şema kuralları (isimde artikel, fiilde yardımcı fiil, 1–3 anlam, geçerli `source_ids`). Ham veri gerekmez.
 - `.cache/de/` veri hattı bitince silinebilir: `npm test` ona ihtiyaç duymaz; `de:verify` yalnızca içerik değişince gerekir ve `de-fetch` dosyaları yeniden indirir. kaikki eski dump'ı kaldırmışsa hash uymaz; yeni dump ile `de:verify` yeniden çalışır, farklar raporlanır.
 

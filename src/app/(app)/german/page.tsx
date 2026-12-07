@@ -3,7 +3,9 @@ import { Suspense } from "react";
 import { ExtraGroupButton } from "@/components/de/extra-group-button";
 import { tr } from "@/i18n/tr";
 import { requireUser } from "@/lib/auth/current-user";
-import { loadGermanHome } from "@/lib/de/de-server";
+import { getDePlacementStatus } from "@/lib/de/de-placement-server";
+import { loadGermanHome, loadLessonProgress } from "@/lib/de/de-server";
+import { DE_LESSONS } from "@/lib/de/grammar";
 import { DE_EXERCISE_KINDS, DE_EXERCISE_MIN_WORDS } from "@/lib/de/exercises";
 import { GOETHE_LEVEL_HOURS, type LevelEta, levelEtas, scenarioEtas, totalHours } from "@/lib/de/plan";
 import { learnedCount } from "@/lib/study/new-words-plan";
@@ -14,7 +16,22 @@ const t = tr.german;
 // Almanca ana ekranı (docs/DE_SPEC.md 9, 11): bugünün görevi, alıştırmalar, "Biraz daha çalış", plan ve süre tahmini.
 async function GermanHomeContent() {
   const { supabase, userId, now } = await requireUser();
-  const home = await loadGermanHome(supabase, userId, now);
+  const [home, lessons, placement] = await Promise.all([
+    loadGermanHome(supabase, userId, now),
+    loadLessonProgress(supabase, userId),
+    getDePlacementStatus(supabase, userId),
+  ]);
+  const lessonsDone = DE_LESSONS.filter((l) => lessons.get(l.id)?.completed).length;
+  const links = [
+    { href: "/german/grammar", id: "grammar", title: t.links.grammar, hint: t.links.grammarHint(lessonsDone, DE_LESSONS.length) },
+    {
+      href: "/german/placement",
+      id: "placement",
+      title: t.links.placement,
+      hint: t.links.placementHint(placement.completed, placement.nextPage, placement.pages),
+    },
+    { href: "/german/resources", id: "resources", title: t.links.resources, hint: t.links.resourcesHint },
+  ];
   const plan = home.progress.plan;
   const groupCount = plan?.groups.length ?? 0;
   const totalMinutes = home.minutes.total;
@@ -83,6 +100,20 @@ async function GermanHomeContent() {
                   <span className="block text-sm">{t.practiceLocked(DE_EXERCISE_MIN_WORDS[kind])}</span>
                 </div>
               )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold">{t.links.title}</h2>
+        <ul className="grid gap-2 sm:grid-cols-3">
+          {links.map((l) => (
+            <li key={l.id}>
+              <Link href={l.href} className="block h-full rounded-xl border border-border bg-surface p-4 hover:bg-surface-hover" data-testid={`de-link-${l.id}`}>
+                <span className="block font-medium">{l.title}</span>
+                <span className="block text-sm text-muted">{l.hint}</span>
+              </Link>
             </li>
           ))}
         </ul>

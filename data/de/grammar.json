@@ -1,0 +1,606 @@
+{
+ "note": "Almanca dilbilgisi mini dersleri (docs/DE_SPEC.md 15). Açıklamalar, örnekler ve sorular özgün (CLAUDE-LESSON). Tablo hücreleri ve cevaplar 'b' (dayanak) ile kelime bankasına ya da ham Wiktionary tablolarına bağlıdır; npm run de:verify denetler.",
+ "license": "CC BY-SA 4.0",
+ "lessons": [
+  {
+   "id": "praesens",
+   "level": "A1",
+   "title": "Präsens: fiil çekimi ve şahıs zamirleri",
+   "wikt": ["wohnen", "arbeiten"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Almanca fiillerin mastarı çoğunlukla -en ile biter: wohnen, lernen. Mastardan -en atılınca kök kalır (wohn-), şahsa göre bu köke ek gelir.",
+    "Ekler: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. Kökü -t ya da -d ile biten fiillerde du, er/sie/es ve ihr biçimlerinde araya -e- girer: du arbeitest, er arbeitet.",
+    "Büyük harfle yazılan Sie kibar 'siz'dir; çekimi sie (onlar) ile aynıdır."
+   ],
+   "table": {
+    "head": ["", "wohnen", "arbeiten"],
+    "rows": [
+     ["ich", {"t": "wohne", "b": [{"w": "wohnen", "present": "ich"}]}, {"t": "arbeite", "b": [{"w": "arbeiten", "present": "ich"}]}],
+     ["du", {"t": "wohnst", "b": [{"w": "wohnen", "present": "du"}]}, {"t": "arbeitest", "b": [{"w": "arbeiten", "present": "du"}]}],
+     ["er/sie/es", {"t": "wohnt", "b": [{"w": "wohnen", "present": "er"}]}, {"t": "arbeitet", "b": [{"w": "arbeiten", "present": "er"}]}],
+     ["wir", {"t": "wohnen", "b": [{"w": "wohnen", "present": "wir"}]}, {"t": "arbeiten", "b": [{"w": "arbeiten", "present": "wir"}]}],
+     ["ihr", {"t": "wohnt", "b": [{"w": "wohnen", "present": "ihr"}]}, {"t": "arbeitet", "b": [{"w": "arbeiten", "present": "ihr"}]}],
+     ["sie/Sie", {"t": "wohnen", "b": [{"w": "wohnen", "present": "sie"}]}, {"t": "arbeiten", "b": [{"w": "arbeiten", "present": "sie"}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Ich wohne in Berlin.", "tr": "Berlin'de oturuyorum."},
+    {"de": "Wir lernen Deutsch.", "tr": "Almanca öğreniyoruz."},
+    {"de": "Er arbeitet heute.", "tr": "O bugün çalışıyor."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Du ___ in Hamburg.", "hint": "wohnen", "a": ["wohnst"], "tr": "Hamburg'da oturuyorsun.", "why": "du → kök + -st.", "b": [{"w": "wohnen", "present": "du"}]},
+    {"id": "2", "type": "fill", "q": "Wir ___ Deutsch.", "hint": "lernen", "a": ["lernen"], "tr": "Almanca öğreniyoruz.", "why": "wir → mastarla aynı biçim (-en).", "b": [{"w": "lernen", "present": "wir"}]},
+    {"id": "3", "type": "fill", "q": "Anna ___ heute.", "hint": "arbeiten", "a": ["arbeitet"], "tr": "Anna bugün çalışıyor.", "why": "er/sie/es → -t; kök -t ile bittiği için araya -e- girer.", "b": [{"w": "arbeiten", "present": "er"}]},
+    {"id": "4", "type": "fill", "q": "Ihr ___ Kaffee.", "hint": "trinken", "a": ["trinkt"], "tr": "Kahve içiyorsunuz.", "why": "ihr → kök + -t.", "b": [{"w": "trinken", "present": "ihr"}]},
+    {"id": "5", "type": "fill", "q": "Ich ___ Fußball.", "hint": "spielen", "a": ["spiele"], "tr": "Futbol oynuyorum.", "why": "ich → kök + -e.", "b": [{"w": "spielen", "present": "ich"}]},
+    {"id": "6", "type": "fill", "q": "Du ___ viel.", "hint": "arbeiten", "a": ["arbeitest"], "tr": "Çok çalışıyorsun.", "why": "du → -st; kök -t ile bittiği için -est.", "b": [{"w": "arbeiten", "present": "du"}]}
+   ],
+   "names": ["Anna", "Berlin", "Hamburg"]
+  },
+  {
+   "id": "sein-haben",
+   "level": "A1",
+   "title": "sein ve haben",
+   "wikt": ["sein", "haben"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "sein (olmak) ve haben (sahip olmak) düzensiz fiillerdir ve en sık kullanılan fiillerdendir; biçimleri ezberlenir.",
+    "Meslek, durum ve özellik sein ile söylenir: Ich bin müde. Sahip olunan şeyler ve bazı kalıplar haben ile söylenir: Ich habe ein Auto. Wir haben Hunger (açız)."
+   ],
+   "table": {
+    "head": ["", "sein", "haben"],
+    "rows": [
+     ["ich", {"t": "bin", "b": [{"w": "sein", "present": "ich"}]}, {"t": "habe", "b": [{"w": "haben", "present": "ich"}]}],
+     ["du", {"t": "bist", "b": [{"w": "sein", "present": "du"}]}, {"t": "hast", "b": [{"w": "haben", "present": "du"}]}],
+     ["er/sie/es", {"t": "ist", "b": [{"w": "sein", "present": "er"}]}, {"t": "hat", "b": [{"w": "haben", "present": "er"}]}],
+     ["wir", {"t": "sind", "b": [{"w": "sein", "present": "wir"}]}, {"t": "haben", "b": [{"w": "haben", "present": "wir"}]}],
+     ["ihr", {"t": "seid", "b": [{"w": "sein", "present": "ihr"}]}, {"t": "habt", "b": [{"w": "haben", "present": "ihr"}]}],
+     ["sie/Sie", {"t": "sind", "b": [{"w": "sein", "present": "sie"}]}, {"t": "haben", "b": [{"w": "haben", "present": "sie"}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Ich bin Student.", "tr": "Ben öğrenciyim."},
+    {"de": "Wir haben Hunger.", "tr": "Açız."},
+    {"de": "Bist du müde?", "tr": "Yorgun musun?"}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Ich ___ müde.", "hint": "sein", "a": ["bin"], "tr": "Yorgunum.", "why": "sein: ich bin.", "b": [{"w": "sein", "present": "ich"}]},
+    {"id": "2", "type": "fill", "q": "Du ___ ein Auto.", "hint": "haben", "a": ["hast"], "tr": "Bir araban var.", "why": "haben: du hast.", "b": [{"w": "haben", "present": "du"}]},
+    {"id": "3", "type": "fill", "q": "Er ___ Lehrer.", "hint": "sein", "a": ["ist"], "tr": "O öğretmen.", "why": "sein: er ist. Meslekten önce artikel gelmez.", "b": [{"w": "sein", "present": "er"}]},
+    {"id": "4", "type": "fill", "q": "Wir ___ keine Zeit.", "hint": "haben", "a": ["haben"], "tr": "Vaktimiz yok.", "why": "haben: wir haben.", "b": [{"w": "haben", "present": "wir"}]},
+    {"id": "5", "type": "fill", "q": "Ihr ___ sehr nett.", "hint": "sein", "a": ["seid"], "tr": "Çok naziksiniz.", "why": "sein: ihr seid.", "b": [{"w": "sein", "present": "ihr"}]},
+    {"id": "6", "type": "fill", "q": "Anna ___ einen Hund.", "hint": "haben", "a": ["hat"], "tr": "Anna'nın bir köpeği var.", "why": "haben: er/sie/es hat.", "b": [{"w": "haben", "present": "er"}]}
+   ],
+   "names": ["Anna"]
+  },
+  {
+   "id": "w-fragen",
+   "level": "A1",
+   "title": "W-soruları ve fiil ikinci sırada",
+   "wikt": ["wo", "woher"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Düz cümlede çekimli fiil her zaman ikinci sıradadır. Başa başka bir öğe gelirse özne fiilin arkasına geçer: Ich lerne heute Deutsch. → Heute lerne ich Deutsch.",
+    "Soru kelimesi (wer, was, wo, woher, wohin, wie, wann, warum) başa gelir, hemen ardından çekimli fiil, sonra özne: Wo wohnst du?"
+   ],
+   "table": {
+    "head": ["Soru kelimesi", "Anlamı"],
+    "rows": [
+     [{"t": "wer"}, "kim"],
+     [{"t": "was"}, "ne"],
+     [{"t": "wo"}, "nerede"],
+     [{"t": "woher"}, "nereden"],
+     [{"t": "wohin"}, "nereye"],
+     [{"t": "wie"}, "nasıl"],
+     [{"t": "wann"}, "ne zaman"],
+     [{"t": "warum"}, "neden"]
+    ]
+   },
+   "examples": [
+    {"de": "Wo wohnst du?", "tr": "Nerede oturuyorsun?"},
+    {"de": "Woher kommst du?", "tr": "Nerelisin?"},
+    {"de": "Heute lerne ich Deutsch.", "tr": "Bugün Almanca öğreniyorum."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "choice", "c": ["Wo wohnst du?", "Wo du wohnst?", "Wohnst wo du?"], "a": 0, "tr": "Nerede oturuyorsun?", "why": "Soru kelimesi + çekimli fiil + özne."},
+    {"id": "2", "type": "fill", "q": "___ kommst du? – Aus der Türkei.", "a": ["woher"], "tr": "Nerelisin? – Türkiye'den.", "why": "woher = nereden."},
+    {"id": "3", "type": "fill", "q": "___ heißt du? – Ich heiße Anna.", "a": ["wie"], "tr": "Adın ne? – Adım Anna.", "why": "Ad sorulurken wie kullanılır."},
+    {"id": "4", "type": "choice", "c": ["Heute ich lerne Deutsch.", "Heute lerne ich Deutsch.", "Heute Deutsch ich lerne."], "a": 1, "tr": "Bugün Almanca öğreniyorum.", "why": "Başta heute var; fiil yine ikinci sırada, özne fiilden sonra."},
+    {"id": "5", "type": "fill", "q": "___ ist das? – Das ist mein Bruder.", "a": ["wer"], "tr": "Bu kim? – Bu benim erkek kardeşim.", "why": "Kişi sorulurken wer kullanılır."},
+    {"id": "6", "type": "choice", "c": ["Wann kommst du?", "Wann du kommst?", "Kommst wann du?"], "a": 0, "tr": "Ne zaman geliyorsun?", "why": "Soru kelimesi + çekimli fiil + özne."}
+   ],
+   "names": ["Anna"]
+  },
+  {
+   "id": "ja-nein",
+   "level": "A1",
+   "title": "Evet/hayır soruları",
+   "wikt": ["ja", "doch"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Evet/hayır sorularında çekimli fiil en başa gelir, ardından özne: Wohnst du in Berlin?",
+    "Cevap ja (evet) ya da nein (hayır) ile başlar. Olumsuz bir soruya 'hayır, aslında evet' demek için doch kullanılır: Kommst du nicht? – Doch!"
+   ],
+   "examples": [
+    {"de": "Kommst du heute?", "tr": "Bugün geliyor musun?"},
+    {"de": "Ja, ich komme.", "tr": "Evet, geliyorum."},
+    {"de": "Hast du kein Auto? – Doch!", "tr": "Araban yok mu? – Var!"}
+   ],
+   "exercises": [
+    {"id": "1", "type": "choice", "c": ["Trinkst du Kaffee?", "Du Kaffee trinkst?", "Trinken du Kaffee?"], "a": 0, "tr": "Kahve içiyor musun?", "why": "Çekimli fiil başta; du ile fiil -st alır."},
+    {"id": "2", "type": "choice", "c": ["Wohnt ihr in Berlin?", "Ihr in Berlin wohnt?", "Wohnen ihr in Berlin?"], "a": 0, "tr": "Berlin'de mi oturuyorsunuz?", "why": "Çekimli fiil başta; ihr ile fiil -t alır."},
+    {"id": "3", "type": "fill", "q": "___ du Deutsch?", "hint": "sprechen", "a": ["sprichst"], "tr": "Almanca konuşuyor musun?", "why": "sprechen düzensizdir: du sprichst.", "b": [{"w": "sprechen", "present": "du"}]},
+    {"id": "4", "type": "choice", "q": "Kommst du nicht? – ___, ich komme!", "c": ["Doch", "Ja", "Nein"], "a": 0, "tr": "Gelmiyor musun? – Geliyorum tabii!", "why": "Olumsuz soruya olumlu cevap doch ile verilir."},
+    {"id": "5", "type": "fill", "q": "___ er heute?", "hint": "arbeiten", "a": ["arbeitet"], "tr": "O bugün çalışıyor mu?", "why": "Fiil başta; er → arbeitet.", "b": [{"w": "arbeiten", "present": "er"}]},
+    {"id": "6", "type": "choice", "c": ["Hast du Kinder?", "Du Kinder hast?", "Haben du Kinder?"], "a": 0, "tr": "Çocukların var mı?", "why": "Çekimli fiil başta; du hast."}
+   ],
+   "names": ["Berlin"]
+  },
+  {
+   "id": "genus",
+   "level": "A1",
+   "title": "Genus: der, die, das; ein ve kein",
+   "wikt": ["der", "ein", "kein"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Her Almanca ismin bir cinsi vardır: der (eril), die (dişil), das (nötr). Cins çoğu zaman anlamdan tahmin edilemez; kelimeyi artikeliyle birlikte öğren.",
+    "Belirsiz artikel ein (der ve das kelimeleri) ve eine (die kelimeleri) olur. Olumsuzu kein / keine. Çoğulda ein yoktur, olumsuzu keine'dir."
+   ],
+   "table": {
+    "head": ["", "der", "die", "das", "çoğul"],
+    "rows": [
+     ["belirli", {"t": "der", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "die", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "das", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "neuter", "singular"]}]}, {"t": "die", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "plural"]}]}],
+     ["belirsiz", {"t": "ein", "b": [{"p": "ein", "pos": "article", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "eine", "b": [{"p": "ein", "pos": "article", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "ein", "b": [{"p": "ein", "pos": "article", "tags": ["nominative", "neuter", "singular"]}]}, "—"],
+     ["olumsuz", {"t": "kein", "b": [{"p": "kein", "pos": "pron", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "keine", "b": [{"p": "kein", "pos": "pron", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "kein", "b": [{"p": "kein", "pos": "pron", "tags": ["nominative", "neuter", "singular"]}]}, {"t": "keine", "b": [{"p": "kein", "pos": "pron", "tags": ["nominative", "plural"]}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Das ist ein Tisch.", "tr": "Bu bir masa."},
+    {"de": "Das ist eine Lampe.", "tr": "Bu bir lamba."},
+    {"de": "Ich habe kein Auto.", "tr": "Arabam yok."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Das ist ___ Buch.", "a": ["ein"], "tr": "Bu bir kitap.", "why": "das Buch → ein.", "b": [{"w": "Buch", "gender": "n"}, {"p": "ein", "pos": "article", "tags": ["nominative", "neuter", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Das ist ___ Tür.", "a": ["eine"], "tr": "Bu bir kapı.", "why": "die Tür → eine.", "b": [{"w": "Tür", "gender": "f"}, {"p": "ein", "pos": "article", "tags": ["nominative", "feminine", "singular"]}]},
+    {"id": "3", "type": "fill", "q": "Das ist ___ Stuhl.", "a": ["ein"], "tr": "Bu bir sandalye.", "why": "der Stuhl → ein.", "b": [{"w": "Stuhl", "gender": "m"}, {"p": "ein", "pos": "article", "tags": ["nominative", "masculine", "singular"]}]},
+    {"id": "4", "type": "fill", "q": "___ Katze ist klein.", "a": ["die"], "tr": "Kedi küçük.", "why": "Katze dişildir: die Katze.", "b": [{"w": "Katze", "gender": "f"}, {"p": "der", "pos": "article", "tags": ["nominative", "feminine", "singular"]}]},
+    {"id": "5", "type": "fill", "q": "___ Fenster ist groß.", "a": ["das"], "tr": "Pencere büyük.", "why": "Fenster nötrdür: das Fenster.", "b": [{"w": "Fenster", "gender": "n"}, {"p": "der", "pos": "article", "tags": ["nominative", "neuter", "singular"]}]},
+    {"id": "6", "type": "fill", "q": "Das ist ___ Hund, das ist eine Katze.", "a": ["kein"], "tr": "Bu köpek değil, bu bir kedi.", "why": "der Hund → olumsuzu kein.", "b": [{"w": "Hund", "gender": "m"}, {"p": "kein", "pos": "pron", "tags": ["nominative", "masculine", "singular"]}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "akkusativ",
+   "level": "A1",
+   "title": "Nominativ ve Akkusativ",
+   "wikt": ["der", "ein"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Cümlenin öznesi Nominativ'dedir (kim? ne?). Fiilin doğrudan nesnesi Akkusativ'dedir (kimi? neyi?).",
+    "Akkusativ'de yalnızca eril (der) kelimelerin artikeli değişir: der → den, ein → einen, kein → keinen. die, das ve çoğul aynı kalır."
+   ],
+   "table": {
+    "head": ["", "der", "die", "das", "çoğul"],
+    "rows": [
+     ["Nominativ", {"t": "der", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "die", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "das", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "neuter", "singular"]}]}, {"t": "die", "b": [{"p": "der", "pos": "article", "tags": ["nominative", "plural"]}]}],
+     ["Akkusativ", {"t": "den", "b": [{"p": "der", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]}, {"t": "die", "b": [{"p": "der", "pos": "article", "tags": ["accusative", "feminine", "singular"]}]}, {"t": "das", "b": [{"p": "der", "pos": "article", "tags": ["accusative", "neuter", "singular"]}]}, {"t": "die", "b": [{"p": "der", "pos": "article", "tags": ["accusative", "plural"]}]}],
+     ["ein (Nom.)", {"t": "ein", "b": [{"p": "ein", "pos": "article", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "eine", "b": [{"p": "ein", "pos": "article", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "ein", "b": [{"p": "ein", "pos": "article", "tags": ["nominative", "neuter", "singular"]}]}, "—"],
+     ["ein (Akk.)", {"t": "einen", "b": [{"p": "ein", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]}, {"t": "eine", "b": [{"p": "ein", "pos": "article", "tags": ["accusative", "feminine", "singular"]}]}, {"t": "ein", "b": [{"p": "ein", "pos": "article", "tags": ["accusative", "neuter", "singular"]}]}, "—"]
+    ]
+   },
+   "examples": [
+    {"de": "Ich kaufe einen Tisch.", "tr": "Bir masa alıyorum."},
+    {"de": "Er sieht den Hund.", "tr": "O köpeği görüyor."},
+    {"de": "Wir brauchen eine Lampe.", "tr": "Bir lambaya ihtiyacımız var."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Ich sehe ___ Mann.", "a": ["den"], "tr": "Adamı görüyorum.", "why": "der Mann nesne → den.", "b": [{"w": "Mann", "gender": "m"}, {"p": "der", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Wir kaufen ___ Stuhl.", "a": ["einen"], "tr": "Bir sandalye alıyoruz.", "why": "der Stuhl nesne → einen.", "b": [{"w": "Stuhl", "gender": "m"}, {"p": "ein", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "3", "type": "fill", "q": "Er liest ___ Buch.", "a": ["das"], "tr": "O kitabı okuyor.", "why": "das değişmez.", "b": [{"w": "Buch", "gender": "n"}, {"p": "der", "pos": "article", "tags": ["accusative", "neuter", "singular"]}]},
+    {"id": "4", "type": "fill", "q": "Ich habe ___ Bruder.", "a": ["einen"], "tr": "Bir erkek kardeşim var.", "why": "haben nesne alır: der Bruder → einen.", "b": [{"w": "Bruder", "gender": "m"}, {"p": "ein", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "5", "type": "fill", "q": "Sie trinkt ___ Kaffee.", "a": ["einen"], "tr": "O bir kahve içiyor.", "why": "der Kaffee nesne → einen.", "b": [{"w": "Kaffee", "gender": "m"}, {"p": "ein", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "6", "type": "fill", "q": "Ich finde ___ Tasche nicht.", "a": ["die"], "tr": "Çantayı bulamıyorum.", "why": "die değişmez.", "b": [{"w": "Tasche", "gender": "f"}, {"p": "der", "pos": "article", "tags": ["accusative", "feminine", "singular"]}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "plural",
+   "level": "A1",
+   "title": "Çoğul",
+   "wikt": ["Tisch", "Buch"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Almancada tek bir çoğul eki yoktur: -e (Tisch → Tische), -er (Kind → Kinder), -(e)n (Frau → Frauen), -s (Auto → Autos) ya da eksiz (Fenster → Fenster). Bazı kelimelerde ünlü umlaut alır: Buch → Bücher.",
+    "Çoğulun artikeli her zaman die'dir. Çoğulu kelimeyle birlikte öğren; kartlarda ve kelime listesinde her ismin çoğulu yazılı."
+   ],
+   "table": {
+    "head": ["Tekil", "Çoğul"],
+    "rows": [
+     [{"t": "der Tisch", "b": [{"w": "Tisch", "gender": "m"}]}, {"t": "die Tische", "b": [{"w": "Tisch", "plural": true}]}],
+     [{"t": "das Kind", "b": [{"w": "Kind", "gender": "n"}]}, {"t": "die Kinder", "b": [{"w": "Kind", "plural": true}]}],
+     [{"t": "die Frau", "b": [{"w": "Frau", "gender": "f"}]}, {"t": "die Frauen", "b": [{"w": "Frau", "plural": true}]}],
+     [{"t": "das Auto", "b": [{"w": "Auto", "gender": "n"}]}, {"t": "die Autos", "b": [{"w": "Auto", "plural": true}]}],
+     [{"t": "das Fenster", "b": [{"w": "Fenster", "gender": "n"}]}, {"t": "die Fenster", "b": [{"w": "Fenster", "plural": true}]}],
+     [{"t": "das Buch", "b": [{"w": "Buch", "gender": "n"}]}, {"t": "die Bücher", "b": [{"w": "Buch", "plural": true}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Die Kinder spielen.", "tr": "Çocuklar oynuyor."},
+    {"de": "Ich habe zwei Brüder.", "tr": "İki erkek kardeşim var."},
+    {"de": "Die Bücher sind neu.", "tr": "Kitaplar yeni."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "der Apfel → die ___", "a": ["Äpfel"], "noun": true, "tr": "elmalar", "why": "Apfel → Äpfel (umlaut, ek yok).", "b": [{"w": "Apfel", "plural": true}]},
+    {"id": "2", "type": "fill", "q": "die Stadt → die ___", "a": ["Städte"], "noun": true, "tr": "şehirler", "why": "Stadt → Städte (umlaut + -e).", "b": [{"w": "Stadt", "plural": true}]},
+    {"id": "3", "type": "fill", "q": "das Zimmer → die ___", "a": ["Zimmer"], "noun": true, "tr": "odalar", "why": "-er ile biten birçok kelime çoğulda değişmez.", "b": [{"w": "Zimmer", "plural": true}]},
+    {"id": "4", "type": "fill", "q": "das Haus → die ___", "a": ["Häuser"], "noun": true, "tr": "evler", "why": "Haus → Häuser (umlaut + -er).", "b": [{"w": "Haus", "plural": true}]},
+    {"id": "5", "type": "fill", "q": "die Schwester → die ___", "a": ["Schwestern"], "noun": true, "tr": "kız kardeşler", "why": "Dişil kelimelerin çoğu -(e)n alır.", "b": [{"w": "Schwester", "plural": true}]},
+    {"id": "6", "type": "fill", "q": "das Handy → die ___", "a": ["Handys"], "noun": true, "tr": "cep telefonları", "why": "Yabancı kökenli kelimeler çoğunlukla -s alır.", "b": [{"w": "Handy", "plural": true}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "possessiv",
+   "level": "A1",
+   "title": "İyelik artikelleri: mein, dein, sein, ihr …",
+   "wikt": ["mein", "dein", "unser"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "İyelik artikelleri: mein (benim), dein (senin), sein (onun; eril ya da nötr sahip), ihr (onun; dişil sahip), unser (bizim), euer (sizin), ihr (onların), Ihr (sizin, kibar).",
+    "ein gibi çekilirler: die kelimelerinde ve çoğulda -e alırlar (meine Mutter, meine Eltern). Akkusativ'de eril kelimede -en alırlar (meinen Bruder)."
+   ],
+   "table": {
+    "head": ["", "der", "die", "das", "çoğul"],
+    "rows": [
+     ["mein", {"t": "mein", "b": [{"p": "mein", "pos": "det", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "meine", "b": [{"p": "mein", "pos": "det", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "mein", "b": [{"p": "mein", "pos": "det", "tags": ["nominative", "neuter", "singular"]}]}, {"t": "meine", "b": [{"p": "mein", "pos": "det", "tags": ["nominative", "plural"]}]}],
+     ["dein", {"t": "dein", "b": [{"p": "dein", "pos": "det", "tags": ["nominative", "masculine", "singular"]}]}, {"t": "deine", "b": [{"p": "dein", "pos": "det", "tags": ["nominative", "feminine", "singular"]}]}, {"t": "dein", "b": [{"p": "dein", "pos": "det", "tags": ["nominative", "neuter", "singular"]}]}, {"t": "deine", "b": [{"p": "dein", "pos": "det", "tags": ["nominative", "plural"]}]}],
+     ["mein (Akk.)", {"t": "meinen", "b": [{"p": "mein", "pos": "det", "tags": ["accusative", "masculine", "singular"]}]}, {"t": "meine", "b": [{"p": "mein", "pos": "det", "tags": ["accusative", "feminine", "singular"]}]}, {"t": "mein", "b": [{"p": "mein", "pos": "det", "tags": ["accusative", "neuter", "singular"]}]}, {"t": "meine", "b": [{"p": "mein", "pos": "det", "tags": ["accusative", "plural"]}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Das ist mein Vater.", "tr": "Bu benim babam."},
+    {"de": "Meine Schwester wohnt in Hamburg.", "tr": "Kız kardeşim Hamburg'da oturuyor."},
+    {"de": "Wo ist dein Handy?", "tr": "Telefonun nerede?"}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Das ist ___ Mutter. (benim)", "a": ["meine"], "tr": "Bu benim annem.", "why": "die Mutter → meine.", "b": [{"w": "Mutter", "gender": "f"}, {"p": "mein", "pos": "det", "tags": ["nominative", "feminine", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Wo ist ___ Buch? (senin)", "a": ["dein"], "tr": "Kitabın nerede?", "why": "das Buch → dein.", "b": [{"w": "Buch", "gender": "n"}, {"p": "dein", "pos": "det", "tags": ["nominative", "neuter", "singular"]}]},
+    {"id": "3", "type": "fill", "q": "___ Kinder spielen im Park. (bizim)", "a": ["unsere"], "tr": "Çocuklarımız parkta oynuyor.", "why": "Çoğul → unsere.", "b": [{"p": "unser", "pos": "det", "tags": ["nominative", "plural"]}]},
+    {"id": "4", "type": "fill", "q": "Ich sehe ___ Bruder. (benim)", "a": ["meinen"], "tr": "Erkek kardeşimi görüyorum.", "why": "der Bruder nesne → meinen.", "b": [{"w": "Bruder", "gender": "m"}, {"p": "mein", "pos": "det", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "5", "type": "fill", "q": "Anna sucht ___ Tasche. (Anna'nın)", "a": ["ihre"], "tr": "Anna çantasını arıyor.", "why": "Sahip dişil → ihr; die Tasche → ihre.", "b": [{"w": "Tasche", "gender": "f"}, {"p": "ihr", "pos": "det", "tags": ["accusative", "feminine", "singular"]}]},
+    {"id": "6", "type": "fill", "q": "Peter liebt ___ Hund. (Peter'in)", "a": ["seinen"], "tr": "Peter köpeğini seviyor.", "why": "Sahip eril → sein; der Hund nesne → seinen.", "b": [{"w": "Hund", "gender": "m"}, {"p": "sein", "pos": "det", "tags": ["accusative", "masculine", "singular"]}]}
+   ],
+   "names": ["Anna", "Peter", "Hamburg"]
+  },
+  {
+   "id": "modal",
+   "level": "A1",
+   "title": "Modal fiiller",
+   "wikt": ["können", "müssen", "wollen"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Modal fiiller: können (-ebilmek), müssen (zorunda olmak), wollen (istemek), sollen (-meli), dürfen (izinli olmak), mögen (sevmek). ich ve er/sie/es biçimleri aynıdır ve ek almaz: ich kann, er kann.",
+    "Modal fiil çekimlenip ikinci sırada durur; asıl fiil mastar hâlinde cümlenin sonuna gider: Ich kann heute nicht kommen."
+   ],
+   "table": {
+    "head": ["", "können", "müssen", "wollen"],
+    "rows": [
+     ["ich", {"t": "kann", "b": [{"w": "können", "present": "ich"}]}, {"t": "muss", "b": [{"w": "müssen", "present": "ich"}]}, {"t": "will", "b": [{"w": "wollen", "present": "ich"}]}],
+     ["du", {"t": "kannst", "b": [{"w": "können", "present": "du"}]}, {"t": "musst", "b": [{"w": "müssen", "present": "du"}]}, {"t": "willst", "b": [{"w": "wollen", "present": "du"}]}],
+     ["er/sie/es", {"t": "kann", "b": [{"w": "können", "present": "er"}]}, {"t": "muss", "b": [{"w": "müssen", "present": "er"}]}, {"t": "will", "b": [{"w": "wollen", "present": "er"}]}],
+     ["wir", {"t": "können", "b": [{"w": "können", "present": "wir"}]}, {"t": "müssen", "b": [{"w": "müssen", "present": "wir"}]}, {"t": "wollen", "b": [{"w": "wollen", "present": "wir"}]}],
+     ["ihr", {"t": "könnt", "b": [{"w": "können", "present": "ihr"}]}, {"t": "müsst", "b": [{"w": "müssen", "present": "ihr"}]}, {"t": "wollt", "b": [{"w": "wollen", "present": "ihr"}]}],
+     ["sie/Sie", {"t": "können", "b": [{"w": "können", "present": "sie"}]}, {"t": "müssen", "b": [{"w": "müssen", "present": "sie"}]}, {"t": "wollen", "b": [{"w": "wollen", "present": "sie"}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Ich kann Deutsch sprechen.", "tr": "Almanca konuşabiliyorum."},
+    {"de": "Du musst heute arbeiten.", "tr": "Bugün çalışmak zorundasın."},
+    {"de": "Wir wollen nach Berlin fahren.", "tr": "Berlin'e gitmek istiyoruz."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Er ___ gut kochen.", "hint": "können", "a": ["kann"], "tr": "O iyi yemek yapabiliyor.", "why": "er kann: ek yok.", "b": [{"w": "können", "present": "er"}]},
+    {"id": "2", "type": "fill", "q": "Du ___ jetzt schlafen.", "hint": "müssen", "a": ["musst"], "tr": "Şimdi uyumalısın (zorundasın).", "why": "du musst.", "b": [{"w": "müssen", "present": "du"}]},
+    {"id": "3", "type": "fill", "q": "Wir ___ ein Haus kaufen.", "hint": "wollen", "a": ["wollen"], "tr": "Bir ev almak istiyoruz.", "why": "wir wollen; asıl fiil (kaufen) sonda.", "b": [{"w": "wollen", "present": "wir"}]},
+    {"id": "4", "type": "fill", "q": "Ihr ___ hier nicht rauchen.", "hint": "dürfen", "a": ["dürft"], "tr": "Burada sigara içemezsiniz (izin yok).", "why": "ihr dürft.", "b": [{"w": "dürfen", "present": "ihr"}]},
+    {"id": "5", "type": "choice", "c": ["Ich kann heute nicht kommen.", "Ich kann kommen heute nicht.", "Ich heute kann nicht kommen."], "a": 0, "tr": "Bugün gelemiyorum.", "why": "Modal fiil ikinci sırada, mastar sonda."},
+    {"id": "6", "type": "fill", "q": "___ du Kaffee?", "hint": "mögen", "a": ["magst"], "tr": "Kahve sever misin?", "why": "du magst.", "b": [{"w": "mögen", "present": "du"}]}
+   ],
+   "names": ["Berlin"]
+  },
+  {
+   "id": "trennbar",
+   "level": "A1",
+   "title": "Ayrılabilen fiiller",
+   "wikt": ["aufstehen", "anrufen"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Ayrılabilen fiillerin vurgulu bir öneki vardır: aufstehen, anrufen, einkaufen, fernsehen. Çekimli cümlede önek ayrılır ve cümlenin sonuna gider: Ich stehe früh auf.",
+    "Fiil mastar olarak kullanıldığında (örneğin modal fiille) önek ayrılmaz: Ich muss früh aufstehen."
+   ],
+   "table": {
+    "head": ["", "aufstehen", "anrufen"],
+    "rows": [
+     ["ich", {"t": "stehe … auf", "b": [{"w": "aufstehen", "present": "ich"}]}, {"t": "rufe … an", "b": [{"w": "anrufen", "present": "ich"}]}],
+     ["du", {"t": "stehst … auf", "b": [{"w": "aufstehen", "present": "du"}]}, {"t": "rufst … an", "b": [{"w": "anrufen", "present": "du"}]}],
+     ["er/sie/es", {"t": "steht … auf", "b": [{"w": "aufstehen", "present": "er"}]}, {"t": "ruft … an", "b": [{"w": "anrufen", "present": "er"}]}],
+     ["wir", {"t": "stehen … auf", "b": [{"w": "aufstehen", "present": "wir"}]}, {"t": "rufen … an", "b": [{"w": "anrufen", "present": "wir"}]}],
+     ["ihr", {"t": "steht … auf", "b": [{"w": "aufstehen", "present": "ihr"}]}, {"t": "ruft … an", "b": [{"w": "anrufen", "present": "ihr"}]}],
+     ["sie/Sie", {"t": "stehen … auf", "b": [{"w": "aufstehen", "present": "sie"}]}, {"t": "rufen … an", "b": [{"w": "anrufen", "present": "sie"}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Ich stehe früh auf.", "tr": "Erken kalkarım."},
+    {"de": "Wir kaufen heute ein.", "tr": "Bugün alışveriş yapıyoruz."},
+    {"de": "Er ruft seine Mutter an.", "tr": "O annesini arıyor."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "choice", "c": ["Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich stehe auf um sieben Uhr."], "a": 0, "tr": "Saat yedide kalkıyorum.", "why": "Önek (auf) cümlenin sonuna gider.", "b": [{"w": "aufstehen", "present": "ich"}]},
+    {"id": "2", "type": "choice", "c": ["Ich rufe meine Mutter an.", "Ich anrufe meine Mutter.", "Ich rufe an meine Mutter."], "a": 0, "tr": "Annemi arıyorum.", "why": "Önek (an) cümlenin sonuna gider.", "b": [{"w": "anrufen", "present": "ich"}]},
+    {"id": "3", "type": "fill", "q": "Wir ___ heute ein.", "hint": "einkaufen", "a": ["kaufen"], "tr": "Bugün alışveriş yapıyoruz.", "why": "wir kaufen … ein.", "b": [{"w": "einkaufen", "present": "wir"}]},
+    {"id": "4", "type": "fill", "q": "Er ___ abends fern.", "hint": "fernsehen", "a": ["sieht"], "tr": "O akşamları televizyon izler.", "why": "sehen düzensizdir: er sieht … fern.", "b": [{"w": "fernsehen", "present": "er"}]},
+    {"id": "5", "type": "choice", "c": ["Ich muss früh aufstehen.", "Ich muss früh stehe auf.", "Ich muss aufstehen früh."], "a": 0, "tr": "Erken kalkmak zorundayım.", "why": "Modal fiille ayrılabilen fiil mastar olarak sonda ve bitişik kalır."},
+    {"id": "6", "type": "fill", "q": "Wann ___ der Zug an?", "hint": "ankommen", "a": ["kommt"], "tr": "Tren ne zaman varıyor?", "why": "er/es kommt … an.", "b": [{"w": "ankommen", "present": "er"}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "nicht-kein",
+   "level": "A1",
+   "title": "Olumsuzluk: nicht ve kein",
+   "wikt": ["nicht", "kein"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "kein, ein'li ya da artikelsiz bir ismi olumsuz yapar ve ein gibi çekilir: Ich habe kein Auto. Ich habe keine Zeit. Ich habe keinen Bruder.",
+    "nicht fiili, sıfatı, belirli artikelli ismi ya da bütün cümleyi olumsuz yapar: Ich komme nicht. Das ist nicht gut."
+   ],
+   "examples": [
+    {"de": "Ich habe keinen Bruder.", "tr": "Erkek kardeşim yok."},
+    {"de": "Das Haus ist nicht groß.", "tr": "Ev büyük değil."},
+    {"de": "Wir arbeiten heute nicht.", "tr": "Bugün çalışmıyoruz."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "choice", "q": "Ich habe ___ Zeit.", "c": ["keine", "nicht", "kein"], "a": 0, "tr": "Vaktim yok.", "why": "Artikelsiz isim → kein; die Zeit → keine.", "b": [{"w": "Zeit", "gender": "f"}, {"p": "kein", "pos": "pron", "tags": ["accusative", "feminine", "singular"]}]},
+    {"id": "2", "type": "choice", "q": "Das Wetter ist ___ gut.", "c": ["nicht", "kein", "keine"], "a": 0, "tr": "Hava iyi değil.", "why": "Sıfat (gut) nicht ile olumsuz olur."},
+    {"id": "3", "type": "choice", "q": "Er hat ___ Auto.", "c": ["kein", "keinen", "nicht"], "a": 0, "tr": "Onun arabası yok.", "why": "das Auto nesne → kein.", "b": [{"w": "Auto", "gender": "n"}, {"p": "kein", "pos": "pron", "tags": ["accusative", "neuter", "singular"]}]},
+    {"id": "4", "type": "choice", "q": "Ich komme heute ___.", "c": ["nicht", "kein", "keine"], "a": 0, "tr": "Bugün gelmiyorum.", "why": "Fiil nicht ile olumsuz olur."},
+    {"id": "5", "type": "choice", "q": "Wir haben ___ Hund.", "c": ["keinen", "kein", "nicht"], "a": 0, "tr": "Köpeğimiz yok.", "why": "der Hund nesne → keinen.", "b": [{"w": "Hund", "gender": "m"}, {"p": "kein", "pos": "pron", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "6", "type": "choice", "q": "Sie trinkt ___ Kaffee.", "c": ["keinen", "nicht", "keine"], "a": 0, "tr": "O kahve içmiyor.", "why": "Artikelsiz isim → kein; der Kaffee nesne → keinen.", "b": [{"w": "Kaffee", "gender": "m"}, {"p": "kein", "pos": "pron", "tags": ["accusative", "masculine", "singular"]}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "perfekt",
+   "level": "A1",
+   "title": "Perfekt: haben/sein + Partizip II",
+   "wikt": ["machen", "gehen"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Konuşmada geçmiş çoğunlukla Perfekt ile anlatılır: çekimli haben ya da sein ikinci sırada, Partizip II cümlenin sonunda: Ich habe Deutsch gelernt.",
+    "Yer değiştirme ya da durum değişikliği bildiren fiillerin çoğu sein alır: gehen, kommen, bleiben. Diğer fiillerin çoğu haben alır: machen, essen, lernen. Bazı fiiller (fahren, fliegen) anlama göre ikisini de alabilir; 'bir yere gitmek' anlamında sein.",
+    "Partizip II: düzenli fiillerde ge- … -t (gemacht), düzensiz fiillerde çoğunlukla ge- … -en (gegessen). -ieren ile biten fiiller ge- almaz (studiert); ayrılabilen fiillerde ge- önekten sonra gelir (eingekauft)."
+   ],
+   "table": {
+    "head": ["Mastar", "Yardımcı fiil", "Partizip II"],
+    "rows": [
+     [{"t": "machen"}, {"t": "haben", "b": [{"w": "machen", "aux": "haben"}]}, {"t": "gemacht", "b": [{"w": "machen", "participle": true}]}],
+     [{"t": "essen"}, {"t": "haben", "b": [{"w": "essen", "aux": "haben"}]}, {"t": "gegessen", "b": [{"w": "essen", "participle": true}]}],
+     [{"t": "gehen"}, {"t": "sein", "b": [{"w": "gehen", "aux": "sein"}]}, {"t": "gegangen", "b": [{"w": "gehen", "participle": true}]}],
+     [{"t": "kommen"}, {"t": "sein", "b": [{"w": "kommen", "aux": "sein"}]}, {"t": "gekommen", "b": [{"w": "kommen", "participle": true}]}],
+     [{"t": "studieren"}, {"t": "haben", "b": [{"w": "studieren", "aux": "haben"}]}, {"t": "studiert", "b": [{"w": "studieren", "participle": true}]}],
+     [{"t": "einkaufen"}, {"t": "haben", "b": [{"w": "einkaufen", "aux": "haben"}]}, {"t": "eingekauft", "b": [{"w": "einkaufen", "participle": true}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Ich habe Pizza gegessen.", "tr": "Pizza yedim."},
+    {"de": "Wir sind nach Hamburg gefahren.", "tr": "Hamburg'a gittik."},
+    {"de": "Er hat Deutsch gelernt.", "tr": "O Almanca öğrendi."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Ich habe gestern Fußball ___.", "hint": "spielen", "a": ["gespielt"], "tr": "Dün futbol oynadım.", "why": "Düzenli fiil: ge- + spiel + -t.", "b": [{"w": "spielen", "participle": true}]},
+    {"id": "2", "type": "fill", "q": "Wir ___ ins Kino gegangen.", "a": ["sind"], "tr": "Sinemaya gittik.", "why": "gehen sein alır: wir sind.", "b": [{"w": "gehen", "aux": "sein"}, {"w": "sein", "present": "wir"}]},
+    {"id": "3", "type": "fill", "q": "Er hat einen Brief ___.", "hint": "schreiben", "a": ["geschrieben"], "tr": "O bir mektup yazdı.", "why": "Düzensiz fiil: geschrieben.", "b": [{"w": "schreiben", "participle": true}]},
+    {"id": "4", "type": "fill", "q": "Du ___ lange geschlafen.", "a": ["hast"], "tr": "Uzun süre uyudun.", "why": "schlafen haben alır: du hast.", "b": [{"w": "schlafen", "aux": "haben"}, {"w": "haben", "present": "du"}]},
+    {"id": "5", "type": "fill", "q": "Anna ist in Berlin ___.", "hint": "bleiben", "a": ["geblieben"], "tr": "Anna Berlin'de kaldı.", "why": "bleiben sein alır; Partizip II geblieben.", "b": [{"w": "bleiben", "aux": "sein"}, {"w": "bleiben", "participle": true}]},
+    {"id": "6", "type": "fill", "q": "Ich habe Medizin ___.", "hint": "studieren", "a": ["studiert"], "tr": "Tıp okudum.", "why": "-ieren fiilleri ge- almaz.", "b": [{"w": "studieren", "participle": true}]}
+   ],
+   "names": ["Anna", "Berlin", "Hamburg"]
+  },
+  {
+   "id": "dativ",
+   "level": "A2",
+   "title": "Dativ ve Dativ edatları",
+   "wikt": ["der", "mit"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "KAIKKI-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Dativ 'kime? neye?' sorusunun cevabıdır: dolaylı nesne ve bazı edatlardan sonra gelir. Ich gebe dem Kind ein Buch.",
+    "Dativ artikelleri: der → dem, die → der, das → dem, çoğul → den (çoğul isim -n alır: den Kindern). ein → einem / einer / einem.",
+    "Her zaman Dativ alan sık edatlar: aus, bei, mit, nach, von, zu (ve seit)."
+   ],
+   "table": {
+    "head": ["", "der", "die", "das", "çoğul"],
+    "rows": [
+     ["Dativ", {"t": "dem", "b": [{"p": "der", "pos": "article", "tags": ["dative", "masculine", "singular"]}]}, {"t": "der", "b": [{"p": "der", "pos": "article", "tags": ["dative", "feminine", "singular"]}]}, {"t": "dem", "b": [{"p": "der", "pos": "article", "tags": ["dative", "neuter", "singular"]}]}, {"t": "den", "b": [{"p": "der", "pos": "article", "tags": ["dative", "plural"]}]}],
+     ["ein (Dat.)", {"t": "einem", "b": [{"p": "ein", "pos": "article", "tags": ["dative", "masculine", "singular"]}]}, {"t": "einer", "b": [{"p": "ein", "pos": "article", "tags": ["dative", "feminine", "singular"]}]}, {"t": "einem", "b": [{"p": "ein", "pos": "article", "tags": ["dative", "neuter", "singular"]}]}, "—"]
+    ]
+   },
+   "examples": [
+    {"de": "Ich fahre mit dem Bus.", "tr": "Otobüsle gidiyorum."},
+    {"de": "Er wohnt bei seiner Mutter.", "tr": "O annesinin yanında oturuyor."},
+    {"de": "Ich gebe dem Kind ein Buch.", "tr": "Çocuğa bir kitap veriyorum."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Ich fahre mit ___ Zug.", "a": ["dem"], "tr": "Trenle gidiyorum.", "why": "mit + Dativ; der Zug → dem.", "b": [{"prep": "mit", "case": "dative"}, {"w": "Zug", "gender": "m"}, {"p": "der", "pos": "article", "tags": ["dative", "masculine", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Wir kommen aus ___ Schule.", "a": ["der"], "tr": "Okuldan geliyoruz.", "why": "aus + Dativ; die Schule → der.", "b": [{"prep": "aus", "case": "dative"}, {"w": "Schule", "gender": "f"}, {"p": "der", "pos": "article", "tags": ["dative", "feminine", "singular"]}]},
+    {"id": "3", "type": "fill", "q": "Er geht zu ___ Arzt.", "a": ["dem"], "tr": "Doktora gidiyor.", "why": "zu + Dativ; der Arzt → dem (zu dem = zum).", "b": [{"prep": "zu", "case": "dative"}, {"w": "Arzt", "gender": "m"}, {"p": "der", "pos": "article", "tags": ["dative", "masculine", "singular"]}]},
+    {"id": "4", "type": "fill", "q": "Ich helfe ___ Mann.", "a": ["dem"], "tr": "Adama yardım ediyorum.", "why": "helfen Dativ ister; der Mann → dem.", "b": [{"w": "Mann", "gender": "m"}, {"p": "der", "pos": "article", "tags": ["dative", "masculine", "singular"]}]},
+    {"id": "5", "type": "fill", "q": "Er wohnt bei ___ Mutter. (onun)", "a": ["seiner"], "tr": "O annesinin yanında oturuyor.", "why": "bei + Dativ; die Mutter → seiner.", "b": [{"prep": "bei", "case": "dative"}, {"w": "Mutter", "gender": "f"}, {"p": "sein", "pos": "det", "tags": ["dative", "feminine", "singular"]}]},
+    {"id": "6", "type": "fill", "q": "Ich bekomme einen Brief von ___ Freund.", "a": ["einem"], "tr": "Bir arkadaştan mektup alıyorum.", "why": "von + Dativ; der Freund → einem.", "b": [{"prep": "von", "case": "dative"}, {"w": "Freund", "gender": "m"}, {"p": "ein", "pos": "article", "tags": ["dative", "masculine", "singular"]}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "wechsel",
+   "level": "A2",
+   "title": "İki hâlli edatlar: wo? → Dativ, wohin? → Akkusativ",
+   "wikt": ["in", "auf"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "KAIKKI-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "in, an, auf, unter, über, vor, hinter, neben ve zwischen hem Dativ hem Akkusativ alabilir.",
+    "Yer bildiriliyorsa (wo? nerede?) Dativ: Das Buch liegt auf dem Tisch. Yön bildiriliyorsa (wohin? nereye?) Akkusativ: Ich lege das Buch auf den Tisch.",
+    "in dem → im ve in das → ins kısaltmaları çok yaygındır: Ich bin im Park. Ich gehe ins Kino."
+   ],
+   "examples": [
+    {"de": "Ich bin im Park.", "tr": "Parktayım."},
+    {"de": "Ich gehe in den Park.", "tr": "Parka gidiyorum."},
+    {"de": "Das Bild hängt an der Wand.", "tr": "Resim duvarda asılı."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Die Katze liegt auf ___ Sofa. (wo?)", "a": ["dem"], "tr": "Kedi kanepenin üstünde yatıyor.", "why": "Yer → Dativ; das Sofa → dem.", "b": [{"prep": "auf", "case": "dative"}, {"w": "Sofa", "gender": "n"}, {"p": "der", "pos": "article", "tags": ["dative", "neuter", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Ich lege das Buch auf ___ Tisch. (wohin?)", "a": ["den"], "tr": "Kitabı masanın üstüne koyuyorum.", "why": "Yön → Akkusativ; der Tisch → den.", "b": [{"prep": "auf", "case": "accusative"}, {"w": "Tisch", "gender": "m"}, {"p": "der", "pos": "article", "tags": ["accusative", "masculine", "singular"]}]},
+    {"id": "3", "type": "fill", "q": "Wir gehen in ___ Stadt. (wohin?)", "a": ["die"], "tr": "Şehre gidiyoruz.", "why": "Yön → Akkusativ; die Stadt → die.", "b": [{"prep": "in", "case": "accusative"}, {"w": "Stadt", "gender": "f"}, {"p": "der", "pos": "article", "tags": ["accusative", "feminine", "singular"]}]},
+    {"id": "4", "type": "fill", "q": "Er wohnt in ___ Stadt. (wo?)", "a": ["der"], "tr": "O şehirde oturuyor.", "why": "Yer → Dativ; die Stadt → der.", "b": [{"prep": "in", "case": "dative"}, {"w": "Stadt", "gender": "f"}, {"p": "der", "pos": "article", "tags": ["dative", "feminine", "singular"]}]},
+    {"id": "5", "type": "fill", "q": "Ich stelle das Fahrrad hinter ___ Haus. (wohin?)", "a": ["das"], "tr": "Bisikleti evin arkasına koyuyorum.", "why": "Yön → Akkusativ; das Haus → das.", "b": [{"prep": "hinter", "case": "accusative"}, {"w": "Haus", "gender": "n"}, {"p": "der", "pos": "article", "tags": ["accusative", "neuter", "singular"]}]},
+    {"id": "6", "type": "fill", "q": "Der Hund schläft unter ___ Bett. (wo?)", "a": ["dem"], "tr": "Köpek yatağın altında uyuyor.", "why": "Yer → Dativ; das Bett → dem.", "b": [{"prep": "unter", "case": "dative"}, {"w": "Bett", "gender": "n"}, {"p": "der", "pos": "article", "tags": ["dative", "neuter", "singular"]}]}
+   ],
+   "names": []
+  },
+  {
+   "id": "weil-dass",
+   "level": "A2",
+   "title": "Yan cümle: weil ve dass",
+   "wikt": ["weil", "dass"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "weil (çünkü) ve dass (-dığını / -diğini) yan cümle başlatır. Yan cümlede çekimli fiil en sona gider: Ich lerne Deutsch, weil ich in Berlin arbeite.",
+    "Modal fiil varsa yan cümlenin sonunda önce mastar, en sonda çekimli modal fiil durur: …, weil ich in Deutschland arbeiten will. Ana cümle ile yan cümle arasına virgül konur."
+   ],
+   "examples": [
+    {"de": "Ich bleibe zu Hause, weil ich krank bin.", "tr": "Evde kalıyorum, çünkü hastayım."},
+    {"de": "Ich weiß, dass du müde bist.", "tr": "Yorgun olduğunu biliyorum."},
+    {"de": "Er sagt, dass er heute kommt.", "tr": "O bugün geleceğini söylüyor."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "choice", "c": ["Ich lerne Deutsch, weil ich in Deutschland arbeiten will.", "Ich lerne Deutsch, weil ich will in Deutschland arbeiten.", "Ich lerne Deutsch, weil will ich in Deutschland arbeiten."], "a": 0, "tr": "Almanca öğreniyorum, çünkü Almanya'da çalışmak istiyorum.", "why": "Yan cümlede çekimli fiil (will) en sonda."},
+    {"id": "2", "type": "choice", "c": ["Ich glaube, dass du recht hast.", "Ich glaube, dass du hast recht.", "Ich glaube, dass hast du recht."], "a": 0, "tr": "Haklı olduğunu düşünüyorum.", "why": "dass'lı yan cümlede çekimli fiil (hast) en sonda."},
+    {"id": "3", "type": "choice", "c": ["Er kommt, weil er Zeit hat.", "Er kommt, weil er hat Zeit.", "Er kommt, weil hat er Zeit."], "a": 0, "tr": "Geliyor, çünkü vakti var.", "why": "weil'li yan cümlede çekimli fiil (hat) en sonda."},
+    {"id": "4", "type": "fill", "q": "Ich weiß, ___ Anna in Berlin wohnt.", "a": ["dass"], "tr": "Anna'nın Berlin'de oturduğunu biliyorum.", "why": "'-dığını' anlamı → dass."},
+    {"id": "5", "type": "fill", "q": "Wir bleiben zu Hause, ___ es regnet.", "a": ["weil"], "tr": "Evde kalıyoruz, çünkü yağmur yağıyor.", "why": "Sebep → weil."},
+    {"id": "6", "type": "choice", "c": ["Sie sagt, dass sie morgen kommt.", "Sie sagt, dass sie kommt morgen.", "Sie sagt, dass kommt sie morgen."], "a": 0, "tr": "Yarın geleceğini söylüyor.", "why": "dass'lı yan cümlede çekimli fiil (kommt) en sonda."}
+   ],
+   "names": ["Anna", "Berlin"]
+  },
+  {
+   "id": "praeteritum",
+   "level": "A2",
+   "title": "Präteritum: war ve hatte",
+   "wikt": ["sein", "haben"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Konuşmada geçmiş zaman çoğunlukla Perfekt ile anlatılır; ama sein ve haben için Präteritum daha sık kullanılır: Ich war müde. Ich hatte keine Zeit.",
+    "ich ve er/sie/es biçimleri aynıdır: ich war, er war; ich hatte, er hatte."
+   ],
+   "table": {
+    "head": ["", "sein", "haben"],
+    "rows": [
+     ["ich", {"t": "war", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "first-person", "singular"]}]}, {"t": "hatte", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "first-person", "singular"]}]}],
+     ["du", {"t": "warst", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "second-person", "singular"]}]}, {"t": "hattest", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "second-person", "singular"]}]}],
+     ["er/sie/es", {"t": "war", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "third-person", "singular"]}]}, {"t": "hatte", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "third-person", "singular"]}]}],
+     ["wir", {"t": "waren", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "first-person", "plural"]}]}, {"t": "hatten", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "first-person", "plural"]}]}],
+     ["ihr", {"t": "wart", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "second-person", "plural"]}]}, {"t": "hattet", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "second-person", "plural"]}]}],
+     ["sie/Sie", {"t": "waren", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "third-person", "plural"]}]}, {"t": "hatten", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "third-person", "plural"]}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Gestern war ich krank.", "tr": "Dün hastaydım."},
+    {"de": "Wir hatten viel Arbeit.", "tr": "Çok işimiz vardı."},
+    {"de": "Wo warst du?", "tr": "Neredeydin?"}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Ich ___ gestern im Kino.", "hint": "sein", "a": ["war"], "tr": "Dün sinemadaydım.", "why": "ich war.", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "first-person", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Du ___ keine Zeit.", "hint": "haben", "a": ["hattest"], "tr": "Vaktin yoktu.", "why": "du hattest.", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "second-person", "singular"]}]},
+    {"id": "3", "type": "fill", "q": "Wir ___ in Berlin.", "hint": "sein", "a": ["waren"], "tr": "Berlin'deydik.", "why": "wir waren.", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "first-person", "plural"]}]},
+    {"id": "4", "type": "fill", "q": "Er ___ Hunger.", "hint": "haben", "a": ["hatte"], "tr": "O açtı.", "why": "er hatte.", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "third-person", "singular"]}]},
+    {"id": "5", "type": "fill", "q": "___ ihr müde?", "hint": "sein", "a": ["wart"], "tr": "Yorgun muydunuz?", "why": "ihr wart.", "b": [{"p": "sein", "pos": "verb", "tags": ["indicative", "preterite", "second-person", "plural"]}]},
+    {"id": "6", "type": "fill", "q": "Meine Eltern ___ ein Auto.", "hint": "haben", "a": ["hatten"], "tr": "Annemle babamın bir arabası vardı.", "why": "sie (onlar) hatten.", "b": [{"p": "haben", "pos": "verb", "tags": ["indicative", "preterite", "third-person", "plural"]}]}
+   ],
+   "names": ["Berlin"]
+  },
+  {
+   "id": "komparativ",
+   "level": "A2",
+   "title": "Karşılaştırma: Komparativ",
+   "wikt": ["gut", "groß"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Karşılaştırmada sıfata -er eklenir ve als ile kıyaslanır: Der Zug ist schneller als der Bus.",
+    "Kısa sıfatların bir kısmı umlaut alır: alt → älter, groß → größer, jung → jünger. Düzensizler: gut → besser, viel → mehr, gern → lieber.",
+    "Eşitlik so … wie ile söylenir: Anna ist so alt wie Peter."
+   ],
+   "table": {
+    "head": ["Sıfat", "Komparativ"],
+    "rows": [
+     [{"t": "schnell"}, {"t": "schneller", "b": [{"p": "schnell", "pos": "adj", "tags": ["comparative"]}]}],
+     [{"t": "alt"}, {"t": "älter", "b": [{"p": "alt", "pos": "adj", "tags": ["comparative"]}]}],
+     [{"t": "groß"}, {"t": "größer", "b": [{"p": "groß", "pos": "adj", "tags": ["comparative"]}]}],
+     [{"t": "jung"}, {"t": "jünger", "b": [{"p": "jung", "pos": "adj", "tags": ["comparative"]}]}],
+     [{"t": "gut"}, {"t": "besser", "b": [{"p": "gut", "pos": "adj", "tags": ["comparative"]}]}],
+     [{"t": "viel"}, {"t": "mehr", "b": [{"p": "viel", "pos": "det", "tags": ["comparative"]}]}],
+     [{"t": "gern"}, {"t": "lieber", "b": [{"p": "gern", "pos": "adv", "tags": ["comparative"]}]}]
+    ]
+   },
+   "examples": [
+    {"de": "Mein Bruder ist älter als ich.", "tr": "Erkek kardeşim benden büyük."},
+    {"de": "Ich trinke lieber Tee als Kaffee.", "tr": "Çayı kahveye tercih ederim."},
+    {"de": "Berlin ist größer als Hamburg.", "tr": "Berlin Hamburg'dan büyük."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Der Zug ist ___ als der Bus.", "hint": "schnell", "a": ["schneller"], "tr": "Tren otobüsten hızlı.", "why": "schnell + -er.", "b": [{"p": "schnell", "pos": "adj", "tags": ["comparative"]}]},
+    {"id": "2", "type": "fill", "q": "Meine Schwester ist ___ als ich.", "hint": "jung", "a": ["jünger"], "tr": "Kız kardeşim benden küçük.", "why": "jung → jünger (umlaut).", "b": [{"p": "jung", "pos": "adj", "tags": ["comparative"]}]},
+    {"id": "3", "type": "fill", "q": "Dieses Buch ist ___ als das Buch dort.", "hint": "gut", "a": ["besser"], "tr": "Bu kitap oradaki kitaptan daha iyi.", "why": "gut → besser (düzensiz).", "b": [{"p": "gut", "pos": "adj", "tags": ["comparative"]}]},
+    {"id": "4", "type": "fill", "q": "Ich trinke ___ Tee als Kaffee.", "hint": "gern", "a": ["lieber"], "tr": "Çayı kahveye tercih ederim.", "why": "gern → lieber (düzensiz).", "b": [{"p": "gern", "pos": "adv", "tags": ["comparative"]}]},
+    {"id": "5", "type": "choice", "q": "Anna ist so alt ___ Peter.", "c": ["wie", "als", "dass"], "a": 0, "tr": "Anna Peter ile aynı yaşta.", "why": "Eşitlik so … wie ile söylenir."},
+    {"id": "6", "type": "fill", "q": "Unser Haus ist ___ als euer Haus.", "hint": "groß", "a": ["größer"], "tr": "Bizim evimiz sizinkinden büyük.", "why": "groß → größer (umlaut).", "b": [{"p": "groß", "pos": "adj", "tags": ["comparative"]}]}
+   ],
+   "names": ["Anna", "Peter", "Berlin", "Hamburg"]
+  },
+  {
+   "id": "reflexiv",
+   "level": "A2",
+   "title": "Dönüşlü fiiller",
+   "wikt": ["sich", "freuen"],
+   "source_ids": ["DW-NICOS", "KAIKKI-EN-DE", "CLAUDE-LESSON"],
+   "explain": [
+    "Dönüşlü fiiller bir dönüşlü zamirle kullanılır: sich freuen (sevinmek), sich waschen (yıkanmak), sich interessieren für (bir şeyle ilgilenmek).",
+    "Akkusativ dönüşlü zamirler: ich → mich, du → dich, er/sie/es → sich, wir → uns, ihr → euch, sie/Sie → sich."
+   ],
+   "table": {
+    "head": ["Şahıs", "Zamir"],
+    "rows": [
+     ["ich", {"t": "mich", "b": [{"p": "ich", "pos": "pron", "tags": ["accusative", "first-person", "singular"]}]}],
+     ["du", {"t": "dich", "b": [{"f": "dich", "pos": "pron", "of": "du", "tags": ["accusative"]}]}],
+     ["er/sie/es", {"t": "sich"}],
+     ["wir", {"t": "uns", "b": [{"p": "ich", "pos": "pron", "tags": ["accusative", "first-person", "plural"]}]}],
+     ["ihr", {"t": "euch", "b": [{"f": "euch", "pos": "pron", "of": "ihr", "tags": ["accusative"]}]}],
+     ["sie/Sie", {"t": "sich"}]
+    ]
+   },
+   "examples": [
+    {"de": "Ich freue mich.", "tr": "Seviniyorum."},
+    {"de": "Er wäscht sich.", "tr": "O yıkanıyor."},
+    {"de": "Wir interessieren uns für Musik.", "tr": "Müzikle ilgileniyoruz."}
+   ],
+   "exercises": [
+    {"id": "1", "type": "fill", "q": "Ich freue ___ auf das Wochenende.", "a": ["mich"], "tr": "Hafta sonunu dört gözle bekliyorum.", "why": "ich → mich.", "b": [{"p": "ich", "pos": "pron", "tags": ["accusative", "first-person", "singular"]}]},
+    {"id": "2", "type": "fill", "q": "Du wäschst ___.", "a": ["dich"], "tr": "Yıkanıyorsun.", "why": "du → dich.", "b": [{"f": "dich", "pos": "pron", "of": "du", "tags": ["accusative"]}, {"w": "waschen", "present": "du"}]},
+    {"id": "3", "type": "fill", "q": "Er interessiert ___ für Fußball.", "a": ["sich"], "tr": "O futbolla ilgileniyor.", "why": "er → sich.", "b": [{"w": "interessieren", "present": "er"}]},
+    {"id": "4", "type": "fill", "q": "Wir freuen ___.", "a": ["uns"], "tr": "Seviniyoruz.", "why": "wir → uns.", "b": [{"p": "ich", "pos": "pron", "tags": ["accusative", "first-person", "plural"]}]},
+    {"id": "5", "type": "fill", "q": "Ihr wascht ___.", "a": ["euch"], "tr": "Yıkanıyorsunuz.", "why": "ihr → euch.", "b": [{"f": "euch", "pos": "pron", "of": "ihr", "tags": ["accusative"]}, {"w": "waschen", "present": "ihr"}]},
+    {"id": "6", "type": "fill", "q": "Anna ___ sich.", "hint": "freuen", "a": ["freut"], "tr": "Anna seviniyor.", "why": "er/sie/es freut sich.", "b": [{"w": "freuen", "present": "er"}]}
+   ],
+   "names": ["Anna"]
+  }
+ ]
+}

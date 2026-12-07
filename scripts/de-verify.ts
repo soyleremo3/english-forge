@@ -6,16 +6,21 @@
  *   - words.json'daki genders / plural / present / preterite / participle / aux tam olarak uyuşan değerlere eşit olmalı;
  *   - forms listesi ham kaynaktaki biçimlerin alt kümesi olmalı;
  *   - örnek cümlede kelimenin bir biçimi geçmeli; şema kuralları (wordProblems) geçmeli.
+ * Dilbilgisi dersleri (data/de/grammar.json, DE_SPEC 15): banka dayanakları (çekim, Partizip II, cins, çoğul, yardımcı fiil),
+ * ham tablo dayanakları (KAIKKI-EN-DE etiketli biçimler: der/ein/kein/mein…, Präteritum, Komparativ, zamirler) ve edat hâlleri
+ * (KAIKKI-DE "with-dative"/"with-accusative"); ayrıca bütün Almanca metinlerdeki her kelime banka ya da ham kaynakta bir biçim olmalı.
  * Ham dosyaların sha256'sı data/de/sources.lock.json ile aynı olmalı.
- * Çıktı: data/de/verification.json → {sources: {id: sha256}, items: {lemma: {hash, result, problems?}}}
+ * Çıktı: data/de/verification.json → {sources: {id: sha256}, items: {lemma: {hash, result, problems?}}, lessons: {id: {hash, result, problems?}}}
  * npm test bu dosyayı okur; ham veri gerekmez.
  */
 import { createHash } from "node:crypto";
 import { createReadStream, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
-import { DE_PERSONS, type DeWord, deWordHash, DE_VERIFICATION_PATH, loadDeWords, wordProblems } from "@/lib/de/content";
-import { compareFacts, deEntriesFor, POS_MAP, type DeFacts, deFacts, DE_FILE, type EnFacts, enFacts, EN_FILE, isFormOfEntry, readJsonl } from "./de-raw";
+import { allForms, DE_PERSONS, type DeWord, deWordHash, DE_VERIFICATION_PATH, loadDeWords, wordProblems } from "@/lib/de/content";
+import { DE_LESSONS, lessonBasisProblems } from "@/lib/de/grammar";
+import { lessonHash, lessonNeededTokens, type RawForm, type RawSenseInfo, rawBasisProblems, tokenKnown } from "@/lib/de/grammar-verify";
+import { compareFacts, deEntriesFor, POS_MAP, type DeFacts, deFacts, DE_FILE, type EnFacts, enFacts, EN_FILE, entryForms, isFormOfEntry, readJsonl } from "./de-raw";
 
 const ROOT = process.cwd();
 const LOCK = path.join(ROOT, "data", "de", "sources.lock.json");
@@ -65,8 +70,31 @@ async function main() {
   const wanted = new Map(words.map((w) => [w.lemma, w]));
   const rawPos = (w: DeWord) => Object.keys(POS_MAP).filter((k) => POS_MAP[k] === w.pos);
 
+  // Dersler için: gereken kelimeler, ham tablo biçimleri ve edat etiketleri.
+  const neededTokens = new Set(DE_LESSONS.flatMap(lessonNeededTokens).flatMap((t) => [t, t.charAt(0).toLowerCase() + t.slice(1)]));
+  const knownTokens = new Set<string>(words.flatMap((w) => allForms(w)).flatMap((f) => f.split(" ")).filter((t) => neededTokens.has(t)));
+  const lessonBases = DE_LESSONS.flatMap((l) => [...(l.table?.rows.flat() ?? []), ...l.exercises]).flatMap((x) => (typeof x === "string" ? [] : (x.b ?? [])));
+  const rawKeys = new Set(lessonBases.flatMap((b) => ("p" in b ? [`${b.p}|${b.pos}`] : [])));
+  const rawPreps = new Set(lessonBases.flatMap((b) => ("prep" in b ? [b.prep] : [])));
+  const senseKeys = new Set(lessonBases.flatMap((b) => ("f" in b ? [`${b.f}|${b.pos}`] : [])));
+  const rawSenses = new Map<string, RawSenseInfo[]>();
+  const rawForms = new Map<string, RawForm[]>();
+  const prepTags = new Map<string, Set<string>>();
+
   const en = new Map<string, EnFacts[]>();
   for await (const e of readJsonl(EN_FILE)) {
+    if (e.lang_code === "de" && e.word) {
+      for (const f of [e.word, ...entryForms(e)]) if (neededTokens.has(f)) knownTokens.add(f);
+      const key = `${e.word}|${e.pos}`;
+      if (senseKeys.has(key)) {
+        const list = (e.senses ?? []).map((sense) => ({ tags: sense.tags ?? [], of: (sense.form_of ?? []).map((x) => x.word ?? "") }));
+        rawSenses.set(key, [...(rawSenses.get(key) ?? []), ...list]);
+      }
+      if (rawKeys.has(key)) {
+        const list = (e.forms ?? []).filter((f) => f.form && !(f.tags ?? []).includes("table-tags")).map((f) => ({ form: f.form ?? "", tags: f.tags ?? [] }));
+        rawForms.set(key, [...(rawForms.get(key) ?? []), ...list]);
+      }
+    }
     if (e.lang_code !== "de" || !e.word || !e.pos || isFormOfEntry(e)) continue;
     const w = wanted.get(e.word);
     if (!w || !rawPos(w).includes(e.pos)) continue;
@@ -75,6 +103,11 @@ async function main() {
   const de = new Map<string, DeFacts[]>();
   const deByWord = new Map<string, DeFacts[]>();
   for await (const e of readJsonl(DE_FILE)) {
+    if (e.lang_code === "de" && e.word && e.pos === "prep" && rawPreps.has(e.word)) {
+      const set = prepTags.get(e.word) ?? new Set<string>();
+      for (const sense of e.senses ?? []) for (const t of sense.tags ?? []) set.add(t);
+      prepTags.set(e.word, set);
+    }
     if (e.lang_code !== "de" || !e.word || !e.pos || !wanted.has(e.word)) continue;
     const facts = deFacts(e);
     de.set(`${e.word}|${e.pos}`, [...(de.get(`${e.word}|${e.pos}`) ?? []), facts]);
@@ -98,11 +131,28 @@ async function main() {
     items[w.lemma] = { hash: deWordHash(w), result: problems.length ? "fail" : "pass", ...(problems.length ? { problems } : {}) };
   }
 
-  writeFileSync(DE_VERIFICATION_PATH, `${JSON.stringify({ note: "npm run de:verify çıktısı (elle düzenlenmez).", sources, items }, null, 1)}\n`);
-  const failed = Object.entries(items).filter(([, v]) => v.result === "fail");
-  console.log(`Doğrulandı: ${words.length - failed.length}/${words.length}.`);
+  const bank = new Map(words.map((w) => [w.lemma, w]));
+  const lessons: Record<string, { hash: string; result: "pass" | "fail"; problems?: string[] }> = {};
+  for (const lesson of DE_LESSONS) {
+    const problems = [
+      ...lessonBasisProblems(lesson, bank),
+      ...rawBasisProblems(lesson, { forms: rawForms, prepTags, senses: rawSenses }),
+      ...lessonNeededTokens(lesson)
+        .filter((t) => !tokenKnown(t, knownTokens))
+        .map((t) => `kelime kaynakta yok: ${t}`),
+    ];
+    lessons[lesson.id] = { hash: lessonHash(lesson), result: problems.length ? "fail" : "pass", ...(problems.length ? { problems } : {}) };
+  }
+
+  writeFileSync(DE_VERIFICATION_PATH, `${JSON.stringify({ note: "npm run de:verify çıktısı (elle düzenlenmez).", sources, items, lessons }, null, 1)}\n`);
+  const failedWords = Object.entries(items).filter(([, v]) => v.result === "fail");
+  const failedLessons = Object.entries(lessons).filter(([, v]) => v.result === "fail");
+  console.log(
+    `Doğrulandı: ${words.length - failedWords.length}/${words.length} kelime, ${DE_LESSONS.length - failedLessons.length}/${DE_LESSONS.length} ders.`,
+  );
+  const failed = [...failedWords, ...failedLessons.map(([id, v]) => [`ders ${id}`, v] as const)];
   if (failed.length) {
-    for (const [lemma, v] of failed.slice(0, 50)) console.error(`  ${lemma}: ${v.problems?.join("; ")}`);
+    for (const [lemma, v] of failed.slice(0, 80)) console.error(`  ${lemma}: ${v.problems?.join("; ")}`);
     process.exit(1);
   }
 }

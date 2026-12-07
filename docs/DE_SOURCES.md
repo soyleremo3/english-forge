@@ -75,8 +75,14 @@ Almanca bölümündeki her veri bu dosyadaki bir kaynak kimliğine (`source_id`)
 - **Erişim:** 2026-12-07. **Durum:** doğrulandı.
 
 ### DW-LEARN: Deutsche Welle, Learn German ana sayfası
-- **Adres:** https://learngerman.dw.com/en/overview
-- **Durum:** DOĞRULANMADI (DE-5'te sayfa okunacak; okunamazsa gösterilmez).
+- **Adres:** https://learngerman.dw.com/en/learn-german/s-9528 (`/en/overview` buraya yönlenir)
+- **Alınan:** sayfa başlığı "Learn German online for free | A1-C1"; açıklama "free German courses for levels A1 to C1 - using interactive exercises, audios, videos" (sayfa verisi).
+- **Kullanım:** kaynaklar sayfası (resmi). **Telif:** © DW; yalnızca bağlantı.
+- **Erişim:** 2026-12-07 (WebFetch aracı reddetti; curl ile HTTP 200 okundu). **Durum:** doğrulandı.
+
+### WIKT-MAIN: Wiktionary ana sayfası
+- **Adres:** https://en.wiktionary.org/wiki/Wiktionary:Main_Page (HTTP 200, 2026-12-07).
+- **Kullanım:** kaynaklar sayfası (yardımcı); dersler ayrıca ilgili girdilere bağlanır (`https://en.wiktionary.org/wiki/<lemma>#German`). **Durum:** doğrulandı.
 
 ### GOETHE-UEBEN: Goethe-Institut, ücretsiz Almanca alıştırmaları
 - **Adres:** henüz doğrulanmadı (goethe.de HTTP 403).

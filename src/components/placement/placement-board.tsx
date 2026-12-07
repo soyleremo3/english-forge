@@ -2,12 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { saveDePlacementAction } from "@/app/(app)/german/actions";
 import { savePlacementAction } from "@/app/(app)/placement/actions";
 import { tr } from "@/i18n/tr";
 import { diffChoices, initialChoices, type PlacementChoice, type PlacementItem, setAll } from "@/lib/placement";
 import type { PlacementWord } from "@/lib/placement-server";
 
-type Props = { page: number; pages: number; total: number; words: PlacementWord[] };
+type Props = { page: number; pages: number; total: number; words: PlacementWord[]; lang?: "en" | "de" };
+
+/** Dil başına kayıt eylemi ve adresler (İngilizce varsayılan; Almanca DE_SPEC 16). */
+const LANG = {
+  en: { save: savePlacementAction, base: "/placement", home: "/" },
+  de: { save: saveDePlacementAction, base: "/german/placement", home: "/german" },
+} as const;
 
 /** İşaretten sonra otomatik kayda kadar beklenen süre (SPEC 5.2). */
 const AUTOSAVE_MS = 500;
@@ -16,7 +23,8 @@ type SaveState = "idle" | "saving" | "saved" | "error";
 
 // Telefonda hızlı kullanım: her satırda iki büyük buton, sayfa başına toplu kısayollar.
 // Her işaret kısa gecikmeyle kaydedilir; sayfa yarıda kapansa da kaybolmaz.
-export function PlacementBoard({ page, pages, words }: Props) {
+export function PlacementBoard({ page, pages, words, lang = "en" }: Props) {
+  const cfg = LANG[lang];
   const router = useRouter();
   const [choices, setChoices] = useState<Record<number, PlacementChoice>>(() => initialChoices(words));
   const [saveState, setSaveState] = useState<SaveState>("idle");
@@ -42,7 +50,7 @@ export function PlacementBoard({ page, pages, words }: Props) {
         const changed = diff.known.length > 0 || diff.unknown.length > 0;
         if (!changed && extra.page === undefined && !extra.complete) return true;
         setSaveState("saving");
-        const result = await savePlacementAction({
+        const result = await cfg.save({
           ...diff,
           page: extra.page ?? page,
           complete: extra.complete ?? false,
@@ -60,7 +68,7 @@ export function PlacementBoard({ page, pages, words }: Props) {
       chain.current = chain.current.then(run, run);
       return chain.current;
     },
-    [page],
+    [page, cfg],
   );
 
   // İşaret değişince kısa gecikmeyle kaydet.
@@ -100,8 +108,8 @@ export function PlacementBoard({ page, pages, words }: Props) {
             ? await send({ page, complete: true })
             : await send();
       if (!ok) return;
-      if (target === "finish" || target === "stop") router.push("/");
-      else router.push(`/placement?page=${target === "next" ? page + 1 : page - 1}`);
+      if (target === "finish" || target === "stop") router.push(cfg.home);
+      else router.push(`${cfg.base}?page=${target === "next" ? page + 1 : page - 1}`);
     });
   };
 
@@ -147,7 +155,7 @@ export function PlacementBoard({ page, pages, words }: Props) {
           return (
             <li key={w.id} className="flex items-center gap-3 p-3">
               <div className="min-w-0 flex-1">
-                <p className="font-semibold" lang="en">
+                <p className="font-semibold" lang={lang}>
                   {w.lemma}
                   {w.pos && <span className="ml-2 text-xs font-normal text-muted">{tr.pos[w.pos] ?? w.pos}</span>}
                 </p>

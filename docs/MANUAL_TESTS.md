@@ -482,6 +482,28 @@ Otomatik test (`e2e/ap.dev.spec.ts`, masaüstü + iPhone) bunların hepsini `+e2
 | 27.10 | AP ana ekranında "Kaydoldum" | Kart AP ekranından ve Bugün'den kalkar |
 | 27.11 | Ayarlar → Verilerimi indir | JSON'da `ap_card_states`, `ap_attempts`, `ap_answers` var |
 
+## 28. Almanca (`+test` hesabı, docs/DE_SPEC.md)
+
+Otomatik testler (`e2e/german.dev.spec.ts` ve `e2e/german-leak.dev.spec.ts`, masaüstü + iPhone) bunları `+e2e` hesabıyla yapıyor. Burada gerçek telefonda görünüm, ses ve his kontrol edilir. Yapay zekâ gerekmez.
+
+| # | Ne denenecek | Ne görülmeli |
+|---|---|---|
+| 28.1 | Bugün ekranı | Görev listesinde "Almanca" satırı, zorunlu (Ayarlar → Almanca'dan isteğe bağlı yapılabilir) |
+| 28.2 | Çalış → Almanca | Bugünün görevi (yeni kelime / tekrar / alıştırma satırları), alıştırmalar, "Dersler ve daha fazlası", plan ve süre tahmini ("Goethe resmi sayfası…" notuyla) |
+| 28.3 | Yeni kelimeler: kartı çevir, "Telaffuzu dinle" | Arka yüzde artikel renkli (der mavi, die kırmızı, das yeşil, yazıyla birlikte), çoğul / fiil biçimleri; telaffuz Almanca ses (yoksa Türkçe uyarı) |
+| 28.4 | Kartta Almanca kelimeye dokun | Sözlük kartı Almanca kelimeyi gösterir; "yapay zekâ" adımı yok |
+| 28.5 | Grup sınavı: "Tisch" yaz (artikelsiz), sonra "der tisch" | Artikelsiz yanlış; küçük harfli isim "neredeyse" + büyük harf uyarısı; "ae/oe/ue/ss" yazımı kabul |
+| 28.6 | Artikel / Çoğul / Fiil çekimi alıştırmaları | 10 soru, her cevaptan sonra doğru cevap; sonda puan ve "Kaydedildi" |
+| 28.7 | Görev bitince Almanca ana ekranı | "Biraz daha çalış": ek grup (yarın yükü tahmini notuyla), ek tekrar; günde en fazla 100 ek XP |
+| 28.8 | Dilbilgisi dersleri → bir ders | Kural, tablo, örnekler (örneğe dokununca sözlük), Wiktionary / DW bağlantıları; alıştırmada soru metni sözlüğe kapalı, cevaptan sonra açıklama; sonda puan, listede "Tamamlandı · en iyi %…" |
+| 28.9 | Yanlış yaptığın ders sorusu → Hata defteri | Kaynak "Almanca", kural metni dersin adıyla |
+| 28.10 | Seviye tespiti: birkaç "Biliyorum", "Şimdilik bitir" | Almanca ana ekranında "Sayfa N/10'den devam et"; işaretlenen kelimeler yeni kelime olarak gelmez |
+| 28.11 | Kaynaklar | DW Nicos Weg, DW Learn German (resmi), Wiktionary (yardımcı); yeni sekmede açılır |
+| 28.12 | Kelimeler → EN \| DE | EN listesinde Almanca kelime yok; DE listesinde renkli artikeller |
+| 28.13 | İngilizce Bugün / Tekrar / Kelimeler / Ben sayıları | Almanca çalıştıktan sonra İngilizce sayılar değişmez |
+| 28.14 | Telefonda dar ekran (yatay kaydırma) | Hiçbir Almanca sayfası yana taşmaz; ders tablosu kendi içinde kayar |
+| 28.15 | Ayarlar → Verilerimi indir | JSON'da `de_attempts`, `de_answers`, `de_lesson_progress` var |
+
 ## Ek A. Tarih kaydırma gerektirenler (bilgisayar, `npm run dev`, yalnızca `+test`)
 
 Yayında geliştirici araçları yoktur. Bunlar bilgisayarda `npm run dev` ile, `http://localhost:3000`, `+test` hesabıyla yapılır. Ben → Geliştirici araçları. Otomatik testler (`npm run test:e2e:dev`) aynılarını yapıyor; burada gözle bakmak için.

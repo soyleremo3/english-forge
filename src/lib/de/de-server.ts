@@ -15,6 +15,7 @@ import {
   rebuildItem,
   type WeightedWord,
 } from "@/lib/de/exercises";
+import { filledSentence, findLessonItem, gradeLessonAnswer, lessonById, lessonErrorCategory, lessonPrompt, lessonScore } from "@/lib/de/grammar";
 import { dailyAverage, type DayMinutes } from "@/lib/de/plan";
 import {
   applyGermanXp,
@@ -983,4 +984,146 @@ export async function loadDeGrammarByIds(
     if (w) out.set(r.id, { pos: w.pos, genders: w.genders, pluralOnly: w.pluralOnly, pluralNone: w.pluralNone, plural: w.plural, lemma: w.lemma });
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Dilbilgisi mini dersleri (DE_SPEC 15)
+// ---------------------------------------------------------------------------
+
+export type DeLessonProgress = { bestScore: number; completed: boolean };
+
+/** Derslerin ilerlemesi (de_lesson_progress). */
+export async function loadLessonProgress(supabase: Db, userId: string): Promise<Map<string, DeLessonProgress>> {
+  const { data, error } = await supabase.from("de_lesson_progress").select("lesson_id, best_score, completed_at").eq("user_id", userId);
+  if (error) fail("Ders ilerlemesi okunamadı", error.message);
+  return new Map(data.map((r) => [r.lesson_id, { bestScore: r.best_score, completed: r.completed_at !== null }]));
+}
+
+/** Ders alıştırması başlatır (de_attempts, kind 'grammar'). Görev bittiyse ek çalışma sayılır. */
+export async function startDeLesson(supabase: Db, userId: string, now: Date, lessonId: string): Promise<{ attemptId: number } | null> {
+  const lesson = lessonById(lessonId);
+  if (!lesson) return null;
+  const day = await readGermanDay(supabase, userId, now);
+  const { data, error } = await supabase
+    .from("de_attempts")
+    .insert({
+      user_id: userId,
+      kind: "grammar",
+      lesson_id: lesson.id,
+      study_date: day.date,
+      total: lesson.exercises.length,
+      extra: germanTaskDone(day.progress, day.ctx),
+      started_at: now.toISOString(),
+    })
+    .select("id")
+    .single();
+  if (error) fail("Ders alıştırması başlatılamadı", error.message);
+  return { attemptId: data.id };
+}
+
+export type DeLessonResult = DeExerciseResult & { score: number; bestScore: number };
+
+/**
+ * Ders alıştırmasını kaydeder: cevaplar sunucuda data/de/grammar.json'dan yeniden kontrol edilir; de_answers yazılır,
+ * yanlışlar hata defterine ("german") gider, de_lesson_progress en iyi puanı tutar. Bitmiş ders alıştırması görevin
+ * "1 alıştırma" ölçütünü sağlar (DE_SPEC 15). XP: doğru cevap başına 3.
+ */
+export async function submitDeLesson(
+  supabase: Db,
+  userId: string,
+  now: Date,
+  attemptId: number,
+  answers: readonly DeExerciseAnswer[],
+): Promise<DeLessonResult> {
+  const { data: attempt, error } = await supabase
+    .from("de_attempts")
+    .select("id, kind, lesson_id, total, finished_at")
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .single();
+  if (error) fail("Ders alıştırması bulunamadı", error.message);
+  const lesson = attempt.kind === "grammar" && attempt.lesson_id ? lessonById(attempt.lesson_id) : undefined;
+  if (!lesson) fail("Ders alıştırması geçersiz", String(attemptId));
+  if (attempt.finished_at) return { alreadySaved: true, correct: 0, total: 0, xpGained: 0, results: [], score: 0, bestScore: 0 };
+  if (answers.length !== attempt.total || new Set(answers.map((a) => a.itemId)).size !== answers.length) {
+    fail("Ders cevapları uyuşmuyor", `${answers.length}/${attempt.total}`);
+  }
+
+  const graded = answers.map((a) => {
+    const found = findLessonItem(a.itemId);
+    if (!found || found.lesson.id !== lesson.id) fail("Ders sorusu geçersiz", a.itemId);
+    const answer = a.answer.trim().slice(0, 300);
+    return { ex: found.exercise, itemId: a.itemId, answer, grade: gradeLessonAnswer(found.exercise, answer) };
+  });
+
+  const { error: answersError } = await supabase.from("de_answers").insert(
+    graded.map((g) => ({
+      user_id: userId,
+      attempt_id: attemptId,
+      kind: "grammar",
+      word_id: null,
+      item_id: g.itemId,
+      prompt: lessonPrompt(g.ex).slice(0, 300),
+      answer: g.answer,
+      expected: g.grade.expected.slice(0, 300),
+      result: g.grade.result,
+      created_at: now.toISOString(),
+    })),
+  );
+  if (answersError) fail("Ders cevapları kaydedilemedi", answersError.message);
+
+  const correct = graded.filter((g) => isPassing(g.grade.result)).length;
+  const { error: finishError } = await supabase
+    .from("de_attempts")
+    .update({ correct, finished_at: now.toISOString() })
+    .eq("id", attemptId)
+    .eq("user_id", userId);
+  if (finishError) fail("Ders alıştırması bitirilemedi", finishError.message);
+
+  const score = lessonScore(correct, graded.length);
+  const { data: prev, error: prevError } = await supabase
+    .from("de_lesson_progress")
+    .select("best_score, completed_at")
+    .eq("user_id", userId)
+    .eq("lesson_id", lesson.id)
+    .maybeSingle();
+  if (prevError) fail("Ders ilerlemesi okunamadı", prevError.message);
+  const bestScore = Math.max(prev?.best_score ?? 0, score);
+  const { error: progressError } = await supabase.from("de_lesson_progress").upsert(
+    { user_id: userId, lesson_id: lesson.id, best_score: bestScore, completed_at: prev?.completed_at ?? now.toISOString(), updated_at: now.toISOString() },
+    { onConflict: "user_id,lesson_id" },
+  );
+  if (progressError) fail("Ders ilerlemesi kaydedilemedi", progressError.message);
+
+  const wrong = graded.filter((g) => g.grade.result === "wrong" && g.answer.length > 0);
+  await logErrors(
+    supabase,
+    "german",
+    wrong.map((g) => ({
+      original: g.ex.q ? g.ex.q.replace("___", g.answer) : g.answer,
+      corrected: filledSentence(g.ex),
+      category: lessonErrorCategory(lesson, g.ex),
+      rule_tr: `${lesson.title}: ${g.ex.why}`,
+      example: lessonPrompt(g.ex),
+      example_corrected: null,
+    })),
+    now,
+  );
+
+  const { xp } = await writeGerman(supabase, userId, now, (p) => ({ ...p, practiced: true }), correct * XP.correctAnswer);
+  await loadToday(supabase, userId, now);
+  return {
+    alreadySaved: false,
+    correct,
+    total: graded.length,
+    xpGained: xp,
+    score,
+    bestScore,
+    results: graded.map((g) => ({
+      itemId: g.itemId,
+      result: g.grade.result,
+      expected: g.grade.expected,
+      ...(g.grade.warning ? { warning: g.grade.warning } : {}),
+    })),
+  };
 }

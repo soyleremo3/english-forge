@@ -18,6 +18,9 @@
  *   "mobile": 360 px genişlikte bütün ekranlar + klavye açıkken sınav (study ile aynı hazırlık).
  *   "too-easy": "Çok kolay" + geri al, oturum sonu tekrar, hızlı kontrol önerisi (son 10 kelime "çok kolay").
  *   "ap": AP CSA ana ekranı, kavram kartları, pratik, Yanlışlarım, Bugün'deki AP görevi (yapay zekâ yok).
+ *   "german": Almanca ana ekranı, tekrar, grup çalışması + sınav, artikel alıştırması, Bugün görevi, "Biraz daha
+ *     çalış", Almanca sözlük, Kelimeler EN | DE (yapay zekâ yok). Önceden öğrenilmiş Almanca kartlar eklenir.
+ *   "german-leak": Almanca veri eklenince İngilizce sayılar ve akışlar değişmez (sızıntı testi).
  *   "production": yalnızca E2E_PROD=1 ile; geliştirici araçlarının production'da kapalı olduğunu denetler.
  * - Bitince hesabın verisi temizlenir ve şifresi yeniden rastgele yapılır.
  */
@@ -67,6 +70,9 @@ async function main() {
 
   const wipe = async () => {
     for (const t of [
+      "de_answers",
+      "de_attempts",
+      "de_lesson_progress",
       "review_logs",
       "quiz_attempts",
       "sentences",
@@ -207,6 +213,60 @@ async function main() {
     }
   };
 
+  const prepareGerman = async () => {
+    // Almanca (docs/DE_SPEC.md): zorunlu görevler Tekrar + Almanca (de_required varsayılan). Alıştırmalar açılsın diye
+    // önceden öğrenilmiş 10 isim + 4 fiil eklenir; 2 isim bugün vadeli (tekrar akışı), kalanlar 5 gün sonra.
+    await admin.from("profiles").upsert(
+      {
+        user_id: userId,
+        settings: { ...DEFAULT_SETTINGS, daily_new: 8, required_tasks: ["review"] },
+        placement_completed_at: new Date().toISOString(),
+        // Almanca seviye tespiti başlanmamış (önceki çalıştırmadan kalan sayfa sıfırlanır).
+        de_placement_page: null,
+        de_placement_completed_at: null,
+        freezes_available: 0,
+        weekly_decision_week: null,
+      },
+      { onConflict: "user_id" },
+    );
+    const { data: rows, error } = await admin
+      .from("words")
+      .select("id, lemma, pos, rank, de")
+      .eq("lang", "de")
+      .in("pos", ["noun", "verb"])
+      .gte("rank", 60)
+      .order("rank")
+      .limit(400);
+    if (error || !rows) throw new Error(`Almanca kelimeler okunamadı: ${error?.message}`);
+    type Grammar = { genders?: string[] | null; plural_only?: boolean; plural?: string[] | null; aux?: string[] | null; participle?: string[] | null; present?: Record<string, string[]> | null };
+    const g = (r: (typeof rows)[number]) => (r.de ?? {}) as Grammar;
+    const nouns = rows.filter((r) => r.pos === "noun" && g(r).genders?.length === 1 && !g(r).plural_only && (g(r).plural?.length ?? 0) > 0).slice(0, 10);
+    const verbs = rows
+      .filter((r) => r.pos === "verb" && (g(r).aux?.length ?? 0) > 0 && (g(r).participle?.length ?? 0) > 0)
+      .filter((r) => ["ich", "du", "er", "wir", "ihr", "sie"].every((p) => (g(r).present?.[p]?.length ?? 0) > 0))
+      .slice(0, 4);
+    if (nouns.length < 10 || verbs.length < 4) throw new Error("Almanca deneme kelimeleri bulunamadı");
+    const now = Date.now();
+    const day = 86_400_000;
+    const card = (dueOffsetDays: number) => ({
+      status: "review",
+      state: 2,
+      stability: 5,
+      difficulty: 5,
+      reps: 2,
+      lapses: 0,
+      elapsed_days: 0,
+      scheduled_days: 5,
+      learning_steps: 0,
+      last_review: new Date(now - 5 * day).toISOString(),
+      due: new Date(now + dueOffsetDays * day).toISOString(),
+      introduced_on: getStudyDate(new Date(now - 6 * day)),
+    });
+    const insert = [...nouns, ...verbs].map((w, i) => ({ user_id: userId, word_id: w.id, ...card(i < 2 ? -1 : 5) }));
+    const { error: insertError } = await admin.from("user_words").insert(insert);
+    if (insertError) throw new Error(`Almanca kartlar eklenemedi: ${insertError.message}`);
+  };
+
   // Sıra önemli: önce bugünün ekranları (seviye tespiti, cümleler, kelime bankası), sonra tarihi ileri alan testler.
   const phases = [
     // Giriş testleri otomasyon hesabının (rastgele) şifresiyle: "doğru şifreyle girer" de koşar.
@@ -233,6 +293,10 @@ async function main() {
     { name: "ielts-practice", specs: ["e2e/ielts-practice.dev.spec.ts"], prepare: prepareAi },
     // AP sınavları, AP-1 (docs/AP_SPEC.md): yapay zekâ yok; seviye tespiti bitmiş, AP kaydı yapılmamış.
     { name: "ap", specs: ["e2e/ap.dev.spec.ts"], prepare: prepareGamification },
+    // Almanca (docs/DE_SPEC.md): yapay zekâ yok; önceden öğrenilmiş Almanca kartlar.
+    { name: "german", specs: ["e2e/german.dev.spec.ts"], prepare: prepareGerman },
+    // Almanca → İngilizce sızıntı: yalnızca İngilizce hazırlık (bugünün grubu bitmiş); Almanca veri test içinde eklenir.
+    { name: "german-leak", specs: ["e2e/german-leak.dev.spec.ts"], prepare: () => prepareStudy() },
     // 360 px ve klavye kontrolü: bugünün grubu bitmiş, günlük test açık.
     // Her yerde sözlük (SPEC 5.10): bugünün grubu bitmiş, yapay zekâ açık (sahte mod).
     { name: "dictionary", specs: ["e2e/dictionary.dev.spec.ts"], prepare: () => prepareStudy({ ai_enabled: true }) },

@@ -5150,5 +5150,79 @@
    "hash": "11f4ea88e9772f7df2b70e160d2b3129",
    "result": "pass"
   }
+ },
+ "lessons": {
+  "praesens": {
+   "hash": "319a8d322cd31222578b579e45be9224",
+   "result": "pass"
+  },
+  "sein-haben": {
+   "hash": "9729eebefefea1731395179e9ee435d9",
+   "result": "pass"
+  },
+  "w-fragen": {
+   "hash": "35151f56940ccc9944ab79ce4a412cef",
+   "result": "pass"
+  },
+  "ja-nein": {
+   "hash": "6e4b02c6128cc4491f11066e93f8d286",
+   "result": "pass"
+  },
+  "genus": {
+   "hash": "8ac6e725dc5af0fb21b9e90c1d254433",
+   "result": "pass"
+  },
+  "akkusativ": {
+   "hash": "30106c49364578bd1b0e12b1bc6deb71",
+   "result": "pass"
+  },
+  "plural": {
+   "hash": "473efa721f6a25d84168b66253acabd3",
+   "result": "pass"
+  },
+  "possessiv": {
+   "hash": "a575a0fd74d1663f19c27daec17ca87b",
+   "result": "pass"
+  },
+  "modal": {
+   "hash": "ab43f3d8340bc6ccb89464ddb8e974a7",
+   "result": "pass"
+  },
+  "trennbar": {
+   "hash": "c366df49cdafa9ba028f304426534443",
+   "result": "pass"
+  },
+  "nicht-kein": {
+   "hash": "2c8b19d54e6b860a827f8c0be317a7c5",
+   "result": "pass"
+  },
+  "perfekt": {
+   "hash": "25e2d1ef951782d6c53325c49cd1318a",
+   "result": "pass"
+  },
+  "dativ": {
+   "hash": "116d12892ba8d43112c91dfd9ad3dd01",
+   "result": "pass"
+  },
+  "wechsel": {
+   "hash": "e92211e94015fa1145e358bbd47e8b11",
+   "result": "pass"
+  },
+  "weil-dass": {
+   "hash": "391c283f2f370f7bec130ba6333f35cf",
+   "result": "pass"
+  },
+  "praeteritum": {
+   "hash": "b5d62c7156c5691d05cdd2c42cb5625f",
+   "result": "pass"
+  },
+  "komparativ": {
+   "hash": "a71f7f87ff597d2cd427fe1100cd1183",
+   "result": "pass"
+  },
+  "reflexiv": {
+   "hash": "a422ddfcbf4ea014c9c0d69164ba1238",
+   "result": "pass"
+  }
  }
 }

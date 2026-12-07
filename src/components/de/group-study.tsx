@@ -38,16 +38,14 @@ export function DeGroupStudy(props: Props) {
     props.words.map((w) => w.wordId),
     createSession,
   );
-  const [phase, setPhase] = useState<"study" | "quiz">("study");
+  /** Sınav kelimeleri sınav başlarken sabitlenir (sonradan gelen bir değişiklik soruyu boşaltmasın). */
+  const [quizWords, setQuizWords] = useState<DeStudyWord[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const undo = useUndoToast();
   const byId = new Map(words.map((w) => [w.wordId, w]));
 
-  if (phase === "quiz") {
-    const quizWords = state.wordIds.flatMap((id) => byId.get(id) ?? []);
-    return <DeGroupQuiz {...props} words={quizWords} />;
-  }
+  if (quizWords) return <DeGroupQuiz {...props} words={quizWords} />;
 
   const id = currentWordId(state);
   const word = id === null ? null : byId.get(id);
@@ -62,12 +60,14 @@ export function DeGroupStudy(props: Props) {
     if (replacement) setWords((list) => [...list.filter((x) => x.wordId !== replacement.wordId), replacement]);
     dispatch({ type: "replace", oldId: w.wordId, newId: replacement?.wordId ?? null });
     undo.show(t.learn.tooEasyDone(w.lemma), async () => {
+      setBusy(true);
       const back = await undoDeKnownAction({
         wordId: w.wordId,
         replacementId: replacement?.wordId ?? null,
         groupIndex: res.groupIndex,
         extra: props.extra,
       });
+      setBusy(false);
       if (!back?.restored) return;
       const restored = back.restored;
       setWords((list) => [...list.filter((x) => x.wordId !== restored.wordId), restored]);
@@ -97,13 +97,18 @@ export function DeGroupStudy(props: Props) {
             <>
               <p className="font-medium">{t.learn.askTitle}</p>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <button type="button" onClick={() => dispatch({ type: "repeat" })} className="rounded-xl border border-border px-4 py-2">
+                <button type="button" disabled={busy} onClick={() => dispatch({ type: "repeat" })} className="rounded-xl border border-border px-4 py-2 disabled:opacity-60">
                   {t.learn.askYes}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPhase("quiz")}
-                  className="rounded-xl bg-accent px-4 py-2 font-medium text-white"
+                  disabled={busy}
+                  onClick={() => {
+                    // Sınav başlayınca "Geri al" kapanır: sınav kelimeleri planla aynı kalır.
+                    undo.close();
+                    setQuizWords(state.wordIds.flatMap((id) => byId.get(id) ?? []));
+                  }}
+                  className="rounded-xl bg-accent px-4 py-2 font-medium text-white disabled:opacity-60"
                   data-testid="de-start-quiz"
                 >
                   {t.learn.askNo}
@@ -118,11 +123,16 @@ export function DeGroupStudy(props: Props) {
             role="button"
             tabIndex={0}
             aria-label={t.card.flip}
-            onClick={() => dispatch({ type: "flip" })}
+            aria-disabled={busy}
+            onClick={(e) => {
+              // Sözlük için dokunulan Almanca cümle kartı çevirmez; "Çok kolay" kaydı sürerken kart beklenir.
+              if (busy || (e.target as Element).closest("[data-tappable]")) return;
+              dispatch({ type: "flip" });
+            }}
             onKeyDown={(e) => {
               if (e.key === " " || e.key === "Enter") {
                 e.preventDefault();
-                dispatch({ type: "flip" });
+                if (!busy) dispatch({ type: "flip" });
               }
             }}
             className="min-h-64 space-y-3 rounded-2xl border border-border bg-surface p-5 text-center"
@@ -149,15 +159,17 @@ export function DeGroupStudy(props: Props) {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
+                disabled={busy}
                 onClick={() => dispatch({ type: "rate", knew: false })}
-                className="rounded-xl border-2 border-danger px-4 py-2 font-medium text-danger"
+                className="rounded-xl border-2 border-danger px-4 py-2 font-medium text-danger disabled:opacity-60"
               >
                 {t.learn.didntKnow}
               </button>
               <button
                 type="button"
+                disabled={busy}
                 onClick={() => dispatch({ type: "rate", knew: true })}
-                className="rounded-xl border-2 border-success px-4 py-2 font-medium text-success"
+                className="rounded-xl border-2 border-success px-4 py-2 font-medium text-success disabled:opacity-60"
                 data-testid="de-knew"
               >
                 {t.learn.knew}
@@ -165,13 +177,13 @@ export function DeGroupStudy(props: Props) {
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <button type="button" onClick={() => dispatch({ type: "prev" })} className="rounded-lg px-2 py-1 text-accent">
+            <button type="button" disabled={busy} onClick={() => dispatch({ type: "prev" })} className="rounded-lg px-2 py-1 text-accent disabled:opacity-60">
               ← {t.learn.prev}
             </button>
             <button type="button" disabled={busy} onClick={() => tooEasy(word)} className="rounded-lg px-2 py-1 text-muted underline">
               {t.learn.tooEasy}
             </button>
-            <button type="button" onClick={() => dispatch({ type: "next" })} className="rounded-lg px-2 py-1 text-accent">
+            <button type="button" disabled={busy} onClick={() => dispatch({ type: "next" })} className="rounded-lg px-2 py-1 text-accent disabled:opacity-60">
               {t.learn.next} →
             </button>
           </div>

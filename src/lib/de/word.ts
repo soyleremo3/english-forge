@@ -76,7 +76,7 @@ export type DeStudyWord = {
   acceptedTr: string[];
 };
 
-const isDePos = (v: string | null): v is DePos => (DE_POS as readonly string[]).includes(v ?? "");
+export const isDePos = (v: string | null): v is DePos => (DE_POS as readonly string[]).includes(v ?? "");
 
 /** words satırı + user_words alanlarından DeStudyWord üretir; Almanca alanı yoksa null. */
 export function toDeStudyWord(row: {

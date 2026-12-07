@@ -51,15 +51,19 @@ export function DeReview({ cards, todayCards, relearnIds, typedIds, overflow, ca
   const [failed, setFailed] = useState<Payload[]>([]);
   const [typed, setTyped] = useState<{ answer: string; grade: DeGrade; appealed: boolean } | null>(null);
   const [done, setDone] = useState(0);
+  /** Sunucuya gidip henüz dönmemiş cevaplar: bitiş ekranı bunlar kaydedilince açılır (sayfadan erken çıkılmasın). */
+  const [inFlight, setInFlight] = useState(0);
   const chain = useRef<Promise<void>>(Promise.resolve());
   const byId = new Map([...todayCards, ...cards].map((w) => [w.wordId, w]));
 
   function send(payload: Payload) {
     // Sırayla gönder: aynı kart iki kez işlenmesin.
+    setInFlight((n) => n + 1);
     chain.current = chain.current.then(async () => {
-      const res = await submitDeReviewAction(payload);
+      const res = await submitDeReviewAction(payload).catch(() => null);
       if (!res) setFailed((list) => [...list, payload]);
       else setDone((n) => n + 1);
+      setInFlight((n) => n - 1);
     });
   }
 
@@ -108,7 +112,11 @@ export function DeReview({ cards, todayCards, relearnIds, typedIds, overflow, ca
         </div>
       )}
 
-      {state.phase === "done" || !word ? (
+      {(state.phase === "done" || !word) && inFlight > 0 ? (
+        <p role="status" className="text-muted">
+          {t.quiz.saving}
+        </p>
+      ) : state.phase === "done" || !word ? (
         <div className="space-y-3 rounded-2xl border border-border bg-surface p-5" data-testid="de-review-done">
           <p className="font-medium">{t.review.done(done)}</p>
           <Link href="/german" className="text-accent">
@@ -162,7 +170,11 @@ export function DeReview({ cards, todayCards, relearnIds, typedIds, overflow, ca
             role="button"
             tabIndex={0}
             aria-label={t.card.flip}
-            onClick={() => dispatch({ type: "flip" })}
+            onClick={(e) => {
+              // Sözlük için dokunulan Almanca cümle kartı çevirmez.
+              if ((e.target as Element).closest("[data-tappable]")) return;
+              dispatch({ type: "flip" });
+            }}
             onKeyDown={(e) => {
               if (e.key === " " || e.key === "Enter") {
                 e.preventDefault();
