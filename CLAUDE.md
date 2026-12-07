@@ -43,6 +43,10 @@ npm run seed       # data/words.ngsl.json → words tablosu (service role, yaln�
 npm run words:report   # kalite özeti: işlev kelimeleri, alternatifler, kural uyarıları, --only komutu
 npm run models     # Gemini model listesi
 npm run ap:verify  # AP kart ve sorularını gerçek Java (Temurin 21) ile çalıştırıp doğrular → data/ap/csa/verification.json (içerik değişince)
+npm run de:verify  # Almanca kelime/ders verisini ham Wiktionary verisiyle karşılaştırır → data/de/verification.json (içerik değişince; önce npx tsx scripts/de-fetch.ts)
+npx tsx scripts/de-fetch.ts   # Almanca ham kaynakları .cache/de/ klasörüne indirir (~600 MB, ağa çıkar), sha256 → data/de/sources.lock.json
+npx tsx scripts/de-build.ts   # ham veriden data/de/candidates.json (lemma, sıklık, dilbilgisi, Türkçe adaylar)
+npx tsx --conditions=react-server scripts/backup-user.ts   # gerçek hesabın user_words/review_logs/study_days/profiles satırlarını salt-okunur .cache/backup/<tarih>/ altına yazar
 npm run ai:smoke   # gerçek Gemini ile küçük elle doğrulama (en fazla 2 istek; yalnızca gerektiğinde). Yazma: npm run ai:smoke -- writing, okuyucu: -- reading, video: -- video, IELTS: -- ielts; tek istekli: -- speaking (webm + m4a ses), -- ielts-reading, -- ielts-listening
 npx tsx scripts/verify-book-suggestions.ts   # kitap önerilerini Gutenberg RDF'lerinden doğrula (ağa çıkar; yalnızca liste değişince)
 npx tsx scripts/verify-videos.ts             # data/videos.json kanal/oynatma listelerini YouTube'dan doğrula (ağa çıkar; yalnızca liste değişince)
@@ -132,6 +136,11 @@ src/hooks/use-recorder.ts, use-speech-recognition.ts, use-speech-queue.ts  Media
 src/components/speaking   kayıt paneli, bilgi notu, Part 1/2/3 ve 4/3/2 oturumları, sonuç görünümleri
 src/lib/text/word-count.ts  ORTAK kelime sayacı (günlük yazı + IELTS; kural testle belgeli)
 docs/AP_SPEC.md, docs/AP_SOURCES.md  AP bölümünün şartnamesi ve kaynak kaydı (source_id); SPEC bölüm 16 buraya bağlanır
+docs/DE_SPEC.md, docs/DE_SOURCES.md  Almanca bölümünün şartnamesi ve kaynak/lisans kaydı (source_id); SPEC bölüm 17 buraya bağlanır
+data/de/                  Almanca içeriği: words.json (banka), candidates.json (veri hattı çıktısı), topic-words.json, grammar.json, sources.lock.json, verification.json (betik üretir); CC BY-SA 4.0
+src/lib/de/               Almanca saf kurallar (içerik şeması, alıştırmalar, görev, plan) ve de-server.ts (server-only)
+src/app/(app)/german      Almanca rotaları (Çalış'tan açılır; alt menüde sekme yok)
+src/components/de         artikel düğmeleri, kart arka yüzü, alıştırma oturumu
 data/ap/                  AP içeriği: subjects.json, csa/course.json (CED üniteleri, hedefler, ağırlıklar, kapsam dışı, tarih), csa/cards.json, csa/mcq-u1..u4.json, csa/verification.json (betik üretir)
 src/lib/ap/               içerik şemaları ve kuralları (content.ts), Java işleri (java-jobs.ts, java-runner.ts, verify-hash.ts), plan + geri sayım (plan.ts), soru seçimi + Yanlışlarım (selection.ts), pratik durum makinesi (session.ts), Java renklendirici (java-highlight.ts), kaynak bağlantıları (resources.ts); ap-server.ts, due-server.ts (server-only)
 scripts/ap-verify.ts, scripts/ap-verify/Verifier.java  AP içeriğini tek JVM'de derleyip çalıştıran doğrulayıcı
@@ -185,6 +194,7 @@ Testler test ettikleri dosyanın yanında durur: `foo.ts` → `foo.test.ts`.
 - Speaking sesi sunucuya ve Storage'a yazılmaz; yalnızca değerlendirme isteğinde bellekte kullanılır (server action gövdesi en fazla 4,5 MB, `next.config.ts`). Gemini'ye gönderimde türler `geminiAudioMime` ile eşlenir ve her dosyanın önüne "Recording N" etiketi eklenir (yoksa model kayıtları birleştirebiliyor). e2e: Chromium sahte mikrofon (`playwright.config.ts`), WebKit'te getUserMedia/MediaRecorder init script taklidi, uzun süreler `page.clock` ile.
 - Alt menü (`src/components/nav/app-nav.tsx`) hidrasyondan sonra bir kez yeniden kurulur: hidrasyon bitmeden gezinilirse React öznitelik farkını düzeltmiyor, eski sekme seçili kalıyordu (WebKit'te görüldü).
 - **AP içeriği (docs/AP_SPEC.md 1):** Her kart ve soru CED konusu + öğrenme hedefi + `source_id` taşır; kapsam dışı Java (char, önek ++, ifade içi atama …) ve resmi FRQ sınıf adları testle engellenir. Kod içeren her öğe `npm run ap:verify` ile gerçek Java'da doğrulanır; içerik değişip doğrulanmazsa `npm test` kırılır. Soru metinleri özgündür, College Board metni kopyalanmaz. JDK: Temurin 21 (`winget install EclipseAdoptium.Temurin.21.JDK`).
+- **Almanca (docs/DE_SPEC.md):** Artikel, çoğul, çekim ve yardımcı fiil asla elle/tahminle yazılmaz; ham Wiktionary verisinden gelir ve `npm run de:verify` ile doğrulanır (içerik değişip doğrulanmazsa `npm test` kırılır). Bütün İngilizce kelime sorguları `lang='en'` ile ayrılır; Almanca verinin İngilizce akışa sızmadığını birim ve e2e testleri denetler. Ham dosyalar `.cache/` altında, repoya girmez.
 - YouTube oynatıcısı yalnızca `youtube-nocookie.com` + `playsinline=1`, iframe `referrerpolicy="strict-origin-when-cross-origin"`; sitenin geneline `Referrer-Policy: no-referrer` eklenmez (YouTube "Error 153").
 - Vercel fonksiyon bölgesi `fra1` (Frankfurt; `vercel.json` → `regions`): Supabase eu-central-1'e yakın olsun diye. Bölge değişirse her veritabanı sorgusu uzar.
 - Yönlendirmelerde `request.nextUrl.origin` yerine `requestOrigin()` (`src/lib/request-origin.ts`) kullanılır: `dev:lan` ile `0.0.0.0` üzerinde çalışırken doğru adrese dönülür.

@@ -49,3 +49,6 @@ next-env.d.ts
 # betik geçici dosyaları
 *.tmp
 /.vitest/
+
+# Almanca ham veri ve yerel yedekler (repoya girmez)
+/.cache/

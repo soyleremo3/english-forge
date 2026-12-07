@@ -598,6 +598,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
 | `ap_card_states` (AP) | `id`, `user_id`, `subject` (ap_csa), `card_id`, FSRS alanları, `introduced_on`; `(user_id, subject, card_id)` tekil (`docs/AP_SPEC.md` 10) |
 | `ap_attempts` (AP) | `id`, `user_id`, `subject`, `mode` (practice/mistakes), `unit`, `topic`, `question_ids text[]`, `total`, `correct`, `started_at`, `finished_at` |
 | `ap_answers` (AP) | `id`, `user_id`, `attempt_id`, `subject`, `question_id`, `unit`, `chosen`, `correct`, `created_at`; `(attempt_id, question_id)` tekil (yalnızca ilk cevap) |
+| Almanca (DE) | `words.lang` ve `user_words.lang` (`en`/`de`, varsayılan `en`), `words.de jsonb` (Almanca dilbilgisi alanları), `quiz_attempts.lang`, `word_lookups.lang`, `profiles.de_placement_page`, `de_placement_completed_at`, `de_weekly_decision_week`, `de_attempts`, `de_answers`, `de_lesson_progress`; `error_log.source` + `german` (`docs/DE_SPEC.md` 12) |
 
 Şema değişiklikleri `supabase/migrations/` altında SQL migration olarak tutulur.
 
@@ -624,6 +625,7 @@ Bütün tablolarda `user_id uuid references auth.users` ve RLS açık. Yalnızca
   - `/videos` Videolar (Kitaplık sekmesi)
   - `/ielts` IELTS ana ekranı, `/ielts/write/task1|task2` yazma, `/ielts/speaking` (Part 1/2/3) ve `/ielts/speaking/432`, `/ielts/reading`, `/ielts/listening`, `/ielts/[id]` deneme (Çalış sekmesi)
   - `/ap` AP sınavları, `/ap/cards`, `/ap/practice`, `/ap/mistakes`, `/ap/resources` (Çalış sekmesi; bölüm 16, `docs/AP_SPEC.md`)
+  - `/german` Almanca, `/german/learn`, `/german/review`, `/german/practice/[kind]`, `/german/more`, `/german/grammar`, `/german/grammar/[id]`, `/german/placement`, `/german/resources` (Çalış sekmesi; bölüm 17, `docs/DE_SPEC.md`)
 - **Klavye kısayolları:**
   - Space: kartı çevir
   - 1: Bilemedim, 2: Bildim
@@ -715,3 +717,14 @@ AP bölümünün kuralları `docs/AP_SPEC.md` dosyasında; kaynak kaydı `docs/A
 - Alt menüye sekme eklenmez. Çalış'ta "AP sınavları" grubu, Bugün'de isteğe bağlı "AP" görevi ve kayıt hatırlatma kartı bulunur.
 - Kavram kartları FSRS ile, İngilizce kelimelerden ayrı kuyruk ve ayrı günlük sınırla çalışır.
 
+---
+
+## 17. Almanca
+
+Almanca bölümünün kuralları `docs/DE_SPEC.md` dosyasında; kaynak ve lisans kaydı `docs/DE_SOURCES.md` dosyasında. Bu bölüm yalnızca özet ve bağlantıdır; çelişki olursa DE_SPEC geçerlidir.
+
+- Hedef: A1 başından B2'ye, konuşma odaklı. Günde en az 15 dk; sınırlar ve hedefler ayarlanabilir.
+- Yapay zekâ olmadan tam çalışır. Artikel, çoğul, çekim ve yardımcı fiil yalnızca açık lisanslı Wiktionary verisinden gelir ve `npm run de:verify` ile doğrulanır; doğrulanmayan öğe bankaya girmez.
+- Çok dilli yapı: `words.lang` / `user_words.lang` (varsayılan `en`). İngilizce akışların hepsi dile göre ayrılır; sızıntı testle korunur.
+- Alt menüye sekme eklenmez. Çalış'ta "Almanca" grubu, Kelimeler'de `EN | DE` seçici, Bugün'de "Almanca" görevi (varsayılan zorunlu, `de_required`).
+- Almanca kelimeler FSRS ile, İngilizceden ayrı kuyruk ve ayrı günlük sınırla (5 yeni, 40 tekrar) çalışır.
