@@ -394,7 +394,7 @@ export const tr = {
     example: "Geçtiği cümle",
     practice: "Hatalarımdan çalış",
     practiceHint: "En sık hata kategorilerinden 8 soruluk alıştırma.",
-    sources: { sentence: "cümle", journal: "günlük yazı", reading: "okuma özeti", video: "video", ielts_writing: "IELTS yazma", speaking: "konuşma", ap_csa: "AP CSA" },
+    sources: { sentence: "cümle", journal: "günlük yazı", reading: "okuma özeti", video: "video", ielts_writing: "IELTS yazma", speaking: "konuşma", ap_csa: "AP CSA", german: "Almanca" },
   },
   errorPractice: {
     title: "Hatalarımdan çalış",

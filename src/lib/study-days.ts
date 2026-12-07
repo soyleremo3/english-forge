@@ -72,6 +72,7 @@ export async function countDueReviews(supabase: Db, userId: string, now: Date): 
   const { count, error } = await supabase
     .from("user_words")
     .select("id", { count: "exact", head: true })
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("status", ["learning", "review"])
     .lt("due", dayEnd.toISOString());
@@ -122,7 +123,8 @@ async function hasErrorLog(supabase: Db, userId: string): Promise<boolean> {
   const { count, error } = await supabase
     .from("error_log")
     .select("id", { count: "exact", head: true })
-    .eq("user_id", userId);
+    .eq("user_id", userId)
+    .neq("source", "german");
   if (error) fail("Hata defteri okunamadı", error.message);
   return (count ?? 0) > 0;
 }

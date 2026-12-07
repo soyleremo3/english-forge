@@ -5,7 +5,9 @@ import { ERROR_CATEGORIES } from "@/lib/prompts/sentence-check";
 export { ERROR_CATEGORIES };
 export type ErrorCategory = (typeof ERROR_CATEGORIES)[number];
 
-export const ERROR_SOURCES = ["sentence", "journal", "reading", "video", "ielts_writing", "speaking", "ap_csa"] as const;
+export const ERROR_SOURCES = ["sentence", "journal", "reading", "video", "ielts_writing", "speaking", "ap_csa", "german"] as const;
+/** İngilizce alıştırma ve önerilerin dışında kalan kaynaklar (Almanca hataları ayrı çalışılır, DE_SPEC 10). */
+export const NON_ENGLISH_ERROR_SOURCES: readonly ErrorSource[] = ["german"];
 export type ErrorSource = (typeof ERROR_SOURCES)[number];
 
 /** Yapay zekânın döndürdüğü tek hata (cümle, günlük yazı ...). */

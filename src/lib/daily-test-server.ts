@@ -46,6 +46,7 @@ async function hardCandidates(supabase: Db, userId: string, now: Date, exclude: 
   const { data, error } = await supabase
     .from("user_words")
     .select("id, word_id, lapses, difficulty, stability")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("status", ["learning", "review"]);
   if (error) fail("Kartlar okunamadı", error.message);
@@ -73,6 +74,7 @@ export async function loadDailyTest(supabase: Db, userId: string, now: Date): Pr
     const { data, error } = await supabase
       .from("user_words")
       .select("word_id")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("status", ["learning", "review"])
       .in("word_id", planIds.length ? planIds : [-1]);
@@ -142,6 +144,7 @@ export async function submitDailyTest(
     .select(
       "id, word_id, status, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review",
     )
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("word_id", expected);
   if (rowsError) fail("Kartlar okunamadı", rowsError.message);

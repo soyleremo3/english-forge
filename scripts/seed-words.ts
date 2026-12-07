@@ -28,6 +28,7 @@ async function main() {
 
   const file = wordsFileSchema.parse(JSON.parse(readFileSync(JSON_PATH, "utf8")));
   const rows: TablesInsert<"words">[] = file.words.map((w) => ({
+    lang: "en",
     source: file.source,
     lemma: w.lemma,
     rank: w.rank,
@@ -48,7 +49,7 @@ async function main() {
   console.log(`${rows.length} kelime yükleniyor…`);
   for (let i = 0; i < rows.length; i += CHUNK) {
     const chunk = rows.slice(i, i + CHUNK);
-    const { error } = await supabase.from("words").upsert(chunk, { onConflict: "source,lemma,created_by" });
+    const { error } = await supabase.from("words").upsert(chunk, { onConflict: "lang,source,lemma,created_by" });
     if (error) throw new Error(`Upsert başarısız (${error.code}): ${error.message}`);
     console.log(`  ✓ ${Math.min(i + CHUNK, rows.length)}/${rows.length}`);
   }

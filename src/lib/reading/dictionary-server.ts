@@ -58,6 +58,7 @@ async function userWordState(supabase: Db, userId: string, wordId: number) {
   const { data, error } = await supabase
     .from("user_words")
     .select("id, status, introduced_on, custom_tr, notes")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .eq("word_id", wordId)
     .maybeSingle();

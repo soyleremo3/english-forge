@@ -42,6 +42,7 @@ function placementWordsQuery(supabase: Db) {
   return supabase
     .from("words")
     .select("id, lemma, pos, tr_meanings, rank", { count: "exact" })
+    .eq("lang", "en")
     .eq("source", "ngsl")
     .eq("is_function_word", false)
     .lte("rank", PLACEMENT_MAX_RANK)
@@ -68,6 +69,7 @@ export async function loadPlacementPage(supabase: Db, userId: string, rawPage: u
     const { data: rows, error: uwError } = await supabase
       .from("user_words")
       .select("word_id, status, introduced_on, custom_tr")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("word_id", ids);
     if (uwError) fail("Kelime durumları okunamadı", uwError.message);
@@ -114,6 +116,7 @@ export async function savePlacementChoices(
   const { data: rows, error: rowsError } = await supabase
     .from("user_words")
     .select("word_id, status, introduced_on")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("word_id", all);
   if (rowsError) fail("Kelime durumları okunamadı", rowsError.message);
@@ -202,6 +205,7 @@ async function lastKnownIndex(supabase: Db, userId: string): Promise<number | nu
   const { data, error } = await supabase
     .from("words")
     .select("rank, user_words!inner(user_id, status)")
+    .eq("lang", "en")
     .eq("user_words.user_id", userId)
     .eq("user_words.status", "known")
     .eq("source", "ngsl")

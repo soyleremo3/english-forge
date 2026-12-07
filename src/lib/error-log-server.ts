@@ -57,11 +57,17 @@ function toEntry(r: Row): ErrorEntry {
 }
 
 /** Hata defteri: en sık görülen üstte (eşitlikte en yeni). */
-export async function loadErrorLog(supabase: Db, userId: string, limit = 500): Promise<ErrorEntry[]> {
-  const { data, error } = await supabase
-    .from("error_log")
-    .select(ENTRY_COLUMNS)
-    .eq("user_id", userId)
+export async function loadErrorLog(
+  supabase: Db,
+  userId: string,
+  limit = 500,
+  opts: { excludeSources?: readonly ErrorSource[] } = {},
+): Promise<ErrorEntry[]> {
+  let query = supabase.from("error_log").select(ENTRY_COLUMNS).eq("user_id", userId);
+  if (opts.excludeSources && opts.excludeSources.length > 0) {
+    query = query.not("source", "in", `(${opts.excludeSources.join(",")})`);
+  }
+  const { data, error } = await query
     .order("times_seen", { ascending: false })
     .order("last_seen", { ascending: false })
     .limit(limit);

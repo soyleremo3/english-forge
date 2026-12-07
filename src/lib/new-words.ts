@@ -86,6 +86,7 @@ async function carryoverWordIds(supabase: Db, userId: string, date: IsoDate, exc
   const { data, error } = await supabase
     .from("user_words")
     .select("word_id, introduced_on, prioritized_at, words(rank, source)")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .eq("status", "new")
     .or(`introduced_on.is.null,introduced_on.lt.${date}`);
@@ -170,6 +171,7 @@ export async function loadStudyWords(
     .select(
       "id, word_id, custom_tr, accepted_answers_en, accepted_answers_tr, words(lemma, pos, tr_meanings, en_alternatives, en_definition, example_en, example_tr)",
     )
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("word_id", [...wordIds]);
   if (error) fail("Kelimeler okunamadı", error.message);
@@ -314,6 +316,7 @@ export async function submitGroupQuiz(
   const { data: statusRows, error: statusError } = await supabase
     .from("user_words")
     .select("word_id, status")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("word_id", group);
   if (statusError) fail("Kelime durumları okunamadı", statusError.message);

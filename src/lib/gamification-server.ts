@@ -13,6 +13,7 @@ import {
   type WeekStats,
 } from "@/lib/gamification";
 import { BADGE_IELTS_KINDS } from "@/lib/ielts/tasks";
+import type { StudyLang } from "@/lib/lang";
 import type { Database } from "@/lib/supabase/database.types";
 import { addDays, endOfStudyDay, type IsoDate, startOfStudyDay } from "@/lib/time";
 
@@ -57,11 +58,13 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
     supabase
       .from("user_words")
       .select("id", { count: "exact", head: true })
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("status", ["learning", "review"]),
     supabase
       .from("user_words")
       .select("id, words!inner(source, is_function_word)", { count: "exact", head: true })
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("status", ["learning", "review", "known"])
       .eq("words.source", "ngsl")
@@ -69,6 +72,7 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
     supabase
       .from("words")
       .select("id", { count: "exact", head: true })
+      .eq("lang", "en")
       .eq("source", "ngsl")
       .eq("is_function_word", false),
     supabase.from("sentences").select("id", { count: "exact", head: true }).eq("user_id", userId),
@@ -80,6 +84,7 @@ export async function loadWordStats(supabase: Db, userId: string, today: IsoDate
     supabase
       .from("user_words")
       .select("id", { count: "exact", head: true })
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("status", ["learning", "review"])
       .gt("introduced_on", addDays(today, -NGSL_PACE_WINDOW_DAYS))
@@ -182,12 +187,19 @@ type LogRow = {
   created_at: string;
 };
 
-async function loadLogs(supabase: Db, userId: string, from: IsoDate, toInclusive: IsoDate): Promise<LogRow[]> {
+async function loadLogs(
+  supabase: Db,
+  userId: string,
+  from: IsoDate,
+  toInclusive: IsoDate,
+  lang: StudyLang = "en",
+): Promise<LogRow[]> {
   const r = range(from, toInclusive);
   const { data, error } = await supabase
     .from("review_logs")
-    .select("user_word_id, kind, rating, result, created_at")
+    .select("user_word_id, kind, rating, result, created_at, user_words!inner(lang)")
     .eq("user_id", userId)
+    .eq("user_words.lang", lang)
     .gte("created_at", r.gte)
     .lt("created_at", r.lt)
     .order("created_at", { ascending: true })
@@ -275,6 +287,7 @@ export async function loadWeekReport(
     supabase
       .from("user_words")
       .select("id", { count: "exact", head: true })
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("status", ["learning", "review"])
       .gte("introduced_on", from)
@@ -297,6 +310,7 @@ export async function loadWeekReport(
     const { data, error } = await supabase
       .from("user_words")
       .select("id, custom_tr, words(lemma, tr_meanings)")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in(
         "id",

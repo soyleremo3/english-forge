@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type AiFailReason, runAiTask } from "@/lib/ai-task";
-import { topCategories } from "@/lib/error-log";
+import { NON_ENGLISH_ERROR_SOURCES, topCategories } from "@/lib/error-log";
 import { loadErrorLog } from "@/lib/error-log-server";
 import {
   buildOwnErrorQuestions,
@@ -42,7 +42,7 @@ export type StartPracticeResult =
     };
 
 export async function startErrorPractice(supabase: Db, userId: string, now: Date): Promise<StartPracticeResult> {
-  const [settings, entries] = await Promise.all([loadSettings(supabase, userId), loadErrorLog(supabase, userId)]);
+  const [settings, entries] = await Promise.all([loadSettings(supabase, userId), loadErrorLog(supabase, userId, 500, { excludeSources: NON_ENGLISH_ERROR_SOURCES })]);
   if (entries.length === 0) return { status: "empty" };
 
   let aiFailed: AiFailReason | undefined;

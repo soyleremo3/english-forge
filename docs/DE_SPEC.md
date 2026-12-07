@@ -52,7 +52,7 @@ Bu belge EnglishForge'un Almanca bölümünü tarif eder. Ana şartname `docs/SP
   - `next_fresh_words(p_limit, p_lang default 'en')`, `search_words(…, p_lang default 'en')`.
   - Kuyruk, günün planı, tekrar, günlük test, seviye tespiti, hızlı kontrol, "çok kolay", ağırlıklı seçim, cümleler, günlük yazı kelimeleri, kitap kapsaması, istatistikler, dakika tahmini, sözlük araması, kelime bankası.
   - İngilizce akışların hepsi `lang='en'` ile sorgular. Kural testle korunur (sızıntı testi, bölüm 14).
-- `quiz_attempts.lang` (varsayılan `en`), `word_lookups.lang` (PK `(user_id, lang, lemma)`).
+- `quiz_attempts.lang` (varsayılan `en`), `word_lookups.lang` (varsayılan `en`; PK `(user_id, lemma)` Almanca sözlükte yapay zekâ açılana kadar korunur, sonra `(user_id, lang, lemma)` olur).
 - Yeni tablolar: `de_attempts`, `de_answers`, `de_lesson_progress` (bölüm 12).
 
 ---
@@ -197,7 +197,7 @@ Her oturum 10 soru. Sorular kullanıcının tanıştığı kelimelerden (learnin
 | `words.lang`, `words.de` | bölüm 2–3 |
 | `user_words.lang` | tetikleyiciyle `words.lang` |
 | `quiz_attempts.lang` | grup sınavı dili |
-| `word_lookups.lang` | PK `(user_id, lang, lemma)` |
+| `word_lookups.lang` | varsayılan `en`; PK değişikliği Almanca yapay zekâ açılınca (bölüm 2) |
 | `profiles.de_placement_page`, `de_placement_completed_at`, `de_weekly_decision_week` | Almanca seviye tespiti ve haftalık karar |
 | `de_attempts` | `id`, `user_id`, `kind` (article/plural/conjugation/grammar/extra), `study_date`, `lesson_id`, `total`, `correct`, `extra bool`, `started_at`, `finished_at` |
 | `de_answers` | `id`, `user_id`, `attempt_id`, `kind`, `word_id` (boş olabilir), `item_id`, `prompt`, `answer`, `expected`, `result` (correct/almost/wrong), `created_at` |

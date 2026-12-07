@@ -280,6 +280,129 @@ export type Database = {
         }
         Relationships: []
       }
+      de_answers: {
+        Row: {
+          answer: string
+          attempt_id: number
+          created_at: string
+          expected: string
+          id: number
+          item_id: string
+          kind: string
+          prompt: string
+          result: string
+          user_id: string
+          word_id: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          answer: string
+          attempt_id: number
+          created_at?: string
+          expected: string
+          id?: never
+          item_id: string
+          kind: string
+          prompt: string
+          result: string
+          user_id?: string
+          word_id?: number | null
+        }
+        Update: {
+          answer?: string
+          attempt_id?: number
+          created_at?: string
+          expected?: string
+          id?: never
+          item_id?: string
+          kind?: string
+          prompt?: string
+          result?: string
+          user_id?: string
+          word_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "de_answers_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "de_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "de_answers_word_id_fkey"
+            columns: ["word_id"]
+            isOneToOne: false
+            referencedRelation: "words"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      de_attempts: {
+        Row: {
+          correct: number
+          extra: boolean
+          finished_at: string | null
+          id: number
+          kind: string
+          lesson_id: string | null
+          started_at: string
+          study_date: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct?: number
+          extra?: boolean
+          finished_at?: string | null
+          id?: never
+          kind: string
+          lesson_id?: string | null
+          started_at?: string
+          study_date: string
+          total: number
+          user_id?: string
+        }
+        Update: {
+          correct?: number
+          extra?: boolean
+          finished_at?: string | null
+          id?: never
+          kind?: string
+          lesson_id?: string | null
+          started_at?: string
+          study_date?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      de_lesson_progress: {
+        Row: {
+          best_score: number
+          completed_at: string | null
+          lesson_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          best_score?: number
+          completed_at?: string | null
+          lesson_id: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          best_score?: number
+          completed_at?: string | null
+          lesson_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       error_log: {
         Row: {
           category: string
@@ -433,6 +556,9 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string
+          de_placement_completed_at: string | null
+          de_placement_page: number | null
+          de_weekly_decision_week: string | null
           freezes_available: number
           placement_completed_at: string | null
           placement_done_at: string | null
@@ -445,6 +571,9 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          de_placement_completed_at?: string | null
+          de_placement_page?: number | null
+          de_weekly_decision_week?: string | null
           freezes_available?: number
           placement_completed_at?: string | null
           placement_done_at?: string | null
@@ -456,6 +585,9 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          de_placement_completed_at?: string | null
+          de_placement_page?: number | null
+          de_weekly_decision_week?: string | null
           freezes_available?: number
           placement_completed_at?: string | null
           placement_done_at?: string | null
@@ -473,6 +605,7 @@ export type Database = {
           id: number
           items: NonNullable<Json>
           kind: string
+          lang: string
           score: number | null
           study_date: string
           user_id: string
@@ -483,6 +616,7 @@ export type Database = {
           id?: never
           items?: NonNullable<Json>
           kind: string
+          lang?: string
           score?: number | null
           study_date: string
           user_id?: string
@@ -492,6 +626,7 @@ export type Database = {
           id?: never
           items?: NonNullable<Json>
           kind?: string
+          lang?: string
           score?: number | null
           study_date?: string
           user_id?: string
@@ -671,6 +806,7 @@ export type Database = {
           introduced_on: string | null
           known_at: string | null
           known_reason: string | null
+          lang: string
           lapses: number
           last_review: string | null
           learning_steps: number
@@ -698,6 +834,7 @@ export type Database = {
           introduced_on?: string | null
           known_at?: string | null
           known_reason?: string | null
+          lang?: string
           lapses?: number
           last_review?: string | null
           learning_steps?: number
@@ -724,6 +861,7 @@ export type Database = {
           introduced_on?: string | null
           known_at?: string | null
           known_reason?: string | null
+          lang?: string
           lapses?: number
           last_review?: string | null
           learning_steps?: number
@@ -835,6 +973,7 @@ export type Database = {
         Row: {
           created_at: string
           data: NonNullable<Json>
+          lang: string
           lemma: string
           user_id: string
         }
@@ -842,12 +981,14 @@ export type Database = {
         Insert: {
           created_at?: string
           data: NonNullable<Json>
+          lang?: string
           lemma: string
           user_id?: string
         }
         Update: {
           created_at?: string
           data?: NonNullable<Json>
+          lang?: string
           lemma?: string
           user_id?: string
         }
@@ -858,12 +999,14 @@ export type Database = {
           cefr: string | null
           created_at: string
           created_by: string | null
+          de: Json | null
           en_alternatives: string[]
           en_definition: string | null
           example_en: string | null
           example_tr: string | null
           id: number
           is_function_word: boolean
+          lang: string
           lemma: string
           pos: string | null
           rank: number | null
@@ -875,12 +1018,14 @@ export type Database = {
           cefr?: string | null
           created_at?: string
           created_by?: string | null
+          de?: Json | null
           en_alternatives?: string[]
           en_definition?: string | null
           example_en?: string | null
           example_tr?: string | null
           id?: never
           is_function_word?: boolean
+          lang?: string
           lemma: string
           pos?: string | null
           rank?: number | null
@@ -891,12 +1036,14 @@ export type Database = {
           cefr?: string | null
           created_at?: string
           created_by?: string | null
+          de?: Json | null
           en_alternatives?: string[]
           en_definition?: string | null
           example_en?: string | null
           example_tr?: string | null
           id?: never
           is_function_word?: boolean
+          lang?: string
           lemma?: string
           pos?: string | null
           rank?: number | null
@@ -923,17 +1070,19 @@ export type Database = {
         Returns: number
       }
       next_fresh_words: {
-        Args: { p_limit: number }
+        Args: { p_lang?: string; p_limit: number }
         Returns: {
           cefr: string | null
           created_at: string
           created_by: string | null
+          de: Json | null
           en_alternatives: string[]
           en_definition: string | null
           example_en: string | null
           example_tr: string | null
           id: number
           is_function_word: boolean
+          lang: string
           lemma: string
           pos: string | null
           rank: number | null
@@ -951,6 +1100,7 @@ export type Database = {
         Args: {
           p_added_since?: string
           p_cefr?: string
+          p_lang?: string
           p_limit?: number
           p_offset?: number
           p_q?: string
@@ -961,12 +1111,14 @@ export type Database = {
         Returns: {
           cefr: string
           custom_tr: string[]
+          de: Json
           difficulty: number
           due: string
           example_en: string
           example_tr: string
           id: number
           introduced_on: string
+          lang: string
           last_review: string
           lemma: string
           pos: string

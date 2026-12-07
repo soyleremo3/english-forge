@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { runAiTask } from "@/lib/ai-task";
-import { categoryCounts, topCategories } from "@/lib/error-log";
+import { NON_ENGLISH_ERROR_SOURCES, categoryCounts, topCategories } from "@/lib/error-log";
 import { loadErrorLog } from "@/lib/error-log-server";
 import {
   mockVideoTopics,
@@ -64,7 +64,7 @@ export async function suggestTopics(supabase: Db, userId: string, now: Date): Pr
   const cached = await loadTodayTopics(supabase, userId, now);
   if (cached) return cached;
 
-  const entries = await loadErrorLog(supabase, userId, 200);
+  const entries = await loadErrorLog(supabase, userId, 200, { excludeSources: NON_ENGLISH_ERROR_SOURCES });
   const top = topCategories(entries, 3);
   const input: VideoTopicsInput = {
     categories: categoryCounts(entries).map((c) => ({ category: c.category, seen: c.seen })),

@@ -156,6 +156,7 @@ async function knownLemmas(supabase: Db, userId: string): Promise<string[]> {
   const { data, error } = await supabase
     .from("user_words")
     .select("words(lemma)")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("status", ["learning", "review"])
     .order("last_review", { ascending: false, nullsFirst: false })

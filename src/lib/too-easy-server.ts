@@ -18,6 +18,7 @@ async function loadRow(supabase: Db, userId: string, wordId: number): Promise<Ro
   const { data, error } = await supabase
     .from("user_words")
     .select("id, status, status_before_known")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .eq("word_id", wordId)
     .maybeSingle();

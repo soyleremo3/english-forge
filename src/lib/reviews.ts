@@ -56,6 +56,7 @@ export async function loadReviewQueue(supabase: Db, userId: string, now: Date): 
   const { data, error } = await supabase
     .from("user_words")
     .select("id, word_id, due, lapses, difficulty, stability")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("status", ["learning", "review"])
     .lt("due", endOfStudyDay(date).toISOString())
@@ -84,6 +85,7 @@ export async function loadReviewQueue(supabase: Db, userId: string, now: Date): 
     .from("review_logs")
     .select("rating, created_at, user_words!inner(word_id)")
     .eq("user_id", userId)
+    .eq("user_words.lang", "en")
     .in("kind", ["review", "typed_review"])
     .gte("created_at", startOfStudyDay(date).toISOString())
     .order("created_at", { ascending: true });
@@ -143,6 +145,7 @@ export async function submitReviewAnswer(
     .select(
       "id, word_id, status, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review",
     )
+    .eq("lang", "en")
     .eq("user_id", userId)
     .eq("word_id", input.wordId)
     .single();

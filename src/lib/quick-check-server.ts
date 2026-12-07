@@ -31,6 +31,7 @@ export async function loadQuickCheckOffer(supabase: Db, userId: string, now: Dat
     supabase
       .from("user_words")
       .select("known_reason")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .not("introduced_on", "is", null)
       .order("introduced_on", { ascending: false })
@@ -76,6 +77,7 @@ export async function saveQuickCheck(
   const { data: valid, error: validError } = await supabase
     .from("words")
     .select("id")
+    .eq("lang", "en")
     .eq("source", "ngsl")
     .eq("is_function_word", false)
     .in("id", shown);
@@ -87,6 +89,7 @@ export async function saveQuickCheck(
     const { data: rows, error: rowsError } = await supabase
       .from("user_words")
       .select("word_id, status, introduced_on")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("word_id", known);
     if (rowsError) fail("Kelime durumları okunamadı", rowsError.message);

@@ -165,7 +165,7 @@ function cardFields(uw: UserWordRow): CardFields | null {
 
 /** Kelimeyi okur; başka kullanıcının elle eklediği kelime görünmez (null). */
 async function loadWord(supabase: Db, userId: string, wordId: number): Promise<WordRow | null> {
-  const { data, error } = await supabase.from("words").select("*").eq("id", wordId).maybeSingle();
+  const { data, error } = await supabase.from("words").select("*").eq("lang", "en").eq("id", wordId).maybeSingle();
   if (error) fail("Kelime okunamadı", error.message);
   if (!data) return null;
   if (isUserWordSource(data.source) && data.created_by !== userId) return null;
@@ -176,6 +176,7 @@ async function loadUserWord(supabase: Db, userId: string, wordId: number): Promi
   const { data, error } = await supabase
     .from("user_words")
     .select("*")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .eq("word_id", wordId)
     .maybeSingle();
@@ -357,6 +358,7 @@ export async function findVisibleWords(
   const { data, error } = await supabase
     .from("words")
     .select("id, lemma, source, tr_meanings, pos, en_definition, rank")
+    .eq("lang", "en")
     .in("lemma", [...lemmas])
     .or(`source.in.(ngsl,nawl),created_by.eq.${userId}`)
     .order("rank", { ascending: true, nullsFirst: false });

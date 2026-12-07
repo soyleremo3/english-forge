@@ -255,6 +255,7 @@ export async function knownWordForms(supabase: Db, userId: string): Promise<{ le
     const { data, error } = await supabase
       .from("user_words")
       .select("words(lemma, en_alternatives)")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .in("status", ["learning", "review", "known"])
       .order("id")
@@ -266,6 +267,7 @@ export async function knownWordForms(supabase: Db, userId: string): Promise<{ le
   const { data: fn, error: fnError } = await supabase
     .from("words")
     .select("lemma, en_alternatives")
+    .eq("lang", "en")
     .eq("source", "ngsl")
     .eq("is_function_word", true)
     .limit(1000);

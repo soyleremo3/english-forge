@@ -89,6 +89,7 @@ async function todaysWordIds(supabase: Db, userId: string, date: IsoDate): Promi
     const { data: knownRows, error: knownError } = await supabase
       .from("user_words")
       .select("word_id")
+      .eq("lang", "en")
       .eq("user_id", userId)
       .eq("status", "known")
       .in("word_id", planIds);
@@ -101,6 +102,7 @@ async function todaysWordIds(supabase: Db, userId: string, date: IsoDate): Promi
   const { data, error } = await supabase
     .from("user_words")
     .select("word_id, introduced_on")
+    .eq("lang", "en")
     .eq("user_id", userId)
     .in("status", ["learning", "review"])
     .gte("introduced_on", addDays(date, -(RECENT_DAYS - 1)))
@@ -115,8 +117,9 @@ async function todaysWordIds(supabase: Db, userId: string, date: IsoDate): Promi
 async function struggledUserWordIds(supabase: Db, userId: string, date: IsoDate): Promise<Set<number>> {
   const { data, error } = await supabase
     .from("review_logs")
-    .select("user_word_id")
+    .select("user_word_id, user_words!inner(lang)")
     .eq("user_id", userId)
+    .eq("user_words.lang", "en")
     .in("kind", ["group_quiz", "daily_test"])
     .eq("result", "wrong")
     .gte("created_at", startOfStudyDay(date).toISOString())
